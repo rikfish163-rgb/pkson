@@ -1,0 +1,2481 @@
+{
+  "schema_version": 1,
+  "contract_version": "8.0.6",
+  "anti_preach_blacklist": [
+    "内在小孩",
+    "课题分离",
+    "安全依恋",
+    "允许自己脆弱",
+    "不被打断的自我时间",
+    "情感边界感建立",
+    "情绪价值",
+    "能量场",
+    "心理治疗",
+    "原生家庭和解",
+    "你已经很棒了",
+    "你真棒",
+    "一切都会好起来的",
+    "宇宙会偏爱你",
+    "加油你最棒",
+    "爱自己是终身浪漫",
+    "宝贝辛苦了",
+    "克服了内耗",
+    "别矫情",
+    "太脆弱",
+    "为你好",
+    "你就忍忍",
+    "你肯定弄不好",
+    "我什么都不配",
+    "别念叨了",
+    "听我的准没错",
+    "就当可怜我",
+    "主动去和好",
+    "原谅他们吧",
+    "家和万事兴",
+    "血浓于水",
+    "天下无不是的父母"
+  ],
+  "scenes": [
+    {
+      "node_id": "LVL_01",
+      "phrase_scene_id": "LVL_01_N0_LATE_NOODLES",
+      "v61_anchor": "N0",
+      "day": 1,
+      "time": "23:47",
+      "act": 0,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE"
+      ],
+      "obstacles": [],
+      "tokens": [
+        "先",
+        "改完第七版，再",
+        "吃饭。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "先",
+          "obstacle": null,
+          "weight": 0.6,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "改完第七版，再",
+          "obstacle": null,
+          "weight": 1.4,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "吃饭。",
+          "obstacle": null,
+          "weight": 0.8,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "热好面再",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [
+            0,
+            2
+          ],
+          "struck_indices": [
+            1
+          ],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "先吃饭。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            0,
+            2
+          ],
+          "struck_indices": [
+            1
+          ],
+          "insert_pos": 1,
+          "insert_text": "热好面再",
+          "expected_text": "先热好面再吃饭。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "先改完第七版，再吃饭。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "不碰纸面也没关系，先把面热了，水烧开再说。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "heated_only",
+        "echo_text": "不碰纸面也没关系，先把面热了，水烧开再说。"
+      },
+      "silence_desc": "不碰纸面直接热面拆筷（heated_only）或反扣熄屏（withdrawn），平和推进不罚",
+      "prop_clues": "冷掉的第六版打印稿、台灯暖光、桌角凉面与未拆筷套",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_01_N0_LATE_NOODLES"
+    },
+    {
+      "node_id": "LVL_02",
+      "phrase_scene_id": "LVL_02_ACT1_SELF_DOUBT",
+      "v61_anchor": "ACT1",
+      "day": 2,
+      "time": "22:15",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_REGEN"
+      ],
+      "tokens": [
+        "总觉得",
+        "今天",
+        "什么都没做好。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "总觉得",
+          "obstacle": "OBS_REGEN",
+          "weight": 1.3,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "今天",
+          "obstacle": null,
+          "weight": 0.7,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "什么都没做好。",
+          "obstacle": null,
+          "weight": 1.2,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "今天至少把那页改完了。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "insert_pos": 0,
+          "insert_text": "今天至少把那页改完了。",
+          "expected_text": "今天至少把那页改完了。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            1,
+            2
+          ],
+          "struck_indices": [
+            0
+          ],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "今天什么都没做好。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "总觉得今天什么都没做好。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "温水杯握在手里还热着，便签折进桌角，今晚先这样。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "温水杯握在手里还热着，便签折进桌角，今晚先这样。"
+      },
+      "silence_desc": "长按温水杯 3 秒退暗红点，便签折进桌角（Route_Keep 平和留白）",
+      "prop_clues": "加蛋热面碗、工作待办便签、再生词根「总觉得」",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_02_ACT1_SELF_DOUBT"
+    },
+    {
+      "node_id": "LVL_03",
+      "phrase_scene_id": "LVL_03_ACT1_WORTH",
+      "v61_anchor": "ACT1",
+      "day": 3,
+      "time": "21:30",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_BOLT"
+      ],
+      "tokens": [
+        "我",
+        "不",
+        "值得",
+        "被好好对待。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "我",
+          "obstacle": null,
+          "weight": 0.7,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "不",
+          "obstacle": "OBS_BOLT",
+          "weight": 2.2,
+          "locked": true,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "值得",
+          "obstacle": null,
+          "weight": 1.1,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "被好好对待。",
+          "obstacle": null,
+          "weight": 1.3,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "先把这顿饭吃踏实。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "，",
+          "target_mode": "HALF_STRIKE_REORDER",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "insert_pos": 0,
+          "insert_text": "先把这顿饭吃踏实。",
+          "expected_text": "先把这顿饭吃踏实。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE_REORDER",
+          "keep_indices": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "struck_indices": [],
+          "insert_pos": 1,
+          "insert_text": "，",
+          "expected_text": "不，我值得被好好对待。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "我不值得被好好对待。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "合上草稿本，只留台灯亮着，先停在这里。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "muted_and_folded",
+        "echo_text": "合上草稿本，只留台灯亮着，先停在这里。"
+      },
+      "silence_desc": "合上草稿本只留台灯亮着（Route_Keep 坦然停顿，绝不扣分）",
+      "prop_clues": "小猫陶瓷摆件、铁钉铆死字块「不」",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_03_ACT1_WORTH"
+    },
+    {
+      "node_id": "LVL_04",
+      "phrase_scene_id": "LVL_04_N3_MEAL_OFFER",
+      "v61_anchor": "N3",
+      "day": 4,
+      "time": "20:20",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_REORDER"
+      ],
+      "obstacles": [
+        "OBS_OVERWRITE"
+      ],
+      "tokens": [
+        "不用不用，",
+        "我自己",
+        "能弄。",
+        "你别绕了。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "不用不用，",
+          "obstacle": "OBS_OVERWRITE",
+          "weight": 1.3,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "我自己",
+          "obstacle": null,
+          "weight": 0.9,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "能弄。",
+          "obstacle": null,
+          "weight": 0.9,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "你别绕了。",
+          "obstacle": null,
+          "weight": 1.1,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "那你把小票发我，我现转你。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "行，带一份就行，",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "insert_pos": 0,
+          "insert_text": "那你把小票发我，我现转你。",
+          "expected_text": "那你把小票发我，我现转你。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            3
+          ],
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "insert_pos": 0,
+          "insert_text": "行，带一份就行，",
+          "expected_text": "行，带一份就行，你别绕了。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "不用不用，我自己能弄。你别绕了。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "手机反扣在桌面，先记在备忘里，不勉强回消息。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "手机反扣在桌面，先记在备忘里，不勉强回消息。"
+      },
+      "silence_desc": "反扣手机只记备忘，不写入 n3_meal_received（Route_Keep 无惩罚）",
+      "prop_clues": "小林带饭消息、表层涂改纸条、桌边小票与保温杯",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_04_N3_MEAL_OFFER"
+    },
+    {
+      "node_id": "LVL_05",
+      "phrase_scene_id": "LVL_05_ACT1_REST_GUILT",
+      "v61_anchor": "ACT1",
+      "day": 5,
+      "time": "21:30",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "tokens": [
+        "但是，",
+        "我今晚",
+        "好像",
+        "没资格",
+        "先休息。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "但是，",
+          "obstacle": "OBS_PARTICLE_BARRIER",
+          "weight": 1.4,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "我今晚",
+          "obstacle": null,
+          "weight": 0.9,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "好像",
+          "obstacle": null,
+          "weight": 0.8,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "没资格",
+          "obstacle": null,
+          "weight": 1.3,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 4,
+          "text": "先休息。",
+          "obstacle": null,
+          "weight": 1.0,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "只是今天想",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [
+            1,
+            4
+          ],
+          "struck_indices": [
+            0,
+            2,
+            3
+          ],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "我今晚先休息。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            1,
+            4
+          ],
+          "struck_indices": [
+            0,
+            2,
+            3
+          ],
+          "insert_pos": 1,
+          "insert_text": "只是今天想",
+          "expected_text": "我今晚只是今天想先休息。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "但是，我今晚好像没资格先休息。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "先合上电脑盖子，去吃口热饭，字留着明天再看。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "先合上电脑盖子，去吃口热饭，字留着明天再看。"
+      },
+      "silence_desc": "保留原句静音确认，合上电脑先吃晚饭（Tier A 平和留白）",
+      "prop_clues": "虚词屏障「但是，」、若收过饭则桌角摆保温袋，否则自煮碗",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_05_ACT1_REST_GUILT"
+    },
+    {
+      "node_id": "LVL_06",
+      "phrase_scene_id": "LVL_06_ACT1_POWER_SAVE",
+      "v61_anchor": "ACT1",
+      "day": 6,
+      "time": "23:47",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_IMPRINT",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_ORIGAMI_FLIP"
+      ],
+      "tokens": [
+        "算了不累，",
+        "我太懒了，",
+        "有空再帮我看就行。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "算了不累，",
+          "obstacle": null,
+          "weight": 1.1,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "我太懒了，",
+          "obstacle": "OBS_ORIGAMI_FLIP",
+          "weight": 1.5,
+          "locked": false,
+          "flip_back_text": "我需要省电休息，",
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "有空再帮我看就行。",
+          "obstacle": null,
+          "weight": 1.2,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "七点到七点半交给你，我先吃饭。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "我需要省电休息，",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "insert_pos": 0,
+          "insert_text": "七点到七点半交给你，我先吃饭。",
+          "expected_text": "七点到七点半交给你，我先吃饭。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            2
+          ],
+          "struck_indices": [
+            0,
+            1
+          ],
+          "insert_pos": 0,
+          "insert_text": "我需要省电休息，",
+          "expected_text": "我需要省电休息，有空再帮我看就行。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "算了不累，我太懒了，有空再帮我看就行。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "消息设成免打扰，便签折好压在冷冻室门边。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "muted_and_folded",
+        "echo_text": "消息设成免打扰，便签折好压在冷冻室门边。"
+      },
+      "silence_desc": "F 线显式点击 [免打扰并折叠]，或冰箱冷冻室自留十二只馄饨便签",
+      "prop_clues": "折纸双面字「懒惰/省电」、冰箱冷冻馄饨便签、旧书堆",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_06_ACT1_POWER_SAVE"
+    },
+    {
+      "node_id": "LVL_07",
+      "phrase_scene_id": "LVL_07_ACT2_CAT_PHOTO",
+      "v61_anchor": "ACT2",
+      "day": 10,
+      "time": "20:15",
+      "act": 2,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_ELASTIC_SEAM"
+      ],
+      "tokens": [
+        "没",
+        "事",
+        "，",
+        "反正",
+        "也没什么要紧的。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "没",
+          "obstacle": null,
+          "weight": 0.7,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "事",
+          "obstacle": "OBS_ELASTIC_SEAM",
+          "weight": 1.2,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "，",
+          "obstacle": "OBS_ELASTIC_SEAM",
+          "weight": 1.5,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "反正",
+          "obstacle": null,
+          "weight": 0.8,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 4,
+          "text": "也没什么要紧的。",
+          "obstacle": null,
+          "weight": 1.2,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "其实，我在等你。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "。那张猫图糊得挺可爱。",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "insert_pos": 0,
+          "insert_text": "其实，我在等你。",
+          "expected_text": "其实，我在等你。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            0,
+            1
+          ],
+          "struck_indices": [
+            2,
+            3,
+            4
+          ],
+          "insert_pos": 2,
+          "insert_text": "。那张猫图糊得挺可爱。",
+          "expected_text": "没事。那张猫图糊得挺可爱。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "没事，反正也没什么要紧的。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "窗边那张糊了的猫照收进手账，保留原句也很体面。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "窗边那张糊了的猫照收进手账，保留原句也很体面。"
+      },
+      "silence_desc": "保留原句克制体面，轻点窗边糊猫照收进手账（Route_Keep，绝不触发惩罚或防备句）",
+      "prop_clues": "温热马克杯、紧咬弹性字缝「没｜事」与孤立句号「。」",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_07_ACT2_CAT_PHOTO"
+    },
+    {
+      "node_id": "LVL_08",
+      "phrase_scene_id": "LVL_08_N4_PRE_GOODNIGHT",
+      "v61_anchor": "N4_PRE",
+      "day": 11,
+      "time": "20:15",
+      "act": 2,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING"
+      ],
+      "tokens": [
+        "不用麻烦了，",
+        "行，",
+        "早点睡。",
+        "咱们改天再约。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "不用麻烦了，",
+          "obstacle": "OBS_MAGNET_CLING",
+          "weight": 1.6,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "行，",
+          "obstacle": null,
+          "weight": 0.6,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "早点睡。",
+          "obstacle": null,
+          "weight": 1.0,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "咱们改天再约。",
+          "obstacle": null,
+          "weight": 1.2,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "要不要下楼站会儿？",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "上次那份我转你。",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "insert_pos": 0,
+          "insert_text": "要不要下楼站会儿？",
+          "expected_text": "要不要下楼站会儿？",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            1,
+            2
+          ],
+          "struck_indices": [
+            0,
+            3
+          ],
+          "insert_pos": 2,
+          "insert_text": "上次那份我转你。",
+          "expected_text": "行，早点睡。上次那份我转你。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "不用麻烦了，行，早点睡。咱们改天再约。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "只收下那句「早点睡」，手机轻轻扣回桌面。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "只收下那句「早点睡」，手机轻轻扣回桌面。"
+      },
+      "silence_desc": "框走客套后收下「早点睡」，手机扣回桌面（按 n3_meal_received 锁定 64 格路由）",
+      "prop_clues": "磁力客套块「不用麻烦了，」、草莓盒与消费小票",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_08_N4_PRE_GOODNIGHT"
+    },
+    {
+      "node_id": "LVL_09",
+      "phrase_scene_id": "LVL_09_ACT2_RECEIPT",
+      "v61_anchor": "ACT2",
+      "day": 12,
+      "time": "19:50",
+      "act": 2,
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_SHELF"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING",
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "tokens": [
+        "麻烦你跑一趟，",
+        "顺手买的",
+        "多转点凑个整，",
+        "算请喝水。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "麻烦你跑一趟，",
+          "obstacle": "OBS_MAGNET_CLING",
+          "weight": 1.5,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "顺手买的",
+          "obstacle": "OBS_PARTICLE_BARRIER",
+          "weight": 1.3,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "多转点凑个整，",
+          "obstacle": null,
+          "weight": 1.2,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "算请喝水。",
+          "obstacle": null,
+          "weight": 1.0,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "转你了，按小票。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "按小票转你了。",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "insert_pos": 0,
+          "insert_text": "转你了，按小票。",
+          "expected_text": "转你了，按小票。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            0
+          ],
+          "struck_indices": [
+            1,
+            2,
+            3
+          ],
+          "insert_pos": 1,
+          "insert_text": "按小票转你了。",
+          "expected_text": "麻烦你跑一趟，按小票转你了。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "麻烦你跑一趟，顺手买的多转点凑个整，算请喝水。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "把小票压在杯垫底下收好，不必急着回。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "把小票压在杯垫底下收好，不必急着回。"
+      },
+      "silence_desc": "把小票压在杯垫下收好，或标注「这对我还不算爱」（do_not_prompt_reconcile 全切同辈）",
+      "prop_clues": "磁力客套与虚词屏障、快递纸箱角、同辈带饭小票",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_09_ACT2_RECEIPT"
+    },
+    {
+      "node_id": "LVL_10",
+      "phrase_scene_id": "LVL_10_ACT2_PLANT_WATER",
+      "v61_anchor": "ACT2_ALT",
+      "day": 14,
+      "time": "15:20",
+      "act": 2,
+      "quadrants": [
+        "QUAD_WINDOW",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_BOLT",
+        "OBS_OVERWRITE"
+      ],
+      "tokens": [
+        "不用",
+        "刻意",
+        "照顾我，",
+        "我自己看着办就行。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "不用",
+          "obstacle": null,
+          "weight": 0.8,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "刻意",
+          "obstacle": "OBS_BOLT",
+          "weight": 2.0,
+          "locked": true,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "照顾我，",
+          "obstacle": null,
+          "weight": 1.0,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "我自己看着办就行。",
+          "obstacle": "OBS_OVERWRITE",
+          "weight": 1.4,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "这光线下挺舒服的，这盆根怎么发紧？",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "水位线你看这样行吗？",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "insert_pos": 0,
+          "insert_text": "这光线下挺舒服的，这盆根怎么发紧？",
+          "expected_text": "这光线下挺舒服的，这盆根怎么发紧？",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            0,
+            2
+          ],
+          "struck_indices": [
+            1,
+            3
+          ],
+          "insert_pos": 2,
+          "insert_text": "水位线你看这样行吗？",
+          "expected_text": "不用照顾我，水位线你看这样行吗？",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "不用刻意照顾我，我自己看着办就行。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "遮光帘拉半格，安静看一会儿窗台上的新芽。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "遮光帘拉半格，安静看一会儿窗台上的新芽。"
+      },
+      "silence_desc": "把遮光帘拉半格安静看绿植新芽，或走 Tier C 东亚嘴笨递梯",
+      "prop_clues": "午后窗光、绿植盆水位线、铁钉与叠加涂改层",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_10_ACT2_PLANT_WATER"
+    },
+    {
+      "node_id": "LVL_11",
+      "phrase_scene_id": "LVL_11_ACT2_DINNER_CHOICE",
+      "v61_anchor": "ACT2",
+      "day": 15,
+      "time": "20:40",
+      "act": 2,
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_ORIGAMI_FLIP",
+        "OBS_REGEN"
+      ],
+      "tokens": [
+        "随便，",
+        "你们先吃，",
+        "我马上到。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "随便，",
+          "obstacle": "OBS_ORIGAMI_FLIP",
+          "weight": 1.4,
+          "locked": false,
+          "flip_back_text": "我想吃土豆丝。",
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "你们先吃，",
+          "obstacle": "OBS_REGEN",
+          "weight": 1.3,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "我马上到。",
+          "obstacle": null,
+          "weight": 1.0,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "土豆丝吧，我十分钟到。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "我想吃土豆丝。",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "insert_pos": 0,
+          "insert_text": "土豆丝吧，我十分钟到。",
+          "expected_text": "土豆丝吧，我十分钟到。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            1
+          ],
+          "struck_indices": [
+            0,
+            2
+          ],
+          "insert_pos": 1,
+          "insert_text": "我想吃土豆丝。",
+          "expected_text": "你们先吃，我想吃土豆丝。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "随便，你们先吃，我马上到。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "桌面汤碗轻点两下收下心意，暂不打字也行。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "桌面汤碗轻点两下收下心意，暂不打字也行。"
+      },
+      "silence_desc": "桌上汤碗轻点两下收下心意，暂不打字（写入手账第二栏）",
+      "prop_clues": "洗净带水痕的同一只汤碗、折纸双面字与再生词",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_11_ACT2_DINNER_CHOICE"
+    },
+    {
+      "node_id": "LVL_12",
+      "phrase_scene_id": "LVL_12_ACT3_WONTON_BOWL",
+      "v61_anchor": "ACT3",
+      "day": 18,
+      "time": "21:10",
+      "act": 3,
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_CORRAL",
+        "VERB_REORDER"
+      ],
+      "obstacles": [
+        "OBS_SHY_FLEE"
+      ],
+      "tokens": [
+        "没啥事，",
+        "就是",
+        "随口",
+        "问一句。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "没啥事，",
+          "obstacle": null,
+          "weight": 0.9,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "就是",
+          "obstacle": null,
+          "weight": 0.7,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "随口",
+          "obstacle": "OBS_SHY_FLEE",
+          "weight": 1.5,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "问一句。",
+          "obstacle": null,
+          "weight": 0.9,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "多包了一盒馄饨，下楼拿点？",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "想你，",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "insert_pos": 0,
+          "insert_text": "多包了一盒馄饨，下楼拿点？",
+          "expected_text": "多包了一盒馄饨，下楼拿点？",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            1,
+            3
+          ],
+          "struck_indices": [
+            0,
+            2
+          ],
+          "insert_pos": 1,
+          "insert_text": "想你，",
+          "expected_text": "就是想你，问一句。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "没啥事，就是随口问一句。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "第二只空碗安静摆在桌角，含蓄和直白一样算数。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "第二只空碗安静摆在桌角，含蓄和直白一样算数。"
+      },
+      "silence_desc": "把第二只空碗安静摆在桌角，含蓄与赤诚 100% 平权",
+      "prop_clues": "汤碗旁多出第二只空碗、害羞逃逸词块「想你」",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_12_ACT3_WONTON_BOWL"
+    },
+    {
+      "node_id": "LVL_13",
+      "phrase_scene_id": "LVL_13_ACT3_BLANK_LOVE",
+      "v61_anchor": "ACT3",
+      "day": 19,
+      "time": "20:30",
+      "act": 3,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_CORRAL",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_SHY_FLEE",
+        "OBS_REGEN"
+      ],
+      "tokens": [
+        "算了，",
+        "好肉麻，",
+        "我很",
+        "【　】",
+        "你，",
+        "今天忙着不用回。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "算了，",
+          "obstacle": "OBS_REGEN",
+          "weight": 1.2,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "好肉麻，",
+          "obstacle": "OBS_REGEN",
+          "weight": 1.3,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "我很",
+          "obstacle": null,
+          "weight": 0.7,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "【　】",
+          "obstacle": "OBS_SHY_FLEE",
+          "weight": 1.8,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 4,
+          "text": "你，",
+          "obstacle": null,
+          "weight": 0.6,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 5,
+          "text": "今天忙着不用回。",
+          "obstacle": null,
+          "weight": 1.2,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "爱",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [
+            5
+          ],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "今天忙着不用回。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            2,
+            4,
+            5
+          ],
+          "struck_indices": [
+            0,
+            1,
+            3
+          ],
+          "insert_pos": 1,
+          "insert_text": "爱",
+          "expected_text": "我很爱你，今天忙着不用回。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "算了，好肉麻，我很【　】你，今天忙着不用回。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "便签折好放进手账夹层，不强行发出去也没事。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "muted_and_folded",
+        "echo_text": "便签折好放进手账夹层，不强行发出去也没事。"
+      },
+      "silence_desc": "只折好便签放进手账夹层，不强行发送（withdrawn_drafts status=folded）",
+      "prop_clues": "再生防御词「算了/好肉麻」、逃逸词「爱」、桂花乌龙小票",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_13_ACT3_BLANK_LOVE"
+    },
+    {
+      "node_id": "LVL_14",
+      "phrase_scene_id": "LVL_14_ACT3_WALK_QUIETLY",
+      "v61_anchor": "ACT3",
+      "day": 21,
+      "time": "21:15",
+      "act": 3,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_WEDGE",
+        "VERB_CORRAL"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING",
+        "OBS_ELASTIC_SEAM"
+      ],
+      "tokens": [
+        "我马上过去，",
+        "你从头跟我说一遍，",
+        "我帮你解决。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "我马上过去，",
+          "obstacle": "OBS_MAGNET_CLING",
+          "weight": 1.5,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "你从头跟我说一遍，",
+          "obstacle": "OBS_ELASTIC_SEAM",
+          "weight": 1.6,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "我帮你解决。",
+          "obstacle": null,
+          "weight": 1.1,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "我八点下楼散步，一起吗？不想说话就走两圈。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "坐十分钟就走，不用招呼。",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "insert_pos": 0,
+          "insert_text": "我八点下楼散步，一起吗？不想说话就走两圈。",
+          "expected_text": "我八点下楼散步，一起吗？不想说话就走两圈。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            0
+          ],
+          "struck_indices": [
+            1,
+            2
+          ],
+          "insert_pos": 1,
+          "insert_text": "坐十分钟就走，不用招呼。",
+          "expected_text": "我马上过去，坐十分钟就走，不用招呼。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "我马上过去，你从头跟我说一遍，我帮你解决。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "留一盏灯不催促，草稿折起来放在桌边。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "muted_and_folded",
+        "echo_text": "留一盏灯不催促，草稿折起来放在桌边。"
+      },
+      "silence_desc": "留灯不催促或折入草稿；仅明确伤害输入才触发 RAM-only Tier D 1cm 台阶",
+      "prop_clues": "备忘录清单、磁吸包办句与弹性字缝",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_14_ACT3_WALK_QUIETLY"
+    },
+    {
+      "node_id": "LVL_15",
+      "phrase_scene_id": "LVL_15_ACT3_SHIFT_TURNS",
+      "v61_anchor": "ACT3",
+      "day": 23,
+      "time": "19:00",
+      "act": 3,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [
+        "OBS_BOLT",
+        "OBS_ORIGAMI_FLIP",
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "tokens": [
+        "上回你收拾到挺晚，",
+        "这次我来吧，",
+        "账也一块儿算了。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "上回你收拾到挺晚，",
+          "obstacle": "OBS_PARTICLE_BARRIER",
+          "weight": 1.4,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "这次我来吧，",
+          "obstacle": "OBS_ORIGAMI_FLIP",
+          "weight": 1.5,
+          "locked": false,
+          "flip_back_text": "明早换我来，",
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "账也一块儿算了。",
+          "obstacle": "OBS_BOLT",
+          "weight": 2.0,
+          "locked": true,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "饭热上了。二四六七点换我，你先吃。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "明早换我来，你多睡半小时。",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "insert_pos": 0,
+          "insert_text": "饭热上了。二四六七点换我，你先吃。",
+          "expected_text": "饭热上了。二四六七点换我，你先吃。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            0
+          ],
+          "struck_indices": [
+            1,
+            2
+          ],
+          "insert_pos": 1,
+          "insert_text": "明早换我来，你多睡半小时。",
+          "expected_text": "上回你收拾到挺晚，明早换我来，你多睡半小时。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "上回你收拾到挺晚，这次我来吧，账也一块儿算了。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "洗净的汤碗倒扣晾干，留一张无字便签贴在门上。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "洗净的汤碗倒扣晾干，留一张无字便签贴在门上。"
+      },
+      "silence_desc": "把洗净汤碗倒扣晾干，留无字便签贴门上（绝不记撤回次数）",
+      "prop_clues": "对折车票根、折纸双面字「多做了一点/试了三次」、铁钉与屏障",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_15_ACT3_SHIFT_TURNS"
+    },
+    {
+      "node_id": "LVL_16",
+      "phrase_scene_id": "LVL_16_ACT3_MOVING_DAY",
+      "v61_anchor": "ACT3",
+      "day": 24,
+      "time": "22:00",
+      "act": 3,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [
+        "OBS_OVERWRITE",
+        "OBS_SHY_FLEE"
+      ],
+      "tokens": [
+        "我上次也是这么熬的，",
+        "要不先来我这住两天，",
+        "周末我陪你搬。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "我上次也是这么熬的，",
+          "obstacle": "OBS_OVERWRITE",
+          "weight": 1.4,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "要不先来我这住两天，",
+          "obstacle": null,
+          "weight": 1.1,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "周末我陪你搬。",
+          "obstacle": "OBS_SHY_FLEE",
+          "weight": 1.5,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "决定搬家那天喊我，我帮你扛箱子，不急。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "水位线标图里了，你先试试。",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "insert_pos": 0,
+          "insert_text": "决定搬家那天喊我，我帮你扛箱子，不急。",
+          "expected_text": "决定搬家那天喊我，我帮你扛箱子，不急。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            0
+          ],
+          "struck_indices": [
+            1,
+            2
+          ],
+          "insert_pos": 1,
+          "insert_text": "水位线标图里了，你先试试。",
+          "expected_text": "我上次也是这么熬的，水位线标图里了，你先试试。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "我上次也是这么熬的，要不先来我这住两天，周末我陪你搬。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "盖好记号笔放回架上，留白不越界，等对方开口。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "withdrawn",
+        "echo_text": "盖好记号笔放回架上，留白不越界，等对方开口。"
+      },
+      "silence_desc": "盖好记号笔放回架上，留白不越界干预，完成终幕蓄能",
+      "prop_clues": "三幕实物投影汇聚、叠加涂改与逃逸词块",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_16_ACT3_MOVING_DAY"
+    },
+    {
+      "node_id": "LVL_17",
+      "phrase_scene_id": "LVL_17_ACT3_CLIMAX_IMPRINT",
+      "v61_anchor": "ACT3_CLIMAX",
+      "day": 25,
+      "time": "07:20",
+      "act": 4,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "tokens": [
+        "以后",
+        "改天",
+        "大家",
+        "【　】",
+        "爱你。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "以后",
+          "obstacle": null,
+          "weight": 0.8,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "改天",
+          "obstacle": null,
+          "weight": 0.8,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "大家",
+          "obstacle": null,
+          "weight": 0.8,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "【　】",
+          "obstacle": null,
+          "weight": 1.5,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 4,
+          "text": "爱你。",
+          "obstacle": null,
+          "weight": 1.0,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "我",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        },
+        {
+          "text": "我在。",
+          "target_mode": "HALF_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [
+            4
+          ],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "insert_pos": 0,
+          "insert_text": "我",
+          "expected_text": "我爱你。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "insert_pos": 0,
+          "insert_text": "我在。",
+          "expected_text": "我在。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "以后改天大家【　】爱你。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "直接合上手账或按自己的步子收尾，每一种都作数。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "muted_and_folded",
+        "echo_text": "直接合上手账或按自己的步子收尾，每一种都作数。"
+      },
+      "silence_desc": "诱饵词遇空格轻柔滑回不惩罚；亦允反扣或直接合上手账（全部平权入终幕）",
+      "prop_clues": "晨光桌面、实体红色回车键、Lv.5 红光标蓄墨成「我」",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_17_ACT3_CLIMAX_IMPRINT"
+    },
+    {
+      "node_id": "LVL_18",
+      "phrase_scene_id": "LVL_18_N5_FINALE_LINGER",
+      "v61_anchor": "N5_FINALE,N5_LINGER",
+      "day": 25,
+      "time": "07:35",
+      "act": 4,
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_WINDOW",
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_SHELF"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "tokens": [
+        "这几周的字，",
+        "我",
+        "留在",
+        "这里。"
+      ],
+      "token_physics": [
+        {
+          "index": 0,
+          "text": "这几周的字，",
+          "obstacle": null,
+          "weight": 1.1,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 1,
+          "text": "我",
+          "obstacle": null,
+          "weight": 0.7,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 2,
+          "text": "留在",
+          "obstacle": null,
+          "weight": 0.8,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        },
+        {
+          "index": 3,
+          "text": "这里。",
+          "obstacle": null,
+          "weight": 0.9,
+          "locked": false,
+          "flip_back_text": null,
+          "strikeable": true
+        }
+      ],
+      "insert_pool": [
+        {
+          "text": "明天也记得先吃饭。",
+          "target_mode": "FULL_STRIKE",
+          "reconcile_safe": true
+        }
+      ],
+      "solutions": [
+        {
+          "mode": "FULL_STRIKE",
+          "keep_indices": [],
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "insert_pos": 0,
+          "insert_text": "明天也记得先吃饭。",
+          "expected_text": "明天也记得先吃饭。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "keep_indices": [
+            1,
+            2,
+            3
+          ],
+          "struck_indices": [
+            0
+          ],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "我留在这里。",
+          "delivery": "sent"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "keep_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "struck_indices": [],
+          "insert_pos": null,
+          "insert_text": "",
+          "expected_text": "这几周的字，我留在这里。",
+          "delivery": "sent"
+        }
+      ],
+      "route_keep_echo": "二十五天留下的字都在这里，随时可以合上手账。",
+      "silence_outcome": {
+        "mode": "SILENCE",
+        "keep_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "insert_pos": null,
+        "insert_text": "",
+        "expected_text": "",
+        "delivery": "soul_saved",
+        "echo_text": "二十五天留下的字都在这里，随时可以合上手账。"
+      },
+      "silence_desc": "22s 匹配剪辑后自由驻足四象限，支持无水印双轨外带、单条硬删或「合上手账」硬退出",
+      "prop_clues": "3D 回执明信片、0.8s 琥珀蜡封、《二十五天，留下来的三样东西》手账",
+      "reconcile_safe": true,
+      "fallback_variant_id": "LVL_18_N5_FINALE_LINGER"
+    }
+  ]
+}

@@ -1,0 +1,4783 @@
+{
+  "contract_version": "8.0.6",
+  "status": "CANDIDATE_FOR_FINAL_PASS",
+  "global_rulings": {
+    "R-01_viewport": {
+      "width": 1280,
+      "height": 720,
+      "orientation": 0,
+      "stretch_mode": "canvas_items",
+      "stretch_aspect": "expand",
+      "portrait_9_16_supported": false,
+      "emulate_mouse_from_touch_p0": true,
+      "emulate_mouse_from_touch_v1": false
+    },
+    "R-02_renderer": {
+      "current_repo_reality": {
+        "desktop_default": "forward_plus (unruly_words/project.godot lacks desktop renderer/rendering_method override; verified by build/wordshop/capture-real-verbose.log:53 Vulkan 1.4.312 - Forward+)",
+        "mobile_override": "gl_compatibility (unruly_words/project.godot:38)"
+      },
+      "v8_target_decision": "Set explicit renderer/rendering_method=\"gl_compatibility\" as cross-platform default in Gate-P0-01 so PC/Android/Web share identical shader math; offer optional CLI/settings Desktop High quality toggle when Forward+ is available."
+    },
+    "R-03_topology_and_calendar": {
+      "primary_keys": "LVL_01..LVL_18 (18 main puzzle nodes) + INT_01..INT_04 (4 spatial exploration interludes) = 22 nodes; legacy C01..C18 and conflicting Wave-1 S01..S18 numbering retired.",
+      "calendar_range": "Day 1 to Day 25 strictly monotonic non-decreasing",
+      "finale_title_v1": "《二十五天，留下来的三样东西》",
+      "finale_title_p0_six": "《这几晚，留下来的三样东西》",
+      "opening_scene_lvl01": {
+        "day": 1,
+        "time_of_day": "23:47",
+        "headline": "第六版，又退回来了。",
+        "draft_tokens": [
+          "先",
+          "改完第七版，再",
+          "吃饭。"
+        ],
+        "table_anchor": "一碗凉面/未拆筷 + 台灯暖光 + 低调安全开关角标",
+        "p0_short_letter_alignment": "100% identical opening sentence and physical stroke gesture"
+      }
+    },
+    "R-04_cursor_and_non_scoring": {
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Lv.1 初来",
+          "h": 0.145,
+          "w": 1.0,
+          "pitch": 1.18,
+          "vol_db": -7.0,
+          "lpf_hz": 4200,
+          "halos": 0,
+          "unlocked_verb": "VERB_STRIKE"
+        },
+        {
+          "stage": 2,
+          "name": "Lv.2 挪步",
+          "h": 0.172,
+          "w": 1.18,
+          "pitch": 1.06,
+          "vol_db": -5.2,
+          "lpf_hz": 6500,
+          "halos": 1,
+          "unlocked_verb": "VERB_REORDER"
+        },
+        {
+          "stage": 3,
+          "name": "Lv.3 撑缝",
+          "h": 0.2,
+          "w": 1.36,
+          "pitch": 0.94,
+          "vol_db": -3.5,
+          "lpf_hz": 9500,
+          "halos": 1,
+          "unlocked_verb": "VERB_WEDGE"
+        },
+        {
+          "stage": 4,
+          "name": "Lv.4 围捕",
+          "h": 0.228,
+          "w": 1.54,
+          "pitch": 0.84,
+          "vol_db": -1.8,
+          "lpf_hz": 14000,
+          "halos": 2,
+          "unlocked_verb": "VERB_MARQUEE + VERB_CORRAL"
+        },
+        {
+          "stage": 5,
+          "name": "Lv.5 成我",
+          "h": 0.256,
+          "w": 1.72,
+          "pitch": 0.76,
+          "vol_db": 0.0,
+          "lpf_hz": 20000,
+          "halos": 2,
+          "unlocked_verb": "VERB_IMPRINT"
+        }
+      ],
+      "forbidden_meters": [
+        "love_bar_fill",
+        "love_meter",
+        "daylight_coupled_plant_growth",
+        "hesitation_score",
+        "exposure_level"
+      ]
+    },
+    "R-05_geometry_and_slots": {
+      "desk_dimensions_m": {
+        "width": 4.1,
+        "depth": 2.08,
+        "p0_slab_height": 0.07,
+        "v1_full_height": 0.8,
+        "height": 0.07,
+        "source_of_truth": "unruly_words/scripts/desk_world.gd:121 ModelSlots.make('desk', Vector3(4.10, 0.07, 2.08))",
+        "v1_migration_note": "V1.0 WBS-V1-12 preserves the 4.10 x 2.08m desktop footprint and updates desk_world.gd:121 target_size.y from 0.07 to 0.80 when swapping to the full-legged desk.glb."
+      },
+      "arena_half_extents_m": {
+        "x": 1.06,
+        "z": 0.62
+      },
+      "hero_anchors_from_desk_world_gd": {
+        "enter_key": {
+          "pos": [
+            1.22,
+            0.0
+          ],
+          "size": [
+            0.24,
+            0.22
+          ],
+          "rot_deg": 0.0
+        },
+        "printer": {
+          "pos": [
+            1.32,
+            -0.72
+          ],
+          "size": [
+            0.26,
+            0.19
+          ],
+          "rot_deg": -24.0
+        },
+        "stamp": {
+          "pos": [
+            1.139,
+            0.32
+          ],
+          "size": [
+            0.15,
+            0.15
+          ],
+          "rot_deg": 0.0
+        },
+        "souvenir_slots": [
+          {
+            "pos": [
+              -1.104,
+              0.27
+            ],
+            "size": [
+              0.18,
+              0.18
+            ],
+            "rot_deg": 0.0
+          },
+          {
+            "pos": [
+              -1.18,
+              -0.25
+            ],
+            "size": [
+              0.18,
+              0.18
+            ],
+            "rot_deg": 0.0
+          },
+          {
+            "pos": [
+              -0.88,
+              -0.78
+            ],
+            "size": [
+              0.18,
+              0.18
+            ],
+            "rot_deg": 0.0
+          },
+          {
+            "pos": [
+              0.34,
+              -0.7
+            ],
+            "size": [
+              0.18,
+              0.18
+            ],
+            "rot_deg": 0.0
+          },
+          {
+            "pos": [
+              -0.42,
+              -0.7
+            ],
+            "size": [
+              0.18,
+              0.18
+            ],
+            "rot_deg": 0.0
+          },
+          {
+            "pos": [
+              -0.16,
+              -0.7
+            ],
+            "size": [
+              0.18,
+              0.18
+            ],
+            "rot_deg": 0.0
+          }
+        ]
+      },
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_WINDOW",
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_SHELF"
+      ],
+      "glb_slot_count": 24,
+      "narrative_prop_count": 22,
+      "slot_policy": "24 physical .glb slots match M12:68-101 verbatim; 22 logical narrative keepsakes (prop_*) match M09:205-226 verbatim and map explicitly many-to-one onto M12's 24 glb_slots via props_catalog.json (0 broken FKs).",
+      "still_life_props_from_still_life_gd": {
+        "lamp": {
+          "pos": [
+            -1.2,
+            -0.56
+          ],
+          "size": [
+            0.34,
+            0.34
+          ],
+          "rot_deg": 0.0
+        },
+        "books": {
+          "pos": [
+            0.81,
+            -0.696
+          ],
+          "size": [
+            0.418,
+            0.23
+          ],
+          "rot_deg": 14.0
+        },
+        "plant": {
+          "pos": [
+            1.22,
+            -0.49
+          ],
+          "size": [
+            0.27,
+            0.27
+          ],
+          "rot_deg": 0.0
+        },
+        "cup": {
+          "pos": [
+            -1.204,
+            0.038
+          ],
+          "size": [
+            0.3,
+            0.3
+          ],
+          "rot_deg": 0.0
+        }
+      }
+    },
+    "R-06_persistence_and_autoloads": {
+      "strict_user_files": [
+        "user://soul_state.json",
+        "user://meta_codex.json",
+        "user://settings.json"
+      ],
+      "compiled_view": "user://soul.md",
+      "forbidden_extra_files": [
+        "user://a11y_settings.json",
+        "user://demo_soul_state.json"
+      ],
+      "strict_autoloads": [
+        {
+          "name": "EventBus",
+          "extends": "Node",
+          "owns": [
+            "RoomBridge",
+            "LedgerBridge",
+            "AudioBridge"
+          ]
+        },
+        {
+          "name": "SoulLedger",
+          "extends": "Node",
+          "owns": [
+            "StateLedgerDomain(RefCounted)",
+            "MetaCodexDomain(RefCounted)",
+            "SettingsDomain(RefCounted)",
+            "ConfigRegistry(RefCounted)"
+          ]
+        },
+        {
+          "name": "AudioDirector",
+          "extends": "Node",
+          "owns": [
+            "6 AudioBuses",
+            "16-voice SFX pool",
+            "AdaptiveMusicController"
+          ]
+        }
+      ],
+      "app_root_services": [
+        "GameFlowFSM",
+        "InputRouter",
+        "LifecycleGuard",
+        "RenderTierManager",
+        "CrisisSafetyGate",
+        "ContentSafetyFilter"
+      ],
+      "delete_transaction_order": [
+        "1. Build pure next_state copy in memory: remove target entry_id from player_action.entries; cascade-delete all story_fact.confirmed_facts / counterpart_knows / temporary_spaces / closed_boundaries and player_action.coping_trace / withdrawn_drafts / observed_kindness carrying source_entry_id == entry_id; if player_action.n0_snapshot.source_entry_id == entry_id, reset n0_snapshot to neutral {source_entry_id: null, heated_noodle: false, opened_chopsticks: false, struck_tokens: [], phone_flipped: false}; reset bound room_props to neutral_idle; purge entry_id from receipt_artifacts atomically; increment state_epoch += 1.",
+        "2. Cancel in-flight async/export jobs bound to older state_epoch.",
+        "3. DURABLE ATOMIC COMMIT POINT: write next_state to user://soul_state.json.tmp -> flush() -> close() -> parse-verify JSON & schema_version==3 -> DirAccess.rename_absolute(.tmp, user://soul_state.json). If any step BEFORE or AT rename_absolute fails (e.g. disk full), delete tx-owned .tmp, ABORT untouched without mutating RAM or 3D scene, and display clear non-blocking save-error notice.",
+        "4. IMMEDIATE POST-COMMIT RAM & SCENE PUBLISH: The instant rename_absolute returns OK, swap in-memory state to next_state, clear ephemeral buffers, and emit EventBus.ledger.entry_hard_deleted(entry_id, new_epoch, affected_props) so RAM and disk NEVER split.",
+        "5. IDEMPOTENT POST-COMMIT DERIVED RECONCILIATION: delete ONLY transaction-owned .tmp/.bak files, delete affected stale local receipt PNGs, and recompile user://soul.md from committed next_state. If any derived file I/O fails after commit, log non-blocking warning and record pending reconciliation reconciled automatically on next startup (NEVER roll back RAM against already-committed JSON). On corrupt startup main file with no valid .tmp, quarantine to user://soul_state.corrupt.<timestamp>.json and prompt player; NEVER silently wipe."
+      ]
+    },
+    "R-07_visual_audio_input_frozen_params": {
+      "light_phases": [
+        "night",
+        "lamp",
+        "overcast",
+        "dusk",
+        "morning"
+      ],
+      "audio_buses": [
+        "Master",
+        "BGM",
+        "Ambience",
+        "SFX",
+        "UI",
+        "Voice"
+      ],
+      "sfx_pool_size": 16,
+      "packaged_audio_format": "ogg_only_in_release (11 legacy .wav migrated/replaced with sourced CC0 .ogg; boing.wav & slam_confetti.wav retired; FOLEY_CLOCK_TICK_SOFT >4s removed)",
+      "mute_visual_cue_signal": "AudioBridge.visual_audio_cue(cue_id: String, caption_text: String, quad_id: String, world_pos: Vector3)",
+      "rain_forecast_exact_caption": "更晚可能會有更大的雨勢",
+      "physics_and_gesture_params": {
+        "local_hitstop_ms": 35,
+        "never_use_engine_time_scale_zero": true,
+        "reversible_drag_back_ratio": 0.45,
+        "slash_min_speed_threshold": 0.0,
+        "slash_min_span_coverage": 0.38,
+        "touch_hitbox_pad_px": 16,
+        "touch_marquee_long_press_ms": 280,
+        "explicit_commit_rule": "Draft mutations remain editable on desk; advancing node requires explicit commit action (VERB_IMPRINT seal / Confirm button / Phone-Flip pause), preventing accidental early solve or mechanic bypass."
+      },
+      "keyboard_a11y_map": {
+        "Tab / Shift+Tab": "Focus next/previous interactive tile or prop",
+        "Space": "Primary verb action (strike/hold/flip on focused tile)",
+        "Enter": "Explicit commit / seal current draft",
+        "Backspace": "Reverse drag-back / undo current draft change",
+        "M": "Toggle Marquee box-select mode",
+        "Q / R": "Cycle previous / next room quadrant (QUAD_*)",
+        "J": "Toggle soul.md journal drawer",
+        "Escape": "Pause & Settings menu"
+      }
+    },
+    "R-08_offline_ai_ethics_compliance": {
+      "runtime_ai_policy_p0_and_v1": "100% Pure Offline Deterministic Execution. ZERO runtime LLM API calls, permissions/internet=false in P0 & V1.0, ZERO runtime AI hallucination/privacy exposure.",
+      "experimental_byok_plugin_status": "Deferred strictly to Post-V1.0 optional plugin (not bundled in P0 or V1.0 release); even in spec, Stage 0 synchronous local CrisisSafetyGate runs BEFORE any Tier classification or network call.",
+      "packaged_2d_art_policy": "AI image tools permitted strictly for internal concept prototyping only; 100% of packaged P0 & V1.0 textures/illustrations are hand-authored, procedural, or CC0 open-licensed assets.",
+      "reconcile_filter_contract": {
+        "boundary_topic": "origin_family",
+        "boundary_rule": "do_not_prompt_reconcile",
+        "content_field": "reconcile_safe",
+        "fallback_field": "fallback_variant_id"
+      },
+      "tier_guardrail_isolation": "Tier A/B/C/D classification applies ONLY to optional free-text reply tone in RAM and is NEVER persisted to soul_state.json; silence/keep-original (Route_Keep) NEVER triggers retreat_aftermath or Tier D.",
+      "chapter_replay_policy": "Read-Only Sandbox cloned from chapter-entry snapshot; never mutates active slot ledger.",
+      "mid_level_exit_policy": "Saves current_node_id checkpoint cleanly and discards uncommitted mid-stroke buffer.",
+      "localization_scope": "V1.0 ships zh-CN (and zh-TW font-compatible fallback); en-US/ja-JP explicitly Post-V1.0 because physical Chinese character topology puzzles require per-language puzzle redesign."
+    }
+  },
+  "canonical_enums": {
+    "verbs": [
+      "VERB_STRIKE",
+      "VERB_REORDER",
+      "VERB_WEDGE",
+      "VERB_MARQUEE",
+      "VERB_CORRAL",
+      "VERB_IMPRINT"
+    ],
+    "obstacles": [
+      "OBS_REGEN",
+      "OBS_BOLT",
+      "OBS_ELASTIC_SEAM",
+      "OBS_MAGNET_CLING",
+      "OBS_SHY_FLEE",
+      "OBS_OVERWRITE",
+      "OBS_PARTICLE_BARRIER",
+      "OBS_ORIGAMI_FLIP"
+    ],
+    "quadrants": [
+      "QUAD_DESK",
+      "QUAD_WINDOW",
+      "QUAD_KITCHEN_CORNER",
+      "QUAD_SHELF"
+    ],
+    "light_phases": [
+      "night",
+      "lamp",
+      "overcast",
+      "dusk",
+      "morning"
+    ],
+    "life_packs": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+    ],
+    "conflict_arcs": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "M"
+    ]
+  },
+  "glb_slots_24": [
+    "desk",
+    "cursor_red",
+    "enter_key",
+    "sentence_rail",
+    "type_block",
+    "printer",
+    "stamp",
+    "noodle_bowl",
+    "cat_figurine",
+    "strawberry_box",
+    "paper_note",
+    "mug_warm",
+    "soul_journal",
+    "phone_facedown",
+    "alarm_clock",
+    "takeout_bag",
+    "lamp",
+    "potted_plant",
+    "book_stack",
+    "ornate_mirror",
+    "cardboard_box",
+    "mini_fridge",
+    "keepsake_shelf",
+    "window_frame"
+  ],
+  "prop_to_glb_mapping_22": {
+    "prop_noodle_bowl": "noodle_bowl",
+    "prop_soup_bowl": "noodle_bowl",
+    "prop_phone": "phone_facedown",
+    "prop_mug_warm": "mug_warm",
+    "prop_sticky_note": "paper_note",
+    "prop_lamp_arm": "lamp",
+    "prop_chopsticks": "noodle_bowl",
+    "prop_wax_letter": "paper_note",
+    "prop_thermos_bag": "takeout_bag",
+    "prop_fridge_magnet": "mini_fridge",
+    "prop_strawberry_box": "strawberry_box",
+    "prop_garlic_jar": "mug_warm",
+    "prop_potted_sprout": "potted_plant",
+    "prop_rain_glass": "window_frame",
+    "prop_alarm_clock": "alarm_clock",
+    "prop_cat_figurine": "cat_figurine",
+    "prop_polaroid_frame": "ornate_mirror",
+    "prop_transit_card": "paper_note",
+    "prop_watch_band": "alarm_clock",
+    "prop_medical_slip": "paper_note",
+    "prop_draft_box": "cardboard_box",
+    "prop_book_stack": "book_stack"
+  },
+  "canonical_22_nodes": [
+    {
+      "node_id": "LVL_01",
+      "node_type": "MAIN_PUZZLE",
+      "act": 0,
+      "day": 1,
+      "time": "23:47",
+      "v61_anchor": "N0",
+      "light_phase": "night",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE"
+      ],
+      "obstacles": [],
+      "slices": [
+        "P0_SHORT_LETTER",
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "INT_01",
+      "node_type": "INTERLUDE",
+      "act": 0,
+      "day": 2,
+      "time": "21:05",
+      "v61_anchor": "N1,N2",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_WINDOW",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [],
+      "obstacles": [],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_02",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 2,
+      "time": "22:15",
+      "v61_anchor": "ACT1",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_REGEN"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_03",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 3,
+      "time": "21:30",
+      "v61_anchor": "ACT1",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_BOLT"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_04",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 4,
+      "time": "20:20",
+      "v61_anchor": "N3",
+      "light_phase": "night",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_REORDER"
+      ],
+      "obstacles": [
+        "OBS_OVERWRITE"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_05",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 5,
+      "time": "21:30",
+      "v61_anchor": "ACT1",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_06",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 6,
+      "time": "23:47",
+      "v61_anchor": "ACT1",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_IMPRINT",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_ORIGAMI_FLIP"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "INT_02",
+      "node_type": "INTERLUDE",
+      "act": 1,
+      "day": 8,
+      "time": "23:47",
+      "v61_anchor": "ECHO",
+      "light_phase": "night",
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "slices": [
+        "P0_SHORT_LETTER",
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_07",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 10,
+      "time": "20:15",
+      "v61_anchor": "ACT2",
+      "light_phase": "overcast",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_ELASTIC_SEAM"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_08",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 11,
+      "time": "20:15",
+      "v61_anchor": "N4_PRE",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_09",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 12,
+      "time": "19:50",
+      "v61_anchor": "ACT2",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_SHELF"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING",
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_10",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 14,
+      "time": "15:20",
+      "v61_anchor": "ACT2_ALT",
+      "light_phase": "overcast",
+      "quadrants": [
+        "QUAD_WINDOW",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_BOLT",
+        "OBS_OVERWRITE"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_11",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 15,
+      "time": "20:40",
+      "v61_anchor": "ACT2",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_ORIGAMI_FLIP",
+        "OBS_REGEN"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "INT_03",
+      "node_type": "INTERLUDE",
+      "act": 2,
+      "day": 17,
+      "time": "18:30",
+      "v61_anchor": "SHELF",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_SHELF"
+      ],
+      "verbs": [],
+      "obstacles": [],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_12",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 18,
+      "time": "21:10",
+      "v61_anchor": "ACT3",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_CORRAL",
+        "VERB_REORDER"
+      ],
+      "obstacles": [
+        "OBS_SHY_FLEE"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_13",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 19,
+      "time": "20:30",
+      "v61_anchor": "ACT3",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_CORRAL",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_SHY_FLEE",
+        "OBS_REGEN"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_14",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 21,
+      "time": "21:15",
+      "v61_anchor": "ACT3",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_WEDGE",
+        "VERB_CORRAL"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING",
+        "OBS_ELASTIC_SEAM"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_15",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 23,
+      "time": "19:00",
+      "v61_anchor": "ACT3",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [
+        "OBS_BOLT",
+        "OBS_ORIGAMI_FLIP",
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_16",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 24,
+      "time": "22:00",
+      "v61_anchor": "ACT3",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [
+        "OBS_OVERWRITE",
+        "OBS_SHY_FLEE"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "INT_04",
+      "node_type": "INTERLUDE",
+      "act": 3,
+      "day": 24,
+      "time": "23:30",
+      "v61_anchor": "DAWN",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_WINDOW",
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_SHELF"
+      ],
+      "verbs": [],
+      "obstacles": [],
+      "slices": [
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_17",
+      "node_type": "MAIN_PUZZLE",
+      "act": 4,
+      "day": 25,
+      "time": "07:20",
+      "v61_anchor": "ACT3_CLIMAX",
+      "light_phase": "morning",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "slices": [
+        "P0_SHORT_LETTER",
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ]
+    },
+    {
+      "node_id": "LVL_18",
+      "node_type": "MAIN_PUZZLE",
+      "act": 4,
+      "day": 25,
+      "time": "07:35",
+      "v61_anchor": "N5_FINALE,N5_LINGER",
+      "light_phase": "morning",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_WINDOW",
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_SHELF"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "slices": [
+        "P0_SHORT_LETTER",
+        "V1_MAIN"
+      ]
+    }
+  ],
+  "verified_token_algebra_fixes": [
+    {
+      "node_id": "LVL_01",
+      "legacy_ref": "M05 LVL_01 (N0)",
+      "tokens": [
+        "先",
+        "改完第七版，再",
+        "吃饭。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            1
+          ],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "先吃饭。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            1
+          ],
+          "kept_order": null,
+          "insert_pos": 1,
+          "insert_text": "热好面再",
+          "expected": "先热好面再吃饭。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "先改完第七版，再吃饭。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_02",
+      "legacy_ref": "M05 LVL_02 (ACT1)",
+      "tokens": [
+        "总觉得",
+        "今天",
+        "什么都没做好。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "今天至少把那页改完了。",
+          "expected": "今天至少把那页改完了。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0
+          ],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "今天什么都没做好。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "总觉得今天什么都没做好。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_03",
+      "legacy_ref": "M05 LVL_03 (ACT1)",
+      "tokens": [
+        "我",
+        "不",
+        "值得",
+        "被好好对待。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "先把这顿饭吃踏实。",
+          "expected": "先把这顿饭吃踏实。"
+        },
+        {
+          "mode": "HALF_STRIKE_REORDER",
+          "struck_indices": [],
+          "kept_order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "insert_pos": 1,
+          "insert_text": "，",
+          "expected": "不，我值得被好好对待。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "我不值得被好好对待。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_04",
+      "legacy_ref": "M05 LVL_04 (N3)",
+      "tokens": [
+        "不用不用，",
+        "我自己",
+        "能弄。",
+        "你别绕了。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "那你把小票发我，我现转你。",
+          "expected": "那你把小票发我，我现转你。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "行，带一份就行，",
+          "expected": "行，带一份就行，你别绕了。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "不用不用，我自己能弄。你别绕了。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_05",
+      "legacy_ref": "M05 LVL_05 (ACT1)",
+      "tokens": [
+        "但是，",
+        "我今晚",
+        "好像",
+        "没资格",
+        "先休息。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "我今晚先休息。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 1,
+          "insert_text": "只是今天想",
+          "expected": "我今晚只是今天想先休息。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "但是，我今晚好像没资格先休息。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_06",
+      "legacy_ref": "M05 LVL_06 (ACT1)",
+      "tokens": [
+        "算了不累，",
+        "我太懒了，",
+        "有空再帮我看就行。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "七点到七点半交给你，我先吃饭。",
+          "expected": "七点到七点半交给你，我先吃饭。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0,
+            1
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "我需要省电休息，",
+          "expected": "我需要省电休息，有空再帮我看就行。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "算了不累，我太懒了，有空再帮我看就行。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_07",
+      "legacy_ref": "M05 LVL_07 (ACT2)",
+      "tokens": [
+        "没",
+        "事",
+        "，",
+        "反正",
+        "也没什么要紧的。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "其实，我在等你。",
+          "expected": "其实，我在等你。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            2,
+            3,
+            4
+          ],
+          "kept_order": null,
+          "insert_pos": 2,
+          "insert_text": "。那张猫图糊得挺可爱。",
+          "expected": "没事。那张猫图糊得挺可爱。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "没事，反正也没什么要紧的。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_08",
+      "legacy_ref": "M05 LVL_08 (N4_PRE)",
+      "tokens": [
+        "不用麻烦了，",
+        "行，",
+        "早点睡。",
+        "咱们改天再约。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "要不要下楼站会儿？",
+          "expected": "要不要下楼站会儿？"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 2,
+          "insert_text": "上次那份我转你。",
+          "expected": "行，早点睡。上次那份我转你。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "不用麻烦了，行，早点睡。咱们改天再约。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_09",
+      "legacy_ref": "M05 LVL_09 (ACT2)",
+      "tokens": [
+        "麻烦你跑一趟，",
+        "顺手买的",
+        "多转点凑个整，",
+        "算请喝水。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "转你了，按小票。",
+          "expected": "转你了，按小票。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            1,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 1,
+          "insert_text": "按小票转你了。",
+          "expected": "麻烦你跑一趟，按小票转你了。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "麻烦你跑一趟，顺手买的多转点凑个整，算请喝水。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_10",
+      "legacy_ref": "M05 LVL_10 (ACT2_ALT)",
+      "tokens": [
+        "不用",
+        "刻意",
+        "照顾我，",
+        "我自己看着办就行。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "这光线下挺舒服的，这盆根怎么发紧？",
+          "expected": "这光线下挺舒服的，这盆根怎么发紧？"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            1,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 2,
+          "insert_text": "水位线你看这样行吗？",
+          "expected": "不用照顾我，水位线你看这样行吗？"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "不用刻意照顾我，我自己看着办就行。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_11",
+      "legacy_ref": "M05 LVL_11 (ACT2)",
+      "tokens": [
+        "随便，",
+        "你们先吃，",
+        "我马上到。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "土豆丝吧，我十分钟到。",
+          "expected": "土豆丝吧，我十分钟到。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 1,
+          "insert_text": "我想吃土豆丝。",
+          "expected": "你们先吃，我想吃土豆丝。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "随便，你们先吃，我马上到。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_12",
+      "legacy_ref": "M05 LVL_12 (ACT3)",
+      "tokens": [
+        "没啥事，",
+        "就是",
+        "随口",
+        "问一句。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "多包了一盒馄饨，下楼拿点？",
+          "expected": "多包了一盒馄饨，下楼拿点？"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 1,
+          "insert_text": "想你，",
+          "expected": "就是想你，问一句。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "没啥事，就是随口问一句。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_13",
+      "legacy_ref": "M05 LVL_13 (ACT3)",
+      "tokens": [
+        "算了，",
+        "好肉麻，",
+        "我很",
+        "【　】",
+        "你，",
+        "今天忙着不用回。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "今天忙着不用回。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 1,
+          "insert_text": "爱",
+          "expected": "我很爱你，今天忙着不用回。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "算了，好肉麻，我很【　】你，今天忙着不用回。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_14",
+      "legacy_ref": "M05 LVL_14 (ACT3)",
+      "tokens": [
+        "我马上过去，",
+        "你从头跟我说一遍，",
+        "我帮你解决。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "我八点下楼散步，一起吗？不想说话就走两圈。",
+          "expected": "我八点下楼散步，一起吗？不想说话就走两圈。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 1,
+          "insert_text": "坐十分钟就走，不用招呼。",
+          "expected": "我马上过去，坐十分钟就走，不用招呼。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "我马上过去，你从头跟我说一遍，我帮你解决。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_15",
+      "legacy_ref": "M05 LVL_15 (ACT3)",
+      "tokens": [
+        "上回你收拾到挺晚，",
+        "这次我来吧，",
+        "账也一块儿算了。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "饭热上了。二四六七点换我，你先吃。",
+          "expected": "饭热上了。二四六七点换我，你先吃。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 1,
+          "insert_text": "明早换我来，你多睡半小时。",
+          "expected": "上回你收拾到挺晚，明早换我来，你多睡半小时。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "上回你收拾到挺晚，这次我来吧，账也一块儿算了。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_16",
+      "legacy_ref": "M05 LVL_16 (ACT3)",
+      "tokens": [
+        "我上次也是这么熬的，",
+        "要不先来我这住两天，",
+        "周末我陪你搬。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "决定搬家那天喊我，我帮你扛箱子，不急。",
+          "expected": "决定搬家那天喊我，我帮你扛箱子，不急。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            1,
+            2
+          ],
+          "kept_order": null,
+          "insert_pos": 1,
+          "insert_text": "水位线标图里了，你先试试。",
+          "expected": "我上次也是这么熬的，水位线标图里了，你先试试。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "我上次也是这么熬的，要不先来我这住两天，周末我陪你搬。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_17",
+      "legacy_ref": "M05 LVL_17 (ACT3_CLIMAX)",
+      "tokens": [
+        "以后",
+        "改天",
+        "大家",
+        "【　】",
+        "爱你。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "我",
+          "expected": "我爱你。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "我在。",
+          "expected": "我在。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "以后改天大家【　】爱你。"
+        }
+      ]
+    },
+    {
+      "node_id": "LVL_18",
+      "legacy_ref": "M05 LVL_18 (N5_FINALE,N5_LINGER)",
+      "tokens": [
+        "这几周的字，",
+        "我",
+        "留在",
+        "这里。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck_indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "kept_order": null,
+          "insert_pos": 0,
+          "insert_text": "明天也记得先吃饭。",
+          "expected": "明天也记得先吃饭。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck_indices": [
+            0
+          ],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "我留在这里。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck_indices": [],
+          "kept_order": null,
+          "insert_pos": null,
+          "insert_text": "",
+          "expected": "这几周的字，我留在这里。"
+        }
+      ]
+    }
+  ],
+  "soul_state_v3_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schema_version",
+      "active_slot_id",
+      "slots"
+    ],
+    "properties": {
+      "schema_version": {
+        "type": "integer",
+        "const": 3
+      },
+      "active_slot_id": {
+        "type": "string",
+        "enum": [
+          "slot_1",
+          "slot_2",
+          "slot_3",
+          "p0_showcase"
+        ]
+      },
+      "slots": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slot_1": {
+            "$ref": "#/$defs/SlotState"
+          },
+          "slot_2": {
+            "$ref": "#/$defs/SlotState"
+          },
+          "slot_3": {
+            "$ref": "#/$defs/SlotState"
+          },
+          "p0_showcase": {
+            "$ref": "#/$defs/SlotState"
+          }
+        }
+      }
+    },
+    "$defs": {
+      "SlotState": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "run_mode",
+          "state_epoch",
+          "calendar_day",
+          "current_node_id",
+          "safety_boundaries",
+          "story_fact",
+          "player_action",
+          "room_props",
+          "receipt_artifacts"
+        ],
+        "properties": {
+          "run_mode": {
+            "type": "string",
+            "enum": [
+              "p0_showcase",
+              "v1_full"
+            ]
+          },
+          "state_epoch": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "calendar_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "current_node_id": {
+            "type": "string"
+          },
+          "safety_boundaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "topic",
+                "rule",
+                "enabled"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "topic": {
+                  "type": "string",
+                  "enum": [
+                    "origin_family",
+                    "work",
+                    "medical",
+                    "general"
+                  ]
+                },
+                "rule": {
+                  "type": "string",
+                  "enum": [
+                    "do_not_prompt_reconcile"
+                  ]
+                },
+                "enabled": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "story_fact": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "life_pack",
+              "n2_option",
+              "route_resolution",
+              "confirmed_facts",
+              "counterpart_knows",
+              "temporary_spaces",
+              "closed_boundaries"
+            ],
+            "properties": {
+              "life_pack": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "L1",
+                  "L2",
+                  "L3",
+                  "L4",
+                  "L5",
+                  "L6",
+                  null
+                ]
+              },
+              "n2_option": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "route_resolution": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mode",
+                  "primary",
+                  "secondary"
+                ],
+                "properties": {
+                  "mode": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "SINGLE",
+                      "MIXED",
+                      null
+                    ]
+                  },
+                  "primary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D",
+                      "E",
+                      "F",
+                      "G",
+                      "M",
+                      null
+                    ]
+                  },
+                  "secondary": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D",
+                      "E",
+                      "F",
+                      "G",
+                      null
+                    ]
+                  }
+                }
+              },
+              "confirmed_facts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "fact_id",
+                    "source_entry_id",
+                    "day"
+                  ],
+                  "properties": {
+                    "fact_id": {
+                      "type": "string"
+                    },
+                    "source_entry_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "day": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 25
+                    }
+                  }
+                }
+              },
+              "counterpart_knows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "target",
+                    "fact_id",
+                    "source_entry_id",
+                    "day"
+                  ],
+                  "properties": {
+                    "target": {
+                      "type": "string"
+                    },
+                    "fact_id": {
+                      "type": "string"
+                    },
+                    "source_entry_id": {
+                      "type": "string"
+                    },
+                    "day": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "temporary_spaces": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "target",
+                    "scope",
+                    "source_entry_id",
+                    "day"
+                  ],
+                  "properties": {
+                    "target": {
+                      "type": "string"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "source_entry_id": {
+                      "type": "string"
+                    },
+                    "day": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "closed_boundaries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "target",
+                    "source_entry_id",
+                    "day",
+                    "permanent"
+                  ],
+                  "properties": {
+                    "target": {
+                      "type": "string"
+                    },
+                    "source_entry_id": {
+                      "type": "string"
+                    },
+                    "day": {
+                      "type": "integer"
+                    },
+                    "permanent": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "player_action": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "n0_snapshot",
+              "coping_trace",
+              "entries",
+              "withdrawn_drafts",
+              "observed_kindness"
+            ],
+            "properties": {
+              "n0_snapshot": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_entry_id",
+                  "heated_noodle",
+                  "opened_chopsticks",
+                  "struck_tokens",
+                  "phone_flipped"
+                ],
+                "properties": {
+                  "heated_noodle": {
+                    "type": "boolean"
+                  },
+                  "opened_chopsticks": {
+                    "type": "boolean"
+                  },
+                  "struck_tokens": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "phone_flipped": {
+                    "type": "boolean"
+                  },
+                  "source_entry_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "coping_trace": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "node_id",
+                    "tag",
+                    "delivery",
+                    "source_entry_id"
+                  ],
+                  "properties": {
+                    "node_id": {
+                      "type": "string"
+                    },
+                    "tag": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "F",
+                        "G",
+                        "NONE"
+                      ]
+                    },
+                    "delivery": {
+                      "type": "string",
+                      "enum": [
+                        "sent",
+                        "withdrawn",
+                        "kept_silent"
+                      ]
+                    },
+                    "source_entry_id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "entry_id",
+                    "node_id",
+                    "act",
+                    "day",
+                    "column",
+                    "quadrant",
+                    "verb",
+                    "kept_segments",
+                    "struck_segments",
+                    "bound_prop_id",
+                    "delivery_state",
+                    "opt_in_reality"
+                  ],
+                  "properties": {
+                    "entry_id": {
+                      "type": "string"
+                    },
+                    "node_id": {
+                      "type": "string"
+                    },
+                    "act": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4
+                    },
+                    "day": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 25
+                    },
+                    "column": {
+                      "type": "string",
+                      "enum": [
+                        "self_care",
+                        "being_loved",
+                        "loving_others"
+                      ]
+                    },
+                    "quadrant": {
+                      "type": "string",
+                      "enum": [
+                        "QUAD_DESK",
+                        "QUAD_WINDOW",
+                        "QUAD_KITCHEN_CORNER",
+                        "QUAD_SHELF"
+                      ]
+                    },
+                    "verb": {
+                      "type": "string",
+                      "enum": [
+                        "VERB_STRIKE",
+                        "VERB_REORDER",
+                        "VERB_WEDGE",
+                        "VERB_MARQUEE",
+                        "VERB_CORRAL",
+                        "VERB_IMPRINT"
+                      ]
+                    },
+                    "kept_segments": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "struck_segments": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "bound_prop_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "delivery_state": {
+                      "type": "string",
+                      "enum": [
+                        "sent",
+                        "kept_silent",
+                        "folded_draft",
+                        "acted"
+                      ]
+                    },
+                    "opt_in_reality": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "withdrawn_drafts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "draft_id",
+                    "node_id",
+                    "source_entry_id",
+                    "text",
+                    "day",
+                    "status"
+                  ],
+                  "properties": {
+                    "draft_id": {
+                      "type": "string"
+                    },
+                    "node_id": {
+                      "type": "string"
+                    },
+                    "source_entry_id": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "day": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "folded",
+                        "kept_silent"
+                      ]
+                    }
+                  }
+                }
+              },
+              "observed_kindness": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kindness_id",
+                    "source",
+                    "fact",
+                    "source_entry_id",
+                    "day",
+                    "attitude"
+                  ],
+                  "properties": {
+                    "kindness_id": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "fact": {
+                      "type": "string"
+                    },
+                    "source_entry_id": {
+                      "type": "string"
+                    },
+                    "day": {
+                      "type": "integer"
+                    },
+                    "attitude": {
+                      "type": "string",
+                      "enum": [
+                        "accepted",
+                        "unsure",
+                        "not_love_to_me"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "room_props": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "bound_entry_id"
+              ],
+              "properties": {
+                "state": {
+                  "type": "string"
+                },
+                "bound_entry_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "receipt_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "artifact_id",
+                "file_name",
+                "bound_entry_ids",
+                "created_epoch"
+              ],
+              "properties": {
+                "artifact_id": {
+                  "type": "string"
+                },
+                "file_name": {
+                  "type": "string"
+                },
+                "bound_entry_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "created_epoch": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "soul_state_v3_valid_example": {
+    "schema_version": 3,
+    "active_slot_id": "slot_1",
+    "slots": {
+      "slot_1": {
+        "run_mode": "v1_full",
+        "state_epoch": 5,
+        "calendar_day": 11,
+        "current_node_id": "LVL_08",
+        "safety_boundaries": [
+          {
+            "id": "sb_family",
+            "topic": "origin_family",
+            "rule": "do_not_prompt_reconcile",
+            "enabled": true
+          }
+        ],
+        "story_fact": {
+          "life_pack": "L2",
+          "n2_option": "L2_1",
+          "route_resolution": {
+            "mode": "MIXED",
+            "primary": "D",
+            "secondary": "F"
+          },
+          "confirmed_facts": [
+            {
+              "fact_id": "n3_meal_received",
+              "source_entry_id": "e_lvl04",
+              "day": 4
+            }
+          ],
+          "counterpart_knows": [
+            {
+              "target": "xiaolin",
+              "fact_id": "n3_meal_received",
+              "source_entry_id": "e_lvl04",
+              "day": 4
+            }
+          ],
+          "temporary_spaces": [],
+          "closed_boundaries": []
+        },
+        "player_action": {
+          "n0_snapshot": {
+            "source_entry_id": "e_lvl01",
+            "heated_noodle": true,
+            "opened_chopsticks": true,
+            "struck_tokens": [
+              1
+            ],
+            "phone_flipped": false
+          },
+          "coping_trace": [
+            {
+              "node_id": "LVL_08",
+              "tag": "D",
+              "delivery": "sent",
+              "source_entry_id": "e_lvl04"
+            }
+          ],
+          "entries": [
+            {
+              "entry_id": "e_lvl01",
+              "node_id": "LVL_01",
+              "act": 0,
+              "day": 1,
+              "column": "self_care",
+              "quadrant": "QUAD_DESK",
+              "verb": "VERB_STRIKE",
+              "kept_segments": [
+                "先",
+                "吃饭。"
+              ],
+              "struck_segments": [
+                "改完第七版，再"
+              ],
+              "bound_prop_id": "prop_noodle_bowl",
+              "delivery_state": "acted",
+              "opt_in_reality": true
+            },
+            {
+              "entry_id": "e_lvl04",
+              "node_id": "LVL_08",
+              "act": 1,
+              "day": 11,
+              "column": "self_care",
+              "quadrant": "QUAD_DESK",
+              "verb": "VERB_STRIKE",
+              "kept_segments": [
+                "行，带一份就行，",
+                "你别绕了。"
+              ],
+              "struck_segments": [
+                "不用不用，",
+                "我自己",
+                "能弄。"
+              ],
+              "bound_prop_id": "prop_thermos_bag",
+              "delivery_state": "sent",
+              "opt_in_reality": false
+            }
+          ],
+          "withdrawn_drafts": [
+            {
+              "draft_id": "wd_01",
+              "node_id": "LVL_08",
+              "source_entry_id": "e_lvl04",
+              "text": "下回再说吧。",
+              "day": 11,
+              "status": "folded"
+            }
+          ],
+          "observed_kindness": []
+        },
+        "room_props": {
+          "prop_thermos_bag": {
+            "state": "warm_received",
+            "bound_entry_id": "e_lvl04"
+          },
+          "prop_noodle_bowl": {
+            "state": "warm_double_egg",
+            "bound_entry_id": "e_lvl01"
+          }
+        },
+        "receipt_artifacts": []
+      }
+    }
+  },
+  "canonical_wbs_31": [
+    {
+      "id": "WBS-P0-01",
+      "name": "基线清理、提交工作区脏文件、显式补齐桌面 gl_compatibility 并统一渲染口径",
+      "category": "基建与部署",
+      "priority": "P0 必做",
+      "tags": [
+        "P0 赛前路演版",
+        "技术与架构",
+        "M19/M25"
+      ],
+      "module": "M25",
+      "deliverable": "通过 Gate-P0-00 审批后锁定 p0-base-1226 Tag，显式设置桌面 renderer/rendering_method=\"gl_compatibility\"，补齐 still_life/sfx .get() 与 main.gd:435 has_meta 防护"
+    },
+    {
+      "id": "WBS-P0-02",
+      "name": "修复主标题副标题对比度缺陷、移除 love_bar_fill 数值条与回执 PNG 水印",
+      "category": "前端交互",
+      "priority": "P0 必做",
+      "tags": [
+        "P0 赛前路演版",
+        "美术与镜头",
+        "M02/M11"
+      ],
+      "module": "M11",
+      "deliverable": "修复 main.gd:277 文字对比度至 >=4.5:1，移除 desk_world.gd love_bar_fill、still_life.gd 植物-光照评分耦合与 main.gd:1459 水印"
+    },
+    {
+      "id": "WBS-P0-03",
+      "name": "升级 soul_journal.gd 为 user://soul_state.json(v3) 与 Commit-Before-Publish 5 步硬删",
+      "category": "后端数据",
+      "priority": "P0 必做",
+      "tags": [
+        "P0 赛前路演版",
+        "玩法与系统",
+        "M09/M20"
+      ],
+      "module": "M09",
+      "deliverable": "废除 JOURNAL_DEFAULTS 静态文案，单向编译 soul.md，删页按 source_entry_id 级联清因果事实并先落盘再广播 3D 回滚（严禁纳入 CUT_L1）"
+    },
+    {
+      "id": "WBS-P0-04",
+      "name": "接入家庭伤害安全硬锁 do_not_prompt_reconcile(origin_family) 与 4 套桌边无感便签",
+      "category": "AI与灵魂引擎",
+      "priority": "P0 必做",
+      "tags": [
+        "P0 赛前路演版",
+        "核心与叙事",
+        "M03/M18"
+      ],
+      "module": "M18",
+      "deliverable": "统一 reconcile_safe + fallback_variant_id 过滤契约与 Stage 0 危机安全网；4 张无标签日常便签接入六关"
+    },
+    {
+      "id": "WBS-P0-05",
+      "name": "实现 VERB_STRIKE 松手前 45% 反向拖回可逆与双轨无水印现实外带",
+      "category": "前端交互",
+      "priority": "P0 必做",
+      "tags": [
+        "P0 赛前路演版",
+        "玩法与系统",
+        "M06/M10"
+      ],
+      "module": "M06",
+      "deliverable": "松手前反向拖回 >=45% 实时消退删线，采用显式提交；终幕平权提供发给某人/留给明早自己纯净复制与合上手账硬退出"
+    },
+    {
+      "id": "WBS-P0-06",
+      "name": "根治退出资源泄漏载体并跑通 Win/Linux/Android 三端纯离线导出与真机烟测",
+      "category": "基建与部署",
+      "priority": "P0 必做",
+      "tags": [
+        "P0 赛前路演版",
+        "验证与发行",
+        "M19/M22/M23"
+      ],
+      "module": "M22",
+      "deliverable": "修复 SubViewport/缓存/退出清理泄漏，headless 0 Warning/0 Error，重跑 PaperDesk.ttf 子集并输出三端离线包（permissions/internet=false）"
+    },
+    {
+      "id": "WBS-P0-07",
+      "name": "补齐根 LICENSE、AI_DISCLOSURE.md 与 11 条 WAV 音效合规溯源/CC0 OGG 替换",
+      "category": "调研文档",
+      "priority": "P0 必做",
+      "tags": [
+        "P0 赛前路演版",
+        "验证与发行",
+        "M15/M26"
+      ],
+      "module": "M26",
+      "deliverable": "淘汰 boing.wav/slam_confetti.wav，核验或用 CC0 OGG 替换历史 WAV，将 OFL/MIT/SOURCES/AI_DISCLOSURE 纳入导出白名单"
+    },
+    {
+      "id": "WBS-P0-08",
+      "name": "开展 3 人静音无剧本走廊盲测、录制 90s 实机高光视频并完成赛场 4 项交付",
+      "category": "调研文档",
+      "priority": "P0 必做",
+      "tags": [
+        "P0 赛前路演版",
+        "验证与发行",
+        "M24/M26"
+      ],
+      "module": "M24",
+      "deliverable": "验证 >=2/3 盲测者认出上周日的我；产出 90s 高光实机 MP4 + 73.6s 备播视频 + 180s 投屏讲稿与 Q&A 手册"
+    },
+    {
+      "id": "WBS-V1-01",
+      "name": "[M1 W1-2] 拆解 main.gd(1625行) 为 7 层架构与严格 3 Node Autoload(EventBus/SoulLedger/AudioDirector)",
+      "category": "前端交互",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "技术与架构",
+        "M19"
+      ],
+      "module": "M19",
+      "deliverable": "单文件 <=350 行；落地 RoomBridge/LedgerBridge/AudioBridge 三信号桥、AppRoot 子服务与 LifecycleGuard 零泄漏看门狗"
+    },
+    {
+      "id": "WBS-V1-02",
+      "name": "[M1 W1-2] 建立 8 张 res://data/*.json 静态配置管线与 ConfigRegistry(RefCounted) 只读加载器",
+      "category": "后端数据",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "技术与架构",
+        "M20"
+      ],
+      "module": "M20",
+      "deliverable": "落地 chapters/levels/phrases_algebra/life_packs/conflict_arcs/props_catalog/audio_cues/localization_zh 8 表与外键校验"
+    },
+    {
+      "id": "WBS-V1-03",
+      "name": "[M1 W1-2] 实现三文件物理隔离存档(soul_state v3/meta_codex/settings)、损坏隔离与只读章节沙箱",
+      "category": "后端数据",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "玩法与系统",
+        "M09/M20"
+      ],
+      "module": "M20",
+      "deliverable": "3 正式槽+1 P0 槽，损坏主文件隔离至 .corrupt.<ts>.json，严禁落盘 nudge_tier/model_inference；实现 ChapterReplayMode"
+    },
+    {
+      "id": "WBS-V1-04",
+      "name": "[M1 W1-2] 实现纯 RefCounted 领域层与四象限 3D 灰盒房间原型（解决 M2 依赖倒挂）",
+      "category": "AI与灵魂引擎",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "核心与叙事",
+        "M02/M03/M05"
+      ],
+      "module": "M05",
+      "deliverable": "TokenAlgebra 词块代数、64 格路由、Day 1-25 单调日历 + QUAD_* 4.10m × 2.08m 四象限灰盒与 8 机位原型先行就位"
+    },
+    {
+      "id": "WBS-V1-05",
+      "name": "[M1 W1-2] 插件化实现 6 大物理动词(VERB_*)与 8 类模块化障碍(OBS_*)（统一 letter.gd 与 WordBoard）",
+      "category": "前端交互",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "玩法与系统",
+        "M06/M07"
+      ],
+      "module": "M07",
+      "deliverable": "6 动词 × 8 障碍插件化、显式两段式提交与 5 项零死锁不变量；收编 P0 独立 letter.gd 进统一 WordBoard"
+    },
+    {
+      "id": "WBS-V1-06",
+      "name": "[M1 W1-2] 实现统一跨端 InputRouter 手势仲裁状态机（关闭 emulate_mouse_from_touch，无冲突键盘映射）",
+      "category": "前端交互",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "音频与交互",
+        "M17"
+      ],
+      "module": "M17",
+      "deliverable": "+16px 触控热区、280ms 框选、0 速度下限 (>=38% 跨度)、Tab/Space/Enter/Backspace/M/Q/R/J/Esc 无冲突键位"
+    },
+    {
+      "id": "WBS-V1-07",
+      "name": "[M2 W3-4] 在四象限灰盒上生产 22 节点(LVL_01-18 + INT_01-04)全量数据与平等多解分支",
+      "category": "AI与灵魂引擎",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "核心与叙事",
+        "M03/M07"
+      ],
+      "module": "M03",
+      "deliverable": "基于 M1 四象限灰盒跑通 22 节点、每关 >=2-3 条合法路径与跨周物件接力；沉默 Route_Keep 与 Tier D 彻底解耦"
+    },
+    {
+      "id": "WBS-V1-08",
+      "name": "[M2 W3-4] 完成 L1-L6 × A-G/M 稀疏覆写中文语料库与 70 行访谈/40 论坛全绑定",
+      "category": "调研文档",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "核心与叙事",
+        "M04/M05"
+      ],
+      "module": "M04",
+      "deliverable": "V1.0 聚焦 zh-CN（兼容 zh-TW），基线句+关键 6-8 节点稀疏覆写，通过反鸡汤黑名单与 Token 代数校验"
+    },
+    {
+      "id": "WBS-V1-09",
+      "name": "[M2 W3-4] 实装 8 大四象限空间触感仪式（台灯/擦雾/热面/反扣/折纸/微光/回车/蜡封）",
+      "category": "前端交互",
+      "priority": "P1 加分",
+      "tags": [
+        "V1.0 完整正式版",
+        "玩法与系统",
+        "M08"
+      ],
+      "module": "M08",
+      "deliverable": "全部融入四象限灰盒与精模空间，提前松手温柔接住且 6s/8s 静置等价推进，拒绝小游戏拼盘"
+    },
+    {
+      "id": "WBS-V1-10",
+      "name": "[M2 W3-4] 实装红光标 Lv.1-Lv.5 唯一冻结演化表、活页手账 5 阶装帧与 6 种平权终幕变体",
+      "category": "前端交互",
+      "priority": "P1 加分",
+      "tags": [
+        "V1.0 完整正式版",
+        "玩法与系统",
+        "M04/M09/M10"
+      ],
+      "module": "M10",
+      "deliverable": "红光标严格匹配 canonical_contracts 尺寸/音高表；手账支持 #ID 镜头溯源与 Commit-Before-Publish 硬删"
+    },
+    {
+      "id": "WBS-V1-11",
+      "name": "[M2 W3-4] 实装全链路无障碍中心（1.35x 大字双行折排/色盲双编码/静音字幕/Stage 0 离线危机热线）",
+      "category": "前端交互",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "音频与交互",
+        "M16/M18"
+      ],
+      "module": "M18",
+      "deliverable": "统一 AudioBridge.visual_audio_cue 四参签名与 rain_forecast 准确字幕；Stage 0 危机短路与安全护栏 100% 实测"
+    },
+    {
+      "id": "WBS-V1-12",
+      "name": "[M3 W5-6] 精模替换四象限 3D 空间：迁入 8 个 Poly Haven CC0 模型、4 张 HDRI 与 24 .glb 槽位",
+      "category": "前端交互",
+      "priority": "P1 加分",
+      "tags": [
+        "V1.0 完整正式版",
+        "美术与镜头",
+        "M02/M12"
+      ],
+      "module": "M12",
+      "deliverable": "锁定 4.10m × 2.08m 书桌基准、22 prop_* -> 24 glb_slot 零断链外键、Blender+gltfpack 轻量化压缩"
+    },
+    {
+      "id": "WBS-V1-13",
+      "name": "[M3 W5-6] 落地五幕 5 相色彩光照脚本(night/lamp/overcast/dusk/morning)与手绘/CC0 2D 纸面",
+      "category": "前端交互",
+      "priority": "P1 加分",
+      "tags": [
+        "V1.0 完整正式版",
+        "美术与镜头",
+        "M11"
+      ],
+      "module": "M11",
+      "deliverable": "五幕手工微缩胶片风，WCAG>=4.5:1，100% 手绘/程序化/CC0 2D 纸面资产（0% AI 直出图入包）"
+    },
+    {
+      "id": "WBS-V1-14",
+      "name": "[M3 W5-6] 实现 CameraRig 8 机位指数阻尼导轨、16:9/21:9 横屏适配与 22s 五拍终幕匹配剪辑",
+      "category": "前端交互",
+      "priority": "P1 加分",
+      "tags": [
+        "V1.0 完整正式版",
+        "美术与镜头",
+        "M13"
+      ],
+      "module": "M13",
+      "deliverable": "拖拽射线矩阵锁、防眩晕开关与严格只读真实账本的《同一张桌子，三个晚上》22s 五拍匹配剪辑"
+    },
+    {
+      "id": "WBS-V1-15",
+      "name": "[M3 W5-6] 开发 6 个 GL Compatibility 安全着色器与 35ms 局域词块顿帧/Haptics 手感系统",
+      "category": "前端交互",
+      "priority": "P1 加分",
+      "tags": [
+        "V1.0 完整正式版",
+        "美术与镜头",
+        "M14"
+      ],
+      "module": "M14",
+      "deliverable": "彻底移除 Engine.time_scale=0；完成墨迹删线、拖回淡痕、热雾、磁力红线、蜡封与胶片晕影 Shader"
+    },
+    {
+      "id": "WBS-V1-16",
+      "name": "[M3 W5-6] 建设 6 总线动态混音、16 声道池、4 层自适应配乐与 48 条 OGG-Only Foley 库",
+      "category": "前端交互",
+      "priority": "P1 加分",
+      "tags": [
+        "V1.0 完整正式版",
+        "音频与交互",
+        "M15"
+      ],
+      "module": "M15",
+      "deliverable": "Master/BGM/Ambience/SFX/UI/Voice 6 总线 + 16 声道池，全包 OGG-Only，移除 >4s 闹钟催促音，静音视觉 1:1 映射"
+    },
+    {
+      "id": "WBS-V1-17",
+      "name": "[M3 W5-6] 建设完整商业游戏 UI 流（主菜单/多存档槽/只读章节回看/图鉴陈列/设置/合规声明页）",
+      "category": "前端交互",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "音频与交互",
+        "M16"
+      ],
+      "module": "M16",
+      "deliverable": "游玩态 HUD 占比 <=10%，aspect=expand 横屏安全区避让、三层非剧透提示与手账侧滑抽屉"
+    },
+    {
+      "id": "WBS-V1-18",
+      "name": "[Post-V1.0 延期] 可选实验性 BYOK 联网微光插件（不入 P0/V1.0 发布包，不占 8 周主线）",
+      "category": "AI与灵魂引擎",
+      "priority": "P2 暂缓",
+      "tags": [
+        "V1.0 完整正式版",
+        "技术与架构",
+        "M21"
+      ],
+      "module": "M21",
+      "deliverable": "仅作 Post-V1.0 独立实验插件：前置 Stage 0 危机短路 + 3.5s 静默降级；V1.0 本体 0% 运行时 LLM 且 permissions/internet=false"
+    },
+    {
+      "id": "WBS-V1-19",
+      "name": "[M4 W7] 构建 tools/validate_v8_data.py 静态契约门禁与自动全字集 PaperDesk.ttf 子集 CI",
+      "category": "基建与部署",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "验证与发行",
+        "M20/M22/M23"
+      ],
+      "module": "M23",
+      "deliverable": "校验 8 张 JSON 外键、22 节点 Day 1-25 单调、64 格路由、Token 代数、禁用词与字体 100% 字形覆盖"
+    },
+    {
+      "id": "WBS-V1-20",
+      "name": "[M5 W8] 建设五层自动化 QA 门禁（V8_SMOKE_JSON + 磁盘满故障注入 + 视觉截图回归 + 0 泄漏断言）",
+      "category": "基建与部署",
+      "priority": "P0 必做",
+      "tags": [
+        "V1.0 完整正式版",
+        "验证与发行",
+        "M23"
+      ],
+      "module": "M23",
+      "deliverable": "覆盖 22 节点全多解、鼠/触/键/静音/大字/安全锁/磁盘满与损坏存档隔离压测，严格 0 ObjectDB / 0 Resource 泄漏"
+    },
+    {
+      "id": "WBS-V1-21",
+      "name": "[M4-M5 W7-8] 四端性能优化、Windows 自定义裁剪导出模板（<120MB）与包体/显存/60fps 实机压测",
+      "category": "基建与部署",
+      "priority": "P1 加分",
+      "tags": [
+        "V1.0 完整正式版",
+        "技术与架构",
+        "M22"
+      ],
+      "module": "M22",
+      "deliverable": "编译裁剪版 Windows 导出模板控制包体 <120MB；Android <65MB/<400MB 内存；AppRoot RenderTierManager 双档达标"
+    },
+    {
+      "id": "WBS-V1-22",
+      "name": "[M4 W7] 组织 16 人跨年龄（18-70 岁）两轮分层真机盲测与 8 项体验指标闭环调优",
+      "category": "调研文档",
+      "priority": "P1 加分",
+      "tags": [
+        "V1.0 完整正式版",
+        "验证与发行",
+        "M24"
+      ],
+      "module": "M24",
+      "deliverable": "严格零遥测；2 轮 × 8 人分层盲测，按 8 项量化门槛完成首停点、静音可读率、1.35x 大字与非说教体感迭代"
+    },
+    {
+      "id": "WBS-V1-23",
+      "name": "[M5 W8] 制作 90s 商业预告片、Steam/TapTap/itch.io 零联网合规商店物料并完成 v1.0.0 封版",
+      "category": "调研文档",
+      "priority": "P2 暂缓",
+      "tags": [
+        "V1.0 完整正式版",
+        "验证与发行",
+        "M25/M26"
+      ],
+      "module": "M26",
+      "deliverable": "多平台胶囊图、独立 p0_showcase 试玩槽、四层开源许可与 0% 运行时 AI 合规核验及 SHA256SUMS 发布"
+    }
+  ],
+  "canonical_18_token_scenes": [
+    {
+      "node_id": "LVL_01",
+      "v61_anchor": "N0",
+      "day": 1,
+      "time": "23:47",
+      "act": 0,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE"
+      ],
+      "obstacles": [],
+      "tokens": [
+        "先",
+        "改完第七版，再",
+        "吃饭。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            1
+          ],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "先吃饭。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            1
+          ],
+          "ins_pos": 1,
+          "ins_text": "热好面再",
+          "expected": "先热好面再吃饭。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "先改完第七版，再吃饭。"
+        }
+      ],
+      "silence_desc": "不碰纸面直接热面拆筷（heated_only）或反扣熄屏（withdrawn），平和推进不罚",
+      "prop_clues": "冷掉的第六版打印稿、台灯暖光、桌角凉面与未拆筷套"
+    },
+    {
+      "node_id": "LVL_02",
+      "v61_anchor": "ACT1",
+      "day": 2,
+      "time": "22:15",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_REGEN"
+      ],
+      "tokens": [
+        "总觉得",
+        "今天",
+        "什么都没做好。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2
+          ],
+          "ins_pos": 0,
+          "ins_text": "今天至少把那页改完了。",
+          "expected": "今天至少把那页改完了。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0
+          ],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "今天什么都没做好。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "总觉得今天什么都没做好。"
+        }
+      ],
+      "silence_desc": "长按温水杯 3 秒退暗红点，便签折进桌角（Route_Keep 平和留白）",
+      "prop_clues": "加蛋热面碗、工作待办便签、再生词根「总觉得」"
+    },
+    {
+      "node_id": "LVL_03",
+      "v61_anchor": "ACT1",
+      "day": 3,
+      "time": "21:30",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_BOLT"
+      ],
+      "tokens": [
+        "我",
+        "不",
+        "值得",
+        "被好好对待。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "ins_pos": 0,
+          "ins_text": "先把这顿饭吃踏实。",
+          "expected": "先把这顿饭吃踏实。"
+        },
+        {
+          "mode": "HALF_STRIKE_REORDER",
+          "kept_order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "ins_pos": 1,
+          "ins_text": "，",
+          "expected": "不，我值得被好好对待。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "我不值得被好好对待。"
+        }
+      ],
+      "silence_desc": "合上草稿本只留台灯亮着（Route_Keep 坦然停顿，绝不扣分）",
+      "prop_clues": "小猫陶瓷摆件、铁钉铆死字块「不」"
+    },
+    {
+      "node_id": "LVL_04",
+      "v61_anchor": "N3",
+      "day": 4,
+      "time": "20:20",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_REORDER"
+      ],
+      "obstacles": [
+        "OBS_OVERWRITE"
+      ],
+      "tokens": [
+        "不用不用，",
+        "我自己",
+        "能弄。",
+        "你别绕了。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "ins_pos": 0,
+          "ins_text": "那你把小票发我，我现转你。",
+          "expected": "那你把小票发我，我现转你。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0,
+            1,
+            2
+          ],
+          "ins_pos": 0,
+          "ins_text": "行，带一份就行，",
+          "expected": "行，带一份就行，你别绕了。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "不用不用，我自己能弄。你别绕了。"
+        }
+      ],
+      "silence_desc": "反扣手机只记备忘，不写入 n3_meal_received（Route_Keep 无惩罚）",
+      "prop_clues": "小林带饭消息、表层涂改纸条、桌边小票与保温杯"
+    },
+    {
+      "node_id": "LVL_05",
+      "v61_anchor": "ACT1",
+      "day": 5,
+      "time": "21:30",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "tokens": [
+        "但是，",
+        "我今晚",
+        "好像",
+        "没资格",
+        "先休息。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            2,
+            3
+          ],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "我今晚先休息。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0,
+            2,
+            3
+          ],
+          "ins_pos": 1,
+          "ins_text": "只是今天想",
+          "expected": "我今晚只是今天想先休息。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "但是，我今晚好像没资格先休息。"
+        }
+      ],
+      "silence_desc": "保留原句静音确认，合上电脑先吃晚饭（Tier A 平和留白）",
+      "prop_clues": "虚词屏障「但是，」、若收过饭则桌角摆保温袋，否则自煮碗"
+    },
+    {
+      "node_id": "LVL_06",
+      "v61_anchor": "ACT1",
+      "day": 6,
+      "time": "23:47",
+      "act": 1,
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_IMPRINT",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_ORIGAMI_FLIP"
+      ],
+      "tokens": [
+        "算了不累，",
+        "我太懒了，",
+        "有空再帮我看就行。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2
+          ],
+          "ins_pos": 0,
+          "ins_text": "七点到七点半交给你，我先吃饭。",
+          "expected": "七点到七点半交给你，我先吃饭。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0,
+            1
+          ],
+          "ins_pos": 0,
+          "ins_text": "我需要省电休息，",
+          "expected": "我需要省电休息，有空再帮我看就行。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "算了不累，我太懒了，有空再帮我看就行。"
+        }
+      ],
+      "silence_desc": "F 线显式点击 [免打扰并折叠]，或冰箱冷冻室自留十二只馄饨便签",
+      "prop_clues": "折纸双面字「懒惰/省电」、冰箱冷冻馄饨便签、旧书堆"
+    },
+    {
+      "node_id": "LVL_07",
+      "v61_anchor": "ACT2",
+      "day": 10,
+      "time": "20:15",
+      "act": 2,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_ELASTIC_SEAM"
+      ],
+      "tokens": [
+        "没",
+        "事",
+        "，",
+        "反正",
+        "也没什么要紧的。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "ins_pos": 0,
+          "ins_text": "其实，我在等你。",
+          "expected": "其实，我在等你。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            2,
+            3,
+            4
+          ],
+          "ins_pos": 2,
+          "ins_text": "。那张猫图糊得挺可爱。",
+          "expected": "没事。那张猫图糊得挺可爱。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "没事，反正也没什么要紧的。"
+        }
+      ],
+      "silence_desc": "保留原句克制体面，轻点窗边糊猫照收进手账（Route_Keep，绝不触发惩罚或防备句）",
+      "prop_clues": "温热马克杯、紧咬弹性字缝「没｜事」与孤立句号「。」"
+    },
+    {
+      "node_id": "LVL_08",
+      "v61_anchor": "N4_PRE",
+      "day": 11,
+      "time": "20:15",
+      "act": 2,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING"
+      ],
+      "tokens": [
+        "不用麻烦了，",
+        "行，",
+        "早点睡。",
+        "咱们改天再约。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "ins_pos": 0,
+          "ins_text": "要不要下楼站会儿？",
+          "expected": "要不要下楼站会儿？"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0,
+            3
+          ],
+          "ins_pos": 2,
+          "ins_text": "上次那份我转你。",
+          "expected": "行，早点睡。上次那份我转你。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "不用麻烦了，行，早点睡。咱们改天再约。"
+        }
+      ],
+      "silence_desc": "框走客套后收下「早点睡」，手机扣回桌面（按 n3_meal_received 锁定 64 格路由）",
+      "prop_clues": "磁力客套块「不用麻烦了，」、草莓盒与消费小票"
+    },
+    {
+      "node_id": "LVL_09",
+      "v61_anchor": "ACT2",
+      "day": 12,
+      "time": "19:50",
+      "act": 2,
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_SHELF"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING",
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "tokens": [
+        "麻烦你跑一趟，",
+        "顺手买的",
+        "多转点凑个整，",
+        "算请喝水。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "ins_pos": 0,
+          "ins_text": "转你了，按小票。",
+          "expected": "转你了，按小票。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            1,
+            2,
+            3
+          ],
+          "ins_pos": 1,
+          "ins_text": "按小票转你了。",
+          "expected": "麻烦你跑一趟，按小票转你了。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "麻烦你跑一趟，顺手买的多转点凑个整，算请喝水。"
+        }
+      ],
+      "silence_desc": "把小票压在杯垫下收好，或标注「这对我还不算爱」（do_not_prompt_reconcile 全切同辈）",
+      "prop_clues": "磁力客套与虚词屏障、快递纸箱角、同辈带饭小票"
+    },
+    {
+      "node_id": "LVL_10",
+      "v61_anchor": "ACT2_ALT",
+      "day": 14,
+      "time": "15:20",
+      "act": 2,
+      "quadrants": [
+        "QUAD_WINDOW",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_BOLT",
+        "OBS_OVERWRITE"
+      ],
+      "tokens": [
+        "不用",
+        "刻意",
+        "照顾我，",
+        "我自己看着办就行。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "ins_pos": 0,
+          "ins_text": "这光线下挺舒服的，这盆根怎么发紧？",
+          "expected": "这光线下挺舒服的，这盆根怎么发紧？"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            1,
+            3
+          ],
+          "ins_pos": 2,
+          "ins_text": "水位线你看这样行吗？",
+          "expected": "不用照顾我，水位线你看这样行吗？"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "不用刻意照顾我，我自己看着办就行。"
+        }
+      ],
+      "silence_desc": "把遮光帘拉半格安静看绿植新芽，或走 Tier C 东亚嘴笨递梯",
+      "prop_clues": "午后窗光、绿植盆水位线、铁钉与叠加涂改层"
+    },
+    {
+      "node_id": "LVL_11",
+      "v61_anchor": "ACT2",
+      "day": 15,
+      "time": "20:40",
+      "act": 2,
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_ORIGAMI_FLIP",
+        "OBS_REGEN"
+      ],
+      "tokens": [
+        "随便，",
+        "你们先吃，",
+        "我马上到。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2
+          ],
+          "ins_pos": 0,
+          "ins_text": "土豆丝吧，我十分钟到。",
+          "expected": "土豆丝吧，我十分钟到。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0,
+            2
+          ],
+          "ins_pos": 1,
+          "ins_text": "我想吃土豆丝。",
+          "expected": "你们先吃，我想吃土豆丝。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "随便，你们先吃，我马上到。"
+        }
+      ],
+      "silence_desc": "桌上汤碗轻点两下收下心意，暂不打字（写入手账第二栏）",
+      "prop_clues": "洗净带水痕的同一只汤碗、折纸双面字与再生词"
+    },
+    {
+      "node_id": "LVL_12",
+      "v61_anchor": "ACT3",
+      "day": 18,
+      "time": "21:10",
+      "act": 3,
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_CORRAL",
+        "VERB_REORDER"
+      ],
+      "obstacles": [
+        "OBS_SHY_FLEE"
+      ],
+      "tokens": [
+        "没啥事，",
+        "就是",
+        "随口",
+        "问一句。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "ins_pos": 0,
+          "ins_text": "多包了一盒馄饨，下楼拿点？",
+          "expected": "多包了一盒馄饨，下楼拿点？"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0,
+            2
+          ],
+          "ins_pos": 1,
+          "ins_text": "想你，",
+          "expected": "就是想你，问一句。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "没啥事，就是随口问一句。"
+        }
+      ],
+      "silence_desc": "把第二只空碗安静摆在桌角，含蓄与赤诚 100% 平权",
+      "prop_clues": "汤碗旁多出第二只空碗、害羞逃逸词块「想你」"
+    },
+    {
+      "node_id": "LVL_13",
+      "v61_anchor": "ACT3",
+      "day": 19,
+      "time": "20:30",
+      "act": 3,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_CORRAL",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_SHY_FLEE",
+        "OBS_REGEN"
+      ],
+      "tokens": [
+        "算了，",
+        "好肉麻，",
+        "我很",
+        "【　】",
+        "你，",
+        "今天忙着不用回。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "今天忙着不用回。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0,
+            1,
+            3
+          ],
+          "ins_pos": 1,
+          "ins_text": "爱",
+          "expected": "我很爱你，今天忙着不用回。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "算了，好肉麻，我很【　】你，今天忙着不用回。"
+        }
+      ],
+      "silence_desc": "只折好便签放进手账夹层，不强行发送（withdrawn_drafts status=folded）",
+      "prop_clues": "再生防御词「算了/好肉麻」、逃逸词「爱」、桂花乌龙小票"
+    },
+    {
+      "node_id": "LVL_14",
+      "v61_anchor": "ACT3",
+      "day": 21,
+      "time": "21:15",
+      "act": 3,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_WEDGE",
+        "VERB_CORRAL"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING",
+        "OBS_ELASTIC_SEAM"
+      ],
+      "tokens": [
+        "我马上过去，",
+        "你从头跟我说一遍，",
+        "我帮你解决。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2
+          ],
+          "ins_pos": 0,
+          "ins_text": "我八点下楼散步，一起吗？不想说话就走两圈。",
+          "expected": "我八点下楼散步，一起吗？不想说话就走两圈。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            1,
+            2
+          ],
+          "ins_pos": 1,
+          "ins_text": "坐十分钟就走，不用招呼。",
+          "expected": "我马上过去，坐十分钟就走，不用招呼。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "我马上过去，你从头跟我说一遍，我帮你解决。"
+        }
+      ],
+      "silence_desc": "留灯不催促或折入草稿；仅明确伤害输入才触发 RAM-only Tier D 1cm 台阶",
+      "prop_clues": "备忘录清单、磁吸包办句与弹性字缝"
+    },
+    {
+      "node_id": "LVL_15",
+      "v61_anchor": "ACT3",
+      "day": 23,
+      "time": "19:00",
+      "act": 3,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [
+        "OBS_BOLT",
+        "OBS_ORIGAMI_FLIP",
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "tokens": [
+        "上回你收拾到挺晚，",
+        "这次我来吧，",
+        "账也一块儿算了。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2
+          ],
+          "ins_pos": 0,
+          "ins_text": "饭热上了。二四六七点换我，你先吃。",
+          "expected": "饭热上了。二四六七点换我，你先吃。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            1,
+            2
+          ],
+          "ins_pos": 1,
+          "ins_text": "明早换我来，你多睡半小时。",
+          "expected": "上回你收拾到挺晚，明早换我来，你多睡半小时。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "上回你收拾到挺晚，这次我来吧，账也一块儿算了。"
+        }
+      ],
+      "silence_desc": "把洗净汤碗倒扣晾干，留无字便签贴门上（绝不记撤回次数）",
+      "prop_clues": "对折车票根、折纸双面字「多做了一点/试了三次」、铁钉与屏障"
+    },
+    {
+      "node_id": "LVL_16",
+      "v61_anchor": "ACT3",
+      "day": 24,
+      "time": "22:00",
+      "act": 3,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [
+        "OBS_OVERWRITE",
+        "OBS_SHY_FLEE"
+      ],
+      "tokens": [
+        "我上次也是这么熬的，",
+        "要不先来我这住两天，",
+        "周末我陪你搬。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2
+          ],
+          "ins_pos": 0,
+          "ins_text": "决定搬家那天喊我，我帮你扛箱子，不急。",
+          "expected": "决定搬家那天喊我，我帮你扛箱子，不急。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            1,
+            2
+          ],
+          "ins_pos": 1,
+          "ins_text": "水位线标图里了，你先试试。",
+          "expected": "我上次也是这么熬的，水位线标图里了，你先试试。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "我上次也是这么熬的，要不先来我这住两天，周末我陪你搬。"
+        }
+      ],
+      "silence_desc": "盖好记号笔放回架上，留白不越界干预，完成终幕蓄能",
+      "prop_clues": "三幕实物投影汇聚、叠加涂改与逃逸词块"
+    },
+    {
+      "node_id": "LVL_17",
+      "v61_anchor": "ACT3_CLIMAX",
+      "day": 25,
+      "time": "07:20",
+      "act": 4,
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "tokens": [
+        "以后",
+        "改天",
+        "大家",
+        "【　】",
+        "爱你。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "ins_pos": 0,
+          "ins_text": "我",
+          "expected": "我爱你。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "ins_pos": 0,
+          "ins_text": "我在。",
+          "expected": "我在。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "以后改天大家【　】爱你。"
+        }
+      ],
+      "silence_desc": "诱饵词遇空格轻柔滑回不惩罚；亦允反扣或直接合上手账（全部平权入终幕）",
+      "prop_clues": "晨光桌面、实体红色回车键、Lv.5 红光标蓄墨成「我」"
+    },
+    {
+      "node_id": "LVL_18",
+      "v61_anchor": "N5_FINALE,N5_LINGER",
+      "day": 25,
+      "time": "07:35",
+      "act": 4,
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_WINDOW",
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_SHELF"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "tokens": [
+        "这几周的字，",
+        "我",
+        "留在",
+        "这里。"
+      ],
+      "cases": [
+        {
+          "mode": "FULL_STRIKE",
+          "struck": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "ins_pos": 0,
+          "ins_text": "明天也记得先吃饭。",
+          "expected": "明天也记得先吃饭。"
+        },
+        {
+          "mode": "HALF_STRIKE",
+          "struck": [
+            0
+          ],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "我留在这里。"
+        },
+        {
+          "mode": "FULL_KEEP",
+          "struck": [],
+          "ins_pos": null,
+          "ins_text": "",
+          "expected": "这几周的字，我留在这里。"
+        }
+      ],
+      "silence_desc": "22s 匹配剪辑后自由驻足四象限，支持无水印双轨外带、单条硬删或「合上手账」硬退出",
+      "prop_clues": "3D 回执明信片、0.8s 琥珀蜡封、《二十五天，留下来的三样东西》手账"
+    }
+  ],
+  "canonical_wbs_102_to_31_mapping": [
+    {
+      "orig_seq": 1,
+      "module_id": "M01",
+      "original_task": "M01-T1 统一工程与剧本基线口径（横屏基准、日历与字段冻结）",
+      "target_wbs_id": "WBS-P0-01",
+      "disposition": "MAPPED_P0",
+      "note": "冻结横屏基准、日历与基线"
+    },
+    {
+      "orig_seq": 2,
+      "module_id": "M01",
+      "original_task": "M01-T2 落地「删除与保留同等价值」核心交互规则原型",
+      "target_wbs_id": "WBS-P0-02",
+      "disposition": "MAPPED_P0",
+      "note": "P0 核心多解与保留权原型"
+    },
+    {
+      "orig_seq": 3,
+      "module_id": "M01",
+      "original_task": "M01-T3 废除 JOURNAL_DEFAULTS 并打通 P0 无感便签路由与安全开关",
+      "target_wbs_id": "WBS-P0-02",
+      "disposition": "MAPPED_P0",
+      "note": "废除 JOURNAL_DEFAULTS 与 4 便签+安全开关"
+    },
+    {
+      "orig_seq": 4,
+      "module_id": "M01",
+      "original_task": "M01-T4 编排 V1.0 五幕 18 章四象限漫游与跨周物件接力母表",
+      "target_wbs_id": "WBS-V1-04",
+      "disposition": "MAPPED_V1",
+      "note": "V1.0 22 节点母表"
+    },
+    {
+      "orig_seq": 5,
+      "module_id": "M02",
+      "original_task": "P0 书桌空间解耦与 4 语境纪念物回滚改造",
+      "target_wbs_id": "WBS-P0-03",
+      "disposition": "MAPPED_P0",
+      "note": "P0 纪念物回滚与解耦"
+    },
+    {
+      "orig_seq": 6,
+      "module_id": "M02",
+      "original_task": "统一房间状态账本 Schema (v3) 与日历映射契约",
+      "target_wbs_id": "WBS-P0-03",
+      "disposition": "MAPPED_P0",
+      "note": "Schema v3 房间账本契约"
+    },
+    {
+      "orig_seq": 7,
+      "module_id": "M02",
+      "original_task": "V1.0 四象限 3D 房间扩建、镜头导轨与 CC0 资产迁移",
+      "target_wbs_id": "WBS-V1-06",
+      "disposition": "MAPPED_V1",
+      "note": "V1.0 四象限房间灰盒与镜头导轨"
+    },
+    {
+      "orig_seq": 8,
+      "module_id": "M02",
+      "original_task": "L1–L6 微差异布局表实装与跨月演进自动化验证",
+      "target_wbs_id": "WBS-V1-13",
+      "disposition": "MAPPED_V1",
+      "note": "L1–L6 微差异布局与跨月演进"
+    },
+    {
+      "orig_seq": 9,
+      "module_id": "M03",
+      "original_task": "建立 18 场景数据驱动剧本表与 Token 代数契约校验脚本",
+      "target_wbs_id": "WBS-V1-04",
+      "disposition": "MAPPED_V1",
+      "note": "18 场景数据驱动剧本表与 Token CI"
+    },
+    {
+      "orig_seq": 10,
+      "module_id": "M03",
+      "original_task": "实现 P0 精剪双轨入口（三笔短笺+六关快速线）与桌边 4 语境便签切换",
+      "target_wbs_id": "WBS-P0-02",
+      "disposition": "MAPPED_P0",
+      "note": "P0 双轨入口与 4 便签切换"
+    },
+    {
+      "orig_seq": 11,
+      "module_id": "M03",
+      "original_task": "落地 user://soul_state.json 三域账本与跨周物件状态同步机制",
+      "target_wbs_id": "WBS-P0-03",
+      "disposition": "MAPPED_P0",
+      "note": "P0 soul_state.json 三域同步"
+    },
+    {
+      "orig_seq": 12,
+      "module_id": "M03",
+      "original_task": "补全 V1.0 全量 42+M 语境槽位文案与 LVL_18 22 秒 5-Beat 匹配剪辑脚本",
+      "target_wbs_id": "WBS-V1-07",
+      "disposition": "MAPPED_V1",
+      "note": "V1.0 64 格语料与终幕脚本"
+    },
+    {
+      "orig_seq": 13,
+      "module_id": "M04",
+      "original_task": "P0：升级无名红光标 Lv.1–Lv.5 弧光并接入 4 套桌边生活便签分流与安全开关",
+      "target_wbs_id": "WBS-P0-02",
+      "disposition": "MAPPED_P0",
+      "note": "P0 红光标与 4 便签+安全开关"
+    },
+    {
+      "orig_seq": 14,
+      "module_id": "M04",
+      "original_task": "P0：实现 soul_state.json 角色记忆因果账本、称谓门控与 5 步零残留硬删",
+      "target_wbs_id": "WBS-P0-03",
+      "disposition": "MAPPED_P0",
+      "note": "P0 角色因果账本与 5 步硬删"
+    },
+    {
+      "orig_seq": 15,
+      "module_id": "M04",
+      "original_task": "V1.0：量产 L1–L6 × A–G/M 全量 NPC 语境包与称谓/因果自动化契约测试",
+      "target_wbs_id": "WBS-V1-07",
+      "disposition": "MAPPED_V1",
+      "note": "V1.0 64 格 NPC 语境包"
+    },
+    {
+      "orig_seq": 16,
+      "module_id": "M05",
+      "original_task": "构建 18 场景 TokenScene JSON 句库与 Python 代数+反说教 CI 校验器",
+      "target_wbs_id": "WBS-V1-04",
+      "disposition": "MAPPED_V1",
+      "note": "18 场景 TokenScene JSON 与 CI"
+    },
+    {
+      "orig_seq": 17,
+      "module_id": "M05",
+      "original_task": "改造 level_data.gd 与 main.gd 接入真实编辑记录与 4 套 P0 路演语境包",
+      "target_wbs_id": "WBS-P0-02",
+      "disposition": "MAPPED_P0",
+      "note": "P0 真实编辑记录与 4 语境包"
+    },
+    {
+      "orig_seq": 18,
+      "module_id": "M05",
+      "original_task": "扩展字体子集脚本扫描外部 JSON 句库并验证零方块字",
+      "target_wbs_id": "WBS-P0-06",
+      "disposition": "MAPPED_P0",
+      "note": "P0 字体子集防缺字扫描"
+    },
+    {
+      "orig_seq": 19,
+      "module_id": "M05",
+      "original_task": "补齐 V1.0 全量 64 格语境包语料绑定、长辈大字口吻替换与多语言字长预算压测",
+      "target_wbs_id": "WBS-V1-07",
+      "disposition": "MAPPED_V1",
+      "note": "V1.0 64 格语料与长辈口吻（多语言划 Post-V1.0）"
+    },
+    {
+      "orig_seq": 20,
+      "module_id": "M06",
+      "original_task": "M06-T1：重构物理文字动词内核与 VERB_STRIKE 实时可逆手感",
+      "target_wbs_id": "WBS-V1-03",
+      "disposition": "MAPPED_V1",
+      "note": "6 大物理动词与实时可逆手感"
+    },
+    {
+      "orig_seq": 21,
+      "module_id": "M06",
+      "original_task": "M06-T2：建立数据驱动多解场景与 SceneCommitPayload 契约",
+      "target_wbs_id": "WBS-V1-04",
+      "disposition": "MAPPED_V1",
+      "note": "数据驱动多解与 SceneCommitPayload"
+    },
+    {
+      "orig_seq": 22,
+      "module_id": "M06",
+      "original_task": "M06-T3：实现跨动词组合链（剪线+撑缝、翻折+安抚）与暂存托盘",
+      "target_wbs_id": "WBS-V1-03",
+      "disposition": "MAPPED_V1",
+      "note": "跨动词组合链与暂存托盘"
+    },
+    {
+      "orig_seq": 23,
+      "module_id": "M06",
+      "original_task": "M06-T4：实现跨周物件接力与退缩余波分支状态机",
+      "target_wbs_id": "WBS-V1-07",
+      "disposition": "MAPPED_V1",
+      "note": "跨周物件接力与退缩余波状态机"
+    },
+    {
+      "orig_seq": 24,
+      "module_id": "M07",
+      "original_task": "实现数据驱动 LevelSpec 底座与多解分支判定表",
+      "target_wbs_id": "WBS-V1-04",
+      "disposition": "MAPPED_V1",
+      "note": "LevelSpec 底座与多解判定表"
+    },
+    {
+      "orig_seq": 25,
+      "module_id": "M07",
+      "original_task": "实装零死锁防卡关守卫与三层非剧透提示状态机",
+      "target_wbs_id": "WBS-V1-07",
+      "disposition": "MAPPED_V1",
+      "note": "零死锁守卫与三层非剧透提示"
+    },
+    {
+      "orig_seq": 26,
+      "module_id": "M07",
+      "original_task": "开发 V1.0 新增三类物理障碍、退缩余波与 4 个空间幕间",
+      "target_wbs_id": "WBS-V1-07",
+      "disposition": "MAPPED_V1",
+      "note": "V1.0 新增障碍、退缩余波与 4 幕间"
+    },
+    {
+      "orig_seq": 27,
+      "module_id": "M07",
+      "original_task": "编写全关卡多解路径与零死锁自动化回归测试集",
+      "target_wbs_id": "WBS-V1-20",
+      "disposition": "MAPPED_V1",
+      "note": "全关卡多解与零死锁自动化回归"
+    },
+    {
+      "orig_seq": 28,
+      "module_id": "M08",
+      "original_task": "[M08] 重构无考核手势内核并实装 P0 核心仪式（①台灯呼吸/②雨窗擦雾/⑦回车分级）",
+      "target_wbs_id": "WBS-V1-08",
+      "disposition": "MAPPED_V1",
+      "note": "无考核手势内核与核心仪式"
+    },
+    {
+      "orig_seq": 29,
+      "module_id": "M08",
+      "original_task": "[M08] 打通仪式事件与 user://soul_state.json 三域账本及 5 步物理硬删联动",
+      "target_wbs_id": "WBS-V1-08",
+      "disposition": "MAPPED_V1",
+      "note": "仪式事件与 soul_state 硬删联动"
+    },
+    {
+      "orig_seq": 30,
+      "module_id": "M08",
+      "original_task": "[M08] 实装拍立得微光拾取与折笺琥珀蜡印封缄系统（⑥/⑧）",
+      "target_wbs_id": "WBS-V1-08",
+      "disposition": "MAPPED_V1",
+      "note": "拍立得拾取与琥珀蜡印封缄"
+    },
+    {
+      "orig_seq": 31,
+      "module_id": "M08",
+      "original_task": "[M08] 实装 V1.0 四象限生活仪式与 3D 实体手账翻页（③/④/⑤/⑦完整版）",
+      "target_wbs_id": "WBS-V1-08",
+      "disposition": "MAPPED_V1",
+      "note": "四象限 8 大仪式完整版"
+    },
+    {
+      "orig_seq": 32,
+      "module_id": "M09",
+      "original_task": "实现 StateLedger v8.0（soul_state.json 单一真相源 + 单向编译 soul.md + 5 步零残留硬删）",
+      "target_wbs_id": "WBS-P0-03",
+      "disposition": "MAPPED_P0",
+      "note": "P0 StateLedger v3 原子写盘与 5 步硬删"
+    },
+    {
+      "orig_seq": 33,
+      "module_id": "M09",
+      "original_task": "替换写死 JOURNAL_DEFAULTS 并升级可滚动手账面板与双轨无水印回执单",
+      "target_wbs_id": "WBS-P0-02",
+      "disposition": "MAPPED_P0",
+      "note": "P0 替换 JOURNAL_DEFAULTS 与双轨回执"
+    },
+    {
+      "orig_seq": 34,
+      "module_id": "M09",
+      "original_task": "实装红光标 Lv.1→Lv.5 实体蜕变与桌面 8 件核心纪念物外键回滚",
+      "target_wbs_id": "WBS-V1-02",
+      "disposition": "MAPPED_V1",
+      "note": "红光标 Lv.1→Lv.5 实体蜕变与外键回滚"
+    },
+    {
+      "orig_seq": 35,
+      "module_id": "M09",
+      "original_task": "扩展 22 件全量四象限纪念物图鉴、手账 5 阶装帧演化与跨周目 meta_codex.json",
+      "target_wbs_id": "WBS-V1-09",
+      "disposition": "MAPPED_V1",
+      "note": "22 件全量四象限纪念物与 meta_codex.json"
+    },
+    {
+      "orig_seq": 36,
+      "module_id": "M10",
+      "original_task": "M10-T1 升级 soul_journal.gd 为 JSON 单一真相源与 5 步物理硬删引擎",
+      "target_wbs_id": "WBS-P0-03",
+      "disposition": "MAPPED_P0",
+      "note": "P0 soul_journal JSON 单源与 5 步硬删"
+    },
+    {
+      "orig_seq": 37,
+      "module_id": "M10",
+      "original_task": "M10-T2 落地双轨无水印现实外带与「合上手账」硬退出闭环",
+      "target_wbs_id": "WBS-P0-05",
+      "disposition": "MAPPED_P0",
+      "note": "P0 双轨无水印导出与合上手账硬退出"
+    },
+    {
+      "orig_seq": 38,
+      "module_id": "M10",
+      "original_task": "M10-T3 实现 6 种平权终幕解析器与 22s 五拍匹配剪辑引擎",
+      "target_wbs_id": "WBS-V1-19",
+      "disposition": "MAPPED_V1",
+      "note": "6 平权终幕与 22s 五拍匹配剪辑"
+    },
+    {
+      "orig_seq": 39,
+      "module_id": "M10",
+      "original_task": "M10-T4 实现 N5_LINGER 房间回望与零羞辱多周目陈列架体系",
+      "target_wbs_id": "WBS-V1-10",
+      "disposition": "MAPPED_V1",
+      "note": "N5_LINGER 房间回望与零羞辱多周目陈列架"
+    },
+    {
+      "orig_seq": 40,
+      "module_id": "M11",
+      "original_task": "重构五幕色彩状态机与活字受光/WCAG 对比度修复",
+      "target_wbs_id": "WBS-P0-04",
+      "disposition": "MAPPED_P0",
+      "note": "P0 标题副文 WCAG 修复与色彩基线"
+    },
+    {
+      "orig_seq": 41,
+      "module_id": "M11",
+      "original_task": "迁移并归一化 Poly Haven PBR 贴图、HDRI 与空间着色器至 unruly_words",
+      "target_wbs_id": "WBS-V1-12",
+      "disposition": "MAPPED_V1",
+      "note": "Poly Haven PBR/HDRI 资产迁移"
+    },
+    {
+      "orig_seq": 42,
+      "module_id": "M11",
+      "original_task": "制作带物理倒角与 5 级粗糙度分层的英雄道具 .glb 资产包",
+      "target_wbs_id": "WBS-V1-12",
+      "disposition": "MAPPED_V1",
+      "note": "物理倒角 5 级粗糙度 .glb 资产包"
+    },
+    {
+      "orig_seq": 43,
+      "module_id": "M11",
+      "original_task": "落地 2D 纸面插画/贴纸融合管线与三阶离线字体体系",
+      "target_wbs_id": "WBS-V1-14",
+      "disposition": "MAPPED_V1",
+      "note": "2D 纸面融合管线与三阶字体"
+    },
+    {
+      "orig_seq": 44,
+      "module_id": "M12",
+      "original_task": "升级 Blender 4.5 + gltfpack 1.3 自动化资产压缩与校验流水线",
+      "target_wbs_id": "WBS-V1-12",
+      "disposition": "MAPPED_V1",
+      "note": "Blender 4.5 + gltfpack 资产流水线"
+    },
+    {
+      "orig_seq": 45,
+      "module_id": "M12",
+      "original_task": "迁移根目录 CC0 资产并实装 P0 10 个标准化 .glb 槽位",
+      "target_wbs_id": "WBS-V1-12",
+      "disposition": "MAPPED_V1",
+      "note": "CC0 资产迁移与标准化 .glb 槽位"
+    },
+    {
+      "orig_seq": 46,
+      "module_id": "M12",
+      "original_task": "扩展 ModelSlots 多态热切换并修复桌板缩放与纪念物槽位冲突",
+      "target_wbs_id": "WBS-V1-12",
+      "disposition": "MAPPED_V1",
+      "note": "ModelSlots 多态热切换与 4.10×2.08 桌板/整桌统一"
+    },
+    {
+      "orig_seq": 47,
+      "module_id": "M12",
+      "original_task": "扩展四象限完整房间与全量 24 槽位 3–4 态跨周变体",
+      "target_wbs_id": "WBS-V1-13",
+      "disposition": "MAPPED_V1",
+      "note": "四象限 24 槽位 3–4 态跨周变体"
+    },
+    {
+      "orig_seq": 48,
+      "module_id": "M13",
+      "original_task": "升级 CameraRig 状态机、帧率无关视差震屏与防眩晕护栏",
+      "target_wbs_id": "WBS-V1-06",
+      "disposition": "MAPPED_V1",
+      "note": "CameraRig 8 机位与防眩晕护栏"
+    },
+    {
+      "orig_seq": 49,
+      "module_id": "M13",
+      "original_task": "实现单快照零黑屏 Match-Cut 跨周转场管线",
+      "target_wbs_id": "WBS-V1-14",
+      "disposition": "MAPPED_V1",
+      "note": "零黑屏 Match-Cut 跨周转场"
+    },
+    {
+      "orig_seq": 50,
+      "module_id": "M13",
+      "original_task": "开发 22 秒 5 拍《同一张桌子，三个晚上》动态终幕分镜引擎",
+      "target_wbs_id": "WBS-V1-19",
+      "disposition": "MAPPED_V1",
+      "note": "22s 5 拍动态终幕分镜引擎"
+    },
+    {
+      "orig_seq": 51,
+      "module_id": "M13",
+      "original_task": "补齐移动端陀螺仪微视差、DOF 景深与横竖屏自适应 FOV 补偿",
+      "target_wbs_id": "WBS-V1-06",
+      "disposition": "SUPERSEDED",
+      "note": "9:16 竖屏分支已按 R-01 废除；横屏 FOV 补偿与视差并入 WBS-V1-06"
+    },
+    {
+      "orig_seq": 52,
+      "module_id": "M14",
+      "original_task": "迁移并重构既有空间着色器（mirror_fog / light_shaft）",
+      "target_wbs_id": "WBS-V1-15",
+      "disposition": "MAPPED_V1",
+      "note": "迁移重构 mirror_fog / light_shaft"
+    },
+    {
+      "orig_seq": 53,
+      "module_id": "M14",
+      "original_task": "实现 P0 四大核心定制着色器与像素安全后处理",
+      "target_wbs_id": "WBS-V1-15",
+      "disposition": "MAPPED_V1",
+      "note": "核心定制着色器与 GL Compat 像素安全"
+    },
+    {
+      "orig_seq": 54,
+      "module_id": "M14",
+      "original_task": "重构微克制 Juice 手感曲线与基础触觉反馈服务",
+      "target_wbs_id": "WBS-V1-15",
+      "disposition": "MAPPED_V1",
+      "note": "35ms 局域顿帧与微克制 Juice 手感"
+    },
+    {
+      "orig_seq": 55,
+      "module_id": "M14",
+      "original_task": "补全 V1.0 热食蒸汽、蜡封压印着色器与双档 Haptics 全量矩阵",
+      "target_wbs_id": "WBS-V1-15",
+      "disposition": "MAPPED_V1",
+      "note": "热食蒸汽/蜡封着色器与双档 Haptics"
+    },
+    {
+      "orig_seq": 56,
+      "module_id": "M15",
+      "original_task": "M15-T1：建立 Godot 6 总线混音架构并升级 sfx.gd 16 路语音池与五相气候映射",
+      "target_wbs_id": "WBS-V1-16",
+      "disposition": "MAPPED_V1",
+      "note": "Godot 6 总线混音与 16 路语音池"
+    },
+    {
+      "orig_seq": 57,
+      "module_id": "M15",
+      "original_task": "M15-T2：淘汰卡通音效并落地 P0 核心 18 条材质 Foley 及静音字幕/波纹等价事件 visual_audio_cue",
+      "target_wbs_id": "WBS-P0-04",
+      "disposition": "MAPPED_P0",
+      "note": "P0 淘汰卡通音效与基础静音视觉提示"
+    },
+    {
+      "orig_seq": 58,
+      "module_id": "M15",
+      "original_task": "M15-T3：制作并接入 4 层垂直自适应配乐母带（L0–L3）与五幕/终幕同步控制器",
+      "target_wbs_id": "WBS-V1-16",
+      "disposition": "MAPPED_V1",
+      "note": "4 层垂直自适应配乐母带"
+    },
+    {
+      "orig_seq": 59,
+      "module_id": "M15",
+      "original_task": "M15-T4：补全 V1.0 全量 48 条分材质 Foley 库、四象限空间滤波联动与静音等价全流程验证",
+      "target_wbs_id": "WBS-V1-16",
+      "disposition": "MAPPED_V1",
+      "note": "48 条 OGG Foley 与四象限滤波"
+    },
+    {
+      "orig_seq": 60,
+      "module_id": "M16",
+      "original_task": "构建全端 SafeArea 响应式 UI 框架与低噪工作台 HUD（占比 <= 10%）",
+      "target_wbs_id": "WBS-V1-17",
+      "disposition": "MAPPED_V1",
+      "note": "全端 SafeArea 与 <=10% HUD 框架"
+    },
+    {
+      "orig_seq": 61,
+      "module_id": "M16",
+      "original_task": "重构侧滑白盒 soul.md 手账抽屉 UI（防溢出、#ID 溯源与 5 步硬删确认）",
+      "target_wbs_id": "WBS-P0-03",
+      "disposition": "MAPPED_P0",
+      "note": "P0 白盒 soul.md 抽屉与 5 步硬删确认"
+    },
+    {
+      "orig_seq": 62,
+      "module_id": "M16",
+      "original_task": "升级主标题双轨入口、终幕双轨无水印回执导出页与体面「合上手账」硬退出",
+      "target_wbs_id": "WBS-P0-05",
+      "disposition": "MAPPED_P0",
+      "note": "P0 主标题/双轨回执/合上手账硬退出"
+    },
+    {
+      "orig_seq": 63,
+      "module_id": "M16",
+      "original_task": "落地完整设置中心、多存档槽位UI、制作署名页与全键盘无障碍 Focus 闭环",
+      "target_wbs_id": "WBS-V1-17",
+      "disposition": "MAPPED_V1",
+      "note": "设置中心、多槽位 UI 与全键盘 Focus"
+    },
+    {
+      "orig_seq": 64,
+      "module_id": "M17",
+      "original_task": "拆解 main.gd 输入层并落地 InputRouter + GestureArbiterFSM 核心状态机",
+      "target_wbs_id": "WBS-V1-05",
+      "disposition": "MAPPED_V1",
+      "note": "InputRouter + GestureArbiterFSM"
+    },
+    {
+      "orig_seq": 65,
+      "module_id": "M17",
+      "original_task": "落地 +16px 热区外扩、自适应扫掠、断触宽容窗与惯性阻尼物理",
+      "target_wbs_id": "WBS-V1-05",
+      "disposition": "MAPPED_V1",
+      "note": "+16px 热区、280ms 框选与断触宽容窗"
+    },
+    {
+      "orig_seq": 66,
+      "module_id": "M17",
+      "original_task": "实现 Android 边缘手势防误触安全区与单手人体工学模式",
+      "target_wbs_id": "WBS-V1-05",
+      "disposition": "MAPPED_V1",
+      "note": "Android 边缘防误触与单手模式"
+    },
+    {
+      "orig_seq": 67,
+      "module_id": "M17",
+      "original_task": "实现无障碍键盘/手柄全流程映射与跨端自动化手势回归测试套件",
+      "target_wbs_id": "WBS-V1-11",
+      "disposition": "MAPPED_V1",
+      "note": "无冲突键盘/手柄全流程映射与回归"
+    },
+    {
+      "orig_seq": 68,
+      "module_id": "M18",
+      "original_task": "落地 A11ySettings 与大字/高对比/双编码 HUD 底座",
+      "target_wbs_id": "WBS-V1-11",
+      "disposition": "MAPPED_V1",
+      "note": "user://settings.json 与大字/高对比/双编码"
+    },
+    {
+      "orig_seq": 69,
+      "module_id": "M18",
+      "original_task": "实现单手/纯点击替代拖拽（tap_replace_drag）与减动效联动",
+      "target_wbs_id": "WBS-V1-11",
+      "disposition": "MAPPED_V1",
+      "note": "tap_replace_drag 与减动效联动"
+    },
+    {
+      "orig_seq": 70,
+      "module_id": "M18",
+      "original_task": "落地家庭伤害安全轨过滤、Tier A-D 护栏与离线危机热线网",
+      "target_wbs_id": "WBS-P0-04",
+      "disposition": "MAPPED_P0",
+      "note": "P0 家庭伤害安全轨、Tier A-D 与离线热线"
+    },
+    {
+      "orig_seq": 71,
+      "module_id": "M18",
+      "original_task": "构建 AudioCueDispatcher 全静音视觉字幕系统与无障碍回归测试",
+      "target_wbs_id": "WBS-V1-11",
+      "disposition": "MAPPED_V1",
+      "note": "AudioBridge 静音视觉字幕与无障碍回归"
+    },
+    {
+      "orig_seq": 72,
+      "module_id": "M19",
+      "original_task": "M19-T1: 实现 LifecycleGuard、TileTextureBaker 与 0 泄漏退出冲刷管线",
+      "target_wbs_id": "WBS-P0-01",
+      "disposition": "MAPPED_P0",
+      "note": "P0 退出零泄漏冲刷与基线稳定"
+    },
+    {
+      "orig_seq": 73,
+      "module_id": "M19",
+      "original_task": "M19-T2: 落地三桥信号总线 EventBus 与 SoulLedger v8.0 Autoload 升级",
+      "target_wbs_id": "WBS-V1-01",
+      "disposition": "MAPPED_V1",
+      "note": "3 Autoload 架构（EventBus + SoulLedger + AudioDirector）"
+    },
+    {
+      "orig_seq": 74,
+      "module_id": "M19",
+      "original_task": "M19-T3: 剥离 main.gd 物理动词与词块系统至 domain/ 与 mechanics/ 插件层",
+      "target_wbs_id": "WBS-V1-01",
+      "disposition": "MAPPED_V1",
+      "note": "剥离 1625 行 main.gd 至 domain/mechanics"
+    },
+    {
+      "orig_seq": 75,
+      "module_id": "M19",
+      "original_task": "M19-T4: 完成 world/ 与 ui/ 模块拆解及 P0/V1.0 双轨同源状态机集成",
+      "target_wbs_id": "WBS-V1-01",
+      "disposition": "MAPPED_V1",
+      "note": "world/ 与 ui/ 拆解及双轨状态机"
+    },
+    {
+      "orig_seq": 76,
+      "module_id": "M20",
+      "original_task": "搭建 8 张静态配置 JSON 表与 ConfigRegistry 只读加载管线",
+      "target_wbs_id": "WBS-V1-02",
+      "disposition": "MAPPED_V1",
+      "note": "8 张静态 JSON 表与 ConfigRegistry"
+    },
+    {
+      "orig_seq": 77,
+      "module_id": "M20",
+      "original_task": "实现 SoulLedger v3 序列化引擎、原子写盘与 5 步物理零残留删除事务",
+      "target_wbs_id": "WBS-P0-03",
+      "disposition": "MAPPED_P0",
+      "note": "P0 SoulLedger v3 原子写盘与 5 步硬删"
+    },
+    {
+      "orig_seq": 78,
+      "module_id": "M20",
+      "original_task": "开发 8 项静态 Schema 与 Token 代数 CI 校验器并联动字体子集工具",
+      "target_wbs_id": "WBS-V1-20",
+      "disposition": "MAPPED_V1",
+      "note": "静态 Schema 与 Token 代数 CI 校验器"
+    },
+    {
+      "orig_seq": 79,
+      "module_id": "M20",
+      "original_task": "扩充 V1.0 全量静态语料数据与自动化存档对抗回归测试集",
+      "target_wbs_id": "WBS-V1-20",
+      "disposition": "MAPPED_V1",
+      "note": "全量静态语料与存档对抗回归测试"
+    },
+    {
+      "orig_seq": 80,
+      "module_id": "M21",
+      "original_task": "实现四档本地护栏分类器与 OfflineFallbackEngine 离线模板引擎",
+      "target_wbs_id": "WBS-P0-04",
+      "disposition": "MAPPED_P0",
+      "note": "P0 本地离线护栏与 Stage 0 危机短路"
+    },
+    {
+      "orig_seq": 81,
+      "module_id": "M21",
+      "original_task": "实现 OptionalLlmGateway 异步联网微光网关、state_epoch 竞态守卫与五重防幻觉校验器",
+      "target_wbs_id": "WBS-V1-18",
+      "disposition": "DEFERRED_POST_V1",
+      "note": "BYOK 联网微光适配器严格延期至 Post-V1.0 实验插件"
+    },
+    {
+      "orig_seq": 82,
+      "module_id": "M21",
+      "original_task": "修复字体子集防方框链并补齐双层隐私合规披露与 Android 权限策略",
+      "target_wbs_id": "WBS-P0-06",
+      "disposition": "MAPPED_P0",
+      "note": "P0 字体防方框、0% AI 合规与 permissions/internet=false"
+    },
+    {
+      "orig_seq": 83,
+      "module_id": "M22",
+      "original_task": "实现 RenderTierManager 自动渲染降级矩阵与 SubViewport 池化",
+      "target_wbs_id": "WBS-V1-22",
+      "disposition": "MAPPED_V1",
+      "note": "RenderTierManager 与 SubViewport 池化"
+    },
+    {
+      "orig_seq": 84,
+      "module_id": "M22",
+      "original_task": "升级 subset_wordshop_font.py 全量字符提取与零缺字阻断门禁",
+      "target_wbs_id": "WBS-V1-22",
+      "disposition": "MAPPED_V1",
+      "note": "subset_wordshop_font.py CI 零缺字门禁"
+    },
+    {
+      "orig_seq": 85,
+      "module_id": "M22",
+      "original_task": "统一四端导出预设与 tools/build_all.sh 一键构建签名校验管线",
+      "target_wbs_id": "WBS-P0-06",
+      "disposition": "MAPPED_P0",
+      "note": "P0 桌面/Android 导出预设与一键构建"
+    },
+    {
+      "orig_seq": 86,
+      "module_id": "M22",
+      "original_task": "资产批处理瘦身准入与 Windows 精简模板体积压测",
+      "target_wbs_id": "WBS-V1-22",
+      "disposition": "MAPPED_V1",
+      "note": "资产瘦身准入与 Windows 精简模板压测"
+    },
+    {
+      "orig_seq": 87,
+      "module_id": "M23",
+      "original_task": "构建 L1 静态剧本契约与字体字形全仓校验器",
+      "target_wbs_id": "WBS-V1-20",
+      "disposition": "MAPPED_V1",
+      "note": "L1 静态剧本与字形全仓校验器"
+    },
+    {
+      "orig_seq": 88,
+      "module_id": "M23",
+      "original_task": "重构 L2 Headless 烟测与内存/账本零残留审计器",
+      "target_wbs_id": "WBS-P0-06",
+      "disposition": "MAPPED_P0",
+      "note": "P0 Headless 烟测与零残留审计"
+    },
+    {
+      "orig_seq": 89,
+      "module_id": "M23",
+      "original_task": "升级 L3 语义化确定性回放框架与异常故障注入套件",
+      "target_wbs_id": "WBS-V1-20",
+      "disposition": "MAPPED_V1",
+      "note": "L3 确定性回放与故障注入套件"
+    },
+    {
+      "orig_seq": 90,
+      "module_id": "M23",
+      "original_task": "搭建 L4 视觉对比度回归与 L5 全平台打包产物离线烟测流水线",
+      "target_wbs_id": "WBS-V1-20",
+      "disposition": "MAPPED_V1",
+      "note": "L4 对比度回归与 L5 全平台打包烟测"
+    },
+    {
+      "orig_seq": 91,
+      "module_id": "M24",
+      "original_task": "执行 P0 赛前 3–5 人全静音走廊盲测与即时缺陷闭环",
+      "target_wbs_id": "WBS-P0-07",
+      "disposition": "MAPPED_P0",
+      "note": "P0 赛前 3–5 人静音走廊盲测与闭环"
+    },
+    {
+      "orig_seq": 92,
+      "module_id": "M24",
+      "original_task": "配置盲测洁净沙箱环境与零遥测校验脚本",
+      "target_wbs_id": "WBS-P0-07",
+      "disposition": "MAPPED_P0",
+      "note": "P0 WORDSHOP_TEST_DIR 洁净沙箱与零遥测校验"
+    },
+    {
+      "orig_seq": 93,
+      "module_id": "M24",
+      "original_task": "开展 V1.0 16 人两轮跨年龄分层盲测与长辈可读性验证",
+      "target_wbs_id": "WBS-V1-21",
+      "disposition": "MAPPED_V1",
+      "note": "V1.0 16 人两轮跨年龄分层盲测"
+    },
+    {
+      "orig_seq": 94,
+      "module_id": "M24",
+      "original_task": "将盲测高频缺陷路径沉淀至 rehearse.gd 自动化输入回归集",
+      "target_wbs_id": "WBS-V1-21",
+      "disposition": "MAPPED_V1",
+      "note": "盲测高频路径沉淀至 rehearse.gd 回归"
+    },
+    {
+      "orig_seq": 95,
+      "module_id": "M25",
+      "original_task": "P0 基线冻结、退出泄漏修复与三端导出真机盲测验收",
+      "target_wbs_id": "WBS-P0-01",
+      "disposition": "MAPPED_P0",
+      "note": "P0 基线冻结与三端导出真机验收"
+    },
+    {
+      "orig_seq": 96,
+      "module_id": "M25",
+      "original_task": "P0 真实手账写盘、4 套无感便签与家庭安全开关接入",
+      "target_wbs_id": "WBS-P0-02",
+      "disposition": "MAPPED_P0",
+      "note": "P0 真实手账、4 便签与安全开关"
+    },
+    {
+      "orig_seq": 97,
+      "module_id": "M25",
+      "original_task": "P0 路演实机视频、开源合规说明与飞书交付闭环",
+      "target_wbs_id": "WBS-P0-08",
+      "disposition": "MAPPED_P0",
+      "note": "P0 实机视频、开源合规与飞书交付闭环"
+    },
+    {
+      "orig_seq": 98,
+      "module_id": "M25",
+      "original_task": "V1.0 8 周核心重构、五幕 18 关量产与跨端商业封版",
+      "target_wbs_id": "WBS-V1-23",
+      "disposition": "MAPPED_V1",
+      "note": "V1.0 8 周商业冲刺与封版统筹"
+    },
+    {
+      "orig_seq": 99,
+      "module_id": "M26",
+      "original_task": "补齐开源许可/AI披露声明与发布包合规清洗",
+      "target_wbs_id": "WBS-P0-08",
+      "disposition": "MAPPED_P0",
+      "note": "P0 LICENSE / AI_DISCLOSURE 与合规清洗"
+    },
+    {
+      "orig_seq": 100,
+      "module_id": "M26",
+      "original_task": "录制 P0 实机合规提交视频并完成盲测与真机验收",
+      "target_wbs_id": "WBS-P0-08",
+      "disposition": "MAPPED_P0",
+      "note": "P0 1–3 分钟实机视频录制与提审验收"
+    },
+    {
+      "orig_seq": 101,
+      "module_id": "M26",
+      "original_task": "制作 90 秒商业实机 Trailer 与多平台商店包装物料",
+      "target_wbs_id": "WBS-V1-23",
+      "disposition": "MAPPED_V1",
+      "note": "90s 商业 Trailer 与多平台商店物料"
+    },
+    {
+      "orig_seq": 102,
+      "module_id": "M26",
+      "original_task": "配置正式签名打包管线与 V1.0 语音署名合规门禁",
+      "target_wbs_id": "WBS-V1-23",
+      "disposition": "MAPPED_V1",
+      "note": "正式签名打包与 V1.0 语音署名合规门禁"
+    }
+  ],
+  "canonical_wbs_group_counts": {
+    "P0": 33,
+    "V1_M1": 18,
+    "V1_M2": 16,
+    "V1_M3": 18,
+    "V1_M4_M5": 16,
+    "POST_V1": 1
+  }
+}

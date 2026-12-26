@@ -4,19 +4,16 @@ const DeskWorld := preload("res://scripts/desk_world.gd")
 const ModelSlots := preload("res://scripts/model_slots.gd")
 const LevelData := preload("res://scripts/level_data.gd")
 
-enum Phase { TITLE, PLAY, ENTER_READY, END }
+const Letter := preload("res://scripts/letter.gd")
+enum Phase { TITLE, PLAY, ENTER_READY, END, LETTER }
+var letter: Letter
 
 const COL_INK := Color("241A25")
-const COL_MUTED := Color("A6979A")
-const COL_RED := Color("E85A51")
+const COL_MUTED := Color("675D64")
+const COL_RED := Color("B7392D")
 const COL_AMBER := Color("F1C56B")
 const COL_CREAM := Color("FFF5E7")
-const COL_DARK_BTN := Color("2B1D2D")
-const COL_RAIL := Color(0.10, 0.07, 0.13, 0.86)
-const COL_RAIL_BORDER := Color(0.95, 0.73, 0.42, 0.24)
-const UI_BUTTON_RED_PATH := "res://assets/external/ui_selected/button_red.png"
-const UI_BUTTON_GREY_PATH := "res://assets/external/ui_selected/button_grey.png"
-const UI_BUTTON_YELLOW_PATH := "res://assets/external/ui_selected/button_yellow.png"
+const COL_RAIL := Color("112133",.85)
 
 var desk_world: Node3D
 var act_root: Node3D
@@ -55,6 +52,7 @@ var boxed_tile_idxs: Array[int] = []
 var dragging_boxed := false
 var box_drag_last := Vector2.ZERO
 var l6_hold_t := 0.0
+var l6_hold_start := -1
 
 # Level & Puzzle State
 var phase: Phase = Phase.TITLE
@@ -78,12 +76,15 @@ var seam_bar_fill: MeshInstance3D
 var l1_regen_timer := 0.0
 var l1_regen_pending := false
 var l4_magnet_active := true
+var threads: Array[MeshInstance3D] = []
 var l6_hold_ring: MeshInstance3D
-var souvenir_cnt := 0
 
 # HUD refs
-var act_pills: Array[Panel] = []
-var love_badge_lbl: Label
+var home_btn: Button
+var box_btn: Button
+var full_hud: Control
+var choices: Control
+var journal_panel: Control
 var level_badge: Label
 var tip_label: Label
 var quote_banner: Panel
@@ -95,16 +96,15 @@ var next_btn_panel: Control
 var hint_btn: Button
 var reset_btn: Button
 var mute_btn: Button
-var ui_tex_cache: Dictionary = {}
 
 var receipt_vp: SubViewport
-var export_vp: SubViewport
 var receipt_card_3d: Node3D
 
 # ============================================================
 # LIFECYCLE
 # ============================================================
 func _ready() -> void:
+	get_tree().auto_accept_quit = false
 	_load_fonts()
 	desk_world = DeskWorld.new()
 	add_child(desk_world)
@@ -118,6 +118,9 @@ func _ready() -> void:
 	_setup_export_viewports()
 
 	var args := OS.get_cmdline_user_args()
+	if "--letter" in args:
+		_start_letter()
+		return
 	if "--smoke-test" in args:
 		capture_mode = true
 		call_deferred("_run_smoke_test")
@@ -130,21 +133,9 @@ func _ready() -> void:
 	_goto_phase(Phase.TITLE)
 
 func _load_fonts() -> void:
-	var reg := "C:/Windows/Fonts/msyh.ttc"
-	var bld := "C:/Windows/Fonts/msyhbd.ttc"
-	var display := ProjectSettings.globalize_path("res://assets/fonts/LXGWWenKaiGBLite-Regular.ttf")
-	if FileAccess.file_exists(reg):
-		var f := FontFile.new(); f.load_dynamic_font(reg); font_main = f
-	else:
-		font_main = ThemeDB.fallback_font
-	if FileAccess.file_exists(bld):
-		var fb := FontFile.new(); fb.load_dynamic_font(bld); font_bold = fb
-	else:
-		font_bold = font_main
-	if FileAccess.file_exists(display):
-		var fd := FontFile.new(); fd.load_dynamic_font(display); font_display = fd
-	else:
-		font_display = font_bold
+	font_main = preload("res://assets/fonts/PaperDesk.ttf")
+	font_bold = font_main
+	font_display = font_main
 
 # ============================================================
 # PROTAGONIST RED CURSOR + SLASH TRAIL + MARQUEE BOX
@@ -194,11 +185,10 @@ func _apply_love_level(lv: int, celebrate: bool = false) -> void:
 	if halo1 != null: halo1.visible = (love_level >= 2)
 	if halo2 != null: halo2.visible = (love_level >= 3)
 	desk_world.set_love_meter(float(love_level) / 4.0)
-	love_badge_lbl.text = "Lv.%d" % love_level
 	if celebrate and not capture_mode:
 		_trigger_hitstop(0.05)
 		desk_world.shake(0.014)
-		Sfx.play("unlock", cur_sound_vol, 0.04, cur_sound_pitch)
+		AudioDirector.play("unlock", cur_sound_vol, 0.04, cur_sound_pitch)
 		_spawn_shockwave(cur_pos, Color("FFD466"), 0.36)
 		desk_world.set_lamp_boost(0.24 * float(love_level - 1))
 
@@ -214,283 +204,237 @@ func _hud_style(bg: Color, r: int = 8, border_c: Color = Color(0.15, 0.12, 0.1, 
 		s.border_color = border_c
 	return s
 
-func _load_external_ui_texture(path: String) -> Texture2D:
-	if ui_tex_cache.has(path):
-		return ui_tex_cache[path] as Texture2D
-	var img := Image.new()
-	var abs_path := ProjectSettings.globalize_path(path)
-	if img.load(abs_path) != OK:
-		return null
-	var tex := ImageTexture.create_from_image(img)
-	ui_tex_cache[path] = tex
-	return tex
-
-func _make_hud_btn(txt: String, cb: Callable, bg: Color = COL_DARK_BTN, fg: Color = COL_CREAM, px: int = 18, min_sz: Vector2 = Vector2(120, 42)) -> Button:
+func _btn(parent: Control, text: String, x: float, y: float, w: float, cb: Callable, color := COL_RAIL, px := 22, h := 50) -> Button:
 	var b := Button.new()
-	b.text = txt
-	b.custom_minimum_size = min_sz
+	b.text = text
+	b.position = Vector2(x,y)
+	b.size = Vector2(w,h)
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.add_theme_font_override("font", font_bold)
+	b.add_theme_font_override("font", font_main)
 	b.add_theme_font_size_override("font_size", px)
-	var button_tex: Texture2D = _load_external_ui_texture(UI_BUTTON_GREY_PATH)
-	if bg.r > 0.75 and bg.g < 0.55:
-		button_tex = _load_external_ui_texture(UI_BUTTON_RED_PATH)
-	elif bg.r > 0.75 and bg.g > 0.60:
-		button_tex = _load_external_ui_texture(UI_BUTTON_YELLOW_PATH)
-	for st in ["normal", "hover", "pressed", "focus"]:
-		var c := bg
-		if st == "hover": c = bg.lightened(0.12)
-		elif st == "pressed": c = bg.darkened(0.14)
-		if button_tex != null:
-			var sb := StyleBoxTexture.new()
-			sb.texture = button_tex
-			sb.texture_margin_left = 8.0
-			sb.texture_margin_right = 8.0
-			sb.texture_margin_top = 6.0
-			sb.texture_margin_bottom = 6.0
-			sb.content_margin_left = 14.0
-			sb.content_margin_right = 14.0
-			sb.content_margin_top = 8.0
-			sb.content_margin_bottom = 8.0
-			sb.modulate_color = Color(c, 0.96)
-			b.add_theme_stylebox_override(st, sb)
-		else:
-			b.add_theme_stylebox_override(st, _hud_style(c, 8, Color(COL_INK, 0.25), 1))
-		b.add_theme_color_override("font_color" if st == "normal" else "font_" + st + "_color", fg)
+	b.focus_mode = Control.FOCUS_NONE
+	var fg := COL_INK if color == COL_CREAM or color == COL_AMBER else COL_CREAM
+	for st in ["normal","hover","pressed"]:
+		var c := color
+		if st == "hover": c = color.lightened(.095)
+		elif st == "pressed": c = color.darkened(.12)
+		var style := _hud_style(c,7,Color(COL_CREAM,.25),1)
+		style.shadow_color = Color("100F20",.29)
+		style.shadow_size = 5
+		style.shadow_offset = Vector2(0,3)
+		b.add_theme_stylebox_override(st,style)
+		b.add_theme_color_override("font_color" if st=="normal" else "font_"+st+"_color",fg)
 	b.pressed.connect(cb)
+	parent.add_child(b)
 	return b
+
+func _label(parent: Control, rect: Rect2, px: int, color := COL_CREAM) -> Label:
+	var l := Label.new()
+	l.size = rect.size
+	l.position = rect.position
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_override("font",font_main)
+	l.add_theme_font_size_override("font_size",px)
+	l.add_theme_color_override("font_color",color)
+	parent.add_child(l)
+	return l
+
+func _group(root: Control) -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.size = Vector2(1280,720)
+	root.add_child(c)
+	return c
 
 func _build_hud() -> void:
 	hud_layer = CanvasLayer.new()
 	add_child(hud_layer)
 	var root := Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.size = Vector2(1280,720)
 	hud_layer.add_child(root)
+	var shade := TextureRect.new()
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex := GradientTexture2D.new()
+	tex.gradient = Gradient.new()
+	tex.gradient.offsets = PackedFloat32Array([0.,.18,.74,.91,1.])
+	tex.gradient.colors = PackedColorArray([Color("091323",.48),Color("101927",0.),Color("101927",0.),Color("0B1324",.65),Color("08101B",.87)])
+	tex.fill_to = Vector2.DOWN
+	shade.texture = tex
+	shade.size = root.size
+	root.add_child(shade)
 
-	# One quiet rail unifies the interface and keeps the 3D desk as the hero.
-	var top_rail := Panel.new()
-	top_rail.position = Vector2(18, 10)
-	top_rail.size = Vector2(1244, 44)
-	top_rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	top_rail.add_theme_stylebox_override("panel", _hud_style(COL_RAIL, 14, COL_RAIL_BORDER, 1))
-	root.add_child(top_rail)
-	var brand := Label.new()
-	brand.text = "字不听话  /  PRIVATE TYPE DESK"
-	brand.position = Vector2(34, 16)
-	brand.size = Vector2(150, 26)
-	brand.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	brand.add_theme_font_override("font", font_bold)
-	brand.add_theme_font_size_override("font_size", 11)
-	brand.add_theme_color_override("font_color", Color("E9C98E"))
-	root.add_child(brand)
+	home_btn = _btn(root,"合上",32,23,96,_go_home)
+	mute_btn = _btn(root,"声音开",1136,23,112,func():
+		AudioDirector.set_muted(not AudioDirector.is_muted())
+		mute_btn.text = "已静音" if AudioDirector.is_muted() else "声音开")
+	mute_btn.visible = AudioDirector.has_output
+	title_panel = _group(root)
+	_btn(title_panel,"三笔短笺",397,608,230,_start_letter,COL_RED,29,68)
+	_btn(title_panel,"六关故事",653,608,230,_start_fresh_run,COL_CREAM,29,68)
+	var subtitle := _label(title_panel,Rect2(260,518,760,57),29,COL_CREAM)
+	subtitle.text = "有些话，要划掉几个字才说得出口。"
 
-	var names := ["一 · 自爱", "二 · 被爱", "三 · 去爱"]
-	for i in range(3):
-		var p := Panel.new()
-		p.position = Vector2(188 + i * 92, 17)
-		p.size = Vector2(84, 30)
-		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		p.add_theme_stylebox_override("panel", _hud_style(Color(0.95, 0.92, 0.86, 0.78), 7))
-		root.add_child(p)
-		var lb := Label.new()
-		lb.text = names[i]
-		lb.set_anchors_preset(Control.PRESET_FULL_RECT)
-		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		lb.add_theme_font_override("font", font_bold)
-		lb.add_theme_font_size_override("font_size", 13)
-		lb.add_theme_color_override("font_color", COL_MUTED)
-		p.add_child(lb)
-		act_pills.append(p)
-
-	var love_badge := Panel.new()
-	love_badge.position = Vector2(482, 17)
-	love_badge.size = Vector2(54, 30)
-	love_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	love_badge.add_theme_stylebox_override("panel", _hud_style(Color(0.95, 0.74, 0.30, 0.92), 7))
-	root.add_child(love_badge)
-	love_badge_lbl = Label.new()
-	love_badge_lbl.text = "Lv.1"
-	love_badge_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	love_badge_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	love_badge_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	love_badge_lbl.add_theme_font_override("font", font_bold)
-	love_badge_lbl.add_theme_font_size_override("font_size", 13)
-	love_badge_lbl.add_theme_color_override("font_color", COL_INK)
-	love_badge.add_child(love_badge_lbl)
-
-	level_badge = Label.new()
-	level_badge.position = Vector2(546, 17)
-	level_badge.size = Vector2(114, 30)
-	level_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	level_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	level_badge.add_theme_font_override("font", font_bold)
-	level_badge.add_theme_font_size_override("font_size", 13)
-	level_badge.add_theme_color_override("font_color", COL_CREAM)
-	level_badge.add_theme_stylebox_override("normal", _hud_style(Color(0.16, 0.14, 0.13, 0.78), 7))
-	root.add_child(level_badge)
-
-	tip_label = Label.new()
-	tip_label.position = Vector2(670, 17)
-	tip_label.size = Vector2(312, 30)
-	tip_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	tip_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	tip_label.add_theme_font_override("font", font_bold)
-	tip_label.add_theme_font_size_override("font_size", 13)
-	tip_label.add_theme_color_override("font_color", COL_CREAM)
-	tip_label.add_theme_stylebox_override("normal", _hud_style(Color(0.13, 0.11, 0.10, 0.78), 8, Color(1, 1, 1, 0.12), 1))
-	tip_label.visible = false
-	root.add_child(tip_label)
-
-	hint_btn = _make_hud_btn("灵感", func():
-		if level_idx >= 0 and level_idx < LevelData.LEVEL_META.size():
-			Sfx.play("click", -5.0)
-			_show_quote(str((LevelData.LEVEL_META[level_idx] as Dictionary)["hint"]), 5.0)
-	, Color("F2CA66"), COL_INK, 14, Vector2(64, 30))
-	hint_btn.position = Vector2(994, 17)
-	root.add_child(hint_btn)
-
-	reset_btn = _make_hud_btn("重置本关", func():
-		Sfx.play("page_flip", -5.0)
-		_load_level(level_idx)
-	, Color("E8DFCC"), COL_INK, 13, Vector2(80, 30))
-	reset_btn.position = Vector2(1068, 17)
-	root.add_child(reset_btn)
-
-	mute_btn = _make_hud_btn("音效开", func():
-		Sfx.set_muted(not Sfx.is_muted())
-		mute_btn.text = "已静音" if Sfx.is_muted() else "音效开"
-	, Color("E8DFCC"), COL_INK, 13, Vector2(76, 30))
-	mute_btn.position = Vector2(1158, 17)
-	root.add_child(mute_btn)
-
+	full_hud = _group(root)
+	level_badge = _label(full_hud,Rect2(141,23,274,50),22)
+	level_badge.add_theme_stylebox_override("normal",_hud_style(COL_RAIL,7))
+	_btn(full_hud,"手账",803,23,98,_open_journal)
+	hint_btn = _btn(full_hud,"提示",914,23,98,func():
+		AudioDirector.play("click",-8.)
+		_show_quote(LevelData.LEVEL_META[level_idx].hint,6.),COL_AMBER)
+	reset_btn = _btn(full_hud,"重试",1025,23,98,func():
+		AudioDirector.play("page_flip",-7.)
+		_load_level(level_idx))
+	box_btn = _btn(full_hud,"框选",682,23,108,func():
+		box_mode = not box_mode
+		box_btn.text = "取消框选" if box_mode else "框选",COL_CREAM,20)
+	tip_label = _label(root,Rect2(45,628,1190,76),27)
+	tip_label.add_theme_constant_override("outline_size",7)
+	tip_label.add_theme_color_override("font_outline_color",Color("151721",.75))
+	next_btn_panel = _btn(root,"下一页  →",543,565,194,_advance,COL_RED,23,55)
+	next_btn_panel.visible = false
+	end_panel = _group(root)
+	_btn(end_panel,"回看手账",234,617,182,_open_journal)
+	_btn(end_panel,"保存回执",440,617,182,_on_save_receipt_png)
+	_btn(end_panel,"复制「我爱你」",646,617,218,_take_letter,COL_RED)
+	_btn(end_panel,"留在这里",888,617,160,_leave_here,COL_CREAM)
+	choices = _group(root)
+	_btn(choices,"留在这里",381,628,234,_leave_here,COL_CREAM,25,61)
+	_btn(choices,"复制「我爱你」",644,628,257,_take_letter,COL_RED,25,61)
+	choices.visible = false
 	quote_banner = Panel.new()
-	quote_banner.position = Vector2(240, 646)
-	quote_banner.size = Vector2(800, 48)
+	quote_banner.position = Vector2(32,635)
+	quote_banner.size = Vector2(1216,70)
 	quote_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	quote_banner.add_theme_stylebox_override("panel", _hud_style(Color(0.14, 0.11, 0.09, 0.88), 10, Color(0.95, 0.75, 0.35, 0.68), 1))
+	quote_banner.add_theme_stylebox_override("panel", _hud_style(Color("101C2A",.98),8,Color(COL_AMBER,.28)))
 	quote_banner.visible = false
 	root.add_child(quote_banner)
-	quote_lbl = Label.new()
-	quote_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	quote_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	quote_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	quote_lbl.add_theme_font_override("font", font_bold)
-	quote_lbl.add_theme_font_size_override("font_size", 16)
-	quote_lbl.add_theme_color_override("font_color", Color("F8E5B8"))
-	quote_banner.add_child(quote_lbl)
-
-	next_btn_panel = Control.new()
-	next_btn_panel.position = Vector2(530, 582)
-	next_btn_panel.size = Vector2(220, 54)
-	next_btn_panel.visible = false
-	root.add_child(next_btn_panel)
-	next_btn_panel.add_child(_make_hud_btn("下一关 →", func():
-		Sfx.play("page_flip", -4.0)
-		next_btn_panel.visible = false
-		if level_idx + 1 < LevelData.LEVEL_META.size():
-			_load_level(level_idx + 1)
-	, COL_RED, COL_CREAM, 19, Vector2(220, 52)))
-
-	title_panel = Control.new()
-	title_panel.position = Vector2(300, 492)
-	title_panel.size = Vector2(680, 196)
-	root.add_child(title_panel)
-	var kicker := Label.new()
-	kicker.text = "01 / 03   ·   PRIVATE TYPE DESK"
-	kicker.position = Vector2(20, 0)
-	kicker.size = Vector2(640, 22)
-	kicker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	kicker.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	kicker.add_theme_font_override("font", font_bold)
-	kicker.add_theme_font_size_override("font_size", 11)
-	kicker.add_theme_color_override("font_color", Color("E9C98E"))
-	title_panel.add_child(kicker)
-	var title_lbl := Label.new()
-	title_lbl.text = "字不听话"
-	title_lbl.position = Vector2(20, 20)
-	title_lbl.size = Vector2(640, 52)
-	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title_lbl.add_theme_font_override("font", font_display)
-	title_lbl.add_theme_font_size_override("font_size", 42)
-	title_lbl.add_theme_color_override("font_color", COL_CREAM)
-	title_lbl.add_theme_color_override("font_outline_color", Color("9D4B45"))
-	title_lbl.add_theme_constant_override("outline_size", 3)
-	title_panel.add_child(title_lbl)
-	var sub := Label.new()
-	sub.text = "把一句“我爱你”，写回自己身上"
-	sub.position = Vector2(20, 70)
-	sub.size = Vector2(640, 30)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	sub.add_theme_font_override("font", font_bold)
-	sub.add_theme_font_size_override("font_size", 18)
-	sub.add_theme_color_override("font_color", Color("F8DCC8"))
-	sub.add_theme_stylebox_override("normal", _hud_style(Color(0.12, 0.08, 0.14, 0.84), 12, Color(0.95, 0.78, 0.45, 0.35), 1))
-	title_panel.add_child(sub)
-	var start_b := _make_hud_btn("开始", func():
-		Sfx.play("unlock", -4.0)
-		_start_fresh_run()
-	, COL_RED, COL_CREAM, 23, Vector2(210, 56))
-	start_b.position = Vector2(235, 126)
-	title_panel.add_child(start_b)
-
-	end_panel = Control.new()
-	end_panel.position = Vector2(360, 626)
-	end_panel.size = Vector2(560, 68)
-	end_panel.visible = false
-	root.add_child(end_panel)
-	var hb := HBoxContainer.new()
-	hb.set_anchors_preset(Control.PRESET_FULL_RECT)
-	hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hb.add_theme_constant_override("separation", 18)
-	end_panel.add_child(hb)
-	hb.add_child(_make_hud_btn("再玩一次", func():
-		Sfx.play("page_flip", -4.0)
-		_start_fresh_run()
-	, Color("EFE8D8"), COL_INK, 17, Vector2(150, 50)))
-	hb.add_child(_make_hud_btn("保存图片", _on_save_receipt_png, COL_DARK_BTN, COL_CREAM, 17, Vector2(150, 50)))
-	hb.add_child(_make_hud_btn("复制文字", func():
-		SoulJournal.copy_to_clipboard()
-		Sfx.play("click", -4.0)
-		_show_quote("已复制《爱意回执单》到剪贴板")
-	, COL_RED, COL_CREAM, 17, Vector2(150, 50)))
+	quote_lbl = _label(quote_banner,Rect2(12,0,1192,70),24,Color("FFEDC9"))
+	quote_lbl.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	journal_panel = _group(root)
+	journal_panel.visible = false
+	journal_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 
 func _update_hud_state() -> void:
-	var in_play := (phase == Phase.PLAY or phase == Phase.ENTER_READY)
-	title_panel.visible = (phase == Phase.TITLE)
-	end_panel.visible = (phase == Phase.END)
-	hint_btn.visible = in_play
-	reset_btn.visible = in_play
-	level_badge.visible = in_play
-	love_badge_lbl.get_parent().visible = in_play
-	var act_i := -1
-	if in_play and level_idx < LevelData.LEVEL_META.size():
-		act_i = int((LevelData.LEVEL_META[level_idx] as Dictionary)["act"]) - 1
-	for i in range(3):
-		var p: Panel = act_pills[i]
-		p.visible = in_play
-		var lb: Label = p.get_child(0) as Label
-		if i == act_i:
-			p.add_theme_stylebox_override("panel", _hud_style(COL_RED, 7))
-			lb.add_theme_color_override("font_color", COL_CREAM)
-		elif i < act_i:
-			p.add_theme_stylebox_override("panel", _hud_style(COL_AMBER, 7))
-			lb.add_theme_color_override("font_color", COL_INK)
-		else:
-			p.add_theme_stylebox_override("panel", _hud_style(Color(0.95, 0.92, 0.86, 0.72), 7))
-			lb.add_theme_color_override("font_color", COL_MUTED)
+	var in_play := phase in [Phase.PLAY,Phase.ENTER_READY]
+	title_panel.visible = phase == Phase.TITLE
+	home_btn.visible = not title_panel.visible
+	full_hud.visible = in_play
+	end_panel.visible = phase == Phase.END
+	choices.visible = false
+	journal_panel.visible = false
+	box_btn.visible = in_play and level_idx in [3,4]
+	box_mode = false
+	box_btn.text = "框选"
 
 func _set_tip(t: String) -> void:
 	tip_label.text = t
-	tip_label.visible = (t != "")
+	tip_label.visible = not t.is_empty()
 
 func _show_quote(t: String, dur: float = 3.6) -> void:
 	quote_lbl.text = t
 	quote_banner.visible = true
 	quote_t = dur
+
+func _go_home() -> void:
+	AudioDirector.play("paper_rustle",-7.)
+	_goto_phase(Phase.TITLE)
+
+func _start_letter() -> void:
+	_clear_act()
+	phase = Phase.LETTER
+	_update_hud_state()
+	desk_world.set_camera_preset("LETTER",capture_mode)
+	desk_world.set_light_phase("night",.45)
+	desk_world.set_love_meter(0.)
+	desk_world.enter_key_root.visible = false
+	desk_world.set_parallax(Vector2.ZERO)
+	cursor_node.visible = false
+	letter = Letter.new()
+	letter.prompt.connect(_set_tip)
+	letter.light_changed.connect(func(moment):
+		desk_world.set_light_phase(moment,1.25)
+		if moment == "lamp" and desk_world.souvenirs_root.get_child_count()==0:
+			desk_world.spawn_souvenir("noodle_bowl",0))
+	letter.sealed.connect(_stamp_paper)
+	letter.finished.connect(func():
+		choices.visible = true)
+	act_root.add_child(letter)
+
+func _stamp_paper(at: Vector3) -> void:
+	var stamp: Node3D = desk_world.stamp_root
+	var home := stamp.position
+	var tw := _track_tw(create_tween())
+	tw.tween_property(stamp,"position",at+Vector3.UP*.25,.36).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(stamp,"position",at,.15).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func(): AudioDirector.play("thud",-10.))
+	tw.tween_property(stamp,"position",at+Vector3.UP*.22,.26)
+	tw.tween_property(stamp,"position",home,.38).set_trans(Tween.TRANS_SINE)
+
+func _take_letter() -> void:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		_show_quote("这台设备不支持复制，可以直接截屏。")
+		return
+	DisplayServer.clipboard_set("我爱你")
+	_close_letter("已复制「我爱你」。要不要发，留给你决定。")
+
+func _leave_here() -> void:
+	_close_letter("留在这里就好。")
+
+func _close_letter(message: String) -> void:
+	choices.visible = false
+	end_panel.visible = false
+	quote_banner.visible = false
+	_set_tip(message)
+	AudioDirector.play("paper_rustle",-9.)
+
+func _advance() -> void:
+	AudioDirector.play("page_flip",-7.)
+	_load_level(level_idx+1)
+
+func _open_journal() -> void:
+	_cancel_pointer()
+	for child in journal_panel.get_children():
+		child.queue_free()
+	var scrim := ColorRect.new()
+	scrim.size = journal_panel.size
+	scrim.color = Color("101C2A",.82)
+	journal_panel.add_child(scrim)
+	var paper := Panel.new()
+	paper.position = Vector2(219,55)
+	paper.size = Vector2(842,605)
+	paper.add_theme_stylebox_override("panel",_hud_style(COL_CREAM,5))
+	journal_panel.add_child(paper)
+	_label(paper,Rect2(34,20,770,60),36,COL_INK).text = "这一路，留下的字"
+	var row := 0
+	for entry in SoulLedger.entries:
+		var y := 100+row*140
+		_label(paper,Rect2(34,y,600,33),22,Color("9D3824")).text = entry.tag
+		_label(paper,Rect2(34,y+35,600,42),23,Color("766457")).text = entry.struck
+		_label(paper,Rect2(34,y+78,600,46),27,COL_INK).text = entry.kept
+		_btn(paper,"移除",672,y+35,122, _confirm_removal.bind(entry.act))
+		row+=1
+	if row == 0:
+		_label(paper,Rect2(28,210,786,100),27,COL_INK).text = "这一页还是空的。"
+	_btn(paper,"回到桌边",326,524,190,func(): journal_panel.visible=false,COL_RED)
+	journal_panel.visible = true
+
+func _confirm_removal(act: int) -> void:
+	var panel := journal_panel.get_child(-1) as Panel
+	for child in panel.get_children(): child.queue_free()
+	_label(panel,Rect2(21,158,800,120),28,COL_INK).text = "从手账和桌面移除这一页？\n之前保存的图片会保留。"
+	_btn(panel,"返回",201,358,190,_open_journal)
+	_btn(panel,"确认移除",450,358,190,func():
+		if SoulLedger.remove_act(act) != OK:
+			_show_quote("保存失败，手账未改动。")
+			journal_panel.visible = false
+			return
+		for child in desk_world.souvenirs_root.get_children():
+			if child.get_meta("act")==act: child.queue_free()
+		if phase == Phase.END: _render_receipt_content(receipt_vp)
+		_open_journal(),COL_RED)
 
 # ============================================================
 # 3D WORD TILES, IRON BOLTS, SLOTS & FX
@@ -499,7 +443,7 @@ func _make_text_decal(txt: String, w: float, h: float, vp_sz: Vector2i, font_px:
 	var vp := SubViewport.new()
 	vp.size = vp_sz
 	vp.transparent_bg = (bg.a < 0.01)
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	act_root.add_child(vp)
 	if bg.a >= 0.01:
 		var cr := ColorRect.new()
@@ -556,7 +500,8 @@ func _spawn_word_tile(id: String, txt: String, pos2: Vector2, sz: Vector3, body_
 
 	var vp_w := maxi(180, int(round(sz.x * 960.0)))
 	var vp_h := maxi(160, int(round(sz.z * 960.0)))
-	var top := _make_text_decal(txt, sz.x * 0.90, sz.z * 0.86, Vector2i(vp_w, vp_h), font_px, txt_col, face_bg)
+	var type_size := mini(roundi(font_px*1.23),int(vp_w*.94/maxi(1,txt.length())))
+	var top := _make_text_decal(txt, sz.x * 0.90, sz.z * 0.86, Vector2i(vp_w, vp_h), type_size, txt_col, face_bg)
 	top.position = Vector3(0.0, sz.y + 0.008, 0.0)
 	root.add_child(top)
 
@@ -616,7 +561,7 @@ func _split_and_remove_tile(t: Dictionary) -> void:
 	(t["node"] as Node3D).queue_free()
 	_trigger_hitstop(0.05)
 	desk_world.shake(0.012)
-	Sfx.play("crack", cur_sound_vol, 0.06, cur_sound_pitch)
+	AudioDirector.play("crack", cur_sound_vol, 0.06, cur_sound_pitch)
 	# Two physical spinning split halves flying cleanly off the page!
 	for side in [-1.0, 1.0]:
 		var hf := MeshInstance3D.new()
@@ -675,9 +620,10 @@ func _spawn_confetti_3d(origin: Vector3, count: int = 130) -> void:
 func _trigger_hitstop(dur: float) -> void:
 	if hitstop_active or capture_mode: return
 	hitstop_active = true
-	Engine.time_scale = 0.0
+	if desk_world != null and "vfx_coordinator" in desk_world and desk_world.vfx_coordinator != null and desk_world.vfx_coordinator.has_method("trigger_board_hitstop"):
+		desk_world.vfx_coordinator.call("trigger_board_hitstop", dur)
 	var timer := get_tree().create_timer(dur, true, false, true)
-	timer.timeout.connect(func(): Engine.time_scale = 1.0; hitstop_active = false)
+	timer.timeout.connect(func(): hitstop_active = false)
 
 func _track_tw(tw: Tween) -> Tween:
 	active_tweens.append(tw)
@@ -688,11 +634,13 @@ func _clear_fx() -> void:
 		fx_root.remove_child(c); c.queue_free()
 
 func _clear_act() -> void:
+	_cancel_pointer()
+	quote_t = 0.
 	_clear_fx()
 	for tw in active_tweens:
 		if tw and tw.is_valid(): tw.kill()
 	active_tweens.clear()
-	tiles.clear(); slot_markers.clear()
+	tiles.clear(); slot_markers.clear(); threads.clear()
 	dragging_tile_idx = -1; prying_seam = false; boxing = false
 	boxed_tile_idxs.clear(); dragging_boxed = false
 	seam_gap = 0.0; seam_wedged = false; seam_close_t = 0.0
@@ -705,10 +653,9 @@ func _clear_act() -> void:
 		act_root.remove_child(c); c.queue_free()
 
 func _start_fresh_run() -> void:
-	SoulJournal.reset_run()
+	SoulLedger.reset_run()
 	desk_world.clear_souvenirs()
 	_clear_fx()
-	souvenir_cnt = 0
 	_apply_love_level(1, false)
 	_load_level(0)
 
@@ -721,6 +668,9 @@ func _goto_phase(next_p: Phase) -> void:
 	if next_p == Phase.TITLE:
 		_clear_act()
 		desk_world.clear_souvenirs()
+		desk_world.enter_key_root.visible = true
+		desk_world.set_lamp_boost(0.)
+		desk_world.stamp_root.position=DeskWorld.STAMP_HOME
 		_apply_love_level(1, false)
 		desk_world.set_camera_preset("TITLE", capture_mode)
 		desk_world.set_light_phase("night", 0.0 if capture_mode else 0.7)
@@ -728,9 +678,9 @@ func _goto_phase(next_p: Phase) -> void:
 		var chars := ["字", "不", "听", "话"]
 		for i in range(4):
 			var t := _spawn_word_tile("t%d" % i, chars[i], Vector2(-0.42 + float(i) * 0.28, -0.02), Vector3(0.24, 0.23, 0.28), Color("C9A678"), COL_INK, COL_CREAM, 128)
-			(t["node"] as Node3D).rotation_degrees = Vector3(68.0, 0.0, 0.0)
+			(t["node"] as Node3D).rotation_degrees = Vector3(69.0, -4.0+i*2., [4.,-6.,2.,-4.][i])
 		cursor_node.visible = true
-		cur_pos = Vector2(0.56, 0.12)
+		cur_pos = Vector2(0.627, 0.18)
 		_sync_cursor()
 	elif next_p == Phase.END:
 		_clear_act()
@@ -745,12 +695,13 @@ func _load_level(idx: int) -> void:
 	_update_hud_state()
 	desk_world.set_camera_preset("EDITOR", capture_mode)
 	var meta: Dictionary = LevelData.LEVEL_META[idx] as Dictionary
-	var act_num: int = int(meta["act"])
-	desk_world.set_light_phase("night" if act_num == 1 else "lamp", 0.0 if capture_mode else 0.9)
+	desk_world.set_light_phase(["night","lamp","lamp","dusk","dusk","morning"][idx], 0.0 if capture_mode else 0.9)
 	level_badge.text = str(meta["name"])
 	_set_tip(str(meta["tip"]))
 	cursor_node.visible = true
-	cur_pos = Vector2(0.0, 0.36)
+	cur_pos = Vector2(0.62, 0.36)
+	mouse_desk = cur_pos
+	prev_mouse_desk = cur_pos
 	_sync_cursor()
 
 	match idx:
@@ -807,6 +758,30 @@ func _build_l4_magnet_box() -> void:
 	_spawn_word_tile("l4_mag", "不用麻烦了", Vector2(0.18, 0.22), Vector3(0.54, 0.11, 0.18), Color("4C4542"), COL_CREAM, Color("342F2D"), 58, {"boxable": true, "bolted": false, "emit": Color("7A6B66"), "hint_key": true})
 	_spawn_slot_marker("l4_trash", "扔出桌边", Vector2(0.86, 0.22), Vector2(0.24, 0.34), Color("C86452"))
 
+	var thread_mat := ModelSlots.make_material(Color("963424"),.48,0.,Color("DF6736"),.3)
+	for _i in range(12):
+		var dash := MeshInstance3D.new()
+		var dash_shape := BoxMesh.new()
+		dash_shape.size = Vector3(.009,.007,.031)
+		dash.mesh = dash_shape
+		dash.material_override = thread_mat
+		dash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		act_root.add_child(dash)
+		threads.append(dash)
+
+func _update_threads() -> void:
+	if not l4_magnet_active:
+		for dash in threads: dash.visible = false
+		return
+	var target: Vector3 = tiles[2].node.position + Vector3.UP*.115
+	for i in range(threads.size()):
+		var dash := threads[i]
+		var source: Vector3 = tiles[i%2].node.position + Vector3.UP*.115
+		dash.visible = source.distance_to(target)>.12
+		if dash.visible:
+			dash.position = source.lerp(target,(floorf(i*.5)+1.)/7.)
+			dash.rotation.y = atan2(target.x-source.x,target.z-source.z)
+
 # Level 5: 「算了」「好肉麻」+ 害羞逃跑「爱」 + 「我很【　】你」
 func _build_l5_shy_box() -> void:
 	if love_level < 3: _apply_love_level(3, false)
@@ -817,11 +792,11 @@ func _build_l5_shy_box() -> void:
 	_spawn_word_tile("l5_b2", "好肉麻", Vector2(0.22, 0.08), Vector3(0.30, 0.105, 0.16), Color("6B342E"), COL_CREAM, Color("4C231F"), 62, {"slashable": true})
 	_spawn_word_tile("l5_ai", "爱", Vector2(0.0, 0.30), Vector3(0.20, 0.105, 0.20), Color("E5B654"), COL_INK, Color("FAF0D4"), 92, {"boxable": true, "shy": true, "emit": Color("FFBA42"), "hint_key": true})
 
-# Level 6: 「【　】会爱你」 + 诱饵「以后」「改天」「大家」 -> 红光标自己进空格长按 0.8s 化作「我」并砸回车！
+# Level 6: 「【　】爱你。」 + 诱饵「以后」「改天」「大家」 -> 红光标自己进空格长按 0.8s 化作「我」并砸回车！
 func _build_l6_cursor_wo() -> void:
 	if love_level < 3: _apply_love_level(3, false)
 	_spawn_slot_marker("l6_blank", "", Vector2(-0.36, -0.10), Vector2(0.26, 0.24), Color("F2B84B"))
-	_spawn_word_tile("l6_rest", "会爱你。", Vector2(0.14, -0.10), Vector3(0.54, 0.105, 0.22), Color("DFB054"), COL_INK, Color("FAF0D4"), 84, {"emit": Color("F0AC3E")})
+	_spawn_word_tile("l6_rest", "爱你。", Vector2(0.14, -0.10), Vector3(0.54, 0.105, 0.22), Color("DFB054"), COL_INK, Color("FAF0D4"), 84, {"emit": Color("F0AC3E")})
 	_spawn_word_tile("l6_d1", "以后", Vector2(-0.50, 0.28), Vector3(0.26, 0.09, 0.16), Color("B0A596"), COL_MUTED, Color("E5DBC9"), 62, {"draggable": true})
 	_spawn_word_tile("l6_d2", "改天", Vector2(0.0, 0.28), Vector3(0.26, 0.09, 0.16), Color("B0A596"), COL_MUTED, Color("E5DBC9"), 62, {"draggable": true})
 	_spawn_word_tile("l6_d3", "大家", Vector2(0.50, 0.28), Vector3(0.26, 0.09, 0.16), Color("B0A596"), COL_MUTED, Color("E5DBC9"), 62, {"draggable": true})
@@ -842,29 +817,31 @@ func _complete_level(new_lv: int = 0) -> void:
 	if new_lv > love_level:
 		_apply_love_level(new_lv, true)
 	else:
-		Sfx.play("unlock", cur_sound_vol, 0.04, cur_sound_pitch)
+		AudioDirector.play("unlock", cur_sound_vol, 0.04, cur_sound_pitch)
 		_spawn_shockwave(cur_pos, Color("FFD466"), 0.36)
 	_show_quote(str(meta["quote"]), 4.5)
-	desk_world.spawn_souvenir(str(meta["prop"]), souvenir_cnt, capture_mode)
-	souvenir_cnt += 1
+	desk_world.spawn_souvenir(str(meta["prop"]), level_idx, capture_mode).set_meta("act",meta.act)
 
 	if level_idx == 1:
-		SoulJournal.record_act(1, str(LevelData.JOURNAL_DEFAULTS["a1_struck"]), str(LevelData.JOURNAL_DEFAULTS["a1_kept"]), "一 · 看见自己")
+		SoulLedger.record_act(1, str(LevelData.JOURNAL_DEFAULTS["a1_struck"]), str(LevelData.JOURNAL_DEFAULTS["a1_kept"]), "一 · 看见自己")
 	elif level_idx == 3:
-		SoulJournal.record_act(2, str(LevelData.JOURNAL_DEFAULTS["a2_struck"]), str(LevelData.JOURNAL_DEFAULTS["a2_kept"]), "二 · 认出被爱")
+		SoulLedger.record_act(2, str(LevelData.JOURNAL_DEFAULTS["a2_struck"]), str(LevelData.JOURNAL_DEFAULTS["a2_kept"]), "二 · 认出被爱")
 
 	if level_idx < 5:
 		next_btn_panel.visible = true
 	else:
 		# Level 6 solved -> Enter key glows ready to be physically slammed!
 		phase = Phase.ENTER_READY
-		_set_tip("「我会爱你。」已写好！现在用红光标点击/拍下右侧发光的大回车键！")
+		cursor_node.visible = false
+		_set_tip("按下右边的红色回车键。")
 
 func _slam_enter_finale() -> void:
 	if phase != Phase.ENTER_READY: return
 	phase = Phase.END
-	Sfx.play("key_slam", 0.0)
-	Sfx.play("slam_confetti", -2.0)
+	full_hud.visible = false
+	_set_tip("")
+	AudioDirector.play("key_slam", 0.0)
+	AudioDirector.play("slam_confetti", -2.0)
 	desk_world.shake(0.024)
 	var cap: Node3D = desk_world.get_enter_cap()
 	if cap != null:
@@ -872,8 +849,12 @@ func _slam_enter_finale() -> void:
 		stw.tween_property(cap, "position:y", enter_cap_home_y - 0.028, 0.06)
 		stw.tween_property(cap, "position:y", enter_cap_home_y, 0.24).set_trans(Tween.TRANS_ELASTIC)
 	_spawn_confetti_3d(Vector3(0.42, 0.28, 0.0), 140)
-	SoulJournal.record_act(3, str(LevelData.JOURNAL_DEFAULTS["a3_struck"]), str(LevelData.JOURNAL_DEFAULTS["a3_kept"]), "三 · 敢说出口")
-	_show_quote("「我会爱你。」—— 我听见啦。", 3.0)
+	var discarded := PackedStringArray()
+	for tile in tiles:
+		if not tile.alive and tile.draggable: discarded.append(tile.text)
+	var original: String = LevelData.JOURNAL_DEFAULTS.a3_struck if discarded.is_empty() else "、".join(discarded)
+	SoulLedger.record_act(3, original, LevelData.JOURNAL_DEFAULTS.a3_kept, "三 · 敢说出口")
+	_show_quote("「我爱你。」", 3.0)
 	if not capture_mode:
 		var tw := _track_tw(create_tween())
 		tw.tween_interval(1.5)
@@ -886,7 +867,7 @@ func _ray_to_desk(screen_pos: Vector2) -> Vector2:
 	var cam: Camera3D = desk_world.get_camera()
 	var ro: Vector3 = cam.project_ray_origin(screen_pos)
 	var rd: Vector3 = cam.project_ray_normal(screen_pos)
-	var hit: Variant = Plane(Vector3.UP, 0.02).intersects_ray(ro, rd)
+	var hit: Variant = Plane(Vector3.UP, 0.085).intersects_ray(ro, rd)
 	if hit == null: return mouse_desk
 	var v3: Vector3 = hit as Vector3
 	return Vector2(clampf(v3.x, -1.35, 1.35), clampf(v3.z, -0.82, 0.82))
@@ -902,26 +883,112 @@ func _find_tile_at(p2: Vector2, pad_mult: float = 1.35) -> int:
 	return -1
 
 func _find_tile_by_id(tid: String) -> Dictionary:
-	for t in tiles:
-		if str(t["id"]) == tid: return t
+	for i in range(tiles.size()-1,-1,-1):
+		if tiles[i].id == tid: return tiles[i]
 	return {}
 
-func _input(ev: InputEvent) -> void:
-	if ev is InputEventMouseMotion:
-		var mm := ev as InputEventMouseMotion
-		mouse_desk = _ray_to_desk(mm.position)
-		var vp_sz := get_viewport().get_visible_rect().size
-		if vp_sz.x > 1.0 and vp_sz.y > 1.0:
-			desk_world.set_parallax(Vector2((mm.position.x / vp_sz.x) * 2.0 - 1.0, (mm.position.y / vp_sz.y) * 2.0 - 1.0))
-	elif ev is InputEventMouseButton:
-		var mb := ev as InputEventMouseButton
-		mouse_desk = _ray_to_desk(mb.position)
-		if mb.button_index == MOUSE_BUTTON_LEFT:
-			if mb.pressed: _on_lmb_down(mouse_desk)
-			else: _on_lmb_up(mouse_desk)
-		elif mb.button_index == MOUSE_BUTTON_RIGHT:
-			if mb.pressed: _on_rmb_down(mouse_desk)
-			else: _on_rmb_up(mouse_desk)
+var touch_id := -1
+var touch_input := false
+var box_mode := false
+var still_time := 0.
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
+		await AudioDirector.finish()
+		get_tree().quit()
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready():
+		_cancel_pointer()
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready():
+		if journal_panel.visible: journal_panel.visible=false
+		elif phase == Phase.TITLE:
+			await AudioDirector.finish()
+			get_tree().quit()
+		else: _go_home()
+
+func _cancel_pointer() -> void:
+	lmb_down = false
+	l6_hold_start = -1
+	l6_hold_t = 0.0
+	rmb_down = false
+	dragging_boxed = false
+	dragging_tile_idx = -1
+	boxing = false
+	prying_seam = false
+	touch_id = -1
+	slash_trail.visible = false
+	marquee_mesh.visible = false
+	if phase == Phase.LETTER and is_instance_valid(letter): letter.cancel()
+
+# Capture the release even if a drag ends over a button. Only begin on the desk.
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.index == touch_id and not event.pressed:
+		touch_id = -1
+		if event.canceled: _cancel_pointer()
+		else: _pointer_up(event.position,rmb_down)
+	elif event is InputEventMouseButton and event.device != InputEvent.DEVICE_ID_EMULATION and not event.pressed and touch_id == -1:
+		if event.button_index == MOUSE_BUTTON_LEFT and (lmb_down or (box_mode and rmb_down) or (phase==Phase.LETTER and letter.dragging)):
+			_pointer_up(event.position,false)
+		elif event.button_index == MOUSE_BUTTON_RIGHT and rmb_down:
+			_pointer_up(event.position,true)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if journal_panel.visible or phase not in [Phase.LETTER, Phase.PLAY, Phase.ENTER_READY]: return
+	if event is InputEventScreenTouch:
+		if not event.pressed or touch_id != -1: return
+		touch_input = true
+		touch_id = event.index
+		_pointer_down(event.position,false)
+	elif event is InputEventScreenDrag:
+		if event.index == touch_id: _pointer_move(event.position)
+	elif touch_id == -1 and event.device != InputEvent.DEVICE_ID_EMULATION:
+		if event is InputEventMouseMotion:
+			_pointer_move(event.position)
+		elif event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
+			touch_input = false
+			_pointer_down(event.position,event.button_index==MOUSE_BUTTON_RIGHT)
+
+func _pointer_down(pos: Vector2, right: bool) -> void:
+	if phase == Phase.LETTER:
+		if not right: letter.down(letter.to_paper(desk_world.cam,pos))
+		return
+	mouse_desk = _ray_to_desk(pos)
+	prev_mouse_desk = mouse_desk
+	cur_pos = mouse_desk
+	still_time = 0.
+	if right or box_mode: _on_rmb_down(mouse_desk)
+	else:
+		_on_lmb_down(mouse_desk)
+		if level_idx == 5 and phase == Phase.PLAY: _update_final_hold(0.)
+
+func _pointer_move(pos: Vector2) -> void:
+	if phase == Phase.LETTER:
+		letter.move(letter.to_paper(desk_world.cam,pos))
+		return
+	mouse_desk = _ray_to_desk(pos)
+	if not touch_input: desk_world.set_parallax(pos/get_viewport().get_visible_rect().size*2.-Vector2.ONE)
+
+func _pointer_up(pos: Vector2, right: bool) -> void:
+	if phase == Phase.LETTER:
+		letter.up(letter.to_paper(desk_world.cam,pos))
+		return
+	mouse_desk = _ray_to_desk(pos)
+	if right or box_mode:
+		box_end = mouse_desk
+		_on_rmb_up(mouse_desk)
+		box_mode = false
+		box_btn.text = "框选"
+	else:
+		if dragging_boxed: _move_box()
+		_on_lmb_up(mouse_desk)
+
+func _move_box() -> void:
+	var dm := mouse_desk - box_drag_last
+	box_drag_last = mouse_desk
+	for bi in boxed_tile_idxs:
+		var t: Dictionary = tiles[bi]
+		var np: Vector2 = t.pos + dm
+		t.pos = np
+		(t.node as Node3D).position = Vector3(np.x, .06, np.y)
 
 func _on_lmb_down(p2: Vector2) -> void:
 	lmb_down = true
@@ -938,24 +1005,31 @@ func _on_lmb_down(p2: Vector2) -> void:
 			if bi < tiles.size() and bool(tiles[bi]["alive"]) and p2.distance_to(tiles[bi]["pos"] as Vector2) < 0.34:
 				dragging_boxed = true
 				box_drag_last = p2
-				Sfx.play("click", cur_sound_vol)
+				AudioDirector.play("click", cur_sound_vol)
 				return
 		boxed_tile_idxs.clear()
 
 	# Level 3 seam pry check (generous 1.4x zone between 没 & 事!)
 	if level_idx == 2 and not seam_wedged and p2.distance_to(Vector2(-0.27, -0.06)) < 0.16:
 		prying_seam = true
-		Sfx.play("scratch", -8.0, 0.06, 0.95)
+		AudioDirector.play("scratch", -8.0, 0.06, 0.95)
 		return
 
 	# Check draggable tile pickup
 	var ti := _find_tile_at(p2, 1.30)
 	if ti >= 0 and bool(tiles[ti]["draggable"]):
 		dragging_tile_idx = ti
-		Sfx.play("click", cur_sound_vol, 0.06, cur_sound_pitch)
+		AudioDirector.play("click", cur_sound_vol, 0.06, cur_sound_pitch)
 
 func _on_lmb_up(p2: Vector2) -> void:
+	# Account for the last segment when a whole swipe fits between physics ticks.
+	if phase == Phase.PLAY and not level_solved:
+		if level_idx == 5: _update_final_hold(0.)
+		elif _can_slash() and p2.distance_to(prev_mouse_desk) > .02:
+			_sweep(prev_mouse_desk, p2)
 	lmb_down = false
+	l6_hold_start = -1
+	l6_hold_t = 0.0
 	slash_trail.visible = false
 	if prying_seam:
 		prying_seam = false
@@ -973,7 +1047,7 @@ func _on_rmb_down(p2: Vector2) -> void:
 	rmb_down = true
 	if phase != Phase.PLAY or level_solved: return
 	if love_level < 3:
-		_show_quote("还不会拖框，先把前面的爱意接住升到 Lv.3！", 2.0)
+		_show_quote("这一页只要划字或拖字。", 2.0)
 		return
 	boxing = true
 	box_start = p2
@@ -997,15 +1071,24 @@ func _on_rmb_up(_p2: Vector2) -> void:
 		if tp.x >= min_x and tp.x <= max_x and tp.y >= min_z and tp.y <= max_z:
 			boxed_tile_idxs.append(i)
 	if boxed_tile_idxs.size() > 0:
-		Sfx.play("unlock", -4.0, 0.04, 1.15)
-		_show_quote("圈住了！现在用左键按住它拖走！", 2.4)
+		AudioDirector.play("unlock", -4.0, 0.04, 1.15)
+		_show_quote("圈住了，按住红框里的字拖走。", 2.4)
+
+func _can_slash() -> bool:
+	return lmb_down and dragging_tile_idx < 0 and not prying_seam and not dragging_boxed
+
+func _sweep(a: Vector2, b: Vector2) -> void:
+	var samples := maxi(3,ceili(a.distance_to(b)/.08))
+	for i in range(1, samples+1):
+		if not lmb_down or level_solved: break
+		_try_slash_at(a.lerp(b, float(i)/samples))
 
 func _try_slash_at(p2: Vector2) -> void:
 	var ti := _find_tile_at(p2, 1.15)
 	if ti < 0: return
 	var t: Dictionary = tiles[ti]
 	if bool(t["bolted"]):
-		Sfx.play("boing", -3.0, 0.06, 1.3)
+		AudioDirector.play("boing", -3.0, 0.06, 1.3)
 		desk_world.shake(0.008)
 		_show_quote("「%s」被铁钉死死钉住了，划不动！试试拖动别的字？" % str(t["text"]), 2.6)
 		lmb_down = false
@@ -1014,8 +1097,8 @@ func _try_slash_at(p2: Vector2) -> void:
 
 	# Level 4 magnet protection check!
 	if level_idx == 3 and (str(t["id"]) == "l4_shun" or str(t["id"]) == "l4_lu") and l4_magnet_active:
-		Sfx.play("boing", -4.0, 0.06, 1.2)
-		_show_quote("被「不用麻烦了」的磁力吸住了！先按右键拉红框把「不用麻烦了」拖出桌边扔掉", 2.8)
+		AudioDirector.play("boing", -4.0, 0.06, 1.2)
+		_show_quote("先框选「不用麻烦了」，把它拖到桌边。", 2.8)
 		lmb_down = false
 		return
 
@@ -1024,17 +1107,16 @@ func _try_slash_at(p2: Vector2) -> void:
 
 	# Level 1 causality: RegenSource「总觉得」!
 	if level_idx == 0:
-		if str(t["id"]) == "l1_bad":
-			var root_t := _find_tile_by_id("l1_root")
-			if not root_t.is_empty() and bool(root_t["alive"]):
-				l1_regen_pending = true
-				l1_regen_timer = 0.95
-				_show_quote("哎？「总觉得」还在，它很快又长回来了！先斩断「总觉得」", 2.6)
-			else:
-				_spawn_word_tile("l1_good", "煮面加俩蛋", Vector2(0.24, -0.04), Vector3(0.46, 0.10, 0.18), Color("E5B654"), COL_INK, Color("FAF0D4"), 62, {"emit": Color("F0AC3E")})
-				_complete_level(0)
-		elif str(t["id"]) == "l1_root":
-			_show_quote("源头「总觉得」斩断啦！现在划掉后面的「什么都没做好」", 2.6)
+		if str(t["id"]) == "l1_bad" and _find_tile_by_id("l1_root").alive:
+			l1_regen_pending = true
+			l1_regen_timer = 0.95
+			_show_quote("只要「总觉得」还在，后面的话就会长回来。", 2.6)
+		elif _find_tile_by_id("l1_bad").alive:
+			_show_quote("再划掉「什么都没做好」。", 2.6)
+		else:
+			l1_regen_pending = false
+			_spawn_word_tile("l1_good", "煮面加俩蛋", Vector2(0.24, -0.04), Vector3(0.46, 0.10, 0.18), Color("E5B654"), COL_INK, Color("FAF0D4"), 62, {"emit": Color("F0AC3E")})
+			_complete_level(0)
 	elif level_idx == 3 and (str(t["id"]) == "l4_shun" or str(t["id"]) == "l4_lu"):
 		var other_id := "l4_lu" if str(t["id"]) == "l4_shun" else "l4_shun"
 		var ot := _find_tile_by_id(other_id)
@@ -1073,7 +1155,7 @@ func _check_tile_drop(idx: int, p2: Vector2) -> void:
 			t["pos"] = Vector2(-0.27, -0.06)
 			t["draggable"] = false
 			(t["node"] as Node3D).position = Vector3(-0.27, 0.010, -0.06)
-			Sfx.play("thud", -2.0)
+			AudioDirector.play("thud", -2.0)
 			_spawn_word_tile("l3_truth", "其实我在等你", Vector2(-0.27, 0.22), Vector3(0.56, 0.11, 0.19), Color("E5B654"), COL_INK, Color("FAF0D4"), 62, {"emit": Color("F0AC3E")})
 			_complete_level(3)
 			return
@@ -1082,7 +1164,7 @@ func _check_tile_drop(idx: int, p2: Vector2) -> void:
 	if level_idx == 5 and (tid == "l6_d1" or tid == "l6_d2" or tid == "l6_d3"):
 		if p2.distance_to(Vector2(-0.36, -0.10)) < 0.26:
 			_split_and_remove_tile(t)
-			var msg := "不是「%s」……桌边已经没有现成的字了，试试把红光标自己移进空格长按！" % str(t["text"])
+			var msg := "「%s」碎了。试试在空格里直接按住一秒。" % str(t["text"])
 			_show_quote(msg, 3.6)
 			return
 
@@ -1097,10 +1179,11 @@ func _check_boxed_drop() -> void:
 		var t: Dictionary = tiles[bi]
 		var tp: Vector2 = t["pos"] as Vector2
 		if level_idx == 3 and str(t["id"]) == "l4_mag":
-			if tp.x > 0.68 or absf(tp.y) > 0.44:
+			if tp.x > 0.68 or tp.x < -0.90 or absf(tp.y) > 0.44:
 				_split_and_remove_tile(t)
 				l4_magnet_active = false
-				_show_quote("客套磁铁扔掉啦！现在快划「顺｜路」切开字缝！", 3.0)
+				_show_quote("现在，划开「顺路」看看。", 3.0)
+				return
 		elif level_idx == 4 and str(t["id"]) == "l5_ai":
 			if tp.distance_to(Vector2(-0.14, -0.32)) < 0.26:
 				t["pos"] = Vector2(-0.14, -0.32)
@@ -1109,6 +1192,9 @@ func _check_boxed_drop() -> void:
 				boxed_tile_idxs.clear()
 				_complete_level(0)
 				return
+		# Keep a missed drop within reach for another drag.
+		t.pos = tp.clamp(Vector2(-.78,-.42),Vector2(.78,.42))
+		(t.node as Node3D).position = Vector3(t.pos.x,.010,t.pos.y)
 
 # ============================================================
 # 60Hz PHYSICS & ANIMATION LOOP
@@ -1125,8 +1211,9 @@ func _physics_process(delta: float) -> void:
 		quote_t -= delta
 		if quote_t <= 0.0: quote_banner.visible = false
 
+	if phase == Phase.LETTER or journal_panel.visible: return
 	if phase == Phase.TITLE:
-		if not capture_mode: cur_pos.x = 0.56 + sin(clock * 2.2) * 0.05
+		if not capture_mode: cur_pos.x = .623 + sin(clock * 2.2) * .014
 		_sync_cursor()
 		return
 	if phase == Phase.END:
@@ -1146,7 +1233,16 @@ func _physics_process(delta: float) -> void:
 		if cap != null: cap.position.y = enter_cap_home_y + sin(clock * 8.0) * 0.008
 		return
 
+	if level_idx == 3: _update_threads()
 	if level_solved: return
+	if touch_id>=0 and lmb_down and level_idx in [3,4] and not dragging_boxed:
+		if lmb_start_desk.distance_to(mouse_desk)>.045: still_time = -1.
+		if still_time>=0.:
+			still_time += delta
+			if still_time>=.28:
+				lmb_down = false
+				_on_rmb_down(lmb_start_desk)
+				_show_quote("框选中，拖出红框后松手。",1.3)
 	level_idle_t += delta
 
 	# Gentle breathing highlight after 14s idle
@@ -1158,18 +1254,16 @@ func _physics_process(delta: float) -> void:
 
 	# 1. Fast Swipe Slash Blade (3-step swept sampling along ACTUAL raw mouse segment — zero lag whiff!)
 	var prev_m := prev_mouse_desk
-	if lmb_down and dragging_tile_idx < 0 and not prying_seam and not dragging_boxed and mouse_speed > 0.55:
-		var p0 := Vector3(prev_m.x, 0.06, prev_m.y)
-		var p1 := Vector3(mouse_desk.x, 0.06, mouse_desk.y)
+	if _can_slash() and mouse_speed > 0.55:
+		var p0 := Vector3(prev_m.x, 0.15, prev_m.y)
+		var p1 := Vector3(mouse_desk.x, 0.15, mouse_desk.y)
 		var d := p0.distance_to(p1)
 		if d > 0.015:
 			slash_trail.visible = true
 			slash_trail.position = (p0 + p1) * 0.5
 			slash_trail.scale = Vector3(0.014, 1.0, minf(d * 1.6, 0.36))
 			slash_trail.look_at(p1, Vector3.UP)
-		for s_i in range(1, 4):
-			if not lmb_down: break
-			_try_slash_at(prev_m.lerp(mouse_desk, float(s_i) / 3.0))
+		_sweep(prev_m, mouse_desk)
 	else:
 		slash_trail.visible = false
 	prev_mouse_desk = mouse_desk
@@ -1193,14 +1287,14 @@ func _physics_process(delta: float) -> void:
 		marquee_mesh.position = Vector3(cx, 0.025, cz)
 		marquee_mesh.scale = Vector3(bw, 1.0, bz)
 	elif dragging_boxed:
-		var dm := mouse_desk - box_drag_last
-		box_drag_last = mouse_desk
-		for bi in boxed_tile_idxs:
-			if bi < tiles.size() and bool(tiles[bi]["alive"]):
-				var t: Dictionary = tiles[bi]
-				var np := (t["pos"] as Vector2) + dm
-				t["pos"] = np
-				(t["node"] as Node3D).position = Vector3(np.x + sin(clock * 40.0) * 0.008, 0.06, np.y)
+		_move_box()
+	if not boxing and not boxed_tile_idxs.is_empty():
+		var held: Dictionary = tiles[boxed_tile_idxs[0]]
+		marquee_mesh.visible = held.alive
+		marquee_mesh.position = Vector3(held.pos.x,.018,held.pos.y)
+		marquee_mesh.scale = Vector3(held.sz.x+.08,1.,held.sz.z+.08)
+	elif not boxing:
+		marquee_mesh.visible = false
 
 	# 4. Level-Specific Live Mechanics
 	if level_idx == 0 and l1_regen_pending:
@@ -1210,7 +1304,7 @@ func _physics_process(delta: float) -> void:
 			var root_t := _find_tile_by_id("l1_root")
 			if not root_t.is_empty() and bool(root_t["alive"]):
 				_spawn_word_tile("l1_bad", "什么都没做好", Vector2(0.28, -0.04), Vector3(0.58, 0.095, 0.18), Color("36302D"), COL_CREAM, Color("26211F"), 58, {"slashable": true})
-				Sfx.play("boing", -6.0)
+				AudioDirector.play("boing", -6.0)
 	elif level_idx == 2:
 		var holding_dot := (dragging_tile_idx >= 0 and str(tiles[dragging_tile_idx]["id"]) == "l3_dot")
 		if prying_seam:
@@ -1240,26 +1334,30 @@ func _physics_process(delta: float) -> void:
 			if bool(ai["alive"]) and bool(ai["shy"]) and not (ai_idx in boxed_tile_idxs):
 				var ap: Vector2 = ai["pos"] as Vector2
 				var diff := ap - cur_pos
-				if diff.length() < 0.34 and not boxing:
+				if diff.length() < 0.34 and not boxing and (not touch_input or touch_id>=0):
 					var flee_dir := diff.normalized() if diff.length() > 0.01 else Vector2.RIGHT
 					ap = Vector2(clampf(ap.x + flee_dir.x * 0.85 * delta, -0.78, 0.78), clampf(ap.y + flee_dir.y * 0.85 * delta, -0.12, 0.44))
 					ai["pos"] = ap
 					(ai["node"] as Node3D).position = Vector3(ap.x, 0.010, ap.y)
 	elif level_idx == 5:
-		# Level 6 Finale: hold unnamed red cursor inside the golden blank slot for 0.80s!
-		if lmb_down and dragging_tile_idx < 0 and cur_pos.distance_to(Vector2(-0.36, -0.10)) < 0.22:
-			l6_hold_t = minf(0.80, l6_hold_t + delta)
-			l6_hold_ring.visible = true
-			var f := l6_hold_t / 0.80
-			l6_hold_ring.scale = Vector3(0.3 + f * 0.9, 1.0, 0.3 + f * 0.9)
-			if l6_hold_t >= 0.80:
-				l6_hold_ring.visible = false
-				_spawn_word_tile("l6_wo", "我", Vector2(-0.36, -0.10), Vector3(0.24, 0.12, 0.22), Color("DC4233"), Color("FFF5E0"), Color("C83526"), 102, {"emit": Color("FF5C42")})
-				_complete_level(4)
-		else:
-			l6_hold_t = maxf(0.0, l6_hold_t - delta * 2.0)
-			if l6_hold_ring != null and l6_hold_t <= 0.01:
-				l6_hold_ring.visible = false
+		_update_final_hold(delta)
+
+func _update_final_hold(delta: float) -> void:
+	if not lmb_down or dragging_tile_idx >= 0 or mouse_desk.distance_to(Vector2(-.36,-.10)) >= .22:
+		l6_hold_start = -1
+		l6_hold_t = 0.
+		l6_hold_ring.visible = false
+		return
+	var now := Time.get_ticks_msec()
+	if l6_hold_start < 0: l6_hold_start = now
+	l6_hold_t = maxf(l6_hold_t + delta, (now-l6_hold_start)/1000.)
+	l6_hold_ring.visible = l6_hold_t < .8
+	if l6_hold_ring.visible:
+		var radius := .3 + .9*l6_hold_t/.8
+		l6_hold_ring.scale = Vector3(radius,1.,radius)
+	else:
+		_spawn_word_tile("l6_wo", "我", Vector2(-0.36, -0.10), Vector3(0.24, 0.12, 0.22), Color("DC4233"), Color("FFF5E0"), Color("C83526"), 102, {"emit": Color("FF5C42")})
+		_complete_level(4)
 
 # ============================================================
 # END: HD 《爱意回执单》
@@ -1267,29 +1365,29 @@ func _physics_process(delta: float) -> void:
 func _build_end_receipt() -> void:
 	_set_tip("")
 	cursor_node.visible = true
-	cur_pos = Vector2(-0.46, 0.08)
+	cur_pos = Vector2(-0.57, 0.08)
 	_sync_cursor()
 	_apply_love_level(4, false)
 	_render_receipt_content(receipt_vp)
-	_render_receipt_content(export_vp)
 
 	receipt_card_3d = Node3D.new()
 	receipt_card_3d.position = Vector3(0.02, 0.0, 0.14)
 	receipt_card_3d.rotation_degrees = Vector3(-12.0, -2.0, 0.0)
+	receipt_card_3d.scale = Vector3(1.18,1.15,1.)
 	act_root.add_child(receipt_card_3d)
 
 	var body := MeshInstance3D.new()
-	var bm := BoxMesh.new(); bm.size = Vector3(0.44, 0.58, 0.014)
+	var bm := BoxMesh.new(); bm.size = Vector3(0.55,0.64,0.014)
 	body.mesh = bm; body.material_override = ModelSlots.make_material(Color("F0E8D6"), 0.72, 0.0)
 	body.position.y = 0.02; receipt_card_3d.add_child(body)
 
 	var frame := MeshInstance3D.new()
-	var fbm := BoxMesh.new(); fbm.size = Vector3(0.47, 0.61, 0.011)
+	var fbm := BoxMesh.new(); fbm.size = Vector3(0.57,0.66,0.011)
 	frame.mesh = fbm; frame.material_override = ModelSlots.make_material(Color("7D5A3C"), 0.54, 0.08)
 	frame.position = Vector3(0.0, 0.02, -0.005); receipt_card_3d.add_child(frame)
 
 	var face := MeshInstance3D.new()
-	var pm := PlaneMesh.new(); pm.size = Vector2(0.425, 0.56)
+	var pm := PlaneMesh.new(); pm.size = Vector2(0.54, 0.63)
 	face.mesh = pm; face.rotation_degrees = Vector3(90.0, 0.0, 0.0)
 	var fm := StandardMaterial3D.new()
 	fm.albedo_texture = receipt_vp.get_texture()
@@ -1305,16 +1403,16 @@ func _build_end_receipt() -> void:
 
 func _setup_export_viewports() -> void:
 	receipt_vp = _create_receipt_vp(Vector2i(1024, 1360))
-	export_vp = _create_receipt_vp(Vector2i(1024, 1360))
 
 func _create_receipt_vp(sz: Vector2i) -> SubViewport:
 	var vp := SubViewport.new()
 	vp.size = sz; vp.transparent_bg = false
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(vp)
 	return vp
 
 func _render_receipt_content(vp: SubViewport) -> void:
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	for c in vp.get_children():
 		vp.remove_child(c); c.queue_free()
 	var s: float = float(vp.size.x) / 512.0
@@ -1333,51 +1431,64 @@ func _render_receipt_content(vp: SubViewport) -> void:
 	sp.add_theme_stylebox_override("panel", _hud_style(Color(COL_RED, 0.08), int(41 * s), COL_RED, maxi(2, int(3 * s))))
 	border.add_child(sp)
 	var slb := Label.new()
-	slb.text = "已寄出\n%02d.%02d" % [dt.month, dt.day]; slb.set_anchors_preset(Control.PRESET_FULL_RECT)
+	slb.text = "已落笔\n%02d.%02d" % [dt.month, dt.day]; slb.set_anchors_preset(Control.PRESET_FULL_RECT)
 	slb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; slb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	slb.add_theme_font_override("font", font_bold); slb.add_theme_font_size_override("font_size", int(15 * s))
 	slb.add_theme_color_override("font_color", COL_RED); sp.add_child(slb)
 
 	var y := 112.0
-	for i in range(SoulJournal.entries.size()):
-		var e: Dictionary = SoulJournal.entries[i]
+	for i in range(SoulLedger.entries.size()):
+		var e: Dictionary = SoulLedger.entries[i]
 		var tag := Label.new(); tag.text = str(e["tag"]); tag.position = Vector2(34, y) * s; tag.size = Vector2(280, 24) * s
-		tag.add_theme_font_override("font", font_bold); tag.add_theme_font_size_override("font_size", int(14 * s))
+		tag.add_theme_font_override("font", font_bold); tag.add_theme_font_size_override("font_size", int(21 * s))
 		tag.add_theme_color_override("font_color", COL_RED); border.add_child(tag)
 		var old_lb := Label.new(); old_lb.text = str(e["struck"]); old_lb.position = Vector2(34, y + 25) * s; old_lb.size = Vector2(408, 30) * s
-		old_lb.add_theme_font_override("font", font_main); old_lb.add_theme_font_size_override("font_size", int(19 * s))
+		old_lb.add_theme_font_override("font", font_main); old_lb.add_theme_font_size_override("font_size", int(23 * s))
 		old_lb.add_theme_color_override("font_color", COL_MUTED); border.add_child(old_lb)
 		var strike := ColorRect.new(); strike.color = Color(COL_RED, 0.72); strike.position = Vector2(32, y + 40) * s
-		strike.size = Vector2(minf(406.0, float(str(e["struck"]).length()) * 19.2 + 8.0), 2.0) * s; border.add_child(strike)
+		strike.size = Vector2(font_main.get_string_size(e.struck,HORIZONTAL_ALIGNMENT_LEFT,-1,23).x + 4.0, 1.6) * s; border.add_child(strike)
 		var hl := ColorRect.new(); hl.color = Color(242 / 255.0, 214 / 255.0, 140 / 255.0, 0.85); hl.position = Vector2(30, y + 60) * s; hl.size = Vector2(416, 56) * s; border.add_child(hl)
 		var kept := Label.new(); kept.text = str(e["kept"]); kept.position = Vector2(38, y + 64) * s; kept.size = Vector2(400, 50) * s
 		kept.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY; kept.add_theme_font_override("font", font_bold)
-		kept.add_theme_font_size_override("font_size", int(17 * s)); kept.add_theme_color_override("font_color", COL_INK); border.add_child(kept)
-		if i < 2:
+		kept.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		kept.add_theme_font_size_override("font_size", int(26 * s)); kept.add_theme_color_override("font_color", COL_INK); border.add_child(kept)
+		if i < SoulLedger.entries.size()-1:
 			var div := ColorRect.new(); div.color = Color(COL_MUTED, 0.22); div.position = Vector2(34, y + 132) * s; div.size = Vector2(408, 1.5) * s; border.add_child(div)
 		y += 148.0
 
-	var note := Label.new(); note.text = str(LevelData.JOURNAL_DEFAULTS["growth_note"]); note.position = Vector2(34, 566) * s; note.size = Vector2(408, 42) * s
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; note.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
-	note.add_theme_font_override("font", font_bold); note.add_theme_font_size_override("font_size", int(14 * s))
-	note.add_theme_color_override("font_color", COL_RED); border.add_child(note)
-	var foot := Label.new(); foot.text = "《字不听话》 · Lv.1 → Lv.%d · 我听见啦。" % love_level; foot.position = Vector2(34, 608) * s; foot.size = Vector2(408, 24) * s
-	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; foot.add_theme_font_override("font", font_bold)
-	foot.add_theme_font_size_override("font_size", int(13 * s)); foot.add_theme_color_override("font_color", Color(COL_MUTED, 0.8)); border.add_child(foot)
+	var foot := Label.new()
+	foot.text = ""
+	foot.position = Vector2(34, 587) * s
+	foot.size = Vector2(408, 30) * s
+	foot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	foot.add_theme_font_override("font", font_main)
+	foot.add_theme_font_size_override("font_size", int(21 * s))
+	foot.add_theme_color_override("font_color", COL_INK)
+	border.add_child(foot)
 
-func _on_save_receipt_png() -> void:
-	_render_receipt_content(export_vp)
+func save_receipt_png(path: String) -> Error:
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
-	var img := export_vp.get_texture().get_image()
-	if img == null: return
+	var img := receipt_vp.get_texture().get_image()
+	if img == null: return ERR_CANT_ACQUIRE_RESOURCE
+	return img.save_png(path)
+
+func _on_save_receipt_png() -> void:
 	var dt := Time.get_datetime_dict_from_system()
 	var path := "user://my_three_sentences_%04d%02d%02d_%02d%02d%02d.png" % [dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second]
-	if img.save_png(path) == OK:
+	var result := await save_receipt_png(path)
+	if result == OK:
 		var abs_p := ProjectSettings.globalize_path(path)
-		Sfx.play("unlock", -4.0)
-		_show_quote("已保存高清小票：" + abs_p.get_file())
-		OS.shell_open(abs_p.get_base_dir())
+		AudioDirector.play("unlock", -4.0)
+		if OS.has_feature("mobile"):
+			_show_quote("已保存到应用私有目录。想留在相册，可以直接截屏。")
+		else:
+			_show_quote("已保存高清回执  " + abs_p.get_file())
+			OS.shell_open(abs_p.get_base_dir())
+	elif result == ERR_CANT_ACQUIRE_RESOURCE:
+		_show_quote("未能读取图片，请稍后重试。")
+	else:
+		_show_quote("保存失败，请检查设备可用空间。")
 
 # ============================================================
 # --smoke-test & --capture-shots (8 Forward+ 1280x720 shots)
@@ -1445,7 +1556,7 @@ func _run_smoke_test() -> void:
 	r["l6_cursor_wo_lv4"] = (love_level == 4 and phase == Phase.ENTER_READY)
 	_slam_enter_finale()
 	r["l6_enter_slammed"] = (phase == Phase.END)
-	r["receipt_rows"] = SoulJournal.entries.size()
+	r["receipt_rows"] = SoulLedger.entries.size()
 
 	r["ok"] = (
 		bool(r["l1_regen_works"]) and bool(r["l1_root_clears"]) and bool(r["l2_iron_blocks"]) and
@@ -1458,7 +1569,8 @@ func _run_smoke_test() -> void:
 	get_tree().quit(0 if bool(r["ok"]) else 1)
 
 func _run_capture_shots() -> void:
-	var out_dir := "C:/Users/CYL/.gemini/antigravity/brain/a1bdfc0c-b629-4d3d-a149-76d5d6b6c4b2/scratch/shots_v7"
+	var out_dir := ProjectSettings.globalize_path("user://shots_v7")
+	print("Screenshots ", out_dir)
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	var save := func(fname: String):
 		await get_tree().process_frame
@@ -1492,7 +1604,7 @@ func _run_capture_shots() -> void:
 	marquee_mesh.position = Vector3(0.18, 0.025, 0.22); marquee_mesh.scale = Vector3(0.66, 1.0, 0.28)
 	cur_pos = Vector2(0.50, 0.34); _sync_cursor()
 	await save.call("05_l4_magnet_box.png")
-	SoulJournal.record_act(2, str(LevelData.JOURNAL_DEFAULTS["a2_struck"]), str(LevelData.JOURNAL_DEFAULTS["a2_kept"]), "二 · 认出被爱")
+	SoulLedger.record_act(2, str(LevelData.JOURNAL_DEFAULTS["a2_struck"]), str(LevelData.JOURNAL_DEFAULTS["a2_kept"]), "二 · 认出被爱")
 
 	_load_level(4)
 	cur_pos = Vector2(-0.24, 0.34); _sync_cursor()
@@ -1510,4 +1622,5 @@ func _run_capture_shots() -> void:
 	_clear_fx()
 	await get_tree().create_timer(0.85).timeout
 	await save.call("08_end_receipt.png")
+	await AudioDirector.finish()
 	get_tree().quit(0)

@@ -1,0 +1,10 @@
+.godot/
+unruly_words/.godot/
+build/
+*.apk
+*.aab
+*.idsig
+*.avi
+**/__pycache__/
+*.pyc
+unruly_words/assets/textures/editorial_2d/_raw/

@@ -1,0 +1,840 @@
+{
+  "version": "8.0.6",
+  "sfx": {
+    "FOLEY_PEN_STRIKE_HOLD": {
+      "file": "res://assets/audio/sfx_ogg/foley_pen_strike_hold.ogg",
+      "bus": "SFX",
+      "volume_db": -5.0,
+      "pitch_jitter": 0.03,
+      "critical": false,
+      "priority": 2,
+      "caption": "筆尖在紙上輕劃",
+      "quad": "QUAD_DESK",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 15,
+        "amp": 0.15
+      }
+    },
+    "FOLEY_PEN_STRIKE_RETREAT": {
+      "file": "res://assets/audio/sfx_ogg/foley_pen_strike_retreat.ogg",
+      "bus": "SFX",
+      "volume_db": -6.0,
+      "pitch_jitter": 0.03,
+      "critical": false,
+      "priority": 2,
+      "caption": "墨跡輕柔收回",
+      "quad": "QUAD_DESK",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 15,
+        "amp": 0.15
+      }
+    },
+    "FOLEY_PEN_STRIKE_COMMIT": {
+      "file": "res://assets/audio/sfx_ogg/foley_pen_strike_commit.ogg",
+      "bus": "SFX",
+      "volume_db": -3.0,
+      "pitch_jitter": 0.05,
+      "critical": true,
+      "priority": 4,
+      "caption": "字句被輕輕劃去",
+      "quad": "QUAD_DESK",
+      "visual": "red_frame_flash",
+      "haptic": {
+        "ms": 25,
+        "amp": 0.35
+      }
+    },
+    "FOLEY_PAPER_FOLD_CREASE": {
+      "file": "res://assets/audio/ambient/sfx_paper_rustle.ogg",
+      "bus": "SFX",
+      "volume_db": -4.5,
+      "pitch_jitter": 0.04,
+      "critical": false,
+      "priority": 2,
+      "caption": "便籤紙被對折壓平",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 20,
+        "amp": 0.2
+      }
+    },
+    "FOLEY_PAPER_UNFOLD": {
+      "file": "res://assets/audio/sfx_ogg/foley_paper_unfold.ogg",
+      "bus": "SFX",
+      "volume_db": -5.0,
+      "pitch_jitter": 0.04,
+      "critical": false,
+      "priority": 2,
+      "caption": "舊紙角緩緩展開",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 18,
+        "amp": 0.18
+      }
+    },
+    "FOLEY_PAGE_TURN_JOURNAL": {
+      "file": "res://assets/audio/sfx_ogg/foley_page_turn_journal.ogg",
+      "bus": "UI",
+      "volume_db": -4.0,
+      "pitch_jitter": 0.03,
+      "critical": false,
+      "priority": 2,
+      "caption": "手賬棉紙輕輕翻頁",
+      "quad": "QUAD_SHELF",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 15,
+        "amp": 0.15
+      }
+    },
+    "FOLEY_POLAROID_SLIDE": {
+      "file": "res://assets/audio/sfx_ogg/foley_polaroid_slide.ogg",
+      "bus": "SFX",
+      "volume_db": -5.5,
+      "pitch_jitter": 0.02,
+      "critical": false,
+      "priority": 2,
+      "caption": "相紙從夾層抽出",
+      "quad": "QUAD_SHELF",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 15,
+        "amp": 0.15
+      }
+    },
+    "FOLEY_PRINTER_RECEIPT": {
+      "file": "res://assets/audio/sfx_ogg/foley_printer_receipt.ogg",
+      "bus": "SFX",
+      "volume_db": -4.5,
+      "pitch_jitter": 0.02,
+      "critical": false,
+      "priority": 3,
+      "caption": "小票機逐行吐紙",
+      "quad": "QUAD_DESK",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 20,
+        "amp": 0.25
+      }
+    },
+    "FOLEY_TILE_FLEE_SCUTTLE": {
+      "file": "res://assets/audio/sfx_ogg/foley_tile_flee_scuttle.ogg",
+      "bus": "SFX",
+      "volume_db": -5.0,
+      "pitch_jitter": 0.08,
+      "critical": false,
+      "priority": 2,
+      "caption": "字牌擦過桌墊閃躲",
+      "quad": "QUAD_DESK",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 15,
+        "amp": 0.2
+      }
+    },
+    "FOLEY_WOOD_TILE_PICK": {
+      "file": "res://assets/audio/sfx_ogg/foley_wood_tile_pick.ogg",
+      "bus": "SFX",
+      "volume_db": -4.0,
+      "pitch_jitter": 0.06,
+      "critical": false,
+      "priority": 1,
+      "caption": "木牌被輕輕拿起",
+      "quad": "QUAD_DESK",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 15,
+        "amp": 0.2
+      }
+    },
+    "FOLEY_WOOD_TILE_DROP": {
+      "file": "res://assets/audio/sfx_ogg/foley_wood_tile_drop.ogg",
+      "bus": "SFX",
+      "volume_db": -3.5,
+      "pitch_jitter": 0.05,
+      "critical": false,
+      "priority": 1,
+      "caption": "木牌平穩落回桌面",
+      "quad": "QUAD_DESK",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 18,
+        "amp": 0.25
+      }
+    },
+    "FOLEY_WOOD_COLLIDE_SOFT": {
+      "file": "res://assets/audio/sfx_ogg/foley_wood_collide_soft.ogg",
+      "bus": "SFX",
+      "volume_db": -5.5,
+      "pitch_jitter": 0.07,
+      "critical": false,
+      "priority": 1,
+      "caption": "木牌輕輕相碰",
+      "quad": "QUAD_DESK",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 12,
+        "amp": 0.15
+      }
+    },
+    "FOLEY_WOOD_SPRING_BACK": {
+      "file": "res://assets/audio/sfx_ogg/foley_wood_spring_back.ogg",
+      "bus": "SFX",
+      "volume_db": -4.5,
+      "pitch_jitter": 0.05,
+      "critical": false,
+      "priority": 2,
+      "caption": "木牌抵住邊界回彈",
+      "quad": "QUAD_DESK",
+      "visual": "red_frame_flash",
+      "haptic": {
+        "ms": 20,
+        "amp": 0.3
+      }
+    },
+    "FOLEY_WEDGE_CREAK_STRETCH": {
+      "file": "res://assets/audio/sfx_ogg/foley_wedge_creak_stretch.ogg",
+      "bus": "SFX",
+      "volume_db": -6.0,
+      "pitch_jitter": 0.02,
+      "critical": false,
+      "priority": 2,
+      "caption": "字縫隨力道微微撐開",
+      "quad": "QUAD_DESK",
+      "visual": "wedge_lock_glow",
+      "haptic": {
+        "ms": 18,
+        "amp": 0.22
+      }
+    },
+    "FOLEY_WEDGE_PERIOD_LOCK": {
+      "file": "res://assets/audio/sfx_ogg/foley_wedge_period_lock.ogg",
+      "bus": "SFX",
+      "volume_db": -3.0,
+      "pitch_jitter": 0.03,
+      "critical": false,
+      "priority": 4,
+      "caption": "句號穩穩卡入字縫",
+      "quad": "QUAD_DESK",
+      "visual": "wedge_lock_glow",
+      "haptic": {
+        "ms": 30,
+        "amp": 0.5
+      }
+    },
+    "FOLEY_DESK_DRAWER_OPEN": {
+      "file": "res://assets/audio/sfx_ogg/foley_desk_drawer_open.ogg",
+      "bus": "SFX",
+      "volume_db": -4.5,
+      "pitch_jitter": 0.0,
+      "critical": false,
+      "priority": 2,
+      "caption": "實木抽屜輕輕拉開",
+      "quad": "QUAD_SHELF",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 22,
+        "amp": 0.2
+      }
+    },
+    "FOLEY_DESK_DRAWER_CLOSE": {
+      "file": "res://assets/audio/sfx_ogg/foley_desk_drawer_close.ogg",
+      "bus": "SFX",
+      "volume_db": -4.5,
+      "pitch_jitter": 0.0,
+      "critical": false,
+      "priority": 2,
+      "caption": "抽屜輕悶合上",
+      "quad": "QUAD_SHELF",
+      "visual": "dim_world",
+      "haptic": {
+        "ms": 22,
+        "amp": 0.2
+      }
+    },
+    "FOLEY_BOLT_CLANK_HIT": {
+      "file": "res://assets/audio/sfx_ogg/foley_bolt_clank_hit.ogg",
+      "bus": "SFX",
+      "volume_db": -3.5,
+      "pitch_jitter": 0.06,
+      "critical": false,
+      "priority": 3,
+      "caption": "木牌撞上鐵釘受阻",
+      "quad": "QUAD_DESK",
+      "visual": "spark_nail",
+      "haptic": {
+        "ms": 24,
+        "amp": 0.4
+      }
+    },
+    "FOLEY_BOLT_PRY_LOOSE": {
+      "file": "res://assets/audio/sfx_ogg/foley_bolt_pry_loose.ogg",
+      "bus": "SFX",
+      "volume_db": -4.0,
+      "pitch_jitter": 0.04,
+      "critical": false,
+      "priority": 3,
+      "caption": "鐵釘被緩緩鬆動",
+      "quad": "QUAD_DESK",
+      "visual": "spark_nail",
+      "haptic": {
+        "ms": 25,
+        "amp": 0.35
+      }
+    },
+    "FOLEY_LAMP_PULL_SWITCH": {
+      "file": "res://assets/audio/ambient/sfx_lamp_click.ogg",
+      "bus": "SFX",
+      "volume_db": -4.0,
+      "pitch_jitter": 0.02,
+      "critical": false,
+      "priority": 3,
+      "caption": "黃銅檯燈輕響開關",
+      "quad": "QUAD_DESK",
+      "visual": "ripple_amber",
+      "haptic": {
+        "ms": 20,
+        "amp": 0.3
+      }
+    },
+    "FOLEY_FRIDGE_MAGNET_SNAP": {
+      "file": "res://assets/audio/sfx_ogg/foley_fridge_magnet_snap.ogg",
+      "bus": "SFX",
+      "volume_db": -4.5,
+      "pitch_jitter": 0.05,
+      "critical": false,
+      "priority": 2,
+      "caption": "冰箱貼清脆吸上門板",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 18,
+        "amp": 0.25
+      }
+    },
+    "FOLEY_CORRAL_NET_LATCH": {
+      "file": "res://assets/audio/sfx_ogg/foley_corral_net_latch.ogg",
+      "bus": "SFX",
+      "volume_db": -3.5,
+      "pitch_jitter": 0.03,
+      "critical": false,
+      "priority": 3,
+      "caption": "細絲圈收緊鎖住字牌",
+      "quad": "QUAD_DESK",
+      "visual": "wedge_lock_glow",
+      "haptic": {
+        "ms": 25,
+        "amp": 0.35
+      }
+    },
+    "FOLEY_KEY_RING_JINGLE": {
+      "file": "res://assets/audio/sfx_ogg/foley_key_ring_jingle.ogg",
+      "bus": "SFX",
+      "volume_db": -7.0,
+      "pitch_jitter": 0.04,
+      "critical": false,
+      "priority": 1,
+      "caption": "玄關鑰匙輕輕碰撞",
+      "quad": "QUAD_SHELF",
+      "visual": "spark_nail",
+      "haptic": null
+    },
+    "FOLEY_MARQUEE_HUM": {
+      "file": "res://assets/audio/sfx_ogg/foley_marquee_hum.ogg",
+      "bus": "SFX",
+      "volume_db": -8.0,
+      "pitch_jitter": 0.02,
+      "critical": false,
+      "priority": 1,
+      "caption": "框選紅框微弱靜電",
+      "quad": "QUAD_DESK",
+      "visual": "red_frame_flash",
+      "haptic": null
+    },
+    "FOLEY_THREAD_TENSION": {
+      "file": "res://assets/audio/sfx_ogg/foley_thread_tension.ogg",
+      "bus": "SFX",
+      "volume_db": -5.5,
+      "pitch_jitter": 0.04,
+      "critical": false,
+      "priority": 2,
+      "caption": "細線隨拉扯漸漸繃緊",
+      "quad": "QUAD_DESK",
+      "visual": "thread_recoil",
+      "haptic": {
+        "ms": 15,
+        "amp": 0.2
+      }
+    },
+    "FOLEY_THREAD_SNAP": {
+      "file": "res://assets/audio/sfx_ogg/foley_thread_snap.ogg",
+      "bus": "SFX",
+      "volume_db": -3.0,
+      "pitch_jitter": 0.03,
+      "critical": true,
+      "priority": 4,
+      "caption": "客套連線應聲剪斷",
+      "quad": "QUAD_DESK",
+      "visual": "thread_recoil",
+      "haptic": {
+        "ms": 28,
+        "amp": 0.45
+      }
+    },
+    "FOLEY_PHONE_VIBRATE_MUTED": {
+      "file": "res://assets/audio/sfx_ogg/foley_phone_vibrate_muted.ogg",
+      "bus": "SFX",
+      "volume_db": -6.0,
+      "pitch_jitter": 0.0,
+      "critical": false,
+      "priority": 2,
+      "caption": "桌面手機傳來微弱短震",
+      "quad": "QUAD_DESK",
+      "visual": "dim_world",
+      "haptic": {
+        "ms": 35,
+        "amp": 0.35
+      }
+    },
+    "FOLEY_CERAMIC_BOWL_TAP": {
+      "file": "res://assets/audio/ambient/sfx_ceramic_tap.ogg",
+      "bus": "SFX",
+      "volume_db": -4.5,
+      "pitch_jitter": 0.04,
+      "critical": false,
+      "priority": 2,
+      "caption": "瓷碗輕碰木墊一聲",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "ripple_amber",
+      "haptic": {
+        "ms": 18,
+        "amp": 0.25
+      }
+    },
+    "FOLEY_CHOPSTICKS_SPLIT": {
+      "file": "res://assets/audio/sfx_ogg/foley_chopsticks_split.ogg",
+      "bus": "SFX",
+      "volume_db": -4.0,
+      "pitch_jitter": 0.04,
+      "critical": false,
+      "priority": 3,
+      "caption": "竹筷清脆掰開",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 22,
+        "amp": 0.3
+      }
+    },
+    "FOLEY_SOUP_STEAM_SIMMER": {
+      "file": "res://assets/audio/sfx_ogg/foley_soup_steam_simmer.ogg",
+      "bus": "Ambience",
+      "volume_db": -8.0,
+      "pitch_jitter": 0.02,
+      "critical": false,
+      "priority": 1,
+      "caption": "熱湯微弱升騰暖氣",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "ripple_amber",
+      "haptic": null
+    },
+    "FOLEY_MICROWAVE_HUM": {
+      "file": "res://assets/audio/sfx_ogg/foley_microwave_hum.ogg",
+      "bus": "SFX",
+      "volume_db": -7.0,
+      "pitch_jitter": 0.0,
+      "critical": false,
+      "priority": 1,
+      "caption": "微波爐低沉運轉嗡鳴",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "ripple_amber",
+      "haptic": null
+    },
+    "FOLEY_MICROWAVE_DING": {
+      "file": "res://assets/audio/sfx_ogg/foley_microwave_ding.ogg",
+      "bus": "SFX",
+      "volume_db": -3.5,
+      "pitch_jitter": 0.01,
+      "critical": false,
+      "priority": 4,
+      "caption": "微波爐清脆一聲叮",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "ripple_amber",
+      "haptic": {
+        "ms": 25,
+        "amp": 0.3
+      }
+    },
+    "FOLEY_TEA_POUR_WARM": {
+      "file": "res://assets/audio/sfx_ogg/foley_tea_pour_warm.ogg",
+      "bus": "SFX",
+      "volume_db": -5.0,
+      "pitch_jitter": 0.03,
+      "critical": false,
+      "priority": 2,
+      "caption": "熱水緩緩注入陶杯",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "ripple_amber",
+      "haptic": null
+    },
+    "FOLEY_WINDOW_FOG_WIPE": {
+      "file": "res://assets/audio/sfx_ogg/foley_window_fog_wipe.ogg",
+      "bus": "SFX",
+      "volume_db": -5.0,
+      "pitch_jitter": 0.05,
+      "critical": false,
+      "priority": 2,
+      "caption": "指尖拭去窗面水霧",
+      "quad": "QUAD_WINDOW",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 16,
+        "amp": 0.15
+      }
+    },
+    "FOLEY_RAIN_DROP_TINKLE": {
+      "file": "res://assets/audio/sfx_ogg/foley_rain_drop_tinkle.ogg",
+      "bus": "Ambience",
+      "volume_db": -7.5,
+      "pitch_jitter": 0.08,
+      "critical": false,
+      "priority": 1,
+      "caption": "大顆雨滴輕敲鋁窗台",
+      "quad": "QUAD_WINDOW",
+      "visual": "none_ambient",
+      "haptic": null
+    },
+    "FOLEY_MIRROR_CONDENSE": {
+      "file": "res://assets/audio/sfx_ogg/foley_mirror_condense.ogg",
+      "bus": "SFX",
+      "volume_db": -7.0,
+      "pitch_jitter": 0.0,
+      "critical": false,
+      "priority": 1,
+      "caption": "輕柔哈氣凝上鏡面",
+      "quad": "QUAD_SHELF",
+      "visual": "dim_world",
+      "haptic": null
+    },
+    "FOLEY_PLANT_MIST_RUSTLE": {
+      "file": "res://assets/audio/sfx_ogg/foley_plant_mist_rustle.ogg",
+      "bus": "SFX",
+      "volume_db": -6.5,
+      "pitch_jitter": 0.05,
+      "critical": false,
+      "priority": 1,
+      "caption": "微風輕拂綠植葉片",
+      "quad": "QUAD_WINDOW",
+      "visual": "none_ambient",
+      "haptic": null
+    },
+    "FOLEY_CURSOR_PULSE_LV": {
+      "file": "res://assets/audio/sfx_ogg/foley_cursor_pulse_lv.ogg",
+      "bus": "SFX",
+      "volume_db": -4.0,
+      "pitch_jitter": 0.0,
+      "critical": false,
+      "priority": 3,
+      "caption": "紅光標蓄意按壓共鳴",
+      "quad": "QUAD_DESK",
+      "visual": "ripple_amber",
+      "haptic": {
+        "ms": 25,
+        "amp": 0.35
+      }
+    },
+    "FOLEY_ENTER_KEY_SLAM": {
+      "file": "res://assets/audio/sfx_ogg/foley_enter_key_slam.ogg",
+      "bus": "SFX",
+      "volume_db": -2.5,
+      "pitch_jitter": 0.02,
+      "critical": true,
+      "priority": 5,
+      "caption": "回車鍵沉實落下確認",
+      "quad": "QUAD_DESK",
+      "visual": "seal_wave",
+      "haptic": {
+        "ms": 35,
+        "amp": 0.55
+      }
+    },
+    "FOLEY_IMPRINT_STAMP_RESONANCE": {
+      "file": "res://assets/audio/sfx_ogg/foley_imprint_stamp_resonance.ogg",
+      "bus": "SFX",
+      "volume_db": -2.0,
+      "pitch_jitter": 0.0,
+      "critical": true,
+      "priority": 5,
+      "caption": "印章落紙留下一記餘震",
+      "quad": "QUAD_DESK",
+      "visual": "seal_wave",
+      "haptic": {
+        "ms": 45,
+        "amp": 0.65
+      }
+    },
+    "FOLEY_WAX_MELT_SIZZLE": {
+      "file": "res://assets/audio/sfx_ogg/foley_wax_melt_sizzle.ogg",
+      "bus": "SFX",
+      "volume_db": -5.5,
+      "pitch_jitter": 0.03,
+      "critical": false,
+      "priority": 3,
+      "caption": "暖蠟壓上折箋細微黏滯",
+      "quad": "QUAD_SHELF",
+      "visual": "ripple_amber",
+      "haptic": {
+        "ms": 20,
+        "amp": 0.2
+      }
+    },
+    "FOLEY_PHONE_FACE_DOWN_THUD": {
+      "file": "res://assets/audio/sfx_ogg/foley_phone_face_down_thud.ogg",
+      "bus": "SFX",
+      "volume_db": -4.5,
+      "pitch_jitter": 0.03,
+      "critical": false,
+      "priority": 3,
+      "caption": "手機朝下靜靜扣上桌墊",
+      "quad": "QUAD_DESK",
+      "visual": "dim_world",
+      "haptic": {
+        "ms": 45,
+        "amp": 0.4
+      }
+    },
+    "FOLEY_ROOM_BREATH_SOFT": {
+      "file": "res://assets/audio/sfx_ogg/foley_room_breath_soft.ogg",
+      "bus": "Ambience",
+      "volume_db": -10.0,
+      "pitch_jitter": 0.01,
+      "critical": false,
+      "priority": 0,
+      "caption": "深夜書房安靜呼吸",
+      "quad": "QUAD_DESK",
+      "visual": "none_ambient",
+      "haptic": null
+    },
+    "UI_BUTTON_WOOD_CLICK": {
+      "file": "res://assets/audio/sfx_ogg/ui_button_wood_click.ogg",
+      "bus": "UI",
+      "volume_db": -4.0,
+      "pitch_jitter": 0.04,
+      "critical": false,
+      "priority": 1,
+      "caption": "木質按鍵輕柔點選",
+      "quad": "QUAD_DESK",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 12,
+        "amp": 0.15
+      }
+    },
+    "UI_JOURNAL_OPEN": {
+      "file": "res://assets/audio/sfx_ogg/ui_journal_open.ogg",
+      "bus": "UI",
+      "volume_db": -4.5,
+      "pitch_jitter": 0.0,
+      "critical": false,
+      "priority": 2,
+      "caption": "硬殼手賬緩緩掀開",
+      "quad": "QUAD_SHELF",
+      "visual": "paper_edge_tremor",
+      "haptic": {
+        "ms": 18,
+        "amp": 0.2
+      }
+    },
+    "UI_ERASE_HARD_SWEEP": {
+      "file": "res://assets/audio/sfx_ogg/ui_erase_hard_sweep.ogg",
+      "bus": "UI",
+      "volume_db": -4.0,
+      "pitch_jitter": 0.0,
+      "critical": false,
+      "priority": 3,
+      "caption": "紙頁輕拂歸零抹除",
+      "quad": "QUAD_SHELF",
+      "visual": "dim_world",
+      "haptic": {
+        "ms": 25,
+        "amp": 0.3
+      }
+    },
+    "VOICE_RADIO_FORECAST": {
+      "file": "res://assets/audio/curated_voices/rain_forecast.ogg",
+      "bus": "Voice",
+      "volume_db": -3.0,
+      "pitch_jitter": 0.0,
+      "critical": false,
+      "priority": 5,
+      "caption": "更晚可能會有更大的雨勢",
+      "quad": "QUAD_WINDOW",
+      "visual": "radio_caption",
+      "haptic": null,
+      "speaker_label": "窗外電台"
+    },
+    "VOICE_NEIGHBOR_MURMUR": {
+      "file": "res://assets/audio/sfx_ogg/voice_neighbor_murmur.ogg",
+      "bus": "Voice",
+      "volume_db": -8.0,
+      "pitch_jitter": 0.03,
+      "critical": false,
+      "priority": 1,
+      "caption": "隔牆傳來模糊暖意人聲",
+      "quad": "QUAD_KITCHEN_CORNER",
+      "visual": "none_ambient",
+      "haptic": null
+    }
+  },
+  "legacy_aliases": {
+    "click": "UI_BUTTON_WOOD_CLICK",
+    "crack": "FOLEY_PEN_STRIKE_COMMIT",
+    "boing": "FOLEY_WOOD_SPRING_BACK",
+    "scratch": "FOLEY_PEN_STRIKE_HOLD",
+    "screech": "FOLEY_THREAD_TENSION",
+    "slam_confetti": "FOLEY_IMPRINT_STAMP_RESONANCE",
+    "page_flip": "FOLEY_PAGE_TURN_JOURNAL",
+    "unlock": "FOLEY_CURSOR_PULSE_LV",
+    "thud": "FOLEY_WOOD_TILE_DROP",
+    "key_slam": "FOLEY_ENTER_KEY_SLAM",
+    "printer": "FOLEY_PRINTER_RECEIPT",
+    "ceramic_tap": "FOLEY_CERAMIC_BOWL_TAP",
+    "paper_rustle": "FOLEY_PAPER_FOLD_CREASE",
+    "lamp_click": "FOLEY_LAMP_PULL_SWITCH",
+    "forecast": "VOICE_RADIO_FORECAST"
+  },
+  "ambience": {
+    "night": {
+      "file": "res://assets/audio/ambient/rain_night_loop.ogg",
+      "bus": "Ambience",
+      "volume_db": -11.0,
+      "lpf_hz": 1800,
+      "caption": "窗外正下著細雨"
+    },
+    "lamp": {
+      "file": "res://assets/audio/ambient/room_warm_loop.ogg",
+      "bus": "Ambience",
+      "volume_db": -11.0,
+      "lpf_hz": 2400,
+      "caption": "深夜檯燈微暖安靜"
+    },
+    "overcast": {
+      "file": "res://assets/audio/ambient/overcast_loop.ogg",
+      "bus": "Ambience",
+      "volume_db": -11.5,
+      "lpf_hz": 3200,
+      "caption": "陰晴過渡的微風低語"
+    },
+    "dusk": {
+      "file": "res://assets/audio/ambient/dusk_loop.ogg",
+      "bus": "Ambience",
+      "volume_db": -11.0,
+      "lpf_hz": 4800,
+      "caption": "黃昏遠處微弱車聲與風聲"
+    },
+    "morning": {
+      "file": "res://assets/audio/ambient/morning_breeze_loop.ogg",
+      "bus": "Ambience",
+      "volume_db": -10.5,
+      "lpf_hz": 16000,
+      "caption": "清晨微風與遠處雀鳴"
+    }
+  },
+  "music": {
+    "bpm": 75,
+    "beats_per_bar": 4,
+    "bars": 10,
+    "loop_sec": 32.0,
+    "layers": [
+      {
+        "id": "L0",
+        "file": "res://assets/audio/music/L0_breath.ogg",
+        "bus": "Ambience",
+        "base_db": -12.0,
+        "mute_db": -60.0
+      },
+      {
+        "id": "L1",
+        "file": "res://assets/audio/music/L1_felt_piano.ogg",
+        "bus": "BGM",
+        "base_db": -10.0,
+        "mute_db": -60.0
+      },
+      {
+        "id": "L2",
+        "file": "res://assets/audio/music/L2_warm_cello.ogg",
+        "bus": "BGM",
+        "base_db": -9.0,
+        "mute_db": -60.0
+      },
+      {
+        "id": "L3",
+        "file": "res://assets/audio/music/L3_morning_strings.ogg",
+        "bus": "BGM",
+        "base_db": -6.0,
+        "mute_db": -60.0
+      }
+    ]
+  },
+  "cursor_levels": [
+    {
+      "level": 1,
+      "base_pitch": 1.18,
+      "base_vol_db": -7.0,
+      "lpf_hz": 4200
+    },
+    {
+      "level": 2,
+      "base_pitch": 1.06,
+      "base_vol_db": -5.2,
+      "lpf_hz": 6500
+    },
+    {
+      "level": 3,
+      "base_pitch": 0.94,
+      "base_vol_db": -3.5,
+      "lpf_hz": 9500
+    },
+    {
+      "level": 4,
+      "base_pitch": 0.84,
+      "base_vol_db": -1.8,
+      "lpf_hz": 14000
+    },
+    {
+      "level": 5,
+      "base_pitch": 0.76,
+      "base_vol_db": 0.0,
+      "lpf_hz": 20000
+    }
+  ],
+  "ducking": {
+    "voice": {
+      "targets": {
+        "BGM": -5.5,
+        "Ambience": -4.0
+      },
+      "attack_ms": 120,
+      "release_ms": 650
+    },
+    "sfx_critical": {
+      "targets": {
+        "BGM": -6.0,
+        "Ambience": -8.0
+      },
+      "attack_ms": 25,
+      "release_ms": 480
+    },
+    "ritual_focus": {
+      "targets": {
+        "BGM": -3.0
+      },
+      "attack_ms": 200,
+      "release_ms": 500
+    }
+  }
+}

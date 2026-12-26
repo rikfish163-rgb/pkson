@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-26T13:01:07.710844Z",
+  "count": 15,
+  "assets": [
+    {
+      "name": "art_bible_moodboard_5acts.png",
+      "res_path": "res://assets/textures/editorial_2d/art_bible_moodboard_5acts.png",
+      "size": {
+        "width": 1376,
+        "height": 768
+      },
+      "type": "editorial_2d",
+      "has_framed": false,
+      "has_alpha": false,
+      "has_height": false,
+      "harmony_passed": true
+    },
+    {
+      "name": "art_bible_ui_icons.png",
+      "res_path": "res://assets/textures/editorial_2d/art_bible_ui_icons.png",
+      "size": {
+        "width": 1376,
+        "height": 768
+      },
+      "type": "editorial_2d",
+      "has_framed": false,
+      "has_alpha": false,
+      "has_height": false,
+      "harmony_passed": true
+    },
+    {
+      "name": "journal_endpaper_art.png",
+      "res_path": "res://assets/textures/editorial_2d/journal_endpaper_art.png",
+      "size": {
+        "width": 1200,
+        "height": 900
+      },
+      "type": "editorial_2d",
+      "has_framed": false,
+      "has_alpha": false,
+      "has_height": false,
+      "harmony_passed": true
+    },
+    {
+      "name": "note_doodle_noodles.png",
+      "res_path": "res://assets/textures/editorial_2d/note_doodle_noodles.png",
+      "size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "type": "note_doodle",
+      "has_framed": false,
+      "has_alpha": true,
+      "has_height": false,
+      "harmony_passed": true,
+      "alpha_res_path": "res://assets/textures/editorial_2d/note_doodle_noodles_alpha.png"
+    },
+    {
+      "name": "note_doodle_plant.png",
+      "res_path": "res://assets/textures/editorial_2d/note_doodle_plant.png",
+      "size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "type": "note_doodle",
+      "has_framed": false,
+      "has_alpha": true,
+      "has_height": false,
+      "harmony_passed": true,
+      "alpha_res_path": "res://assets/textures/editorial_2d/note_doodle_plant_alpha.png"
+    },
+    {
+      "name": "note_doodle_soup.png",
+      "res_path": "res://assets/textures/editorial_2d/note_doodle_soup.png",
+      "size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "type": "note_doodle",
+      "has_framed": false,
+      "has_alpha": true,
+      "has_height": false,
+      "harmony_passed": true,
+      "alpha_res_path": "res://assets/textures/editorial_2d/note_doodle_soup_alpha.png"
+    },
+    {
+      "name": "note_doodle_umbrella.png",
+      "res_path": "res://assets/textures/editorial_2d/note_doodle_umbrella.png",
+      "size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "type": "note_doodle",
+      "has_framed": false,
+      "has_alpha": true,
+      "has_height": false,
+      "harmony_passed": true,
+      "alpha_res_path": "res://assets/textures/editorial_2d/note_doodle_umbrella_alpha.png"
+    },
+    {
+      "name": "paper_cotton_tile.png",
+      "res_path": "res://assets/textures/editorial_2d/paper_cotton_tile.png",
+      "size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "type": "paper_texture",
+      "has_framed": false,
+      "has_alpha": false,
+      "has_height": false,
+      "harmony_passed": true
+    },
+    {
+      "name": "polaroid_01_noodles.png",
+      "res_path": "res://assets/textures/editorial_2d/polaroid_01_noodles.png",
+      "size": {
+        "width": 768,
+        "height": 768
+      },
+      "type": "polaroid",
+      "has_framed": true,
+      "has_alpha": false,
+      "has_height": false,
+      "harmony_passed": true,
+      "framed_res_path": "res://assets/textures/editorial_2d/polaroid_01_noodles_framed.png"
+    },
+    {
+      "name": "polaroid_02_cat.png",
+      "res_path": "res://assets/textures/editorial_2d/polaroid_02_cat.png",
+      "size": {
+        "width": 768,
+        "height": 768
+      },
+      "type": "polaroid",
+      "has_framed": true,
+      "has_alpha": false,
+      "has_height": false,
+      "harmony_passed": true,
+      "framed_res_path": "res://assets/textures/editorial_2d/polaroid_02_cat_framed.png"
+    },
+    {
+      "name": "polaroid_03_sunset_tea.png",
+      "res_path": "res://assets/textures/editorial_2d/polaroid_03_sunset_tea.png",
+      "size": {
+        "width": 768,
+        "height": 768
+      },
+      "type": "polaroid",
+      "has_framed": true,
+      "has_alpha": false,
+      "has_height": false,
+      "harmony_passed": true,
+      "framed_res_path": "res://assets/textures/editorial_2d/polaroid_03_sunset_tea_framed.png"
+    },
+    {
+      "name": "polaroid_04_morning_sprout.png",
+      "res_path": "res://assets/textures/editorial_2d/polaroid_04_morning_sprout.png",
+      "size": {
+        "width": 768,
+        "height": 768
+      },
+      "type": "polaroid",
+      "has_framed": true,
+      "has_alpha": false,
+      "has_height": false,
+      "harmony_passed": true,
+      "framed_res_path": "res://assets/textures/editorial_2d/polaroid_04_morning_sprout_framed.png"
+    },
+    {
+      "name": "postmark_stamp.png",
+      "res_path": "res://assets/textures/editorial_2d/postmark_stamp.png",
+      "size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "type": "postmark_stamp",
+      "has_framed": false,
+      "has_alpha": true,
+      "has_height": false,
+      "harmony_passed": true,
+      "alpha_res_path": "res://assets/textures/editorial_2d/postmark_stamp_alpha.png"
+    },
+    {
+      "name": "title_hero_art.png",
+      "res_path": "res://assets/textures/editorial_2d/title_hero_art.png",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "type": "editorial_2d",
+      "has_framed": false,
+      "has_alpha": false,
+      "has_height": false,
+      "harmony_passed": true
+    },
+    {
+      "name": "wax_seal_emblem.png",
+      "res_path": "res://assets/textures/editorial_2d/wax_seal_emblem.png",
+      "size": {
+        "width": 1024,
+        "height": 1024
+      },
+      "type": "wax_seal_emblem",
+      "has_framed": false,
+      "has_alpha": true,
+      "has_height": true,
+      "harmony_passed": true,
+      "alpha_res_path": "res://assets/textures/editorial_2d/wax_seal_emblem_alpha.png",
+      "height_res_path": "res://assets/textures/editorial_2d/wax_seal_emblem_height.png"
+    }
+  ]
+}

@@ -1,0 +1,917 @@
+{
+  "schema_version": 1,
+  "contract_version": "8.0.6",
+  "desk_dimensions_m": {
+    "width": 4.1,
+    "depth": 2.08,
+    "p0_slab_height": 0.07,
+    "v1_full_height": 0.8
+  },
+  "souvenir_slots": [
+    {
+      "index": 0,
+      "pos": [-1.104, 0.27],
+      "size": [0.18, 0.18],
+      "rot_deg": 0.0,
+      "source": "desk_world.gd"
+    },
+    {
+      "index": 1,
+      "pos": [-1.18, -0.25],
+      "size": [0.18, 0.18],
+      "rot_deg": 0.0,
+      "source": "desk_world.gd"
+    },
+    {
+      "index": 2,
+      "pos": [-0.88, -0.78],
+      "size": [0.18, 0.18],
+      "rot_deg": 0.0,
+      "source": "desk_world.gd"
+    },
+    {
+      "index": 3,
+      "pos": [0.34, -0.7],
+      "size": [0.18, 0.18],
+      "rot_deg": 0.0,
+      "source": "desk_world.gd"
+    },
+    {
+      "index": 4,
+      "pos": [-0.42, -0.7],
+      "size": [0.18, 0.18],
+      "rot_deg": 0.0,
+      "source": "desk_world.gd"
+    },
+    {
+      "index": 5,
+      "pos": [-0.16, -0.7],
+      "size": [0.18, 0.18],
+      "rot_deg": 0.0,
+      "source": "desk_world.gd"
+    }
+  ],
+  "cursor_stages": [
+    {
+      "stage": 1,
+      "name": "Lv.1 初来",
+      "halos": 0,
+      "active_nodes": [],
+      "unlocked_verb": "VERB_STRIKE"
+    },
+    {
+      "stage": 2,
+      "name": "Lv.2 挪步",
+      "halos": 1,
+      "active_nodes": ["State_Halo1"],
+      "unlocked_verb": "VERB_REORDER"
+    },
+    {
+      "stage": 3,
+      "name": "Lv.3 撑缝",
+      "halos": 1,
+      "active_nodes": ["State_Halo1"],
+      "unlocked_verb": "VERB_WEDGE"
+    },
+    {
+      "stage": 4,
+      "name": "Lv.4 围捕",
+      "halos": 2,
+      "active_nodes": ["State_Halo1", "State_Halo2"],
+      "unlocked_verb": "VERB_MARQUEE + VERB_CORRAL"
+    },
+    {
+      "stage": 5,
+      "name": "Lv.5 成我",
+      "halos": 2,
+      "active_nodes": ["State_Halo1", "State_Halo2"],
+      "unlocked_verb": "VERB_IMPRINT"
+    }
+  ],
+  "glb_slots": {
+    "desk": {
+      "slot_id": "desk",
+      "group": "A_HERO",
+      "quadrant": "QUAD_DESK",
+      "dimensions_m": [4.1, 2.08, 0.07],
+      "v1_full_height_m": 0.8,
+      "anchor": {
+        "pos": [0.0, 0.0],
+        "size": [4.1, 2.08],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 2400, "lod1": 900},
+      "max_tex_px": 1024,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/desk.glb"
+    },
+    "cursor_red": {
+      "slot_id": "cursor_red",
+      "group": "A_HERO",
+      "quadrant": "QUAD_DESK",
+      "dimensions_m": [0.048, 0.036, 0.16],
+      "anchor": {
+        "pos": [0.0, 0.0],
+        "size": [0.048, 0.036],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 1200, "lod1": 450},
+      "max_tex_px": 256,
+      "collision_shape": "CapsuleShape3D",
+      "polymorphic_nodes": ["State_Halo1", "State_Halo2"],
+      "glb_path": "res://assets/models/cursor_red.glb"
+    },
+    "enter_key": {
+      "slot_id": "enter_key",
+      "group": "A_HERO",
+      "quadrant": "QUAD_DESK",
+      "dimensions_m": [0.24, 0.22, 0.105],
+      "anchor": {
+        "pos": [1.22, 0.0],
+        "size": [0.24, 0.22],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 1800, "lod1": 700},
+      "max_tex_px": 512,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/enter_key.glb"
+    },
+    "sentence_rail": {
+      "slot_id": "sentence_rail",
+      "group": "A_HERO",
+      "quadrant": "QUAD_DESK",
+      "dimensions_m": [1.36, 0.16, 0.05],
+      "anchor": {
+        "pos": [0.0, 0.08],
+        "size": [1.36, 0.16],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 1600, "lod1": 600},
+      "max_tex_px": 512,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/sentence_rail.glb"
+    },
+    "type_block": {
+      "slot_id": "type_block",
+      "group": "A_HERO",
+      "quadrant": "QUAD_DESK",
+      "dimensions_m": [0.2, 0.05, 0.095],
+      "anchor": {
+        "pos": [0.0, 0.0],
+        "size": [0.2, 0.05],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 900, "lod1": 350},
+      "max_tex_px": 512,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/type_block.glb"
+    },
+    "printer": {
+      "slot_id": "printer",
+      "group": "A_HERO",
+      "quadrant": "QUAD_DESK",
+      "dimensions_m": [0.26, 0.19, 0.15],
+      "anchor": {
+        "pos": [1.32, -0.72],
+        "size": [0.26, 0.19],
+        "rot_deg": -24.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 2200, "lod1": 850},
+      "max_tex_px": 512,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/printer.glb"
+    },
+    "stamp": {
+      "slot_id": "stamp",
+      "group": "A_HERO",
+      "quadrant": "QUAD_DESK",
+      "dimensions_m": [0.11, 0.11, 0.16],
+      "anchor": {
+        "pos": [1.139, 0.32],
+        "size": [0.15, 0.15],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 1400, "lod1": 500},
+      "max_tex_px": 512,
+      "collision_shape": "CylinderShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/stamp.glb"
+    },
+    "noodle_bowl": {
+      "slot_id": "noodle_bowl",
+      "group": "B_KEEPSAKE",
+      "quadrant": "QUAD_DESK",
+      "secondary_quadrants": ["QUAD_KITCHEN_CORNER"],
+      "dimensions_m": [0.18, 0.18, 0.1],
+      "anchor": {
+        "pos": [-1.104, 0.27],
+        "size": [0.18, 0.18],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 3200, "lod1": 1200},
+      "max_tex_px": 512,
+      "collision_shape": "CylinderShape3D",
+      "polymorphic_nodes": ["State_cold", "State_hot_eggs", "State_clean_water", "State_twin_bowls"],
+      "glb_path": "res://assets/models/noodle_bowl.glb"
+    },
+    "cat_figurine": {
+      "slot_id": "cat_figurine",
+      "group": "B_KEEPSAKE",
+      "quadrant": "QUAD_SHELF",
+      "secondary_quadrants": ["QUAD_DESK"],
+      "dimensions_m": [0.15, 0.15, 0.15],
+      "anchor": {
+        "pos": [-1.18, -0.25],
+        "size": [0.18, 0.18],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 2400, "lod1": 900},
+      "max_tex_px": 512,
+      "collision_shape": "ConvexPolygonShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/cat_figurine.glb"
+    },
+    "strawberry_box": {
+      "slot_id": "strawberry_box",
+      "group": "B_KEEPSAKE",
+      "quadrant": "QUAD_KITCHEN_CORNER",
+      "secondary_quadrants": ["QUAD_DESK"],
+      "dimensions_m": [0.18, 0.14, 0.08],
+      "anchor": {
+        "pos": [-0.88, -0.78],
+        "size": [0.18, 0.18],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 2800, "lod1": 1000},
+      "max_tex_px": 512,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/strawberry_box.glb"
+    },
+    "paper_note": {
+      "slot_id": "paper_note",
+      "group": "B_KEEPSAKE",
+      "quadrant": "QUAD_DESK",
+      "secondary_quadrants": ["QUAD_WINDOW", "QUAD_KITCHEN_CORNER", "QUAD_SHELF"],
+      "dimensions_m": [0.17, 0.12, 0.012],
+      "anchor": {
+        "pos": [-0.42, -0.7],
+        "size": [0.18, 0.18],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 600, "lod1": 200},
+      "max_tex_px": 512,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": ["State_folded", "State_unfolded"],
+      "glb_path": "res://assets/models/paper_note.glb"
+    },
+    "mug_warm": {
+      "slot_id": "mug_warm",
+      "group": "B_KEEPSAKE",
+      "quadrant": "QUAD_DESK",
+      "secondary_quadrants": ["QUAD_KITCHEN_CORNER"],
+      "dimensions_m": [0.24, 0.18, 0.12],
+      "anchor": {
+        "pos": [-1.204, 0.038],
+        "size": [0.3, 0.3],
+        "rot_deg": 0.0,
+        "source": "still_life.gd"
+      },
+      "lod_tris": {"lod0": 3400, "lod1": 1300},
+      "max_tex_px": 512,
+      "collision_shape": "CylinderShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/mug_warm.glb"
+    },
+    "soul_journal": {
+      "slot_id": "soul_journal",
+      "group": "B_KEEPSAKE",
+      "quadrant": "QUAD_DESK",
+      "secondary_quadrants": ["QUAD_SHELF"],
+      "dimensions_m": [0.28, 0.22, 0.04],
+      "anchor": {
+        "pos": [-0.16, -0.7],
+        "size": [0.18, 0.18],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 2000, "lod1": 750},
+      "max_tex_px": 1024,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/soul_journal.glb"
+    },
+    "phone_facedown": {
+      "slot_id": "phone_facedown",
+      "group": "B_KEEPSAKE",
+      "quadrant": "QUAD_DESK",
+      "dimensions_m": [0.08, 0.16, 0.012],
+      "anchor": {
+        "pos": [0.34, -0.7],
+        "size": [0.18, 0.18],
+        "rot_deg": 0.0,
+        "source": "desk_world.gd"
+      },
+      "lod_tris": {"lod0": 800, "lod1": 300},
+      "max_tex_px": 256,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/phone_facedown.glb"
+    },
+    "alarm_clock": {
+      "slot_id": "alarm_clock",
+      "group": "B_KEEPSAKE",
+      "quadrant": "QUAD_WINDOW",
+      "secondary_quadrants": ["QUAD_SHELF"],
+      "dimensions_m": [0.13, 0.08, 0.14],
+      "anchor": {
+        "pos": [1.05, -0.92],
+        "size": [0.16, 0.12],
+        "rot_deg": -12.0,
+        "source": "quadrant_layout"
+      },
+      "lod_tris": {"lod0": 2600, "lod1": 1000},
+      "max_tex_px": 512,
+      "collision_shape": "CylinderShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/alarm_clock.glb"
+    },
+    "takeout_bag": {
+      "slot_id": "takeout_bag",
+      "group": "B_KEEPSAKE",
+      "quadrant": "QUAD_KITCHEN_CORNER",
+      "dimensions_m": [0.22, 0.16, 0.24],
+      "anchor": {
+        "pos": [-1.72, -0.64],
+        "size": [0.26, 0.2],
+        "rot_deg": 8.0,
+        "source": "quadrant_layout"
+      },
+      "lod_tris": {"lod0": 1500, "lod1": 600},
+      "max_tex_px": 512,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/takeout_bag.glb"
+    },
+    "lamp": {
+      "slot_id": "lamp",
+      "group": "C_ENVIRONMENT",
+      "quadrant": "QUAD_DESK",
+      "dimensions_m": [0.24, 0.36, 0.56],
+      "anchor": {
+        "pos": [-1.2, -0.56],
+        "size": [0.34, 0.34],
+        "rot_deg": 0.0,
+        "source": "still_life.gd"
+      },
+      "lod_tris": {"lod0": 3800, "lod1": 1400},
+      "max_tex_px": 1024,
+      "collision_shape": "ConvexPolygonShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/lamp.glb"
+    },
+    "potted_plant": {
+      "slot_id": "potted_plant",
+      "group": "C_ENVIRONMENT",
+      "quadrant": "QUAD_WINDOW",
+      "dimensions_m": [0.26, 0.26, 0.34],
+      "anchor": {
+        "pos": [1.22, -0.49],
+        "size": [0.27, 0.27],
+        "rot_deg": 0.0,
+        "source": "still_life.gd"
+      },
+      "lod_tris": {"lod0": 4200, "lod1": 1600},
+      "max_tex_px": 512,
+      "collision_shape": "CylinderShape3D",
+      "polymorphic_nodes": ["State_Sprout_New"],
+      "glb_path": "res://assets/models/potted_plant.glb"
+    },
+    "book_stack": {
+      "slot_id": "book_stack",
+      "group": "C_ENVIRONMENT",
+      "quadrant": "QUAD_SHELF",
+      "secondary_quadrants": ["QUAD_DESK"],
+      "dimensions_m": [0.42, 0.26, 0.22],
+      "anchor": {
+        "pos": [0.81, -0.696],
+        "size": [0.418, 0.23],
+        "rot_deg": 14.0,
+        "source": "still_life.gd"
+      },
+      "lod_tris": {"lod0": 2800, "lod1": 1000},
+      "max_tex_px": 1024,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/book_stack.glb"
+    },
+    "ornate_mirror": {
+      "slot_id": "ornate_mirror",
+      "group": "C_ENVIRONMENT",
+      "quadrant": "QUAD_WINDOW",
+      "secondary_quadrants": ["QUAD_SHELF"],
+      "dimensions_m": [0.34, 0.14, 0.48],
+      "anchor": {
+        "pos": [1.56, -0.88],
+        "size": [0.38, 0.18],
+        "rot_deg": -18.0,
+        "source": "quadrant_layout"
+      },
+      "lod_tris": {"lod0": 3200, "lod1": 1200},
+      "max_tex_px": 1024,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/ornate_mirror.glb"
+    },
+    "cardboard_box": {
+      "slot_id": "cardboard_box",
+      "group": "C_ENVIRONMENT",
+      "quadrant": "QUAD_SHELF",
+      "dimensions_m": [0.46, 0.36, 0.32],
+      "anchor": {
+        "pos": [1.78, 0.36],
+        "size": [0.5, 0.4],
+        "rot_deg": 6.0,
+        "source": "quadrant_layout"
+      },
+      "lod_tris": {"lod0": 1400, "lod1": 550},
+      "max_tex_px": 512,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/cardboard_box.glb"
+    },
+    "mini_fridge": {
+      "slot_id": "mini_fridge",
+      "group": "C_ENVIRONMENT",
+      "quadrant": "QUAD_KITCHEN_CORNER",
+      "dimensions_m": [0.54, 0.52, 0.88],
+      "anchor": {
+        "pos": [-2.18, -0.78],
+        "size": [0.54, 0.52],
+        "rot_deg": 12.0,
+        "source": "quadrant_layout"
+      },
+      "lod_tris": {"lod0": 2600, "lod1": 1000},
+      "max_tex_px": 1024,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/mini_fridge.glb"
+    },
+    "keepsake_shelf": {
+      "slot_id": "keepsake_shelf",
+      "group": "C_ENVIRONMENT",
+      "quadrant": "QUAD_SHELF",
+      "dimensions_m": [0.78, 0.28, 1.12],
+      "anchor": {
+        "pos": [2.08, -0.18],
+        "size": [0.78, 0.28],
+        "rot_deg": -90.0,
+        "source": "quadrant_layout"
+      },
+      "lod_tris": {"lod0": 2200, "lod1": 850},
+      "max_tex_px": 1024,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/keepsake_shelf.glb"
+    },
+    "window_frame": {
+      "slot_id": "window_frame",
+      "group": "C_ENVIRONMENT",
+      "quadrant": "QUAD_WINDOW",
+      "dimensions_m": [1.8, 0.22, 1.38],
+      "anchor": {
+        "pos": [0.0, -1.35],
+        "size": [1.8, 0.22],
+        "rot_deg": 0.0,
+        "source": "quadrant_layout"
+      },
+      "lod_tris": {"lod0": 1800, "lod1": 700},
+      "max_tex_px": 1024,
+      "collision_shape": "BoxShape3D",
+      "polymorphic_nodes": [],
+      "glb_path": "res://assets/models/window_frame.glb"
+    }
+  },
+  "props": {
+    "prop_noodle_bowl": {
+      "prop_id": "prop_noodle_bowl",
+      "name_zh": "粗瓷面碗",
+      "glb_slot": "noodle_bowl",
+      "quadrant": "QUAD_DESK",
+      "unlock_node": "LVL_01",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "cold_oily", "warm_double_egg", "rinsed_clean"],
+      "state_nodes": {
+        "neutral_idle": "State_cold",
+        "cold_oily": "State_cold",
+        "warm_double_egg": "State_hot_eggs",
+        "rinsed_clean": "State_clean_water"
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "先热了面，加了两个荷包蛋；没有等到忙完才坐下吃饭。"
+    },
+    "prop_soup_bowl": {
+      "prop_id": "prop_soup_bowl",
+      "name_zh": "留汤青釉碗",
+      "glb_slot": "noodle_bowl",
+      "quadrant": "QUAD_DESK",
+      "unlock_node": "LVL_04",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "rinsed_water_mark", "half_soup_warm", "paired_empty_bowl"],
+      "state_nodes": {
+        "neutral_idle": "State_clean_water",
+        "rinsed_water_mark": "State_clean_water",
+        "half_soup_warm": "State_hot_eggs",
+        "paired_empty_bowl": "State_twin_bowls"
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "锅里留了半碗热汤，旁边多摆了一只空碗。"
+    },
+    "prop_phone": {
+      "prop_id": "prop_phone",
+      "name_zh": "翻扣的手机",
+      "glb_slot": "phone_facedown",
+      "quadrant": "QUAD_DESK",
+      "unlock_node": "LVL_01",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "screen_lit_down", "screen_off_quiet", "draft_folded"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "screen_lit_down": "",
+        "screen_off_quiet": "",
+        "draft_folded": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "把手机反扣在桌面，屏幕上那些还没想好怎么回的消息先放一会儿。"
+    },
+    "prop_mug_warm": {
+      "prop_id": "prop_mug_warm",
+      "name_zh": "温热陶瓷杯",
+      "glb_slot": "mug_warm",
+      "quadrant": "QUAD_DESK",
+      "unlock_node": "LVL_03",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "cold_water", "warm_tea", "rinsed_coaster"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "cold_water": "",
+        "warm_tea": "",
+        "rinsed_coaster": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "倒掉放凉的水，重新接了一杯温水放在手边。"
+    },
+    "prop_sticky_note": {
+      "prop_id": "prop_sticky_note",
+      "name_zh": "卷角便签",
+      "glb_slot": "paper_note",
+      "quadrant": "QUAD_DESK",
+      "unlock_node": "INT_01",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "unwritten", "inked_curled", "taped_border"],
+      "state_nodes": {
+        "neutral_idle": "State_folded",
+        "unwritten": "State_folded",
+        "inked_curled": "State_unfolded",
+        "taped_border": "State_unfolded"
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "一周前随手划下的那一道弯，在冰箱角的旧便签上按原样留了下来。"
+    },
+    "prop_lamp_arm": {
+      "prop_id": "prop_lamp_arm",
+      "name_zh": "摇臂台灯",
+      "glb_slot": "lamp",
+      "quadrant": "QUAD_DESK",
+      "unlock_node": "LVL_01",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "filament_dim", "warm_halo"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "filament_dim": "",
+        "warm_halo": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "台灯一直亮在桌角，光线暖了些，不催你写完什么。"
+    },
+    "prop_chopsticks": {
+      "prop_id": "prop_chopsticks",
+      "name_zh": "原木筷套",
+      "glb_slot": "noodle_bowl",
+      "quadrant": "QUAD_DESK",
+      "unlock_node": "LVL_01",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "sealed_wrapper", "opened_beside_bowl"],
+      "state_nodes": {
+        "neutral_idle": "State_cold",
+        "sealed_wrapper": "State_cold",
+        "opened_beside_bowl": "State_hot_eggs"
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "拆开纸封，把筷子搁在了热面碗边。"
+    },
+    "prop_wax_letter": {
+      "prop_id": "prop_wax_letter",
+      "name_zh": "蜡封折笺",
+      "glb_slot": "paper_note",
+      "quadrant": "QUAD_DESK",
+      "unlock_node": "LVL_18",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "unfolded", "amber_sealed", "drawer_kept"],
+      "state_nodes": {
+        "neutral_idle": "State_folded",
+        "unfolded": "State_unfolded",
+        "amber_sealed": "State_folded",
+        "drawer_kept": "State_folded"
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "落印成「我」，把这一页折好收进琥珀蜡封。"
+    },
+    "prop_thermos_bag": {
+      "prop_id": "prop_thermos_bag",
+      "name_zh": "保温袋",
+      "glb_slot": "takeout_bag",
+      "quadrant": "QUAD_KITCHEN_CORNER",
+      "unlock_node": "INT_02",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "folded_away", "warm_meal_delivered"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "folded_away": "",
+        "warm_meal_delivered": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "有人顺路提来一袋热饭，放在门边没有多说话。"
+    },
+    "prop_fridge_magnet": {
+      "prop_id": "prop_fridge_magnet",
+      "name_zh": "冰箱贴与菜谱纸",
+      "glb_slot": "mini_fridge",
+      "quadrant": "QUAD_KITCHEN_CORNER",
+      "unlock_node": "INT_02",
+      "life_packs": ["L3", "L4", "L5"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "blank", "potato_shred_note"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "blank": "",
+        "potato_shred_note": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "冰箱门上夹着写有土豆丝和热汤做法的便签纸。"
+    },
+    "prop_strawberry_box": {
+      "prop_id": "prop_strawberry_box",
+      "name_zh": "草莓纸盒",
+      "glb_slot": "strawberry_box",
+      "quadrant": "QUAD_KITCHEN_CORNER",
+      "unlock_node": "LVL_09",
+      "life_packs": ["L1", "L2"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "closed_tape", "opened_shared"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "closed_tape": "",
+        "opened_shared": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "反方向坐了三站地铁带回的一盒草莓，纸盒刚揭开。"
+    },
+    "prop_garlic_jar": {
+      "prop_id": "prop_garlic_jar",
+      "name_zh": "糖蒜玻璃罐",
+      "glb_slot": "mug_warm",
+      "quadrant": "QUAD_KITCHEN_CORNER",
+      "unlock_node": "LVL_11",
+      "life_packs": ["L2", "L5"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "sealed_jar", "opened_side_dish"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "sealed_jar": "",
+        "opened_side_dish": ""
+      },
+      "reconcile_safe": false,
+      "fallback_variant_id": "prop_thermos_bag",
+      "journal_text_zh": "玻璃罐里泡着糖蒜，是安全家庭线里留下的日常小菜。"
+    },
+    "prop_potted_sprout": {
+      "prop_id": "prop_potted_sprout",
+      "name_zh": "窗台绿植新芽",
+      "glb_slot": "potted_plant",
+      "quadrant": "QUAD_WINDOW",
+      "unlock_node": "LVL_02",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "dormant_soil", "single_leaf", "morning_dew_twin_leaf"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "dormant_soil": "",
+        "single_leaf": "State_Sprout_New",
+        "morning_dew_twin_leaf": "State_Sprout_New"
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "窗台盆土里冒出了新芽，随着日历一页页翻过慢慢舒展开。"
+    },
+    "prop_rain_glass": {
+      "prop_id": "prop_rain_glass",
+      "name_zh": "雨夜窗玻璃痕",
+      "glb_slot": "window_frame",
+      "quadrant": "QUAD_WINDOW",
+      "unlock_node": "INT_01",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "heavy_rain", "fog_corner", "clear_morning"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "heavy_rain": "",
+        "fog_corner": "",
+        "clear_morning": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "雨夜过去后，窗玻璃上的雾气被擦开了一角，晨光透了进来。"
+    },
+    "prop_alarm_clock": {
+      "prop_id": "prop_alarm_clock",
+      "name_zh": "静音小闹钟",
+      "glb_slot": "alarm_clock",
+      "quadrant": "QUAD_WINDOW",
+      "unlock_node": "LVL_05",
+      "life_packs": ["L1", "L2"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "ticking_late", "morning_soft"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "ticking_late": "",
+        "morning_soft": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "拨掉了刺耳的倒计时，把明早的闹钟调成轻声。"
+    },
+    "prop_cat_figurine": {
+      "prop_id": "prop_cat_figurine",
+      "name_zh": "橘白瓷猫",
+      "glb_slot": "cat_figurine",
+      "quadrant": "QUAD_SHELF",
+      "unlock_node": "LVL_03",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "facing_away", "facing_desk_with_water"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "facing_away": "",
+        "facing_desk_with_water": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "原本背对书桌的橘白瓷猫转了过来，面前多了一小碟清水。"
+    },
+    "prop_polaroid_frame": {
+      "prop_id": "prop_polaroid_frame",
+      "name_zh": "拍立得相框",
+      "glb_slot": "ornate_mirror",
+      "quadrant": "QUAD_SHELF",
+      "unlock_node": "INT_03",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "fogged_empty", "warm_snapshot_mounted"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "fogged_empty": "",
+        "warm_snapshot_mounted": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "镜角夹着一张暖色调街景拍立得，不挂任何标签。"
+    },
+    "prop_transit_card": {
+      "prop_id": "prop_transit_card",
+      "name_zh": "地铁次卡 / 车钥匙",
+      "glb_slot": "paper_note",
+      "quadrant": "QUAD_SHELF",
+      "unlock_node": "LVL_08",
+      "life_packs": ["L1", "L2", "L3"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "pocketed", "resting_on_shelf"],
+      "state_nodes": {
+        "neutral_idle": "State_folded",
+        "pocketed": "State_folded",
+        "resting_on_shelf": "State_unfolded"
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "记着反方向多坐三站的路程，或者楼下车里多停的那十分钟。"
+    },
+    "prop_watch_band": {
+      "prop_id": "prop_watch_band",
+      "name_zh": "压力报警手表",
+      "glb_slot": "alarm_clock",
+      "quadrant": "QUAD_SHELF",
+      "unlock_node": "LVL_07",
+      "life_packs": ["L2"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "alert_red", "resting_face_down"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "alert_red": "",
+        "resting_face_down": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "把一直提示心率偏高的手表摘了下来，面朝下放在绒布盘里。"
+    },
+    "prop_medical_slip": {
+      "prop_id": "prop_medical_slip",
+      "name_zh": "空白紧急联系人/复查单",
+      "glb_slot": "paper_note",
+      "quadrant": "QUAD_SHELF",
+      "unlock_node": "INT_04",
+      "life_packs": ["L2", "L4"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "blank_corner", "penciled_friend_name"],
+      "state_nodes": {
+        "neutral_idle": "State_folded",
+        "blank_corner": "State_folded",
+        "penciled_friend_name": "State_unfolded"
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "复查单的紧急联系人一栏不再空着，用铅笔写了一位可靠朋友的名字。"
+    },
+    "prop_draft_box": {
+      "prop_id": "prop_draft_box",
+      "name_zh": "旧草稿纸盒",
+      "glb_slot": "cardboard_box",
+      "quadrant": "QUAD_SHELF",
+      "unlock_node": "LVL_13",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "empty_box", "folded_drafts_stored"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "empty_box": "",
+        "folded_drafts_stored": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "盒子里收着被剥离下来的旧客套和暂存折纸，不用强迫自己现在处理。"
+    },
+    "prop_book_stack": {
+      "prop_id": "prop_book_stack",
+      "name_zh": "精装书堆",
+      "glb_slot": "book_stack",
+      "quadrant": "QUAD_SHELF",
+      "unlock_node": "LVL_17",
+      "life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+      "neutral_state": "neutral_idle",
+      "states": ["neutral_idle", "single_volume", "stacked_codex"],
+      "state_nodes": {
+        "neutral_idle": "",
+        "single_volume": "",
+        "stacked_codex": ""
+      },
+      "reconcile_safe": true,
+      "fallback_variant_id": "",
+      "journal_text_zh": "书脊一本叠着一本，记录着走过的不同生活切片。"
+    }
+  }
+}

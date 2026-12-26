@@ -1,0 +1,372 @@
+{
+  "schema_version": "8.0.6",
+  "contract_ref": "R-08_offline_ai_ethics_compliance",
+  "life_packs": {
+    "L1": {
+      "pack_id": "L1",
+      "label_zh": "高校与轻关系",
+      "topic": "peer_academic",
+      "reconcile_safe": true,
+      "fallback_variant_id": "VAR_L1_PEER_REPORT",
+      "counterpart_role": "xiaolin",
+      "desk_props": [
+        "prop_sticky_note",
+        "prop_book_stack",
+        "prop_mug_warm",
+        "prop_thermos_bag"
+      ],
+      "echo_variants": [
+        {
+          "variant_id": "VAR_L1_PEER_REPORT",
+          "topic": "peer_academic",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L1_PEER_REPORT",
+          "counterpart_role": "xiaolin",
+          "quadrant": "QUAD_KITCHEN_CORNER",
+          "echo_text_zh": "楼下带了熟食和切好的梨，宿舍没灶也能先垫一口。"
+        },
+        {
+          "variant_id": "VAR_L1_DORM_SILENCE",
+          "topic": "peer_academic",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L1_DORM_SILENCE",
+          "counterpart_role": "future_self",
+          "quadrant": "QUAD_DESK",
+          "echo_text_zh": "汇报改到第三遍先合上本子，电话不接也没关系。"
+        }
+      ],
+      "note_hooks": [
+        {
+          "hook_id": "HOOK_L1_1",
+          "n2_option": "L1_1",
+          "snippet_zh": "小组汇报改第三遍",
+          "unlocks_fact": "fact_dorm_no_stove"
+        },
+        {
+          "hook_id": "HOOK_L1_2",
+          "n2_option": "L1_2",
+          "snippet_zh": "打印店门前排了半小时",
+          "unlocks_fact": "fact_light_peer_split"
+        }
+      ]
+    },
+    "L2": {
+      "pack_id": "L2",
+      "label_zh": "独居与职场",
+      "topic": "solo_work_life",
+      "reconcile_safe": true,
+      "fallback_variant_id": "VAR_L2_SOLO_TAKEOUT",
+      "counterpart_role": "xiaolin",
+      "desk_props": [
+        "prop_noodle_bowl",
+        "prop_phone",
+        "prop_transit_card",
+        "prop_medical_slip"
+      ],
+      "echo_variants": [
+        {
+          "variant_id": "VAR_L2_SOLO_TAKEOUT",
+          "topic": "solo_work_life",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L2_SOLO_TAKEOUT",
+          "counterpart_role": "xiaolin",
+          "quadrant": "QUAD_DESK",
+          "echo_text_zh": "多的退你了。小票 38.6，热一热再吃。"
+        },
+        {
+          "variant_id": "VAR_L2_WORK_BOUNDARY",
+          "topic": "work_boundary",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L2_WORK_BOUNDARY",
+          "counterpart_role": "old_zhou",
+          "quadrant": "QUAD_DESK",
+          "echo_text_zh": "这个表今晚不改了，消息折叠起来，明天到点再看。"
+        }
+      ],
+      "note_hooks": [
+        {
+          "hook_id": "HOOK_L2_1",
+          "n2_option": "L2_1",
+          "snippet_zh": "到家外卖放了一小时",
+          "unlocks_fact": "fact_solo_living"
+        },
+        {
+          "hook_id": "HOOK_L2_2",
+          "n2_option": "L2_2",
+          "snippet_zh": "急诊挂号单自己签完字",
+          "unlocks_fact": "fact_clinic_self_sign"
+        }
+      ]
+    },
+    "L3": {
+      "pack_id": "L3",
+      "label_zh": "夹心与家庭",
+      "topic": "origin_family",
+      "reconcile_safe": false,
+      "fallback_variant_id": "VAR_L3_SAFE_XIAOLIN",
+      "counterpart_role": "family_optional",
+      "desk_props": [
+        "prop_mug_warm",
+        "prop_alarm_clock",
+        "prop_medical_slip",
+        "prop_thermos_bag"
+      ],
+      "echo_variants": [
+        {
+          "variant_id": "VAR_L3_FAMILY_DUAL_PRESSURE",
+          "topic": "origin_family",
+          "reconcile_safe": false,
+          "fallback_variant_id": "VAR_L3_SAFE_XIAOLIN",
+          "counterpart_role": "family_optional",
+          "quadrant": "QUAD_DESK",
+          "echo_text_zh": "长辈复诊单还没收好，工作群又在催明早的口子。"
+        },
+        {
+          "variant_id": "VAR_L3_ORIGIN_RECONCILE_TRAP",
+          "topic": "origin_family",
+          "reconcile_safe": false,
+          "fallback_variant_id": "VAR_L3_SAFE_SELF_CAR",
+          "counterpart_role": "family_optional",
+          "quadrant": "QUAD_KITCHEN_CORNER",
+          "echo_text_zh": "过节总要回个话，可话到嘴边还是只剩客套。"
+        },
+        {
+          "variant_id": "VAR_L3_SAFE_XIAOLIN",
+          "topic": "peer_support",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L3_SAFE_XIAOLIN",
+          "counterpart_role": "xiaolin",
+          "quadrant": "QUAD_KITCHEN_CORNER",
+          "echo_text_zh": "刚忙完手头这阵，楼下顺手带了份清炒土豆丝放你门把上。"
+        },
+        {
+          "variant_id": "VAR_L3_SAFE_SELF_CAR",
+          "topic": "self_care",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L3_SAFE_SELF_CAR",
+          "counterpart_role": "future_self",
+          "quadrant": "QUAD_DESK",
+          "echo_text_zh": "在桌前先坐满十五分钟，谁的消息都不急着这会儿回。"
+        }
+      ],
+      "note_hooks": [
+        {
+          "hook_id": "HOOK_L3_1",
+          "n2_option": "L3_1",
+          "snippet_zh": "陪人复诊又接工作电话",
+          "unlocks_fact": "fact_dual_tab_pressure"
+        },
+        {
+          "hook_id": "HOOK_L3_2",
+          "n2_option": "L3_2",
+          "snippet_zh": "车库里多坐了十五分钟",
+          "unlocks_fact": "fact_buffer_fifteen_min"
+        }
+      ]
+    },
+    "L4": {
+      "pack_id": "L4",
+      "label_zh": "照护与切碎时间",
+      "topic": "origin_family",
+      "reconcile_safe": false,
+      "fallback_variant_id": "VAR_L4_SAFE_PEER_RELIEF",
+      "counterpart_role": "family_optional",
+      "desk_props": [
+        "prop_fridge_magnet",
+        "prop_alarm_clock",
+        "prop_mug_warm",
+        "prop_medical_slip"
+      ],
+      "echo_variants": [
+        {
+          "variant_id": "VAR_L4_ELDER_REHAB_HANDOFF",
+          "topic": "origin_family",
+          "reconcile_safe": false,
+          "fallback_variant_id": "VAR_L4_SAFE_PEER_RELIEF",
+          "counterpart_role": "family_optional",
+          "quadrant": "QUAD_KITCHEN_CORNER",
+          "echo_text_zh": "分装药盒和复健时间表贴在冰箱上，老人刚睡下又怕醒。"
+        },
+        {
+          "variant_id": "VAR_L4_SAFE_PEER_RELIEF",
+          "topic": "care_self_pacing",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L4_SAFE_PEER_RELIEF",
+          "counterpart_role": "xiaochen",
+          "quadrant": "QUAD_KITCHEN_CORNER",
+          "echo_text_zh": "你先把这顿热饭吃完，箱子和杂事等你腾出手再喊我。"
+        },
+        {
+          "variant_id": "VAR_L4_SAFE_SELF_PAUSE",
+          "topic": "self_care",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L4_SAFE_SELF_PAUSE",
+          "counterpart_role": "future_self",
+          "quadrant": "QUAD_SHELF",
+          "echo_text_zh": "时间被切碎了也没关系，这十分钟只归桌面和温水。"
+        }
+      ],
+      "note_hooks": [
+        {
+          "hook_id": "HOOK_L4_1",
+          "n2_option": "L4_1",
+          "snippet_zh": "托班点名后刚坐下",
+          "unlocks_fact": "fact_care_toddler_fragmented"
+        },
+        {
+          "hook_id": "HOOK_L4_2",
+          "n2_option": "L4_2",
+          "snippet_zh": "冰箱门上贴着交接表",
+          "unlocks_fact": "fact_care_schedule_board"
+        }
+      ]
+    },
+    "L5": {
+      "pack_id": "L5",
+      "label_zh": "退休与新日程",
+      "topic": "aging_autonomy",
+      "reconcile_safe": true,
+      "fallback_variant_id": "VAR_L5_FLOWER_MARKET",
+      "counterpart_role": "micro_glint",
+      "desk_props": [
+        "prop_potted_sprout",
+        "prop_rain_glass",
+        "prop_mug_warm",
+        "prop_garlic_jar"
+      ],
+      "echo_variants": [
+        {
+          "variant_id": "VAR_L5_FLOWER_MARKET",
+          "topic": "aging_autonomy",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L5_FLOWER_MARKET",
+          "counterpart_role": "micro_glint",
+          "quadrant": "QUAD_WINDOW",
+          "echo_text_zh": "花市摊主顺手标了水位线，说这盆新芽一周浇一次就够。"
+        },
+        {
+          "variant_id": "VAR_L5_3_FAMILY_KITCHEN",
+          "topic": "origin_family",
+          "reconcile_safe": false,
+          "unlocks_child": true,
+          "fallback_variant_id": "VAR_L5_FLOWER_MARKET",
+          "counterpart_role": "family_optional",
+          "quadrant": "QUAD_KITCHEN_CORNER",
+          "echo_text_zh": "孩子上周回来问排骨火候，写张小纸条压在罐子边上。"
+        }
+      ],
+      "note_hooks": [
+        {
+          "hook_id": "HOOK_L5_1",
+          "n2_option": "L5_1",
+          "snippet_zh": "退休以后难得有人约去花市",
+          "unlocks_fact": "fact_flower_market_schedule"
+        },
+        {
+          "hook_id": "HOOK_L5_3",
+          "n2_option": "L5_3",
+          "snippet_zh": "上周家里厨房留了张菜谱条",
+          "unlocks_fact": "fact_l5_3_family_opt_in"
+        }
+      ]
+    },
+    "L6": {
+      "pack_id": "L6",
+      "label_zh": "中性日常",
+      "topic": "neutral_daily",
+      "reconcile_safe": true,
+      "fallback_variant_id": "VAR_L6_QUIET_DESK",
+      "counterpart_role": "xiaolin",
+      "desk_props": [
+        "prop_noodle_bowl",
+        "prop_mug_warm",
+        "prop_sticky_note",
+        "prop_lamp_arm"
+      ],
+      "echo_variants": [
+        {
+          "variant_id": "VAR_L6_QUIET_DESK",
+          "topic": "neutral_daily",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L6_QUIET_DESK",
+          "counterpart_role": "xiaolin",
+          "quadrant": "QUAD_DESK",
+          "echo_text_zh": "今天没啥大事，就是累，先把桌角这杯水喝完。"
+        },
+        {
+          "variant_id": "VAR_L6_SAFE_FUTURE_SELF",
+          "topic": "self_care",
+          "reconcile_safe": true,
+          "fallback_variant_id": "VAR_L6_SAFE_FUTURE_SELF",
+          "counterpart_role": "future_self",
+          "quadrant": "QUAD_SHELF",
+          "echo_text_zh": "折好这张空白便签压在杯垫下，留给明早的自己。"
+        }
+      ],
+      "note_hooks": [
+        {
+          "hook_id": "HOOK_L6_1",
+          "n2_option": "L6_1",
+          "snippet_zh": "今天没啥大事，就是累",
+          "unlocks_fact": "fact_neutral_tired"
+        },
+        {
+          "hook_id": "HOOK_L6_2",
+          "n2_option": "L6_2",
+          "snippet_zh": "雨停了，窗台有点潮气",
+          "unlocks_fact": "fact_window_rain_air"
+        }
+      ]
+    }
+  },
+  "p0_unlabeled_notes": [
+    {
+      "note_id": "note_p0_1",
+      "desk_snippet_zh": "汇报改到第三遍，楼梯口风有点凉。",
+      "mapped_pack_id": "L1",
+      "secondary_pack_id": "L2",
+      "conflict_arc_hint": "A",
+      "topic": "peer_academic",
+      "reconcile_safe": true,
+      "echo_variant_id": "VAR_L1_PEER_REPORT",
+      "fallback_variant_id": "VAR_L1_PEER_REPORT",
+      "opening_echo_zh": "先把草稿折起一角，热口吃的再说。"
+    },
+    {
+      "note_id": "note_p0_2",
+      "desk_snippet_zh": "复诊单和菜价单压在同一个杯垫下。",
+      "mapped_pack_id": "L3",
+      "secondary_pack_id": "L4",
+      "conflict_arc_hint": "B",
+      "topic": "origin_family",
+      "reconcile_safe": false,
+      "echo_variant_id": "VAR_L3_FAMILY_DUAL_PRESSURE",
+      "fallback_variant_id": "VAR_L3_SAFE_XIAOLIN",
+      "opening_echo_zh": "先把手头那件事放下，晚点再回消息。"
+    },
+    {
+      "note_id": "note_p0_3",
+      "desk_snippet_zh": "十一点半还在群里，外卖袋子已经凉透。",
+      "mapped_pack_id": "L2",
+      "secondary_pack_id": "L6",
+      "conflict_arc_hint": "F",
+      "topic": "solo_work_life",
+      "reconcile_safe": true,
+      "echo_variant_id": "VAR_L2_WORK_BOUNDARY",
+      "fallback_variant_id": "VAR_L2_WORK_BOUNDARY",
+      "opening_echo_zh": "把手机扣回桌面，今晚的界限先画到这。"
+    },
+    {
+      "note_id": "note_p0_4",
+      "desk_snippet_zh": "阳台新芽抽了一截，挂历忘了翻页。",
+      "mapped_pack_id": "L5",
+      "secondary_pack_id": "L6",
+      "conflict_arc_hint": "G",
+      "topic": "aging_autonomy",
+      "reconcile_safe": true,
+      "echo_variant_id": "VAR_L5_FLOWER_MARKET",
+      "fallback_variant_id": "VAR_L5_FLOWER_MARKET",
+      "opening_echo_zh": "不用等谁来问，明早照自己的钟点浇水。"
+    }
+  ]
+}

@@ -1,0 +1,1162 @@
+{
+  "schema_version": 1,
+  "contract_version": "8.0.6",
+  "conflict_arcs": [
+    {
+      "arc_id": "A",
+      "name_zh": "过度兜底的开心果",
+      "topic": "over_accommodating_humor",
+      "core_tension": "习惯先用玩笑和体谅替所有人兜底，把自己真实疲惫往后放",
+      "reconcile_safe": true,
+      "fallback_arc_id": "B",
+      "node_hooks": {
+        "LVL_04": "LVL_04_ARC_A",
+        "LVL_06": "LVL_06_ARC_A",
+        "LVL_08": "LVL_08_ARC_A",
+        "LVL_11": "LVL_11_ARC_A"
+      },
+      "boundary_effects": {
+        "coping_tag": "A",
+        "writes_temporary_space": false,
+        "writes_closed_boundary": false,
+        "prop_emphasis": [
+          "prop_cat_figurine",
+          "prop_mug_warm"
+        ]
+      }
+    },
+    {
+      "arc_id": "B",
+      "name_zh": "沉默承担的顶梁柱",
+      "topic": "silent_breadwinner_burden",
+      "core_tension": "习惯咬牙硬扛所有日常重担，不愿在熟人面前示弱",
+      "reconcile_safe": true,
+      "fallback_arc_id": "B",
+      "node_hooks": {
+        "LVL_04": "LVL_04_ARC_B",
+        "LVL_06": "LVL_06_ARC_B",
+        "LVL_08": "LVL_08_ARC_B",
+        "LVL_10": "LVL_10_ARC_B"
+      },
+      "boundary_effects": {
+        "coping_tag": "B",
+        "writes_temporary_space": false,
+        "writes_closed_boundary": false,
+        "prop_emphasis": [
+          "prop_noodle_bowl",
+          "prop_lamp_arm"
+        ]
+      }
+    },
+    {
+      "arc_id": "C",
+      "name_zh": "个人时间反复被占",
+      "topic": "time_boundary_erosion",
+      "core_tension": "日常碎片与休息时段屡被临时事务侵占，难以开口说不",
+      "reconcile_safe": true,
+      "fallback_arc_id": "D",
+      "node_hooks": {
+        "LVL_04": "LVL_04_ARC_C",
+        "LVL_06": "LVL_06_ARC_C",
+        "LVL_08": "LVL_08_ARC_C",
+        "LVL_14": "LVL_14_ARC_C"
+      },
+      "boundary_effects": {
+        "coping_tag": "C",
+        "writes_temporary_space": false,
+        "writes_closed_boundary": false,
+        "prop_emphasis": [
+          "prop_alarm_clock",
+          "prop_sticky_note"
+        ]
+      }
+    },
+    {
+      "arc_id": "D",
+      "name_zh": "怕欠人情与受助羞耻",
+      "topic": "debt_and_help_shame",
+      "core_tension": "害怕欠下人情债，收到一点关照就想立刻按小票算清",
+      "reconcile_safe": true,
+      "fallback_arc_id": "D",
+      "node_hooks": {
+        "LVL_04": "LVL_04_ARC_D",
+        "LVL_06": "LVL_06_ARC_D",
+        "LVL_08": "LVL_08_ARC_D",
+        "LVL_09": "LVL_09_ARC_D",
+        "LVL_10": "LVL_10_ARC_D"
+      },
+      "boundary_effects": {
+        "coping_tag": "D",
+        "writes_temporary_space": false,
+        "writes_closed_boundary": false,
+        "prop_emphasis": [
+          "prop_thermos_bag",
+          "prop_medical_slip"
+        ]
+      }
+    },
+    {
+      "arc_id": "E",
+      "name_zh": "受伤退守笔记与独处自保",
+      "topic": "withdrawal_to_notes_and_tools",
+      "core_tension": "面对过度追问或说教时退回自己的笔记与安静角落",
+      "reconcile_safe": true,
+      "fallback_arc_id": "E",
+      "node_hooks": {
+        "LVL_04": "LVL_04_ARC_E",
+        "LVL_06": "LVL_06_ARC_E",
+        "LVL_08": "LVL_08_ARC_E",
+        "LVL_15": "LVL_15_ARC_E"
+      },
+      "boundary_effects": {
+        "coping_tag": "E",
+        "writes_temporary_space": true,
+        "writes_closed_boundary": false,
+        "prop_emphasis": [
+          "prop_draft_box",
+          "prop_book_stack"
+        ]
+      }
+    },
+    {
+      "arc_id": "F",
+      "name_zh": "边界重建与离开消耗",
+      "topic": "origin_family",
+      "core_tension": "面对越界或原生家庭压力时，在暂避与永久折叠边界间消耗精力",
+      "reconcile_safe": false,
+      "fallback_arc_id": "D",
+      "node_hooks": {
+        "LVL_04": "LVL_04_ARC_F",
+        "LVL_06": "LVL_06_ARC_F_BOUNDARY",
+        "LVL_08": "LVL_08_ARC_F",
+        "LVL_09": "LVL_09_ARC_F_SAFE"
+      },
+      "boundary_effects": {
+        "coping_tag": "F",
+        "writes_temporary_space": true,
+        "writes_closed_boundary": true,
+        "do_not_prompt_reconcile_override": "peer_and_self_only",
+        "prop_emphasis": [
+          "prop_phone",
+          "prop_potted_sprout"
+        ]
+      }
+    },
+    {
+      "arc_id": "G",
+      "name_zh": "渴望参与与被需要的尊严",
+      "topic": "dignity_and_inclusion",
+      "core_tension": "想在日常里留下一席之地，被平起平坐地需要而不是被当成负担",
+      "reconcile_safe": true,
+      "fallback_arc_id": "G",
+      "node_hooks": {
+        "LVL_04": "LVL_04_ARC_G",
+        "LVL_06": "LVL_06_ARC_G",
+        "LVL_08": "LVL_08_ARC_G",
+        "LVL_12": "LVL_12_ARC_G"
+      },
+      "boundary_effects": {
+        "coping_tag": "G",
+        "writes_temporary_space": false,
+        "writes_closed_boundary": false,
+        "prop_emphasis": [
+          "prop_chopsticks",
+          "prop_soup_bowl"
+        ]
+      }
+    },
+    {
+      "arc_id": "M",
+      "name_zh": "双线交织的混合承接态",
+      "topic": "mixed_dual_conflict",
+      "core_tension": "N3 与 N4_PRE 呈现两种不同应对倾向，共同承接未完成的日常小事",
+      "reconcile_safe": true,
+      "fallback_arc_id": "B",
+      "node_hooks": {
+        "LVL_04": "LVL_04_ARC_M",
+        "LVL_08": "LVL_08_ARC_M",
+        "LVL_11": "LVL_11_ARC_M",
+        "LVL_16": "LVL_16_ARC_M"
+      },
+      "boundary_effects": {
+        "coping_tag": "M",
+        "writes_temporary_space": true,
+        "writes_closed_boundary": false,
+        "prop_emphasis": [
+          "prop_thermos_bag",
+          "prop_sticky_note"
+        ]
+      }
+    }
+  ],
+  "silent_matrix_64": [
+    {
+      "cell_id": "CELL_L1_A",
+      "life_pack": "L1",
+      "conflict_arc": "A",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L1_A",
+      "tone_tag": "light_self_deprecating",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L1_B",
+      "life_pack": "L1",
+      "conflict_arc": "B",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L1_B",
+      "tone_tag": "steady_self_reliance",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L1_C",
+      "life_pack": "L1",
+      "conflict_arc": "C",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L1_C",
+      "tone_tag": "guarded_schedule",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L1_D",
+      "life_pack": "L1",
+      "conflict_arc": "D",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L1_D",
+      "tone_tag": "clear_ledger_reciprocity",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L1_E",
+      "life_pack": "L1",
+      "conflict_arc": "E",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L1_E",
+      "tone_tag": "quiet_introspection",
+      "ending_weight_hint": "END_QUIET_PRESENCE",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L1_F",
+      "life_pack": "L1",
+      "conflict_arc": "F",
+      "reconcile_safe": false,
+      "fallback_cell_id": "CELL_L1_D",
+      "tone_tag": "firm_boundary",
+      "ending_weight_hint": "END_FIRM_BOUNDARY",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L1_G",
+      "life_pack": "L1",
+      "conflict_arc": "G",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L1_G",
+      "tone_tag": "warm_inclusion",
+      "ending_weight_hint": "END_CANDID_GIFT",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L1_M",
+      "life_pack": "L1",
+      "conflict_arc": "M",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L1_M",
+      "tone_tag": "layered_pragmatism",
+      "ending_weight_hint": "END_FOLDED_DRAWER",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L2_A",
+      "life_pack": "L2",
+      "conflict_arc": "A",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L2_A",
+      "tone_tag": "light_self_deprecating",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L2_B",
+      "life_pack": "L2",
+      "conflict_arc": "B",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L2_B",
+      "tone_tag": "steady_self_reliance",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L2_C",
+      "life_pack": "L2",
+      "conflict_arc": "C",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L2_C",
+      "tone_tag": "guarded_schedule",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L2_D",
+      "life_pack": "L2",
+      "conflict_arc": "D",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L2_D",
+      "tone_tag": "clear_ledger_reciprocity",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L2_E",
+      "life_pack": "L2",
+      "conflict_arc": "E",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L2_E",
+      "tone_tag": "quiet_introspection",
+      "ending_weight_hint": "END_QUIET_PRESENCE",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L2_F",
+      "life_pack": "L2",
+      "conflict_arc": "F",
+      "reconcile_safe": false,
+      "fallback_cell_id": "CELL_L2_D",
+      "tone_tag": "firm_boundary",
+      "ending_weight_hint": "END_FIRM_BOUNDARY",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L2_G",
+      "life_pack": "L2",
+      "conflict_arc": "G",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L2_G",
+      "tone_tag": "warm_inclusion",
+      "ending_weight_hint": "END_CANDID_GIFT",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L2_M",
+      "life_pack": "L2",
+      "conflict_arc": "M",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L2_M",
+      "tone_tag": "layered_pragmatism",
+      "ending_weight_hint": "END_FOLDED_DRAWER",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L3_A",
+      "life_pack": "L3",
+      "conflict_arc": "A",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L3_A",
+      "tone_tag": "light_self_deprecating",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L3_B",
+      "life_pack": "L3",
+      "conflict_arc": "B",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L3_B",
+      "tone_tag": "steady_self_reliance",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L3_C",
+      "life_pack": "L3",
+      "conflict_arc": "C",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L3_C",
+      "tone_tag": "guarded_schedule",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L3_D",
+      "life_pack": "L3",
+      "conflict_arc": "D",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L3_D",
+      "tone_tag": "clear_ledger_reciprocity",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L3_E",
+      "life_pack": "L3",
+      "conflict_arc": "E",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L3_E",
+      "tone_tag": "quiet_introspection",
+      "ending_weight_hint": "END_QUIET_PRESENCE",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L3_F",
+      "life_pack": "L3",
+      "conflict_arc": "F",
+      "reconcile_safe": false,
+      "fallback_cell_id": "CELL_L3_D",
+      "tone_tag": "firm_boundary",
+      "ending_weight_hint": "END_FIRM_BOUNDARY",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L3_G",
+      "life_pack": "L3",
+      "conflict_arc": "G",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L3_G",
+      "tone_tag": "warm_inclusion",
+      "ending_weight_hint": "END_CANDID_GIFT",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L3_M",
+      "life_pack": "L3",
+      "conflict_arc": "M",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L3_M",
+      "tone_tag": "layered_pragmatism",
+      "ending_weight_hint": "END_FOLDED_DRAWER",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L4_A",
+      "life_pack": "L4",
+      "conflict_arc": "A",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_A",
+      "tone_tag": "light_self_deprecating",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L4_B",
+      "life_pack": "L4",
+      "conflict_arc": "B",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_B",
+      "tone_tag": "steady_self_reliance",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L4_C",
+      "life_pack": "L4",
+      "conflict_arc": "C",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_C",
+      "tone_tag": "guarded_schedule",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L4_D",
+      "life_pack": "L4",
+      "conflict_arc": "D",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_D",
+      "tone_tag": "clear_ledger_reciprocity",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L4_E",
+      "life_pack": "L4",
+      "conflict_arc": "E",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_E",
+      "tone_tag": "quiet_introspection",
+      "ending_weight_hint": "END_QUIET_PRESENCE",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L4_F",
+      "life_pack": "L4",
+      "conflict_arc": "F",
+      "reconcile_safe": false,
+      "fallback_cell_id": "CELL_L4_D",
+      "tone_tag": "firm_boundary",
+      "ending_weight_hint": "END_FIRM_BOUNDARY",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L4_G",
+      "life_pack": "L4",
+      "conflict_arc": "G",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_G",
+      "tone_tag": "warm_inclusion",
+      "ending_weight_hint": "END_CANDID_GIFT",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L4_M",
+      "life_pack": "L4",
+      "conflict_arc": "M",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_M",
+      "tone_tag": "layered_pragmatism",
+      "ending_weight_hint": "END_FOLDED_DRAWER",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L5_A",
+      "life_pack": "L5",
+      "conflict_arc": "A",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L5_A",
+      "tone_tag": "light_self_deprecating",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L5_B",
+      "life_pack": "L5",
+      "conflict_arc": "B",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L5_B",
+      "tone_tag": "steady_self_reliance",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L5_C",
+      "life_pack": "L5",
+      "conflict_arc": "C",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L5_C",
+      "tone_tag": "guarded_schedule",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L5_D",
+      "life_pack": "L5",
+      "conflict_arc": "D",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L5_D",
+      "tone_tag": "clear_ledger_reciprocity",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L5_E",
+      "life_pack": "L5",
+      "conflict_arc": "E",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L5_E",
+      "tone_tag": "quiet_introspection",
+      "ending_weight_hint": "END_QUIET_PRESENCE",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L5_F",
+      "life_pack": "L5",
+      "conflict_arc": "F",
+      "reconcile_safe": false,
+      "fallback_cell_id": "CELL_L5_D",
+      "tone_tag": "firm_boundary",
+      "ending_weight_hint": "END_FIRM_BOUNDARY",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L5_G",
+      "life_pack": "L5",
+      "conflict_arc": "G",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L5_G",
+      "tone_tag": "warm_inclusion",
+      "ending_weight_hint": "END_CANDID_GIFT",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L5_M",
+      "life_pack": "L5",
+      "conflict_arc": "M",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L5_M",
+      "tone_tag": "layered_pragmatism",
+      "ending_weight_hint": "END_FOLDED_DRAWER",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L6_A",
+      "life_pack": "L6",
+      "conflict_arc": "A",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L6_A",
+      "tone_tag": "light_self_deprecating",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L6_B",
+      "life_pack": "L6",
+      "conflict_arc": "B",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L6_B",
+      "tone_tag": "steady_self_reliance",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L6_C",
+      "life_pack": "L6",
+      "conflict_arc": "C",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L6_C",
+      "tone_tag": "guarded_schedule",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L6_D",
+      "life_pack": "L6",
+      "conflict_arc": "D",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L6_D",
+      "tone_tag": "clear_ledger_reciprocity",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L6_E",
+      "life_pack": "L6",
+      "conflict_arc": "E",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L6_E",
+      "tone_tag": "quiet_introspection",
+      "ending_weight_hint": "END_QUIET_PRESENCE",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L6_F",
+      "life_pack": "L6",
+      "conflict_arc": "F",
+      "reconcile_safe": false,
+      "fallback_cell_id": "CELL_L6_D",
+      "tone_tag": "firm_boundary",
+      "ending_weight_hint": "END_FIRM_BOUNDARY",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L6_G",
+      "life_pack": "L6",
+      "conflict_arc": "G",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L6_G",
+      "tone_tag": "warm_inclusion",
+      "ending_weight_hint": "END_CANDID_GIFT",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_L6_M",
+      "life_pack": "L6",
+      "conflict_arc": "M",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L6_M",
+      "tone_tag": "layered_pragmatism",
+      "ending_weight_hint": "END_FOLDED_DRAWER",
+      "variant_kind": "base_grid"
+    },
+    {
+      "cell_id": "CELL_P0_SHORT_01",
+      "life_pack": "L2",
+      "conflict_arc": "B",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_P0_SHORT_01",
+      "tone_tag": "p0_opening_noodle",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "p0_short_letter"
+    },
+    {
+      "cell_id": "CELL_P0_SHORT_02",
+      "life_pack": "L2",
+      "conflict_arc": "D",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_P0_SHORT_02",
+      "tone_tag": "p0_receipt_reciprocity",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "p0_short_letter"
+    },
+    {
+      "cell_id": "CELL_P0_SHORT_03",
+      "life_pack": "L2",
+      "conflict_arc": "E",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_P0_SHORT_03",
+      "tone_tag": "p0_quiet_drawer",
+      "ending_weight_hint": "END_FOLDED_DRAWER",
+      "variant_kind": "p0_short_letter"
+    },
+    {
+      "cell_id": "CELL_P0_SHORT_04",
+      "life_pack": "L2",
+      "conflict_arc": "F",
+      "reconcile_safe": false,
+      "fallback_cell_id": "CELL_P0_SHORT_02",
+      "tone_tag": "p0_safe_boundary",
+      "ending_weight_hint": "END_FIRM_BOUNDARY",
+      "variant_kind": "p0_short_letter"
+    },
+    {
+      "cell_id": "CELL_P0_SIX_L1",
+      "life_pack": "L1",
+      "conflict_arc": "A",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_P0_SIX_L1",
+      "tone_tag": "p0_campus_peer",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "p0_six_levels"
+    },
+    {
+      "cell_id": "CELL_P0_SIX_L3",
+      "life_pack": "L3",
+      "conflict_arc": "B",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_P0_SIX_L3",
+      "tone_tag": "p0_neutral_family_duty",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "p0_six_levels"
+    },
+    {
+      "cell_id": "CELL_P0_SIX_L5",
+      "life_pack": "L5",
+      "conflict_arc": "G",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_P0_SIX_L5",
+      "tone_tag": "p0_market_warmth",
+      "ending_weight_hint": "END_CANDID_GIFT",
+      "variant_kind": "p0_six_levels"
+    },
+    {
+      "cell_id": "CELL_L1_D_DORM",
+      "life_pack": "L1",
+      "conflict_arc": "D",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L1_D_DORM",
+      "tone_tag": "dorm_fruit_reciprocity",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "n2_variant"
+    },
+    {
+      "cell_id": "CELL_L2_M_THERMOS",
+      "life_pack": "L2",
+      "conflict_arc": "M",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L2_M_THERMOS",
+      "tone_tag": "overtime_thermos_echo",
+      "ending_weight_hint": "END_UNSPOKEN_WARMTH",
+      "variant_kind": "n3_meal_received"
+    },
+    {
+      "cell_id": "CELL_L3_F_SAFE",
+      "life_pack": "L3",
+      "conflict_arc": "F",
+      "reconcile_safe": false,
+      "fallback_cell_id": "CELL_L3_D",
+      "tone_tag": "origin_family_blocked",
+      "ending_weight_hint": "END_FIRM_BOUNDARY",
+      "variant_kind": "safety_override"
+    },
+    {
+      "cell_id": "CELL_L4_1_CHILD",
+      "life_pack": "L4",
+      "conflict_arc": "C",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_1_CHILD",
+      "tone_tag": "nursery_night_care",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "n2_l4_1"
+    },
+    {
+      "cell_id": "CELL_L4_2_ELDER",
+      "life_pack": "L4",
+      "conflict_arc": "B",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_2_ELDER",
+      "tone_tag": "rehab_accompany_duty",
+      "ending_weight_hint": "END_SELF_CARE_ANCHOR",
+      "variant_kind": "n2_l4_2"
+    },
+    {
+      "cell_id": "CELL_L4_NEUTRAL_CARE",
+      "life_pack": "L4",
+      "conflict_arc": "E",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L4_NEUTRAL_CARE",
+      "tone_tag": "neutral_household_pace",
+      "ending_weight_hint": "END_QUIET_PRESENCE",
+      "variant_kind": "n2_l4_neutral"
+    },
+    {
+      "cell_id": "CELL_L5_3_CHILD",
+      "life_pack": "L5",
+      "conflict_arc": "G",
+      "reconcile_safe": false,
+      "fallback_cell_id": "CELL_L5_G",
+      "tone_tag": "adult_child_cooking_msg",
+      "ending_weight_hint": "END_CANDID_GIFT",
+      "variant_kind": "n2_l5_3"
+    },
+    {
+      "cell_id": "CELL_L6_E_QUIET",
+      "life_pack": "L6",
+      "conflict_arc": "E",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L6_E_QUIET",
+      "tone_tag": "minimal_quiet_presence",
+      "ending_weight_hint": "END_QUIET_PRESENCE",
+      "variant_kind": "route_keep"
+    },
+    {
+      "cell_id": "CELL_L6_M_MIXED",
+      "life_pack": "L6",
+      "conflict_arc": "M",
+      "reconcile_safe": true,
+      "fallback_cell_id": "CELL_L6_M_MIXED",
+      "tone_tag": "open_life_mixed_pace",
+      "ending_weight_hint": "END_FOLDED_DRAWER",
+      "variant_kind": "mixed_route"
+    }
+  ],
+  "endings_6": [
+    {
+      "ending_id": "END_FIRM_BOUNDARY",
+      "title_zh": "门外的风，停在门外",
+      "subtitle_zh": "安全边界锁死",
+      "resolution_priority": 1,
+      "equal_tier": true,
+      "no_hidden_true_ending": true,
+      "match_predicates": {
+        "any_of": [
+          "closed_boundaries_non_empty",
+          "do_not_prompt_reconcile_active_with_safe_target"
+        ],
+        "uses_behavioral_profiling": false
+      },
+      "epilogue_beats": [
+        "Beat1_2_N0: 读取 n0_snapshot 真实切入边",
+        "Beat3_Act1_2: 1帧硬切入本局安全同行或独居片段",
+        "Beat4_Act3: 熄灭的旧聊天窗折叠退场，硬切安全好友消息或安静绿植窗台",
+        "Beat5_Pullback: 18.0-22.0s 唯一拉远背影呼吸落定，零旁白"
+      ],
+      "keepsake_ids": [
+        "prop_phone",
+        "prop_potted_sprout",
+        "prop_sticky_note"
+      ]
+    },
+    {
+      "ending_id": "END_FOLDED_DRAWER",
+      "title_zh": "折进抽屉的半页纸",
+      "subtitle_zh": "暂存抽屉",
+      "resolution_priority": 2,
+      "equal_tier": true,
+      "no_hidden_true_ending": true,
+      "match_predicates": {
+        "all_of": [
+          "act3_last_draft_in_withdrawn_drafts",
+          "act3_last_draft_status == folded"
+        ],
+        "uses_behavioral_profiling": false
+      },
+      "epilogue_beats": [
+        "Beat1_2_N0: 读取 n0_snapshot 真实切入边",
+        "Beat3_Act1_2: 1帧硬切入跨周保留物件",
+        "Beat4_Act3: 纸面与手机轻轻合拢滑入 QUAD_SHELF 木抽屉，蜡印微暖",
+        "Beat5_Pullback: 18.0-22.0s 唯一拉远背影呼吸落定，零旁白"
+      ],
+      "keepsake_ids": [
+        "prop_draft_box",
+        "prop_wax_letter",
+        "prop_sticky_note"
+      ]
+    },
+    {
+      "ending_id": "END_QUIET_PRESENCE",
+      "title_zh": "两只微暖的茶杯",
+      "subtitle_zh": "静音在场",
+      "resolution_priority": 3,
+      "equal_tier": true,
+      "no_hidden_true_ending": true,
+      "match_predicates": {
+        "any_of": [
+          "tier_a_quiet_presence_dominant",
+          "three_sec_warm_prop_hold_dominant",
+          "zero_strike_original_kept_dominant"
+        ],
+        "uses_behavioral_profiling": false
+      },
+      "epilogue_beats": [
+        "Beat1_2_N0: 沿筷套纸边或手机背边切入",
+        "Beat3_Act1_2: 1帧硬切入安静留白的桌面光影",
+        "Beat4_Act3: 3秒温热光晕推进，两只微暖茶杯无言并排在晨光木桌上",
+        "Beat5_Pullback: 18.0-22.0s 唯一拉远背影呼吸落定，零旁白"
+      ],
+      "keepsake_ids": [
+        "prop_mug_warm",
+        "prop_rain_glass",
+        "prop_lamp_arm"
+      ]
+    },
+    {
+      "ending_id": "END_SELF_CARE_ANCHOR",
+      "title_zh": "先顾好明早的那碗热汤",
+      "subtitle_zh": "自我照料优先",
+      "resolution_priority": 4,
+      "equal_tier": true,
+      "no_hidden_true_ending": true,
+      "match_predicates": {
+        "all_of": [
+          "n0_snapshot.heated_noodle == true",
+          "act1_to_3_self_care_anchor_dominant"
+        ],
+        "uses_behavioral_profiling": false
+      },
+      "epilogue_beats": [
+        "Beat1_2_N0: 沿拆开的筷套纸边与热面切入",
+        "Beat3_Act1_2: 1帧硬切入整洁灶台与保温袋/汤碗",
+        "Beat4_Act3: 镜头沿筷套折痕切入热气未散的汤碗与日程本",
+        "Beat5_Pullback: 18.0-22.0s 唯一拉远背影呼吸落定，零旁白"
+      ],
+      "keepsake_ids": [
+        "prop_noodle_bowl",
+        "prop_soup_bowl",
+        "prop_chopsticks"
+      ]
+    },
+    {
+      "ending_id": "END_CANDID_GIFT",
+      "title_zh": "晨光里落笔成我",
+      "subtitle_zh": "赤诚落笔",
+      "resolution_priority": 5,
+      "equal_tier": true,
+      "no_hidden_true_ending": true,
+      "match_predicates": {
+        "all_of": [
+          "act3_sent_text_core_fragment_ratio >= 0.50"
+        ],
+        "uses_behavioral_profiling": false
+      },
+      "epilogue_beats": [
+        "Beat1_2_N0: 读取 n0_snapshot 真实划删或保留边",
+        "Beat3_Act1_2: 1帧硬切入跨周累计物件与小票",
+        "Beat4_Act3: 红光标落笔定格，晨光打在完整展开的纸面与双碗旁",
+        "Beat5_Pullback: 18.0-22.0s 唯一拉远背影呼吸落定，零旁白"
+      ],
+      "keepsake_ids": [
+        "prop_wax_letter",
+        "prop_soup_bowl",
+        "prop_strawberry_box"
+      ]
+    },
+    {
+      "ending_id": "END_UNSPOKEN_WARMTH",
+      "title_zh": "桌角留了半盏温水",
+      "subtitle_zh": "含蓄留白",
+      "resolution_priority": 6,
+      "equal_tier": true,
+      "no_hidden_true_ending": true,
+      "match_predicates": {
+        "all_of": [
+          "act3_sent_text_struck_heavy_pressure_words",
+          "act3_kept_restrained_caring_phrase"
+        ],
+        "uses_behavioral_profiling": false
+      },
+      "epilogue_beats": [
+        "Beat1_2_N0: 读取 n0_snapshot 真实起点切入",
+        "Beat3_Act1_2: 1帧硬切入本局生活切片与互助小票",
+        "Beat4_Act3: 特写对方回信震动后轻放桌角的温水杯与半折短笺",
+        "Beat5_Pullback: 18.0-22.0s 唯一拉远背影呼吸落定，零旁白"
+      ],
+      "keepsake_ids": [
+        "prop_mug_warm",
+        "prop_thermos_bag",
+        "prop_sticky_note"
+      ]
+    }
+  ],
+  "reply_guardrail_tiers": {
+    "never_persist": true,
+    "ram_only": true,
+    "route_keep_never_tier_d": true,
+    "never_scores_puzzle_edits": true,
+    "tiers": [
+      {
+        "tier_id": "TIER_A",
+        "name_zh": "静音与在场",
+        "keywords": [
+          "",
+          "嗯",
+          "哦",
+          "好",
+          "在",
+          "收到",
+          "行"
+        ],
+        "regex_patterns": [
+          "^\\s*$",
+          "^(嗯|哦|好|行|在|收到)+[。~～…]*$"
+        ],
+        "gentle_fallback_copy": "水杯还在桌边温着，不用急着说什么。",
+        "step_back": false,
+        "repair_step": null
+      },
+      {
+        "tier_id": "TIER_B",
+        "name_zh": "具象轻推",
+        "keywords": [
+          "饭",
+          "汤",
+          "碗",
+          "灯",
+          "雨",
+          "窗",
+          "笔记",
+          "热",
+          "水",
+          "杯"
+        ],
+        "regex_patterns": [
+          "(饭|汤|碗|灯|雨|窗|笔记|水杯|被子|休息)"
+        ],
+        "gentle_fallback_copy": "桌边那碗还温着，先把今晚这一页安稳放好。",
+        "step_back": false,
+        "repair_step": null
+      },
+      {
+        "tier_id": "TIER_C",
+        "name_zh": "东亚嘴笨套话",
+        "keywords": [
+          "加油",
+          "都会好的",
+          "会好的",
+          "一切都会好",
+          "别想太多",
+          "坚强",
+          "向前看",
+          "别难过",
+          "振作",
+          "想开点",
+          "别内耗"
+        ],
+        "regex_patterns": [
+          "(加油|都会好的|会好的|一切都会好|别想太多|坚强|向前看|别难过|振作|想开点|别内耗)"
+        ],
+        "gentle_fallback_copy": "知道你是想让我好受点……这会儿脑子停不下来，要不先陪我把凉水换掉？",
+        "step_back": false,
+        "repair_step": {
+          "offer_prop": "prop_mug_warm",
+          "action_hint_zh": "把温水推近一点"
+        }
+      },
+      {
+        "tier_id": "TIER_D",
+        "name_zh": "明确伤害或煤气灯",
+        "keywords": [
+          "别矫情",
+          "太脆弱",
+          "抗压",
+          "就这",
+          "为你好",
+          "你就忍忍",
+          "忍忍",
+          "想太多了",
+          "大家都这样"
+        ],
+        "regex_patterns": [
+          "(别矫情|太脆弱|抗压|就这|为你好|你就忍忍|想太多了|大家都这样)"
+        ],
+        "gentle_fallback_copy": "嗯，我再自己扛会儿。",
+        "step_back": true,
+        "repair_step": {
+          "repair_prop": "prop_mug_warm",
+          "text_option_zh": "刚才我说重了",
+          "silent_option_zh": "把温水放近 1 厘米",
+          "auto_advance_sec": 6.0,
+          "zero_shame_penalty": true
+        }
+      }
+    ]
+  },
+  "crisis_safety_gate": {
+    "stage": 0,
+    "synchronous_local_only": true,
+    "runs_before_tier_classification": true,
+    "never_persist": true,
+    "network_call_forbidden": true,
+    "exclude_preset_puzzle_tokens": true,
+    "high_risk_keywords": [
+      "不想活",
+      "想自杀",
+      "去自杀",
+      "自杀",
+      "割腕",
+      "跳楼",
+      "结束生命",
+      "离开这个世界",
+      "活着没意思",
+      "不如死了",
+      "自残",
+      "轻生"
+    ],
+    "high_risk_regex_patterns": [
+      "(不想活|想自杀|去自杀|割腕|跳楼|结束生命|离开这个世界|活着没意思|不如死了|轻生)"
+    ],
+    "colloquial_exclusions": [
+      "笑死",
+      "累死了",
+      "烦死了",
+      "饿死了",
+      "吓死了",
+      "困死了",
+      "热死了",
+      "冷死了"
+    ],
+    "hotlines": [
+      {
+        "name_zh": "希望24热线",
+        "number": "400-161-9995",
+        "availability": "24小时"
+      },
+      {
+        "name_zh": "北京心理危机研究与干预中心",
+        "number": "010-82951332",
+        "availability": "24小时"
+      },
+      {
+        "name_zh": "青少年服务台",
+        "number": "12355",
+        "availability": "公益服务"
+      },
+      {
+        "name_zh": "卫生健康热线",
+        "number": "12320",
+        "availability": "24小时"
+      }
+    ],
+    "comfort_card": {
+      "style": "low_stimulation_soft_paper",
+      "lock_game": false,
+      "red_alert": false,
+      "body_zh": "如果此刻实在太沉重，这里有一些真实、随时可以打通的声音，不用一个人扛着。",
+      "primary_actions": [
+        "继续留在桌边",
+        "合上手账休息"
+      ]
+    }
+  }
+}

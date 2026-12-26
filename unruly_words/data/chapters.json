@@ -1,0 +1,163 @@
+{
+  "schema_version": "8.0.6",
+  "calendar_range": {
+    "min_day": 1,
+    "max_day": 25,
+    "strictly_monotonic_non_decreasing": true
+  },
+  "finale_titles": {
+    "v1": "《二十五天，留下来的三样东西》",
+    "p0_six": "《这几晚，留下来的三样东西》"
+  },
+  "cursor_stages": [
+    {
+      "stage": 1,
+      "name": "Lv.1 初来",
+      "h": 0.145,
+      "w": 1.0,
+      "pitch": 1.18,
+      "vol_db": -7.0,
+      "lpf_hz": 4200,
+      "halos": 0,
+      "unlocked_verb": "VERB_STRIKE",
+      "unlock_node_id": "LVL_01"
+    },
+    {
+      "stage": 2,
+      "name": "Lv.2 挪步",
+      "h": 0.172,
+      "w": 1.18,
+      "pitch": 1.06,
+      "vol_db": -5.2,
+      "lpf_hz": 6500,
+      "halos": 1,
+      "unlocked_verb": "VERB_REORDER",
+      "unlock_node_id": "LVL_03"
+    },
+    {
+      "stage": 3,
+      "name": "Lv.3 撑缝",
+      "h": 0.2,
+      "w": 1.36,
+      "pitch": 0.94,
+      "vol_db": -3.5,
+      "lpf_hz": 9500,
+      "halos": 1,
+      "unlocked_verb": "VERB_WEDGE",
+      "unlock_node_id": "LVL_07"
+    },
+    {
+      "stage": 4,
+      "name": "Lv.4 围捕",
+      "h": 0.228,
+      "w": 1.54,
+      "pitch": 0.84,
+      "vol_db": -1.8,
+      "lpf_hz": 14000,
+      "halos": 2,
+      "unlocked_verb": "VERB_MARQUEE + VERB_CORRAL",
+      "unlock_node_id": "LVL_12"
+    },
+    {
+      "stage": 5,
+      "name": "Lv.5 成我",
+      "h": 0.256,
+      "w": 1.72,
+      "pitch": 0.76,
+      "vol_db": 0.0,
+      "lpf_hz": 20000,
+      "halos": 2,
+      "unlocked_verb": "VERB_IMPRINT",
+      "unlock_node_id": "LVL_17"
+    }
+  ],
+  "chapters": [
+    {
+      "act": 0,
+      "chapter_id": "ACT_0",
+      "title": "序幕 · 深夜退稿",
+      "subtitle": "共同起点与无感境遇锚定",
+      "day_start": 1,
+      "day_end": 2,
+      "primary_light_phase": "night",
+      "cursor_stage": 1,
+      "core_theme": "在深夜退稿与未拆筷的凉面前停下，不设资格考核，先于言语照顾自己，并在桌边无感锚定现实处境。",
+      "node_ids": [
+        "LVL_01",
+        "INT_01"
+      ]
+    },
+    {
+      "act": 1,
+      "chapter_id": "ACT_1",
+      "title": "第一幕 · 自己爱自己",
+      "subtitle": "分辨客观事实与自我苛责",
+      "day_start": 2,
+      "day_end": 8,
+      "primary_light_phase": "lamp",
+      "cursor_stage": 2,
+      "core_theme": "在台灯暖光下划开再生苛责、越过铁钉、破除虚词屏障，把未发出的草稿与十二只冷冻馄饨留给一周后的自己。",
+      "node_ids": [
+        "LVL_02",
+        "LVL_03",
+        "LVL_04",
+        "LVL_05",
+        "LVL_06",
+        "INT_02"
+      ]
+    },
+    {
+      "act": 2,
+      "chapter_id": "ACT_2",
+      "title": "第二幕 · 有人爱自己",
+      "subtitle": "读懂笨拙善意与守住边界",
+      "day_start": 10,
+      "day_end": 17,
+      "primary_light_phase": "dusk",
+      "cursor_stage": 3,
+      "core_theme": "在阴天与黄昏光影中撑开紧咬的弹性字缝、框走客套，接住或克制旁人笨拙而具体的微善意，绝不强行美化伤害。",
+      "node_ids": [
+        "LVL_07",
+        "LVL_08",
+        "LVL_09",
+        "LVL_10",
+        "LVL_11",
+        "INT_03"
+      ]
+    },
+    {
+      "act": 3,
+      "chapter_id": "ACT_3",
+      "title": "第三幕 · 自己爱别人",
+      "subtitle": "在含蓄得体与赤诚坦白间自主抉择",
+      "day_start": 18,
+      "day_end": 24,
+      "primary_light_phase": "lamp",
+      "cursor_stage": 4,
+      "core_theme": "从一人食转为两人份留位，围捕逃逸词或保留克制体面，自主决定暴露多少用心，并在破晓前四象限巡礼所有亲手留下的实物。",
+      "node_ids": [
+        "LVL_12",
+        "LVL_13",
+        "LVL_14",
+        "LVL_15",
+        "LVL_16",
+        "INT_04"
+      ]
+    },
+    {
+      "act": 4,
+      "chapter_id": "ACT_4",
+      "title": "终章 · 落笔成我",
+      "subtitle": "二十五天，留下来的三样东西",
+      "day_start": 25,
+      "day_end": 25,
+      "primary_light_phase": "morning",
+      "cursor_stage": 5,
+      "core_theme": "晨光下红光标升至 Lv.5 落笔成「我」，经二十二秒真实账本匹配剪辑后在温暖房间自由驻足，平权外带或合上手账。",
+      "node_ids": [
+        "LVL_17",
+        "LVL_18"
+      ]
+    }
+  ]
+}

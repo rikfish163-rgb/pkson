@@ -1,0 +1,1071 @@
+{
+  "schema_version": "8.0.6",
+  "total_nodes": 22,
+  "levels": [
+    {
+      "node_id": "LVL_01",
+      "node_type": "MAIN_PUZZLE",
+      "act": 0,
+      "day": 1,
+      "time": "23:47",
+      "v61_anchor": "N0",
+      "light_phase": "night",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE"
+      ],
+      "obstacles": [],
+      "slices": [
+        "P0_SHORT_LETTER",
+        "V1_MAIN"
+      ],
+      "title": "第六版，又退回来了",
+      "cursor_stage": 1,
+      "supports_route_keep": true,
+      "hints": [
+        "中间那截字块正微微上下浮动，桌角的凉面碗也还盖着。",
+        "红笔可以划过中间的字，也可以直接去碰桌边那双还没拆开的筷子，或反扣手机。",
+        "这碗面再放下去就要坨了，先顾眼前这一顿，或者原样留着都可以。"
+      ],
+      "second_pen_hook": {
+        "enabled": true,
+        "trigger_moment": "on_first_stroke_or_commit",
+        "visual_cue": "red_cursor_trail_preserved_for_day8_echo",
+        "narrative_beat": "记录 Day 1 真实划痕归一化轨迹，为 Day 8 冰箱折纸便签与 Day 25 落笔成「我」埋下笔迹伏笔。"
+      },
+      "audio_cue_ids": [
+        "FOLEY_PEN_STRIKE_HOLD",
+        "FOLEY_PEN_STRIKE_RETREAT",
+        "FOLEY_PEN_STRIKE_COMMIT",
+        "FOLEY_CERAMIC_BOWL_TAP",
+        "FOLEY_PHONE_FACE_DOWN_THUD",
+        "FOLEY_ENTER_KEY_SLAM",
+        "VOICE_RADIO_FORECAST"
+      ],
+      "bound_props": [
+        "prop_noodle_bowl",
+        "prop_chopsticks",
+        "prop_phone",
+        "prop_lamp_arm"
+      ]
+    },
+    {
+      "node_id": "INT_01",
+      "node_type": "INTERLUDE",
+      "act": 0,
+      "day": 2,
+      "time": "21:05",
+      "v61_anchor": "N1,N2",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_WINDOW",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [],
+      "obstacles": [],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "窗台雨声与桌边便签",
+      "cursor_stage": 1,
+      "supports_route_keep": true,
+      "hints": [
+        "窗玻璃上还挂着水珠，冰箱门和桌角滑出了几张普通便签。",
+        "点击任意一张生活便签，或者长按桌边的温水杯停一会儿。",
+        "不用填任何表，挑一张顺眼的日常小事，或者静静听完这阵雨就好。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_WINDOW_FOG_WIPE",
+        "FOLEY_RAIN_DROP_TINKLE",
+        "FOLEY_FRIDGE_MAGNET_SNAP",
+        "FOLEY_TEA_POUR_WARM",
+        "VOICE_RADIO_FORECAST"
+      ],
+      "bound_props": [
+        "prop_rain_glass",
+        "prop_sticky_note",
+        "prop_fridge_magnet",
+        "prop_mug_warm"
+      ]
+    },
+    {
+      "node_id": "LVL_02",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 2,
+      "time": "22:15",
+      "v61_anchor": "ACT1",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_REGEN"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ],
+      "title": "先斩断总觉得",
+      "cursor_stage": 1,
+      "supports_route_keep": true,
+      "hints": [
+        "最左边的字块被划过后，后面的词过一会儿又会重新弹回来。",
+        "试着先处理最前面那个反复牵动整句的词根，或者直接一笔连划。",
+        "只要最左边的字还在，后面的词就会一直长回来；想原句留着也行。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_PEN_STRIKE_HOLD",
+        "FOLEY_PEN_STRIKE_RETREAT",
+        "FOLEY_PEN_STRIKE_COMMIT",
+        "FOLEY_WOOD_SPRING_BACK",
+        "FOLEY_TEA_POUR_WARM",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_noodle_bowl",
+        "prop_mug_warm",
+        "prop_sticky_note"
+      ]
+    },
+    {
+      "node_id": "LVL_03",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 3,
+      "time": "21:30",
+      "v61_anchor": "ACT1",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_BOLT"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ],
+      "title": "越过那颗铁钉",
+      "cursor_stage": 2,
+      "supports_route_keep": true,
+      "hints": [
+        "有个字块四角钉着小铁钉，红笔划上去只会发出轻响弹开。",
+        "那些没钉死的字块是可以拿起来挪换前后位置的。",
+        "钉死在纸上的字划不掉，但把「我」挪到它另一边，整句话的意思就变了。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_BOLT_CLANK_HIT",
+        "FOLEY_WOOD_TILE_PICK",
+        "FOLEY_WOOD_TILE_DROP",
+        "FOLEY_WOOD_COLLIDE_SOFT",
+        "FOLEY_CURSOR_PULSE_LV",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_cat_figurine",
+        "prop_lamp_arm"
+      ]
+    },
+    {
+      "node_id": "LVL_04",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 4,
+      "time": "20:20",
+      "v61_anchor": "N3",
+      "light_phase": "night",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_REORDER"
+      ],
+      "obstacles": [
+        "OBS_OVERWRITE"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "小林问要不要带份饭",
+      "cursor_stage": 2,
+      "supports_route_keep": true,
+      "hints": [
+        "表层浮着的那层客套纸条下面，还压着另一层字；手机和桌边小票也能点。",
+        "划掉表层纸条可以露出底下的话，或者直接按自己的意愿收下、推辞、反扣手机。",
+        "不用急着替对方省事，发不发出去、收不收这份饭，都按你此刻舒服的来。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_PEN_STRIKE_HOLD",
+        "FOLEY_PEN_STRIKE_COMMIT",
+        "FOLEY_PHONE_VIBRATE_MUTED",
+        "FOLEY_PHONE_FACE_DOWN_THUD",
+        "FOLEY_PAPER_UNFOLD",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_phone",
+        "prop_thermos_bag",
+        "prop_sticky_note",
+        "prop_mug_warm"
+      ]
+    },
+    {
+      "node_id": "LVL_05",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 5,
+      "time": "21:30",
+      "v61_anchor": "ACT1",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "但是，先休息一下",
+      "cursor_stage": 2,
+      "supports_route_keep": true,
+      "hints": [
+        "「但是」那块虚词正挡在句子中间，像一道单向的小墙。",
+        "可以先划掉虚词打开通路，或者在字缝里撑开一个小口楔入具体的词。",
+        "把「但是」拿开，后面的话才走得过去；原句留着安静休息也成立。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_PEN_STRIKE_COMMIT",
+        "FOLEY_WEDGE_CREAK_STRETCH",
+        "FOLEY_WOOD_SPRING_BACK",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_thermos_bag",
+        "prop_noodle_bowl"
+      ]
+    },
+    {
+      "node_id": "LVL_06",
+      "node_type": "MAIN_PUZZLE",
+      "act": 1,
+      "day": 6,
+      "time": "23:47",
+      "v61_anchor": "ACT1",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_IMPRINT",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_ORIGAMI_FLIP"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "折纸双面与十二只馄饨",
+      "cursor_stage": 2,
+      "supports_route_keep": true,
+      "hints": [
+        "带折痕的字块背面似乎还印着字，冰箱角也有一张待折的便签。",
+        "轻按带折痕的字块可以翻面，也可以直接折叠收起或设一条免打扰边界。",
+        "正反两面都能结算，留一份馄饨在冷冻室里，过几天再回来看它。"
+      ],
+      "second_pen_hook": {
+        "enabled": true,
+        "trigger_moment": "on_origami_fold_commit",
+        "visual_cue": "paper_fold_crease_and_fridge_magnet_pin",
+        "narrative_beat": "将本周草稿对折并钉上冰箱门，封存十二只馄饨叮嘱，为下周 INT_02 展纸回声蓄力。"
+      },
+      "audio_cue_ids": [
+        "FOLEY_PAPER_FOLD_CREASE",
+        "FOLEY_FRIDGE_MAGNET_SNAP",
+        "FOLEY_WOOD_TILE_PICK",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_sticky_note",
+        "prop_draft_box",
+        "prop_book_stack",
+        "prop_fridge_magnet"
+      ]
+    },
+    {
+      "node_id": "INT_02",
+      "node_type": "INTERLUDE",
+      "act": 1,
+      "day": 8,
+      "time": "23:47",
+      "v61_anchor": "ECHO",
+      "light_phase": "night",
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "slices": [
+        "P0_SHORT_LETTER",
+        "V1_MAIN"
+      ],
+      "title": "一周后的冰箱便签",
+      "cursor_stage": 2,
+      "supports_route_keep": true,
+      "hints": [
+        "冰箱门上贴着上周日对折起来的牛皮纸便签，折角微微翘起。",
+        "按住便签下缘慢慢往下拉，如果拉到一半松手了，随时可以再拉一次。",
+        "展开之后不用急着点别处，看看纸面上重新浮出来的那几笔字。"
+      ],
+      "second_pen_hook": {
+        "enabled": true,
+        "trigger_moment": "after_note_unfolded_0.6s",
+        "visual_cue": "cursor_red_replays_day1_stroke_norm",
+        "narrative_beat": "红光标无声落回纸面，按真实轨迹重绘 Day 1 划痕，显影落款「上周日的我」。"
+      },
+      "audio_cue_ids": [
+        "FOLEY_PAPER_UNFOLD",
+        "FOLEY_FRIDGE_MAGNET_SNAP",
+        "FOLEY_PEN_STRIKE_HOLD",
+        "FOLEY_SOUP_STEAM_SIMMER"
+      ],
+      "bound_props": [
+        "prop_sticky_note",
+        "prop_fridge_magnet",
+        "prop_thermos_bag"
+      ]
+    },
+    {
+      "node_id": "LVL_07",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 10,
+      "time": "20:15",
+      "v61_anchor": "ACT2",
+      "light_phase": "overcast",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_ELASTIC_SEAM"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ],
+      "title": "撑开紧咬的「没事」",
+      "cursor_stage": 3,
+      "supports_route_keep": true,
+      "hints": [
+        "「没事」两个字咬得很紧，按住中间的字缝时它会慢慢撑开。",
+        "撑开字缝后，可以把旁边圆圆的句号或者小物件词卡卡进去。",
+        "拖着东西靠近字缝时它不会急着合上，想留着原句体面收下也一样行。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_WEDGE_CREAK_STRETCH",
+        "FOLEY_WEDGE_PERIOD_LOCK",
+        "FOLEY_CURSOR_PULSE_LV",
+        "FOLEY_CERAMIC_BOWL_TAP",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_mug_warm",
+        "prop_polaroid_frame"
+      ]
+    },
+    {
+      "node_id": "LVL_08",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 11,
+      "time": "20:15",
+      "v61_anchor": "N4_PRE",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ],
+      "title": "框走客套与那张小票",
+      "cursor_stage": 3,
+      "supports_route_keep": true,
+      "hints": [
+        "那句客套话带着细细的红虚线粘在主句上，单靠红笔直接划不动。",
+        "按住鼠标右键（或长按触屏/按 M 键）拉出虚线框，把客套词块整块框走。",
+        "桌边的小票会如实记得之前有没有收过饭，不用硬算人情，按实情回复就好。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_MARQUEE_HUM",
+        "FOLEY_THREAD_TENSION",
+        "FOLEY_THREAD_SNAP",
+        "FOLEY_PRINTER_RECEIPT",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_strawberry_box",
+        "prop_sticky_note",
+        "prop_phone"
+      ]
+    },
+    {
+      "node_id": "LVL_09",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 12,
+      "time": "19:50",
+      "v61_anchor": "ACT2",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_SHELF"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_WEDGE"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING",
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "按小票找零的具体善意",
+      "cursor_stage": 3,
+      "supports_route_keep": true,
+      "hints": [
+        "桌上的虚词屏障和磁力客套叠在一起，旁边的打印机和相纸正在微微亮灯。",
+        "可以框走多余的客套，也可以在桌角直接选择「收进手账」或「这对我还不算爱」。",
+        "把含糊的顺手拆开看清，不勉强自己把所有好意都叫作爱。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_PRINTER_RECEIPT",
+        "FOLEY_POLAROID_SLIDE",
+        "FOLEY_MARQUEE_HUM",
+        "FOLEY_THREAD_SNAP",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_polaroid_frame",
+        "prop_draft_box",
+        "prop_sticky_note"
+      ]
+    },
+    {
+      "node_id": "LVL_10",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 14,
+      "time": "15:20",
+      "v61_anchor": "ACT2_ALT",
+      "light_phase": "overcast",
+      "quadrants": [
+        "QUAD_WINDOW",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_BOLT",
+        "OBS_OVERWRITE"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "午后窗光与绿植水位线",
+      "cursor_stage": 3,
+      "supports_route_keep": true,
+      "hints": [
+        "窗台的绿植盆边标着水位线，句子表层也浮着一层自我推辞的纸条。",
+        "先剥掉表层纸条，再把自由字块绕过铁钉重新排一排，或者拉半格遮光帘看新芽。",
+        "不需要听谁的大道理，照着今天这一盆水、这一窗光慢慢来。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_PLANT_MIST_RUSTLE",
+        "FOLEY_BOLT_CLANK_HIT",
+        "FOLEY_WOOD_TILE_PICK",
+        "FOLEY_PEN_STRIKE_COMMIT",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_potted_sprout",
+        "prop_rain_glass",
+        "prop_medical_slip"
+      ]
+    },
+    {
+      "node_id": "LVL_11",
+      "node_type": "MAIN_PUZZLE",
+      "act": 2,
+      "day": 15,
+      "time": "20:40",
+      "v61_anchor": "ACT2",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_ORIGAMI_FLIP",
+        "OBS_REGEN"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "洗净的汤碗与留半碗汤",
+      "cursor_stage": 3,
+      "supports_route_keep": true,
+      "hints": [
+        "那只洗净带水痕的汤碗就在旁边，句首的「随便」和再生词还在轻轻晃。",
+        "框走「随便」或翻开折纸背面，能说出具体想吃的菜；轻点两下汤碗也能直接收下。",
+        "有人在晚饭桌边给你留过一点位置，说不说出口都算数。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_CERAMIC_BOWL_TAP",
+        "FOLEY_SOUP_STEAM_SIMMER",
+        "FOLEY_PAPER_FOLD_CREASE",
+        "FOLEY_MARQUEE_HUM",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_soup_bowl",
+        "prop_garlic_jar",
+        "prop_chopsticks"
+      ]
+    },
+    {
+      "node_id": "INT_03",
+      "node_type": "INTERLUDE",
+      "act": 2,
+      "day": 17,
+      "time": "18:30",
+      "v61_anchor": "SHELF",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_SHELF"
+      ],
+      "verbs": [],
+      "obstacles": [],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "陈列架上的旧物回望",
+      "cursor_stage": 3,
+      "supports_route_keep": true,
+      "hints": [
+        "黄昏的光斜照在陈列架上，前面几天留下的物件安静摆在各自的位置。",
+        "点击任意一件纪念物，可以听见它对应那一晚的客观记录。",
+        "这里没有完成度百分比，看够了随时继续往前走。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_DESK_DRAWER_OPEN",
+        "FOLEY_PAGE_TURN_JOURNAL",
+        "FOLEY_POLAROID_SLIDE",
+        "FOLEY_DESK_DRAWER_CLOSE"
+      ],
+      "bound_props": [
+        "prop_noodle_bowl",
+        "prop_cat_figurine",
+        "prop_strawberry_box",
+        "prop_mug_warm",
+        "prop_book_stack"
+      ]
+    },
+    {
+      "node_id": "LVL_12",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 18,
+      "time": "21:10",
+      "v61_anchor": "ACT3",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_CORRAL",
+        "VERB_REORDER"
+      ],
+      "obstacles": [
+        "OBS_SHY_FLEE"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "多出的第二只空碗",
+      "cursor_stage": 4,
+      "supports_route_keep": true,
+      "hints": [
+        "红光标一凑近，那块写着心意的字块就沿着桌垫往边上躲。",
+        "从远一点的地方划圈把逃跑的字块围住，或者直接摆好第二只碗、拼一句具体小事。",
+        "含蓄地提一句下楼拿馄饨，和把「想你」放进句子里一样成立。"
+      ],
+      "second_pen_hook": {
+        "enabled": true,
+        "trigger_moment": "on_cursor_stage_4_unlock",
+        "visual_cue": "cursor_halo_2_lit_strike_flips_to_gentle_margin",
+        "narrative_beat": "光标升至 Lv.4 围捕态，从「替主角删掉苛责」转向「帮主角留住心意与给对方留余地」。"
+      },
+      "audio_cue_ids": [
+        "FOLEY_TILE_FLEE_SCUTTLE",
+        "FOLEY_CORRAL_NET_LATCH",
+        "FOLEY_CURSOR_PULSE_LV",
+        "FOLEY_CERAMIC_BOWL_TAP",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_soup_bowl",
+        "prop_garlic_jar",
+        "prop_chopsticks"
+      ]
+    },
+    {
+      "node_id": "LVL_13",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 19,
+      "time": "20:30",
+      "v61_anchor": "ACT3",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_CORRAL",
+        "VERB_STRIKE"
+      ],
+      "obstacles": [
+        "OBS_SHY_FLEE",
+        "OBS_REGEN"
+      ],
+      "slices": [
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ],
+      "title": "围捕那个躲开的字",
+      "cursor_stage": 4,
+      "supports_route_keep": true,
+      "hints": [
+        "「算了，好肉麻」一直在再生，而旁边那个空格想留给的字一碰就跑。",
+        "先划掉前面不断冒头的防备词，再从外围画圈围捕那个逃逸字块。",
+        "抓进句子也好，折进手账夹层不急着发出去也好，都算你认真写过这一句。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_TILE_FLEE_SCUTTLE",
+        "FOLEY_CORRAL_NET_LATCH",
+        "FOLEY_PEN_STRIKE_COMMIT",
+        "FOLEY_PAPER_FOLD_CREASE",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_sticky_note",
+        "prop_mug_warm"
+      ]
+    },
+    {
+      "node_id": "LVL_14",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 21,
+      "time": "21:15",
+      "v61_anchor": "ACT3",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_MARQUEE",
+        "VERB_WEDGE",
+        "VERB_CORRAL"
+      ],
+      "obstacles": [
+        "OBS_MAGNET_CLING",
+        "OBS_ELASTIC_SEAM"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "八点下楼散步，一起吗",
+      "cursor_stage": 4,
+      "supports_route_keep": true,
+      "hints": [
+        "一大串包办式的承诺正磁吸在主句上，旁边的字缝还可以撑开。",
+        "用框选把过度包办的句段移开，或者撑开字缝楔入低负担的散步邀约。",
+        "留出让对方说「我想想」的余地，比一口气替人解决所有事更轻。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_MARQUEE_HUM",
+        "FOLEY_THREAD_SNAP",
+        "FOLEY_WEDGE_CREAK_STRETCH",
+        "FOLEY_CORRAL_NET_LATCH",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_watch_band",
+        "prop_alarm_clock",
+        "prop_sticky_note"
+      ]
+    },
+    {
+      "node_id": "LVL_15",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 23,
+      "time": "19:00",
+      "v61_anchor": "ACT3",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_REORDER",
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [
+        "OBS_BOLT",
+        "OBS_ORIGAMI_FLIP",
+        "OBS_PARTICLE_BARRIER"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "试了三次与对折车票",
+      "cursor_stage": 4,
+      "supports_route_keep": true,
+      "hints": [
+        "对折字块正反写着不同的分寸，桌边放着那张对折的车票根。",
+        "翻开折纸背面或绕开铁钉重排语序，也可以反复拖回试到顺心为止。",
+        "露出多少用心由你自己定，系统不会记你犹豫或撤回了多少次。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_PAPER_FOLD_CREASE",
+        "FOLEY_BOLT_CLANK_HIT",
+        "FOLEY_WOOD_TILE_PICK",
+        "FOLEY_WOOD_TILE_DROP",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_transit_card",
+        "prop_soup_bowl"
+      ]
+    },
+    {
+      "node_id": "LVL_16",
+      "node_type": "MAIN_PUZZLE",
+      "act": 3,
+      "day": 24,
+      "time": "22:00",
+      "v61_anchor": "ACT3",
+      "light_phase": "lamp",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_STRIKE",
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [
+        "OBS_OVERWRITE",
+        "OBS_SHY_FLEE"
+      ],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "决定那天喊我扛箱子",
+      "cursor_stage": 4,
+      "supports_route_keep": true,
+      "hints": [
+        "表层纸条盖着底下的真实分寸，桌旁的大纸箱与三幕旧物都静静摆在台灯下。",
+        "剥开表层垫话或安静收好便签，在夜深前完成最后一笔蓄力。",
+        "不替谁大包大揽，只把能扛的箱子和水位线标图留给真正需要的时候。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_PEN_STRIKE_COMMIT",
+        "FOLEY_PAPER_UNFOLD",
+        "FOLEY_TILE_FLEE_SCUTTLE",
+        "FOLEY_ENTER_KEY_SLAM"
+      ],
+      "bound_props": [
+        "prop_draft_box",
+        "prop_sticky_note",
+        "prop_lamp_arm"
+      ]
+    },
+    {
+      "node_id": "INT_04",
+      "node_type": "INTERLUDE",
+      "act": 3,
+      "day": 24,
+      "time": "23:30",
+      "v61_anchor": "DAWN",
+      "light_phase": "dusk",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_WINDOW",
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_SHELF"
+      ],
+      "verbs": [],
+      "obstacles": [],
+      "slices": [
+        "V1_MAIN"
+      ],
+      "title": "破晓前的四象限巡礼",
+      "cursor_stage": 4,
+      "supports_route_keep": true,
+      "hints": [
+        "天快亮了，四个角落里所有亲手留下的物件和便签都在这里。",
+        "自由切换四个象限回看，如果有哪条记忆不想留在账本里，也能在手账里干干净净删掉。",
+        "留下的会跟着走进明天早上；想收回的，现在就可以安稳清空。"
+      ],
+      "second_pen_hook": {
+        "enabled": false,
+        "trigger_moment": "",
+        "visual_cue": "",
+        "narrative_beat": ""
+      },
+      "audio_cue_ids": [
+        "FOLEY_ROOM_BREATH_SOFT",
+        "UI_JOURNAL_OPEN",
+        "FOLEY_PAGE_TURN_JOURNAL",
+        "UI_ERASE_HARD_SWEEP"
+      ],
+      "bound_props": [
+        "prop_noodle_bowl",
+        "prop_soup_bowl",
+        "prop_sticky_note",
+        "prop_polaroid_frame",
+        "prop_rain_glass",
+        "prop_potted_sprout"
+      ]
+    },
+    {
+      "node_id": "LVL_17",
+      "node_type": "MAIN_PUZZLE",
+      "act": 4,
+      "day": 25,
+      "time": "07:20",
+      "v61_anchor": "ACT3_CLIMAX",
+      "light_phase": "morning",
+      "quadrants": [
+        "QUAD_DESK"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "slices": [
+        "P0_SHORT_LETTER",
+        "P0_SIX_LEVELS",
+        "V1_MAIN"
+      ],
+      "title": "晨光下，落笔成「我」",
+      "cursor_stage": 5,
+      "supports_route_keep": true,
+      "hints": [
+        "早上的青金晨光落到书桌中央，红光标正停在那个空着的方格上方。",
+        "长按空格大约 0.8 秒把这一笔印下去；就算推别的词过来滑回去了也不用急。",
+        "前二十多天一直替你划改的这支红笔，这一刻只是陪你写下「我」或「我在」。"
+      ],
+      "second_pen_hook": {
+        "enabled": true,
+        "trigger_moment": "on_imprint_hold_0.8s_at_blank_slot",
+        "visual_cue": "cursor_red_lv5_imprints_wo_character_and_enter_slam",
+        "narrative_beat": "无名红光标升至 Lv.5 蓄墨落笔成「我」（或克制落款「我在」/安静收起），完成全剧视角反转。"
+      },
+      "audio_cue_ids": [
+        "FOLEY_CURSOR_PULSE_LV",
+        "FOLEY_IMPRINT_STAMP_RESONANCE",
+        "FOLEY_ENTER_KEY_SLAM",
+        "FOLEY_WAX_MELT_SIZZLE"
+      ],
+      "bound_props": [
+        "prop_wax_letter",
+        "prop_lamp_arm",
+        "prop_phone"
+      ]
+    },
+    {
+      "node_id": "LVL_18",
+      "node_type": "MAIN_PUZZLE",
+      "act": 4,
+      "day": 25,
+      "time": "07:35",
+      "v61_anchor": "N5_FINALE,N5_LINGER",
+      "light_phase": "morning",
+      "quadrants": [
+        "QUAD_DESK",
+        "QUAD_WINDOW",
+        "QUAD_KITCHEN_CORNER",
+        "QUAD_SHELF"
+      ],
+      "verbs": [
+        "VERB_IMPRINT"
+      ],
+      "obstacles": [],
+      "slices": [
+        "P0_SHORT_LETTER",
+        "V1_MAIN"
+      ],
+      "title": "二十五天，留下来的三样东西",
+      "cursor_stage": 5,
+      "supports_route_keep": true,
+      "hints": [
+        "二十二秒回放结束后，四个象限都亮着清晨的光，手账已经翻到三栏总览页。",
+        "可以给这封信压上琥珀蜡印，选择发给某人或留给明早的自己，也能合上手账离开。",
+        "所有带走或留下的字都只属于你自己的生活，没有水印，也没有催促。"
+      ],
+      "second_pen_hook": {
+        "enabled": true,
+        "trigger_moment": "on_wax_seal_imprint_and_22s_matchcut",
+        "visual_cue": "amber_wax_seal_flatten_and_three_column_ledger_reveal",
+        "narrative_beat": "22 秒五拍匹配剪辑只读真实账本痕迹，琥珀蜡封收束「自爱 / 被爱 / 去爱」三栏回响。"
+      },
+      "audio_cue_ids": [
+        "FOLEY_WAX_MELT_SIZZLE",
+        "FOLEY_IMPRINT_STAMP_RESONANCE",
+        "FOLEY_PAPER_FOLD_CREASE",
+        "FOLEY_PAGE_TURN_JOURNAL",
+        "FOLEY_DESK_DRAWER_CLOSE",
+        "UI_BUTTON_WOOD_CLICK"
+      ],
+      "bound_props": [
+        "prop_wax_letter",
+        "prop_noodle_bowl",
+        "prop_soup_bowl",
+        "prop_sticky_note",
+        "prop_polaroid_frame"
+      ]
+    }
+  ]
+}

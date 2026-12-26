@@ -1,0 +1,242 @@
+{
+  "verified_at": "2026-12-26T20:17:19+08:00",
+  "contract_version": "8.0.6",
+  "base_token": "Cdj8b6gazaFV82sLtbOconK9nsd",
+  "total_blocks_in_base": 15,
+  "master_docx_verification": {
+    "docx_token": "GDd3dIxP3o5z7NxW0uxcwA1GnAd",
+    "local_chars": 18511,
+    "fetched_chars": 17359,
+    "fetched_h2_count": 6,
+    "revision_id": 24,
+    "full_text_verified": true
+  },
+  "module_volumes_verification": {
+    "volumes_published": 5,
+    "modules_verified_verbatim_in_feishu": 26,
+    "total_local_chars": 458522,
+    "total_feishu_fetched_chars": 458894,
+    "per_volume": [
+      {
+        "vol_id": "VOL_1",
+        "name": "卷一：核心与叙事完整规格（M01–M05）",
+        "block_id": "ldxVQIeSsMQl4v0B",
+        "docx_token": "DRtrdLmpIoRdIfxu8UkcpslMnIb",
+        "url": "https://hustdian.feishu.cn/docx/DRtrdLmpIoRdIfxu8UkcpslMnIb",
+        "modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05"
+        ],
+        "local_chars_sum": 81239,
+        "feishu_fetched_chars": 81669,
+        "revision_id": 15,
+        "verified_modules": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05"
+        ],
+        "all_modules_verified": true
+      },
+      {
+        "vol_id": "VOL_2",
+        "name": "卷二：玩法与系统完整规格（M06–M10）",
+        "block_id": "ldxQVxBFvJ1BYejw",
+        "docx_token": "HsD6dfxjsoautAxJkqEcXdB6n9R",
+        "url": "https://hustdian.feishu.cn/docx/HsD6dfxjsoautAxJkqEcXdB6n9R",
+        "modules": [
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "local_chars_sum": 83128,
+        "feishu_fetched_chars": 83302,
+        "revision_id": 23,
+        "verified_modules": [
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10"
+        ],
+        "all_modules_verified": true
+      },
+      {
+        "vol_id": "VOL_3",
+        "name": "卷三：美术、镜头与音频完整规格（M11–M15）",
+        "block_id": "ldxYiOTEOHy3Br2W",
+        "docx_token": "CNsJd9wEWoODPxxC6recU461nAc",
+        "url": "https://hustdian.feishu.cn/docx/CNsJd9wEWoODPxxC6recU461nAc",
+        "modules": [
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M15"
+        ],
+        "local_chars_sum": 80434,
+        "feishu_fetched_chars": 80654,
+        "revision_id": 39,
+        "verified_modules": [
+          "M11",
+          "M12",
+          "M13",
+          "M14",
+          "M15"
+        ],
+        "all_modules_verified": true
+      },
+      {
+        "vol_id": "VOL_4",
+        "name": "卷四：UI、输入、无障碍与技术架构（M16–M21）",
+        "block_id": "ldxppZRtrlQ3bYeo",
+        "docx_token": "E3H5dLID7oKkh3x3e7FcDB3Xn7x",
+        "url": "https://hustdian.feishu.cn/docx/E3H5dLID7oKkh3x3e7FcDB3Xn7x",
+        "modules": [
+          "M16",
+          "M17",
+          "M18",
+          "M19",
+          "M20",
+          "M21"
+        ],
+        "local_chars_sum": 131880,
+        "feishu_fetched_chars": 132555,
+        "revision_id": 36,
+        "verified_modules": [
+          "M16",
+          "M17",
+          "M18",
+          "M19",
+          "M20",
+          "M21"
+        ],
+        "all_modules_verified": true
+      },
+      {
+        "vol_id": "VOL_5",
+        "name": "卷五：性能、QA、盲测与发行（M22–M26）",
+        "block_id": "ldxG3U1CyIBA5kEr",
+        "docx_token": "MnpHd0GpMo49wlxjGj3cadlJnLc",
+        "url": "https://hustdian.feishu.cn/docx/MnpHd0GpMo49wlxjGj3cadlJnLc",
+        "modules": [
+          "M22",
+          "M23",
+          "M24",
+          "M25",
+          "M26"
+        ],
+        "local_chars_sum": 81841,
+        "feishu_fetched_chars": 80714,
+        "revision_id": 32,
+        "verified_modules": [
+          "M22",
+          "M23",
+          "M24",
+          "M25",
+          "M26"
+        ],
+        "all_modules_verified": true
+      }
+    ]
+  },
+  "tables": {
+    "tbldVXzl3yWdwNix": {
+      "name": "v8.0 完整游戏设计总表（26模块）",
+      "record_count": 26,
+      "checked_select_fields": [
+        "所属支柱",
+        "专业标签",
+        "版本轨道",
+        "优先级",
+        "审计状态",
+        "同步状态",
+        "基线核查结论"
+      ],
+      "empty_select_tags": {},
+      "empty_owners": null,
+      "audit_pass_rows": 26
+    },
+    "tblQxxvMm8mgCeuf": {
+      "name": "v8.0 关卡与系统规格矩阵（22节点）",
+      "record_count": 22,
+      "checked_select_fields": [
+        "所属幕次",
+        "房间象限",
+        "物理文字动词",
+        "物理障碍类型",
+        "切片归属",
+        "光照氛围",
+        "校验状态"
+      ],
+      "empty_select_tags": {},
+      "empty_owners": null,
+      "audit_pass_rows": 22
+    },
+    "tblHzyMwgC3uun25": {
+      "name": "工程与原型任务",
+      "record_count": 31,
+      "checked_select_fields": [
+        "类别",
+        "优先级",
+        "状态",
+        "模块与轨道标签"
+      ],
+      "empty_select_tags": {},
+      "empty_owners": 0
+    },
+    "tblZ1ooShkzO7lEO": {
+      "name": "游戏内容对齐稿",
+      "record_count": 9,
+      "checked_select_fields": [
+        "状态",
+        "v8.0方案标签"
+      ],
+      "empty_select_tags": {},
+      "empty_owners": null
+    },
+    "tblKSPunZvaZff6c": {
+      "name": "游戏方向与体验意图（优化版）",
+      "record_count": 8,
+      "checked_select_fields": [
+        "状态",
+        "v8.0模块标签"
+      ],
+      "empty_select_tags": {},
+      "empty_owners": null
+    },
+    "tblJDpfn517Uhx8J": {
+      "name": "灵感与议题",
+      "record_count": 5,
+      "checked_select_fields": [
+        "状态",
+        "标签"
+      ],
+      "empty_select_tags": {},
+      "empty_owners": null
+    },
+    "tbl5YHzgIzdhIcHM": {
+      "name": "48h 交付与合规清单",
+      "record_count": 5,
+      "checked_select_fields": [
+        "状态",
+        "交付标签"
+      ],
+      "empty_select_tags": {},
+      "empty_owners": 0
+    }
+  },
+  "dead_v8_github_links_count": 0,
+  "all_checks_passed": true,
+  "dual_audit_verdict": {
+    "codex": "PASS",
+    "gemini": "PASS",
+    "user_signoff": "PENDING"
+  }
+}

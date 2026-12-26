@@ -1,3 +1,5 @@
+> 本文保留 v7 的历史设计与交接背景。当前双模式入口、安卓操作、素材和交付以[项目说明](../README.md)及[路演计划](../docs/plans/2026-12-26_weipai_master_execution_plan.md)为准。
+
 # 《字不听话》v7.2 — Codex 交接说明
 
 ## 1. 运行与自动验证命令（Windows / Godot 4.8）

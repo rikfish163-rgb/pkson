@@ -1,0 +1,111 @@
+{
+  "schema_version": "3.0",
+  "target_name": "给明天留一份 (Soft-Anchored Fusion)",
+  "project_dir": "game",
+  "mainline_branch": "swarm/ultimate-fusion",
+  "build_subdir": "build/swarm_v3",
+  "max_iterations": 5,
+  "max_wall_minutes": 60,
+  "max_consecutive_rejects": 2,
+  "target_bar": {
+    "min_dim": 8.0,
+    "avg": 8.5
+  },
+  "change_budget_bootstrap": {
+    "max_files": 16,
+    "max_net_loc": 1400
+  },
+  "change_budget_iter": {
+    "max_files": 10,
+    "max_net_loc": 650
+  },
+  "promotion_rules": {
+    "max_dim_drop": 1.0,
+    "min_avg_gain": 0.20,
+    "require_all_gates_pass": true
+  },
+  "progressive_fusion_targets": {
+    "iter-v0.1": {
+      "acts_min": 2,
+      "interactions_min": 2,
+      "verbs_min": 1,
+      "watercolor_min": 2,
+      "require_heart_growth": true
+    },
+    "iter-v0.2": {
+      "acts_min": 4,
+      "interactions_min": 5,
+      "verbs_min": 3,
+      "watercolor_min": 4,
+      "require_heart_growth": true
+    },
+    "iter-v0.3": {
+      "acts_min": 5,
+      "interactions_min": 8,
+      "verbs_min": 4,
+      "watercolor_min": 5,
+      "require_heart_growth": true
+    },
+    "iter-v0.4": {
+      "acts_min": 5,
+      "interactions_min": 8,
+      "verbs_min": 4,
+      "watercolor_min": 5,
+      "require_heart_growth": true
+    },
+    "iter-v0.5": {
+      "acts_min": 5,
+      "interactions_min": 8,
+      "verbs_min": 4,
+      "watercolor_min": 5,
+      "require_heart_growth": true
+    }
+  },
+  "hard_invariants": [
+    "Zero robotic voice/TTS synthesis anywhere in the runtime or asset pipeline.",
+    "Zero microphone capture (driver/enable_input=false in game/project.godot).",
+    "Preserve all 6 watercolor plates (game/assets/scenes/scene_00..05.png).",
+    "Preserve the 21 props inventory and audio bus layout (game/default_bus_layout.tres).",
+    "Red heart cursor visibly grows as love/care accumulates.",
+    "No numeric spreadsheet HUD or exposed resource counters cluttering the canvas.",
+    "Zero GDScript parse/runtime/fd-null errors and zero leaked RID/object warnings.",
+    "Full mouse-only playability from title through ending without mandatory keyboard input.",
+    "Boundary respect and warm anti-preach emotional tone (no guilt-tripping or forced reconciliation)."
+  ],
+  "falsifiable_pillars": [
+    {
+      "name": "3-Second Embodied Orientation",
+      "statement": "A zero-context player immediately sees what they can touch and what the warm domestic moment is asking without reading a tutorial wall.",
+      "design_test": "Given only 2-4 sequential playtest PNGs with zero docs, blind critic scores orientation_3s and affordance_3s >= 8.0."
+    },
+    {
+      "name": "Tactile Verbs Over Click-Through",
+      "statement": "Every act is propelled by physical domestic verbs (drag, wipe, pour, peel, fold, turn, place) with immediate diegetic visual and audio feedback.",
+      "design_test": "Playtest telemetry proves >= 4 distinct verbs and >= 8 meaningful interactions by iter-v0.3, and passive clicking fails to advance meaningful state."
+    },
+    {
+      "name": "Heart Cursor as Diegetic Memory",
+      "statement": "Love and quiet care are felt through the growing red heart cursor, lighting warmth, and prop persistence rather than numbers or meters.",
+      "design_test": "Heart cursor scale strictly increases across care beats in telemetry and captures, with zero numeric affinity HUD visible."
+    },
+    {
+      "name": "Soft-Anchored Watercolor Continuity",
+      "statement": "Interactive 3D/2.5D props, unruly words, and shaders harmonize with the 6 watercolor plates so each act feels like a living storybook page.",
+      "design_test": "All 6 plates remain intact and >= 5 plates appear cohesively in runtime captures by iter-v0.3 with smooth transitions and frame p95 within budget."
+    }
+  ],
+  "anti_pillars": [
+    "Not a passive click-through PPT or static visual novel slideshow.",
+    "Not a detached 30-second graybox tech demo divorced from the story plates.",
+    "Not a numeric resource spreadsheet or gamified affection meter.",
+    "Not forced reconciliation, moralizing dialogue, or guilt-trip melodrama."
+  ],
+  "soft_creative_territory": [
+    "Word placement, typography rhythm, and playful unruly-word choreography",
+    "Act pacing, micro-beats, and quiet breathing room between interactions",
+    "Shaders, warm lighting gradients, vignettes, steam/rain/fog atmosphere",
+    "Blender 3D cozy props, silhouette polish, and material roughness contrast",
+    "Tactile cursor feedback, magnetic snap curves, hit-stop, and foley layering",
+    "Minimalist UI chrome, frameless warm paper motifs, and transition wipes"
+  ]
+}

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm Mission Control — unruly_words</title>
+<style>
+  :root {
+    --bg: #0f1217; --card: #171c24; --line: #283140; --text: #e6ebf2; --muted: #8b98ac;
+    --pass: #22c55e; --reject: #ef4444; --notrun: #94a3b8; --warn: #f59e0b; --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #12161d; }
+  header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  .meta { font-size: 12px; color: var(--muted); }
+  main { max-width: 1380px; margin: 0 auto; padding: 16px 20px 40px; display: grid; gap: 16px; }
+  .signals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .sig { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .sig.click { cursor: pointer; }
+  .sig.click:hover { border-color: var(--accent); }
+  .sig.bad { border-color: var(--reject); }
+  .sig-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .sig-val { margin-top: 6px; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .sig-sub { margin-top: 4px; font-size: 11px; color: var(--muted); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .b-pass { background: rgba(34,197,94,.16); color: var(--pass); }
+  .b-reject { background: rgba(239,68,68,.18); color: var(--reject); }
+  .b-notrun { background: rgba(148,163,184,.16); color: var(--notrun); }
+  .b-warn { background: rgba(245,158,11,.2); color: var(--warn); }
+  .b-gpt { background: rgba(56,189,248,.16); color: #7dd3fc; }
+  .b-gem { background: rgba(167,139,250,.18); color: #c4b5fd; }
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .col { background: #131820; border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-height: 150px; }
+  .col h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
+  .lane { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
+  .lane.conflict { border-color: var(--reject); }
+  .lane-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 600; }
+  .lane-row { margin-top: 6px; color: var(--muted); line-height: 1.4; word-break: break-all; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .panel h2 { margin: 0 0 10px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .gates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .gate-item { background: #12161d; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; cursor: pointer; }
+  .gate-item:hover { border-color: var(--accent); }
+  pre { background: #0b0e13; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 11px; max-height: 240px; overflow: auto; white-space: pre-wrap; color: #cbd5e1; margin: 0; }
+  .compare-wrap { position: relative; width: 100%; max-width: 960px; aspect-ratio: 16/9; background: #0b0e13; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .compare-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+  .compare-after { position: absolute; inset: 0; overflow: hidden; }
+  .compare-grid { display: grid; grid-template-columns: 1fr 300px; gap: 14px; align-items: start; }
+  select, input[type="range"], input[type="text"], button { background: #12161d; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 12px; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .note { background: #12161d; border-left: 3px solid var(--warn); padding: 8px; border-radius: 6px; margin-bottom: 6px; font-size: 12px; }
+  .note.p0 { border-left-color: var(--reject); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Swarm Mission Control · <code>unruly_words</code>（零语音模式）</h1>
+  <div class="meta" id="meta">轮询中…</div>
+</header>
+<main>
+  <section class="signals">
+    <div class="sig" id="sig-head"><div class="sig-label">1. HEAD & 工作区</div><div class="sig-val">—</div><div class="sig-sub">—</div></div>
+    <div class="sig" id="sig-lock"><div class="sig-label">2. 目录锁冲突</div><div class="sig-val">—</div><div class="sig-sub">—</div></div>
+    <div class="sig click" id="sig-gate" onclick="toggleGates()"><div class="sig-label">3. 唯一总门禁结论</div><div class="sig-val">—</div><div class="sig-sub">点击展开明细日志</div></div>
+    <div class="sig" id="sig-gpu"><div class="sig-label">4. GPU 截图证据</div><div class="sig-val">—</div><div class="sig-sub">—</div></div>
+    <div class="sig" id="sig-human">
+      <div class="sig-label">5. 人类试玩签收锁</div>
+      <div class="sig-val"><label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;"><input type="checkbox" id="humanCheck" onchange="toggleHumanLock(this.checked)"> 已10分钟盲测</label></div>
+      <div class="sig-sub"><button id="stage2Btn" disabled>放行下一阶段（需签收）</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="gateDrawer" style="display:none;">
+    <h2>门禁明细与日志（仅认 PASS / REJECT / NOT_RUN）</h2>
+    <div class="gates-grid" id="gatesGrid"></div>
+    <pre id="logView">点击任意门禁卡片查看日志尾行…</pre>
+  </section>
+
+  <section class="board">
+    <div class="col"><h2><span>待办 (todo)</span><span id="c-todo">0</span></h2><div id="col-todo"></div></div>
+    <div class="col"><h2><span>执行中 (doing)</span><span id="c-doing">0</span></h2><div id="col-doing"></div></div>
+    <div class="col"><h2><span>阻塞 (blocked)</span><span id="c-blocked">0</span></h2><div id="col-blocked"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>
+      <span>Before / After 实机截图回归</span>
+      <span>
+        <select id="shotSel" onchange="renderCompare()"></select>
+        <label class="meta" style="margin-left:8px;">对比滑杆 <input type="range" id="slider" min="0" max="100" value="50" oninput="applySlider()"></label>
+      </span>
+    </h2>
+    <div class="compare-grid">
+      <div>
+        <div class="compare-wrap">
+          <img id="imgBase" alt="baseline">
+          <div class="compare-after" id="afterClip"><img id="imgLatest" alt="latest"></div>
+        </div>
+        <div class="meta" id="shotMeta" style="margin-top:6px;">左：baseline / 右：latest</div>
+      </div>
+      <div>
+        <div class="sig-label" style="margin-bottom:6px;">视觉找茬批注 (visual_notes)</div>
+        <div id="notesBox"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+let lastState = null;
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function badge(st) {
+  if (st === 'PASS') return `<span class="badge b-pass">PASS</span>`;
+  if (st === 'REJECT') return `<span class="badge b-reject">REJECT</span>`;
+  if (st === 'STALE') return `<span class="badge b-warn">STALE</span>`;
+  return `<span class="badge b-notrun">${esc(st || 'NOT_RUN')}</span>`;
+}
+function toggleGates() {
+  const el = document.getElementById('gateDrawer');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+async function openLog(name) {
+  if (!name) return;
+  const r = await fetch('/api/log/' + encodeURIComponent(name));
+  const d = await r.json();
+  document.getElementById('logView').textContent = `[${name}]\n` + (d.tail || d.error || '(empty)');
+}
+async function toggleHumanLock(signed) {
+  await fetch('/api/human-lock', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ signed, by: 'producer' })
+  });
+  refresh();
+}
+function applySlider() {
+  const v = document.getElementById('slider').value;
+  document.getElementById('afterClip').style.clipPath = `inset(0 0 0 ${v}%)`;
+}
+function renderCompare() {
+  const sel = document.getElementById('shotSel');
+  const fn = sel.value;
+  if (!fn || !lastState) return;
+  const t = encodeURIComponent(lastState.ts);
+  document.getElementById('imgBase').src = `/img/baseline/${encodeURIComponent(fn)}?t=${t}`;
+  document.getElementById('imgLatest').src = `/img/latest/${encodeURIComponent(fn)}?t=${t}`;
+  const b = (lastState.gallery.baseline.shots || []).find(s => s.filename === fn);
+  const l = (lastState.gallery.latest.shots || []).find(s => s.filename === fn);
+  document.getElementById('shotMeta').textContent =
+    `左 Baseline: ${b ? b.width+'x'+b.height+' sha:'+b.sha256 : '缺失'}  |  右 Latest: ${l ? l.width+'x'+l.height+' sha:'+l.sha256 : '缺失'}`;
+  applySlider();
+}
+async function refresh() {
+  try {
+    const r = await fetch('/api/state', { cache: 'no-store' });
+    const s = await r.json();
+    lastState = s;
+    document.getElementById('meta').textContent = `更新 ${s.ts} · 3s 轮询 · ${s.worktrees.length} worktree · ${s.diff_stat}`;
+
+    // 1. HEAD
+    const hEl = document.getElementById('sig-head');
+    hEl.className = 'sig' + (s.git_dirty ? ' bad' : '');
+    hEl.querySelector('.sig-val').innerHTML = `<code>${esc(s.head)}</code> ${s.git_dirty ? `<span class="badge b-warn">DIRTY (${s.dirty_count})</span>` : `<span class="badge b-pass">CLEAN</span>`}`;
+    hEl.querySelector('.sig-sub').textContent = s.git_dirty ? '存在未提交改动，门禁标记 STALE' : '工作区洁净';
+
+    // 2. Lock conflicts
+    const lkEl = document.getElementById('sig-lock');
+    const hasConf = s.lock_conflicts.length > 0;
+    lkEl.className = 'sig' + (hasConf ? ' bad' : '');
+    lkEl.querySelector('.sig-val').innerHTML = hasConf ? `<span class="badge b-reject">LOCK_CONFLICT (${s.lock_conflicts.length})</span>` : `<span class="badge b-pass">OK · 零重叠</span>`;
+    lkEl.querySelector('.sig-sub').textContent = hasConf ? s.lock_conflicts.map(c => `${c.a}/${c.b}`).join(', ') : '3 工位锁路径互斥';
+
+    // 3. Gate verdict
+    const gEl = document.getElementById('sig-gate');
+    const st = s.gate.status;
+    gEl.className = 'sig click' + (st === 'REJECT' ? ' bad' : '');
+    gEl.querySelector('.sig-val').innerHTML = badge(st) + (s.gate.stale ? ' ' + badge('STALE') : '');
+    gEl.querySelector('.sig-sub').textContent = `raw=${s.gate.raw_status} · sha=${s.gate.sha || '无'} · 点击看日志`;
+
+    // 4. GPU evidence
+    const gpuEl = document.getElementById('sig-gpu');
+    const lm = s.gallery.latest;
+    const gv = lm.sha_ok && lm.count === 14;
+    gpuEl.className = 'sig' + (gv ? '' : ' bad');
+    gpuEl.querySelector('.sig-val').innerHTML = gv ? `<span class="badge b-pass">${lm.count}/14 SHA256</span>` : `<span class="badge b-notrun">UNVERIFIED_GPU</span>`;
+    gpuEl.querySelector('.sig-sub').textContent = lm.exists ? `manifest sha=${lm.git_head_sha} (${lm.head_match ? '匹配HEAD' : '不匹配HEAD'})` : '缺少 gallery_manifest.json';
+
+    // 5. Human lock
+    document.getElementById('humanCheck').checked = s.human_lock.signed;
+    document.getElementById('stage2Btn').disabled = !(s.human_lock.signed && st === 'PASS');
+
+    // Gate grid
+    const gGrid = document.getElementById('gatesGrid');
+    gGrid.innerHTML = Object.entries(s.gate.gates || {}).map(([k, v]) =>
+      `<div class="gate-item" onclick="openLog('${esc(v.log || '')}')"><strong>${esc(k)}</strong> ${badge(v.status)}<div class="lane-row">${esc(v.summary || '')}</div></div>`
+    ).join('') || '<div class="meta">尚无门禁报告</div>';
+
+    // 3-col board
+    const conflictIds = new Set(s.lock_conflicts.flatMap(c => [c.a, c.b]));
+    const cols = { todo: [], doing: [], blocked: [] };
+    for (const ln of (s.lanes || [])) {
+      const c = cols[ln.col] ? ln.col : 'todo';
+      cols[c].push(ln);
+    }
+    for (const key of ['todo', 'doing', 'blocked']) {
+      document.getElementById('c-' + key).textContent = cols[key].length;
+      document.getElementById('col-' + key).innerHTML = cols[key].map(ln => {
+        const mb = ln.model === 'gpt' ? '<span class="badge b-gpt">GPT</span>' : '<span class="badge b-gem">Gemini</span>';
+        const escB = (ln.strikes || 0) >= 2 ? ' <span class="badge b-reject">ESCALATE_MODEL</span>' : '';
+        return `<div class="lane ${conflictIds.has(ln.id) ? 'conflict' : ''}">
+          <div class="lane-top"><span>${esc(ln.id)}</span><span>${mb}${escB}</span></div>
+          <div class="lane-row">${esc(ln.goal || '')}</div>
+          <div class="lane-row">wt: <code>${esc(ln.wt)}</code> · strikes: ${ln.strikes || 0} · diff: ${esc(ln.diff || '+0/-0')}</div>
+          <div class="lane-row">locks: ${(ln.locks || []).map(x => `<code>${esc(x)}</code>`).join(' ')}</div>
+          ${ln.blocker ? `<div class="lane-row" style="color:var(--reject);">阻塞: ${esc(ln.blocker)}</div>` : ''}
+        </div>`;
+      }).join('') || '<div class="meta" style="padding:8px;">空</div>';
+    }
+
+    // Shots selector
+    const sel = document.getElementById('shotSel');
+    const prev = sel.value;
+    const names = s.gallery.shot_names || [];
+    if (names.length && sel.options.length !== names.length) {
+      sel.innerHTML = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+      if (names.includes(prev)) sel.value = prev;
+      renderCompare();
+    }
+
+    // Notes
+    document.getElementById('notesBox').innerHTML = (s.visual_notes || []).map(n =>
+      `<div class="note ${n.sev === 'P0' ? 'p0' : ''}"><strong>[${esc(n.sev)}] ${esc(n.shot)}</strong><div>${esc(n.msg)}</div></div>`
+    ).join('') || '<div class="meta">暂无视觉批注</div>';
+  } catch (e) {
+    document.getElementById('meta').textContent = '连接中断: ' + e;
+  }
+}
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

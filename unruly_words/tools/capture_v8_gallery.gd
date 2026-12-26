@@ -98,6 +98,8 @@ var _model_slots_script: Script = null
 var _palette_script: Script = null
 var _editorial_theme_script: Script = null
 var _captured_files: Array[String] = []
+var _shot_records: Array[Dictionary] = []
+var _head_sha: String = "UNKNOWN"
 var _errors: Array[String] = []
 
 
@@ -121,7 +123,14 @@ func _parse_cli_args() -> void:
 		elif arg == "--out-dir" and idx + 1 < all_args.size():
 			_out_dir = String(all_args[idx + 1]).strip_edges()
 			idx += 1
+		elif arg.begins_with("--head-sha="):
+			_head_sha = arg.substr("--head-sha=".length()).strip_edges()
+		elif arg == "--head-sha" and idx + 1 < all_args.size():
+			_head_sha = String(all_args[idx + 1]).strip_edges()
+			idx += 1
 		idx += 1
+	if _head_sha.is_empty():
+		_head_sha = "UNKNOWN"
 	if _out_dir.is_empty():
 		_out_dir = DEFAULT_OUT_DIR
 	if DisplayServer.get_name() == "headless" and not _dry_run:
@@ -1416,6 +1425,13 @@ func _capture_png(filename: String) -> void:
 		push_error("save_png failed for " + full_path)
 		return
 	_captured_files.append(full_path)
+	_shot_records.append({
+		"filename": filename,
+		"width": img.get_width(),
+		"height": img.get_height(),
+		"bytes": FileAccess.get_file_as_bytes(full_path).size(),
+		"sha256": FileAccess.get_sha256(full_path),
+	})
 	print("[CAPTURED] %s (%dx%d)" % [full_path, img.get_width(), img.get_height()])
 
 
@@ -1518,6 +1534,28 @@ func _run_gallery_pipeline() -> void:
 	await _capture_png("14_coplay_wax_seal.png")
 
 	var ok: bool = (_errors.is_empty() and _captured_files.size() == 14)
+	if not _dry_run:
+		var manifest_path: String = _out_dir.path_join("gallery_manifest.json")
+		var manifest: Dictionary = {
+			"schema": "v8.gallery.manifest.v1",
+			"ok": ok,
+			"dry_run": _dry_run,
+			"git_head_sha": _head_sha,
+			"out_dir": _out_dir,
+			"count": _captured_files.size(),
+			"viewport": [VIEWPORT_SIZE.x, VIEWPORT_SIZE.y],
+			"captured_at_utc": Time.get_datetime_string_from_system(true),
+			"shots": _shot_records,
+			"errors": _errors,
+		}
+		var mf: FileAccess = FileAccess.open(manifest_path, FileAccess.WRITE)
+		if mf != null:
+			mf.store_string(JSON.stringify(manifest, "\t"))
+			mf.close()
+		else:
+			ok = false
+			_errors.append("Failed to write gallery_manifest.json to " + manifest_path)
+			push_error("Failed to write gallery_manifest.json to " + manifest_path)
 	print("V8_GALLERY_SUMMARY:" + JSON.stringify({
 		"ok": ok,
 		"dry_run": _dry_run,

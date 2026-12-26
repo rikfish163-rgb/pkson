@@ -118,6 +118,7 @@ var _current_phase: String = "night"
 var _current_quadrant: String = "QUAD_DESK"
 var _weather_intensity: float = 0.5
 var _cursor_level: int = 1
+var _voice_playback_enabled: bool = false
 
 
 func _ready() -> void:
@@ -301,6 +302,14 @@ func is_muted() -> bool:
 	return AudioServer.is_bus_mute(master_idx)
 
 
+func set_voice_playback_enabled(enabled: bool) -> void:
+	_voice_playback_enabled = enabled
+
+
+func is_voice_playback_enabled() -> bool:
+	return _voice_playback_enabled
+
+
 func play(sound_name: String, volume_db: float = -4.0, pitch_jitter: float = 0.08, base_pitch: float = 1.0) -> void:
 	var cue_id := _resolve_cue_id(sound_name)
 	if cue_id.is_empty():
@@ -357,6 +366,8 @@ func _play_resolved_cue(cue_id: String, world_pos: Vector3, vol_offset: float, j
 		return
 
 	var bus_name := str(meta.get("bus", "UI" if cue_id.begins_with("UI_") else ("Voice" if cue_id.begins_with("VOICE_") else "SFX")))
+	if (bus_name == "Voice" or cue_id.begins_with("VOICE_")) and not _voice_playback_enabled:
+		return
 	var base_db := float(meta.get("volume_db", -4.0))
 	var jitter := jitter_override if use_overrides else float(meta.get("pitch_jitter", 0.04))
 	var pitch := pitch_override if use_overrides else 1.0
@@ -739,4 +750,8 @@ func _exit_tree() -> void:
 
 func finish() -> void:
 	_stop_and_kill_all()
-	await get_tree().create_timer(0.12, true, false, true).timeout
+	if not is_inside_tree():
+		return
+	var tree := get_tree()
+	if tree != null:
+		await tree.create_timer(0.12, true, false, true).timeout

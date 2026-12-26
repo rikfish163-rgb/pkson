@@ -13,7 +13,7 @@ uniform float breath : hint_range(0.0, 1.0) = 0.0;
 uniform bool reduced_motion = false;
 
 void fragment() {
-	vec4 base = texture(TEXTURE, UV);
+	vec4 base = COLOR;
 	if (base.a < 0.02) {
 		COLOR = vec4(0.0);
 	} else {

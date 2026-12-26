@@ -1,0 +1,134 @@
+{
+  "schema_version": "6.1.0",
+  "calendar": {
+    "N0": {"day": 1, "weekday": "周一", "time": "20:47"},
+    "N1": {"day": 2, "weekday": "周二", "time": "21:05"},
+    "N2": {"day": 2, "weekday": "周二", "time": "21:12"},
+    "N3": {"day": 4, "weekday": "周四", "time": "20:20"},
+    "N4_PRE": {"day": 11, "weekday": "周四", "time": "20:15"},
+    "ACT1": {"day": 12, "weekday": "周五", "time": "21:30"},
+    "ACT2": {"day": 15, "weekday": "周一", "time": "20:40"},
+    "ACT2_ALT": {"day": 16, "weekday": "周二", "time": "15:20"},
+    "ACT3": {"day": 18, "weekday": "周四", "time": "21:10"},
+    "N5_FINALE": {"day": 18, "weekday": "周四", "time": "21:15"}
+  },
+  "valid_nodes": ["N0", "N1", "N2", "N3", "N4_PRE", "ACT1", "ACT2", "ACT3", "N5_FINALE", "N5_LINGER"],
+  "valid_life_packs": ["L1", "L2", "L3", "L4", "L5", "L6"],
+  "valid_tags": ["A", "B", "C", "D", "E", "F", "G", "NONE"],
+  "godot_display": {
+    "viewport_width": 720,
+    "viewport_height": 1280,
+    "handheld_orientation": 1,
+    "orientation_meaning": "SCREEN_PORTRAIT (Godot 4.8 enum: 0=Landscape, 1=Portrait)"
+  },
+  "phrase_snap_scenes": [
+    {
+      "id": "N0_NOODLE",
+      "node": "N0",
+      "tokens": ["吃了，", "挺好的。", "你忙你的。"],
+      "valid_outcomes": [
+        {"name": "keep_warm_self", "kept_indices": [0, 1, 2], "insert_pos": null, "insert_text": "", "expected": "吃了，挺好的。你忙你的。", "delivery": "flipped_or_sent"},
+        {"name": "partial_cool", "kept_indices": [2], "insert_pos": 0, "insert_text": "还没吃，面已经凉了。", "expected": "还没吃，面已经凉了。你忙你的。", "delivery": "sent"},
+        {"name": "open_question", "kept_indices": [], "insert_pos": 0, "insert_text": "还没动筷。你吃了吗？", "expected": "还没动筷。你吃了吗？", "delivery": "sent"}
+      ]
+    },
+    {
+      "id": "N3_MEAL_OFFER",
+      "node": "N3",
+      "tokens": ["不用不用，", "我自己", "能弄。", "你别绕了。"],
+      "valid_outcomes": [
+        {"name": "N3_A_laugh_off", "kept_indices": [0, 3], "insert_pos": 1, "insert_text": "哈哈我还能饿着自己啊。", "expected": "不用不用，哈哈我还能饿着自己啊。你别绕了。", "tag": "A"},
+        {"name": "N3_B_self_carry", "kept_indices": [1, 2], "insert_pos": null, "insert_text": "", "expected": "我自己能弄。", "tag": "B"},
+        {"name": "N3_C_defer_other", "kept_indices": [0, 3], "insert_pos": 1, "insert_text": "先顾那边吧，", "expected": "不用不用，先顾那边吧，你别绕了。", "tag": "C"},
+        {"name": "N3_D_pay_now", "kept_indices": [], "insert_pos": 0, "insert_text": "那你把小票发我，我现转你。", "expected": "那你把小票发我，我现转你。", "tag": "D"},
+        {"name": "N3_E_memo_only", "kept_indices": [1, 2], "insert_pos": 0, "insert_text": "先记备忘里：", "expected": "先记备忘里：我自己能弄。", "tag": "E"},
+        {"name": "N3_F_alone_time", "kept_indices": [3], "insert_pos": 0, "insert_text": "饭不用带，明天我想自己待会儿。", "expected": "饭不用带，明天我想自己待会儿。你别绕了。", "tag": "F"},
+        {"name": "N3_G_co_cook", "kept_indices": [3], "insert_pos": 0, "insert_text": "要不一起吃？我做个菜，", "expected": "要不一起吃？我做个菜，你别绕了。", "tag": "G"}
+      ]
+    },
+    {
+      "id": "A1_SHEET_TRIM",
+      "node": "ACT1",
+      "tokens": ["行，", "我今晚", "帮你", "全部", "弄完，", "弄好发你。"],
+      "valid_outcomes": [
+        {"name": "A1_full_take", "kept_indices": [0, 1, 2, 3, 4, 5], "insert_pos": null, "insert_text": "", "expected": "行，我今晚帮你全部弄完，弄好发你。"},
+        {"name": "A1_one_formula", "kept_indices": [0, 1, 2], "insert_pos": 3, "insert_text": "看下这个求和公式，剩下的你明早填。", "expected": "行，我今晚帮你看下这个求和公式，剩下的你明早填。"},
+        {"name": "A1_decline_tonight", "kept_indices": [], "insert_pos": 0, "insert_text": "明早八点半有汇报，我今晚看不了了。", "expected": "明早八点半有汇报，我今晚看不了了。"}
+      ]
+    },
+    {
+      "id": "A3_FRIEND_ROOM",
+      "node": "ACT3",
+      "tokens": ["我马上过去，", "你从头跟我说一遍，", "我帮你解决。"],
+      "valid_outcomes": [
+        {"name": "A3_walk_invite", "kept_indices": [], "insert_pos": 0, "insert_text": "我八点下楼散步，一起吗？不想说话就走两圈。", "expected": "我八点下楼散步，一起吗？不想说话就走两圈。"},
+        {"name": "A3_home_quiet", "kept_indices": [], "insert_pos": 0, "insert_text": "不想说也行。我今晚都在家。", "expected": "不想说也行。我今晚都在家。"},
+        {"name": "A3_light_come_over", "kept_indices": [0], "insert_pos": 1, "insert_text": "坐十分钟就走，不用招呼。", "expected": "我马上过去，坐十分钟就走，不用招呼。"}
+      ]
+    },
+    {
+      "id": "B2_DINNER_ASK",
+      "node": "ACT2",
+      "tokens": ["随便，", "你们先吃，", "我马上到。"],
+      "valid_outcomes": [
+        {"name": "B2_pick_dish", "kept_indices": [2], "insert_pos": 0, "insert_text": "土豆丝吧，", "expected": "土豆丝吧，我马上到。"},
+        {"name": "B2_ten_min", "kept_indices": [1], "insert_pos": 0, "insert_text": "在车里缓十分钟上去，", "expected": "在车里缓十分钟上去，你们先吃，"},
+        {"name": "B2_keep_short", "kept_indices": [0, 2], "insert_pos": null, "insert_text": "", "expected": "随便，我马上到。"}
+      ]
+    },
+    {
+      "id": "B3_SPLIT_CHORE",
+      "node": "ACT3",
+      "tokens": ["上回你收拾到挺晚，", "这次我来吧，", "账也一块儿算了。"],
+      "valid_outcomes": [
+        {"name": "B3_half_split", "kept_indices": [0], "insert_pos": 1, "insert_text": "明早我送娃，你多睡半小时。", "expected": "上回你收拾到挺晚，明早我送娃，你多睡半小时。"},
+        {"name": "B3_take_one", "kept_indices": [0, 1], "insert_pos": null, "insert_text": "", "expected": "上回你收拾到挺晚，这次我来吧，"}
+      ]
+    },
+    {
+      "id": "C1_HANDOFF",
+      "node": "ACT1",
+      "tokens": ["算了不累，", "你明早还要上班，", "有空再帮我看一下就行。"],
+      "valid_outcomes": [
+        {"name": "C1_fixed_window", "kept_indices": [1], "insert_pos": 1, "insert_text": "但七点到七点半洗澡交给你，我先把这碗吃了。", "expected": "你明早还要上班，但七点到七点半洗澡交给你，我先把这碗吃了。"},
+        {"name": "C1_direct_boundary", "kept_indices": [], "insert_pos": 0, "insert_text": "昨晚醒五次，七点到七点半交给你，我先吃饭。", "expected": "昨晚醒五次，七点到七点半交给你，我先吃饭。"}
+      ]
+    },
+    {
+      "id": "D2_TRANSFER_NOTE",
+      "node": "ACT2",
+      "tokens": ["麻烦你跑一趟，", "多转点凑个整，", "算请喝水。"],
+      "valid_outcomes": [
+        {"name": "D2_exact_receipt", "kept_indices": [], "insert_pos": 0, "insert_text": "转你了，按小票。", "expected": "转你了，按小票。"},
+        {"name": "D2_thank_exact", "kept_indices": [0], "insert_pos": 1, "insert_text": "按小票转你了。", "expected": "麻烦你跑一趟，按小票转你了。"}
+      ]
+    },
+    {
+      "id": "E1_AI_RESET",
+      "node": "ACT1",
+      "tokens": ["连机器都记不住我，", "以后什么都别往外说了，", "烂在肚子里最安全。"],
+      "valid_outcomes": [
+        {"name": "E1_keep_self_notes", "kept_indices": [], "insert_pos": 0, "insert_text": "AI 忘了，好在我自己记下来了。", "expected": "AI 忘了，好在我自己记下来了。"},
+        {"name": "E1_small_extract", "kept_indices": [], "insert_pos": 0, "insert_text": "我现在在楼梯口。", "expected": "我现在在楼梯口。"}
+      ]
+    },
+    {
+      "id": "F3_SAFE_FRIEND",
+      "node": "ACT3",
+      "tokens": ["我上次也是这么熬的，", "要不先来我这住两天，", "周末我陪你搬。"],
+      "valid_outcomes": [
+        {"name": "F3_measured_support", "kept_indices": [0], "insert_pos": 1, "insert_text": "决定搬家那天喊我，我帮你扛箱子，不急。", "expected": "我上次也是这么熬的，决定搬家那天喊我，我帮你扛箱子，不急。"},
+        {"name": "F3_keep_stay", "kept_indices": [0, 1], "insert_pos": null, "insert_text": "", "expected": "我上次也是这么熬的，要不先来我这住两天，"}
+      ]
+    },
+    {
+      "id": "G3_POTTING_ADVICE",
+      "node": "ACT3",
+      "tokens": ["这盆根细，", "我怕你第一次换伤了，", "周末拿来我帮你弄吧。"],
+      "valid_outcomes": [
+        {"name": "G3_let_try", "kept_indices": [0], "insert_pos": 1, "insert_text": "水位线标图里了，你先试试，下周拍给我看。", "expected": "这盆根细，水位线标图里了，你先试试，下周拍给我看。"},
+        {"name": "G3_gentle_tip", "kept_indices": [0, 1], "insert_pos": 2, "insert_text": "先少浇点水，拿不准再问我。", "expected": "这盆根细，我怕你第一次换伤了，先少浇点水，拿不准再问我。"}
+      ]
+    }
+  ]
+}

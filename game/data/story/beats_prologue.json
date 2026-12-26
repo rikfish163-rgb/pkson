@@ -1,0 +1,1945 @@
+{
+  "schema_version": 1,
+  "act_id": "prologue_huidao_dengxia",
+  "display_title": "回到灯下",
+  "pillar": "SELF_LOVE",
+  "day_index": 1,
+  "time_span": "周五 21:47 → 22:10",
+  "scene_id": "scene_01_rain_commute_store",
+  "stage_id": "scene_01_rain_commute_store",
+  "start_event_id": "P0_BUS",
+  "finale_event_id": "P0_DOOR",
+  "next_act_event_id": "A1_LIGHT_PHONE",
+  "lighting_mood": "RAIN_NIGHT",
+  "music_stem_level": 0,
+  "subtitle_max_chars": 22,
+  "choice_min_chars": 3,
+  "choice_max_chars": 8,
+  "max_choice_pills": 3,
+  "routes": {
+    "T1_HARD_CARRY": {
+      "route_hint": "route_owe_fear"
+    },
+    "T2_SOCIAL_LOW": {
+      "route_hint": "route_low_battery"
+    },
+    "T3_SLOW_SPEAK": {
+      "route_hint": "route_half_sentence"
+    },
+    "T4_CAREGIVER": {
+      "route_hint": "route_care_others"
+    },
+    "T5_SUNDAY_EMPTY": {
+      "route_hint": "route_evening_empty"
+    },
+    "T6_FAMILY_LOCK": {
+      "route_hint": "route_family_overlay",
+      "overlay": true
+    }
+  },
+  "overlay_rule": {
+    "when_family_boundary_locked": "block home_voice_f and home_voice_m; preserve azhen porridge bag and non-family warmth",
+    "forbid_voice_keys": [
+      "home_voice_f",
+      "home_voice_m"
+    ],
+    "forbid_reconcile": true,
+    "is_family_reconcile_prompt": false
+  },
+  "evidence_keys": [
+    "bus_action",
+    "riceball_state",
+    "voice_state",
+    "phone_face",
+    "door_bag_state"
+  ],
+  "voice_role_keys": [
+    "night_radio_host",
+    "convenience_clerk",
+    "xiaogu",
+    "zhoushu",
+    "home_voice_f"
+  ],
+  "events": [
+    {
+      "event_id": "P0_BUS",
+      "display_title": "晚班车湿座位与青菜袋",
+      "pillar": "SELF_LOVE",
+      "day_index": 1,
+      "time_label": "周五 · 21:47",
+      "scene_id": "scene_01_rain_commute_store",
+      "stage_id": "scene_01_rain_commute_store",
+      "entry_camera_cue_id": "cam_bus_window_rear",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "amb_rain_night",
+      "music_stem_level": 0,
+      "eligibility_routes": [],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 2.8,
+      "aftertaste_hold_sec": 2.0,
+      "beats": [
+        {
+          "beat_id": "P0_1_01",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 2.8,
+          "camera_cue_id": "cam_bus_window_rear",
+          "stage_cue_id": "bus_fade_in_rain",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "amb_rain_night"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 2.8,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "黑场淡入车厢，雨打窗，湿座位反光"
+        },
+        {
+          "beat_id": "P0_1_02",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 2.2,
+          "camera_cue_id": "cam_bus_seat_veg",
+          "stage_cue_id": "veg_bag_sway",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "sfx_paper_rustle"
+          ],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 2.2,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "镜头落到湿座与青菜袋，观察 2.2s"
+        },
+        {
+          "beat_id": "P0_1_03",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "AMBIENT_OVERHEARD",
+          "speaker_display": "",
+          "line_key": "P0_S01",
+          "line_text": "下一站，巷口。",
+          "voice_cue": {
+            "cue_id": "VO_P0_BUS_NEXT",
+            "role_pool": "night_radio_host",
+            "character_voice_key": "night_radio_host",
+            "bus_name": "Voice_Diegetic",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a1_night_radio_host.ogg",
+            "volume_db": -3.0,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_016"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_bus_handrail",
+          "stage_cue_id": "bus_soft_brake",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "车载报站，走 AUD-4 Voice_Diegetic 总线"
+        },
+        {
+          "beat_id": "P0_1_04",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "cam_bus_seat_veg",
+          "stage_cue_id": "bus_props_ready",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "P0_1_04_SIT",
+              "choice_key": "P0_C01",
+              "label_text": "垫纸坐下",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "bus_sat_self"
+              ],
+              "sets_evidence": {
+                "bus_action": "sat_self"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "SELF_LOVE": 0.08
+              }
+            },
+            {
+              "choice_id": "P0_1_04_STAND",
+              "choice_key": "P0_C02",
+              "label_text": "站到门边",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "bus_kept_distance",
+                "low_social_battery_candidate"
+              ],
+              "sets_evidence": {
+                "bus_action": "stood_door"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "P0_1_04_BAG",
+              "choice_key": "P0_C03",
+              "label_text": "挪开菜袋",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "bus_moved_greens"
+              ],
+              "sets_evidence": {
+                "bus_action": "moved_greens"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "LOVE_OTHERS": 0.08
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "三件可触物件同时可及，闲置 4.0s 后出胶囊"
+        },
+        {
+          "beat_id": "P0_1_05",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "cam_bus_door_open",
+          "stage_cue_id": "bus_arrive_stop",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 2.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "动作余韵 >= 2.0s，车门将开"
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "p0_bus_tissue_sit",
+          "prop_node_id": "prop_tissue_pack",
+          "gesture_kind": "DRAG_WIPE",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "纸巾",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_paper_rustle",
+          "stage_state_after": "bus_sat_down",
+          "reaction_beat_id": "P0_1_04",
+          "sets_flags": [
+            "bus_sat_self"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_tissue_pack"
+        },
+        {
+          "action_id": "p0_bus_stand_door",
+          "prop_node_id": "prop_door_rail",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "扶手",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_ceramic_tap",
+          "stage_state_after": "bus_by_door",
+          "reaction_beat_id": "P0_1_04",
+          "sets_flags": [
+            "bus_kept_distance",
+            "low_social_battery_candidate"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_rain_window"
+        },
+        {
+          "action_id": "p0_bus_move_greens",
+          "prop_node_id": "prop_veg_bag",
+          "gesture_kind": "DRAG_WIPE",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "菜袋",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 80.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_paper_rustle",
+          "stage_state_after": "veg_bag_shifted",
+          "reaction_beat_id": "P0_1_04",
+          "sets_flags": [
+            "bus_moved_greens"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_veg_bag"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "P0_STORE",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "P0_STORE",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "P0_STORE",
+      "display_title": "起雾暖光玻璃与加热饭团",
+      "pillar": "SELF_LOVE",
+      "day_index": 1,
+      "time_label": "周五 · 21:55",
+      "scene_id": "scene_01_rain_commute_store",
+      "stage_id": "scene_01_rain_commute_store",
+      "entry_camera_cue_id": "cam_store_front_left",
+      "lighting_mood": "CONVENIENCE_NEON",
+      "ambience_track_id": "amb_rain_night",
+      "music_stem_level": 0,
+      "eligibility_routes": [],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 2.4,
+      "aftertaste_hold_sec": 2.0,
+      "beats": [
+        {
+          "beat_id": "P0_2_01",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 2.4,
+          "camera_cue_id": "cam_store_front_left",
+          "stage_cue_id": "store_warm_spill",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "amb_rain_night"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 2.4,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "下车，伞沿滴水，便利店暖光从巷口溢出"
+        },
+        {
+          "beat_id": "P0_2_02",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 2.6,
+          "camera_cue_id": "cam_store_fog_glass",
+          "stage_cue_id": "store_wipe_window",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 2.6,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "推近雾玻璃，热柜两只饭团，可先擦雾"
+        },
+        {
+          "beat_id": "P0_2_03",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "店员",
+          "line_key": "P0_S02",
+          "line_text": "饭团要加热吗",
+          "voice_cue": {
+            "cue_id": "VO_P0_CLERK_HEAT",
+            "role_pool": "convenience_clerk",
+            "character_voice_key": "convenience_clerk",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_clerk_heat.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "young_male_008"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_store_counter",
+          "stage_cue_id": "clerk_asks_heat",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "P0_2_03_HEAT",
+              "choice_key": "P0_C04",
+              "label_text": "加热再吃",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "store_ate_warm_now"
+              ],
+              "sets_evidence": {
+                "riceball_state": "heated"
+              },
+              "jump_to_beat_id": "P0_2_04_HEAT",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "SELF_LOVE": 0.12
+              }
+            },
+            {
+              "choice_id": "P0_2_03_COLD",
+              "choice_key": "P0_C05",
+              "label_text": "拿冷的走",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "store_kept_cold"
+              ],
+              "sets_evidence": {
+                "riceball_state": "cold"
+              },
+              "jump_to_beat_id": "P0_2_04_COLD",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "SELF_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "P0_2_03_DRINK",
+              "choice_key": "P0_C06",
+              "label_text": "多带热饮",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "store_extra_drink"
+              ],
+              "sets_evidence": {
+                "riceball_state": "with_hot_drink"
+              },
+              "jump_to_beat_id": "P0_2_04_DRINK",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "LOVE_OTHERS": 0.06
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "店员走锁定分支 convenience_clerk 与 Voice_Close"
+        },
+        {
+          "beat_id": "P0_2_04_HEAT",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "店员",
+          "line_key": "P0_S03",
+          "line_text": "好了，小心烫。",
+          "voice_cue": {
+            "cue_id": "VO_P0_CLERK_HOT",
+            "role_pool": "convenience_clerk",
+            "character_voice_key": "convenience_clerk",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_clerk_hot.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "young_male_008"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_store_counter",
+          "stage_cue_id": "riceball_steaming",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "store_ate_warm_now"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [
+            "store_ate_warm_now"
+          ],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "sfx_ceramic_tap"
+          ],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "选加热条件短句"
+        },
+        {
+          "beat_id": "P0_2_04_COLD",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "店员",
+          "line_key": "P0_S04",
+          "line_text": "袋子给你。",
+          "voice_cue": {
+            "cue_id": "VO_P0_CLERK_BAG",
+            "role_pool": "convenience_clerk",
+            "character_voice_key": "convenience_clerk",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_clerk_bag.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "young_male_008"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_store_counter",
+          "stage_cue_id": "riceball_bagged_cold",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "store_kept_cold"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [
+            "store_kept_cold"
+          ],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "sfx_paper_rustle"
+          ],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "选冷的走条件短句"
+        },
+        {
+          "beat_id": "P0_2_04_DRINK",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "店员",
+          "line_key": "P0_S05",
+          "line_text": "这杯烫，慢点拿。",
+          "voice_cue": {
+            "cue_id": "VO_P0_CLERK_CUP",
+            "role_pool": "convenience_clerk",
+            "character_voice_key": "convenience_clerk",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_clerk_cup.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "young_male_008"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_store_counter",
+          "stage_cue_id": "hot_drink_handed",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "store_extra_drink"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [
+            "store_extra_drink"
+          ],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "sfx_ceramic_tap"
+          ],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "选多带热饮条件短句"
+        },
+        {
+          "beat_id": "P0_2_05",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "cam_store_awning",
+          "stage_cue_id": "step_under_awning",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 2.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "退回雨棚，动作余韵 >= 2.0s"
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "p0_store_wipe_glass",
+          "prop_node_id": "prop_fog_glass",
+          "gesture_kind": "DRAG_WIPE",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "擦雾",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_paper_rustle",
+          "stage_state_after": "glass_wiped",
+          "reaction_beat_id": "P0_2_02",
+          "sets_flags": [
+            "store_wiped_glass"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_fog_glass"
+        },
+        {
+          "action_id": "p0_store_heat_eat",
+          "prop_node_id": "prop_riceball",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "热柜",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_ceramic_tap",
+          "stage_state_after": "riceball_heated",
+          "reaction_beat_id": "P0_2_04_HEAT",
+          "sets_flags": [
+            "store_ate_warm_now"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_riceball"
+        },
+        {
+          "action_id": "p0_store_cold_go",
+          "prop_node_id": "prop_riceball_cold",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "冷柜",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_paper_rustle",
+          "stage_state_after": "riceball_cold",
+          "reaction_beat_id": "P0_2_04_COLD",
+          "sets_flags": [
+            "store_kept_cold"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_riceball"
+        },
+        {
+          "action_id": "p0_store_extra_drink",
+          "prop_node_id": "prop_hot_drink",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "热饮",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_ceramic_tap",
+          "stage_state_after": "extra_drink_added",
+          "reaction_beat_id": "P0_2_04_DRINK",
+          "sets_flags": [
+            "store_extra_drink"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_hot_cup"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "P0_VOICE",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "P0_VOICE",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "P0_VOICE",
+      "display_title": "微信置顶12秒未读语音",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 1,
+      "time_label": "周五 · 22:02",
+      "scene_id": "scene_01_rain_commute_store",
+      "stage_id": "scene_01_rain_commute_store",
+      "entry_camera_cue_id": "cam_awning_phone",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "amb_rain_night",
+      "music_stem_level": 0,
+      "eligibility_routes": [],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 1.2,
+      "aftertaste_hold_sec": 2.5,
+      "beats": [
+        {
+          "beat_id": "P0_3_01",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 1.2,
+          "camera_cue_id": "cam_awning_phone",
+          "stage_cue_id": "phone_buzz_rain",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "amb_rain_night"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 1.2,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "雨棚滴水，手机震一次，屏亮，震后 1.2s 无字"
+        },
+        {
+          "beat_id": "P0_3_02",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "PROP_NOTE",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 1.5,
+          "camera_cue_id": "cam_phone_bar",
+          "stage_cue_id": "voice_bar_preview_visible",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "P0_3_02_LISTEN",
+              "choice_key": "P0_C07",
+              "label_text": "点开听听",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "voice_listened"
+              ],
+              "sets_evidence": {
+                "voice_state": "listened"
+              },
+              "jump_to_beat_id": "P0_3_03_A",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.08
+              }
+            },
+            {
+              "choice_id": "P0_3_02_PREVIEW",
+              "choice_key": "P0_C08",
+              "label_text": "先看预览",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "voice_preview_only"
+              ],
+              "sets_evidence": {
+                "voice_state": "preview_only"
+              },
+              "jump_to_beat_id": "P0_3_06_AFTER",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "P0_3_02_FLIP",
+              "choice_key": "P0_C09",
+              "label_text": "先扣下手机",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "voice_flipped",
+                "low_social_battery_candidate"
+              ],
+              "sets_evidence": {
+                "voice_state": "flipped_down",
+                "phone_face": "down"
+              },
+              "jump_to_beat_id": "P0_3_06_FLIP",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "SELF_LOVE": 0.06
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "屏幕静态预览文字仅显示在手机 UI 物件上，不重复进字幕层（SUP-8/IR-03）"
+        },
+        {
+          "beat_id": "P0_3_03_A",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "",
+          "line_key": "P0_S06",
+          "line_text": "到了回我一声。",
+          "voice_cue": {
+            "cue_id": "VO_P0_VOICE_P1",
+            "role_pool": "xiaogu",
+            "character_voice_key": "xiaogu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_voice_guning.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_027"
+          },
+          "pre_hold_sec": 0.6,
+          "post_hold_sec": 1.2,
+          "camera_cue_id": "cam_phone_bar",
+          "stage_cue_id": "voice_playing_pause_3s",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "voice_listened"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [
+            "voice_listened"
+          ],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "12秒声轨 0:03 自然停顿后首句（默认联系人顾宁 -> xiaogu）"
+        },
+        {
+          "beat_id": "P0_3_03_B",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "",
+          "line_key": "P0_S07",
+          "line_text": "不急。",
+          "voice_cue": {
+            "cue_id": "VO_P0_VOICE_P2",
+            "role_pool": "xiaogu",
+            "character_voice_key": "xiaogu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_voice_guning.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_027"
+          },
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_phone_bar",
+          "stage_cue_id": "voice_playing_mid",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "voice_listened"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [
+            "voice_listened"
+          ],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "12秒声轨 0:05.2 第二句"
+        },
+        {
+          "beat_id": "P0_3_04_PEER",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "顾宁",
+          "line_key": "P0_S08",
+          "line_text": "我先去热个饭。",
+          "voice_cue": {
+            "cue_id": "VO_P0_VOICE_PEER",
+            "role_pool": "xiaogu",
+            "character_voice_key": "xiaogu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_voice_guning.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_027"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_phone_bar",
+          "stage_cue_id": "voice_tail_peer",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "voice_listened"
+            ],
+            "forbidden_flags": [
+              "contact_is_zhou",
+              "contact_is_home"
+            ]
+          },
+          "required_flags": [
+            "voice_listened"
+          ],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "顾宁条件尾句，映射锁定分支 xiaogu"
+        },
+        {
+          "beat_id": "P0_3_04_ZHOU",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "老周",
+          "line_key": "P0_S09",
+          "line_text": "伞我放门边了。",
+          "voice_cue": {
+            "cue_id": "VO_P0_VOICE_ZHOU",
+            "role_pool": "zhoushu",
+            "character_voice_key": "zhoushu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_voice_laozhou.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "middle_male_038"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_phone_bar",
+          "stage_cue_id": "voice_tail_zhou",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "voice_listened",
+              "contact_is_zhou"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [
+            "voice_listened",
+            "contact_is_zhou"
+          ],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "老周条件尾句，映射锁定分支 zhoushu"
+        },
+        {
+          "beat_id": "P0_3_04_HOME",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "家里",
+          "line_key": "P0_S10",
+          "line_text": "锅里还温着。",
+          "voice_cue": {
+            "cue_id": "VO_P0_VOICE_HOME",
+            "role_pool": "home_voice_f",
+            "character_voice_key": "home_voice_f",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_voice_home_f.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "middle_female_013"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_phone_bar",
+          "stage_cue_id": "voice_tail_home",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "voice_listened",
+              "contact_is_home"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [
+            "voice_listened",
+            "contact_is_home"
+          ],
+          "blocked_by_boundaries": [
+            "family_boundary_locked"
+          ],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "家里条件尾句，映射锁定分支 home_voice_f（家庭边界锁时硬屏蔽）"
+        },
+        {
+          "beat_id": "P0_3_06_FLIP",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_awning_phone",
+          "stage_cue_id": "phone_flipped_rain",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "voice_flipped"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [
+            "voice_flipped"
+          ],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "amb_rain_night"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 3.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "反扣后 >= 3.0s 只留雨声"
+        },
+        {
+          "beat_id": "P0_3_06_AFTER",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 2.5,
+          "camera_cue_id": "cam_alley_old_building",
+          "stage_cue_id": "walk_toward_building",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "amb_rain_night"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 2.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "收起手机走向老楼，余韵 >= 2.5s"
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "p0_voice_hold_listen",
+          "prop_node_id": "prop_voice_bar",
+          "gesture_kind": "HOLD_WARMTH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "语音",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_ceramic_tap",
+          "stage_state_after": "voice_playing",
+          "reaction_beat_id": "P0_3_03_A",
+          "sets_flags": [
+            "voice_listened"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_phone"
+        },
+        {
+          "action_id": "p0_voice_preview_only",
+          "prop_node_id": "prop_preview_line",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "预览",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_paper_rustle",
+          "stage_state_after": "voice_preview_read",
+          "reaction_beat_id": "P0_3_06_AFTER",
+          "sets_flags": [
+            "voice_preview_only"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_phone"
+        },
+        {
+          "action_id": "p0_voice_flip_down",
+          "prop_node_id": "prop_phone",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "扣下",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_ceramic_tap",
+          "stage_state_after": "phone_face_down",
+          "reaction_beat_id": "P0_3_06_FLIP",
+          "sets_flags": [
+            "voice_flipped"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_phone"
+        },
+        {
+          "action_id": "p0_voice_pause_at_3",
+          "prop_node_id": "prop_voice_bar",
+          "gesture_kind": "HOLD_WARMTH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "停顿",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 3.0,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "",
+          "stage_state_after": "voice_paused_3s",
+          "reaction_beat_id": "P0_3_06_AFTER",
+          "sets_flags": [
+            "voice_paused_at_3s"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_phone"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "P0_DOOR",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "P0_DOOR",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "P0_DOOR",
+      "display_title": "声控灯、热姜粥、旧挂历纸条",
+      "pillar": "BEING_LOVED",
+      "day_index": 1,
+      "time_label": "周五 · 22:08",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "entry_camera_cue_id": "cam_stair_landing_4f",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "amb_rain_night",
+      "music_stem_level": 0,
+      "eligibility_routes": [],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 3.0,
+      "aftertaste_hold_sec": 5.0,
+      "beats": [
+        {
+          "beat_id": "P0_4_01",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_stair_landing_4f",
+          "stage_cue_id": "voice_lamp_half_flicker",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "sfx_lamp_click"
+          ],
+          "ambience_ids": [
+            "amb_rain_night"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 3.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "声控灯慢半拍亮，80-120ms 微颤后稳定"
+        },
+        {
+          "beat_id": "P0_4_02",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_door_handle_bag",
+          "stage_cue_id": "warm_bag_steam_visible",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "门把保温袋入画，细白气"
+        },
+        {
+          "beat_id": "p0_door_note_1",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "PROP_NOTE",
+          "speaker_display": "",
+          "line_key": "P0_S11",
+          "line_text": "阿珍多盛了一盒。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 1.5,
+          "camera_cue_id": "cam_calendar_note",
+          "stage_cue_id": "note_flip_1",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "sfx_paper_rustle"
+          ],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "旧挂历纸条 1/4"
+        },
+        {
+          "beat_id": "p0_door_note_2",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "PROP_NOTE",
+          "speaker_display": "",
+          "line_key": "P0_S12",
+          "line_text": "我一个人吃不完。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 1.5,
+          "camera_cue_id": "cam_calendar_note",
+          "stage_cue_id": "note_flip_2",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "旧挂历纸条 2/4"
+        },
+        {
+          "beat_id": "p0_door_note_3",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "PROP_NOTE",
+          "speaker_display": "",
+          "line_key": "P0_S13",
+          "line_text": "不饿就明早再喝。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 1.5,
+          "camera_cue_id": "cam_calendar_note",
+          "stage_cue_id": "note_flip_3",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "旧挂历纸条 3/4"
+        },
+        {
+          "beat_id": "p0_door_note_4",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "PROP_NOTE",
+          "speaker_display": "",
+          "line_key": "P0_S14",
+          "line_text": "桶不用急着还。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 1.5,
+          "camera_cue_id": "cam_calendar_note",
+          "stage_cue_id": "note_flip_4",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "旧挂历纸条 4/4，读完写入 read_azhen_note"
+        },
+        {
+          "beat_id": "P0_4_07",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 0.85,
+          "camera_cue_id": "cam_door_handle_bag",
+          "stage_cue_id": "door_bag_choice",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "P0_4_07_TAKE",
+              "choice_key": "P0_C10",
+              "label_text": "拿进屋",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "door_took_bag"
+              ],
+              "sets_evidence": {
+                "door_bag_state": "taken_in"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "BEING_LOVED": 0.12
+              }
+            },
+            {
+              "choice_id": "P0_4_07_STAND",
+              "choice_key": "P0_C11",
+              "label_text": "门口站会儿",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "door_waited"
+              ],
+              "sets_evidence": {
+                "door_bag_state": "hanging_waited"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.08
+              }
+            },
+            {
+              "choice_id": "P0_4_07_LEAVE",
+              "choice_key": "P0_C12",
+              "label_text": "先放门外",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "door_left_bag"
+              ],
+              "sets_evidence": {
+                "door_bag_state": "left_outside"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "BEING_LOVED": 0.04
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "三选一动作，门口站会儿与先放门外均为完整合法结束"
+        },
+        {
+          "beat_id": "P0_4_08",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 5.0,
+          "camera_cue_id": "cam_door_steam_hold",
+          "stage_cue_id": "mandatory_steam_5s",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "amb_rain_night"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 5.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "强制 5.0s 纯沉默蒸汽持留，字幕/胶囊全隐，不得提前结束"
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "p0_door_stomp_light",
+          "prop_node_id": "prop_voice_lamp",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "灯",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_lamp_click",
+          "stage_state_after": "lamp_steady",
+          "reaction_beat_id": "P0_4_01",
+          "sets_flags": [],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_voice_lamp"
+        },
+        {
+          "action_id": "p0_door_lift_bag",
+          "prop_node_id": "prop_warm_bag",
+          "gesture_kind": "HOLD_WARMTH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "袋子",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_paper_rustle",
+          "stage_state_after": "bag_lifted",
+          "reaction_beat_id": "P0_4_07",
+          "sets_flags": [
+            "door_took_bag"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": 2,
+          "memory_key": "p0_azhen_porridge_bag",
+          "ledger_memory_text": "门把上还热着。",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_warm_bag"
+        },
+        {
+          "action_id": "p0_door_read_note",
+          "prop_node_id": "prop_calendar_note",
+          "gesture_kind": "SLIDE_OPEN",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "纸条",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "sfx_paper_rustle",
+          "stage_state_after": "note_opened",
+          "reaction_beat_id": "p0_door_note_1",
+          "sets_flags": [
+            "read_azhen_note"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_calendar_note"
+        },
+        {
+          "action_id": "p0_door_wait_steps",
+          "prop_node_id": "prop_stair_well",
+          "gesture_kind": "HOLD_WARMTH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "楼梯",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.5,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "",
+          "stage_state_after": "upstairs_step_heard",
+          "reaction_beat_id": "P0_4_07",
+          "sets_flags": [
+            "door_waited"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_voice_lamp"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "A1_LIGHT_PHONE",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "A1_LIGHT_PHONE",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    }
+  ],
+  "strings": {
+    "P0_S01": "下一站，巷口。",
+    "P0_C01": "垫纸坐下",
+    "P0_C02": "站到门边",
+    "P0_C03": "挪开菜袋",
+    "P0_S02": "饭团要加热吗",
+    "P0_C04": "加热再吃",
+    "P0_C05": "拿冷的走",
+    "P0_C06": "多带热饮",
+    "P0_S03": "好了，小心烫。",
+    "P0_S04": "袋子给你。",
+    "P0_S05": "这杯烫，慢点拿。",
+    "P0_C07": "点开听听",
+    "P0_C08": "先看预览",
+    "P0_C09": "先扣下手机",
+    "P0_S06": "到了回我一声。",
+    "P0_S07": "不急。",
+    "P0_S08": "我先去热个饭。",
+    "P0_S09": "伞我放门边了。",
+    "P0_S10": "锅里还温着。",
+    "P0_S11": "阿珍多盛了一盒。",
+    "P0_S12": "我一个人吃不完。",
+    "P0_S13": "不饿就明早再喝。",
+    "P0_S14": "桶不用急着还。",
+    "P0_C10": "拿进屋",
+    "P0_C11": "门口站会儿",
+    "P0_C12": "先放门外"
+  }
+}

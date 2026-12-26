@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/core/main_scene_controller.gd" id="1_dp3eg"]
+[ext_resource type="Script" path="res://scripts/stage/scene_stage_25d.gd" id="2_0ld40"]
+[ext_resource type="Script" path="res://scripts/stage/parallax_camera_25d.gd" id="3_gqmmt"]
+[ext_resource type="Script" path="res://scripts/stage/lighting_director.gd" id="4_yc10j"]
+[ext_resource type="Script" path="res://scripts/stage/window_weather_rig.gd" id="5_jscy8"]
+[ext_resource type="Script" path="res://scripts/interaction/tactile_prop_controller.gd" id="6_pm3ni"]
+[ext_resource type="Script" path="res://scripts/interaction/condensation_painter.gd" id="7_y6deb"]
+[ext_resource type="Script" path="res://scripts/core/scene_transition_bridge.gd" id="8_og1vs"]
+[ext_resource type="Script" path="res://scripts/audio/foley_and_ambience_director.gd" id="9_2wyq8"]
+[ext_resource type="Script" path="res://scripts/ui/cinema_hud_coordinator.gd" id="10_vxglm"]
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="11_2f3dj"]
+[ext_resource type="Script" path="res://scripts/ui/minimal_subtitle_bar.gd" id="12_yq6so"]
+[ext_resource type="Script" path="res://scripts/ui/choice_pills.gd" id="13_fv21b"]
+[ext_resource type="Script" path="res://scripts/ui/wechat_voice_bar.gd" id="14_tel4y"]
+[ext_resource type="Script" path="res://scripts/ui/voice_whisper_prompt.gd" id="15_qkpxi"]
+[ext_resource type="Script" path="res://scripts/ui/warm_keepsake_journal.gd" id="16_5q0nq"]
+[ext_resource type="Script" path="res://scripts/ui/finale_montage_view.gd" id="17_dgi5k"]
+[ext_resource type="Script" path="res://scripts/ui/quiet_pause_menu.gd" id="18_j8jky"]
+
+[node name="Main" type="Node" unique_id=86793024]
+script = ExtResource("1_dp3eg")
+
+[node name="StageHost" type="Node2D" parent="." unique_id=1315112456]
+
+[node name="SceneStage25D" type="Node2D" parent="StageHost" unique_id=2011295513]
+script = ExtResource("2_0ld40")
+
+[node name="ParallaxCamera25D" type="Node2D" parent="StageHost/SceneStage25D" unique_id=1638242853]
+script = ExtResource("3_gqmmt")
+
+[node name="LightRig" type="Node2D" parent="StageHost/SceneStage25D" unique_id=726933482]
+z_index = 40
+script = ExtResource("4_yc10j")
+
+[node name="WindowWeatherRig" type="Node2D" parent="StageHost/SceneStage25D" unique_id=232954905]
+script = ExtResource("5_jscy8")
+
+[node name="TactilePropController" type="Node" parent="." unique_id=1443932092]
+script = ExtResource("6_pm3ni")
+
+[node name="CondensationPainter" type="Node" parent="TactilePropController" unique_id=1343098349]
+script = ExtResource("7_y6deb")
+
+[node name="SceneTransitionBridge" type="Node" parent="." unique_id=826172617]
+script = ExtResource("8_og1vs")
+
+[node name="FoleyAndAmbienceDirector" type="Node" parent="." unique_id=341391915]
+script = ExtResource("9_2wyq8")
+
+[node name="CinemaHUD" type="CanvasLayer" parent="." unique_id=2861284]
+layer = 30
+script = ExtResource("10_vxglm")
+
+[node name="TitleScreen" type="Control" parent="CinemaHUD" unique_id=1543561671]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_2f3dj")
+
+[node name="MinimalSubtitleBar" type="Control" parent="CinemaHUD" unique_id=1266159794]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12_yq6so")
+
+[node name="ChoicePills" type="Control" parent="CinemaHUD" unique_id=484745725]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("13_fv21b")
+
+[node name="WeChatVoiceBar" type="Control" parent="CinemaHUD" unique_id=2125293294]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14_tel4y")
+
+[node name="VoiceWhisperPrompt" type="Control" parent="CinemaHUD" unique_id=324452970]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("15_qkpxi")
+
+[node name="WarmKeepsakeJournal" type="Control" parent="CinemaHUD" unique_id=393065777]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("16_5q0nq")
+
+[node name="FinaleMontageView" type="Control" parent="CinemaHUD" unique_id=2108014579]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("17_dgi5k")
+
+[node name="QuietPauseMenu" type="Control" parent="CinemaHUD" unique_id=1558742752]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("18_j8jky")

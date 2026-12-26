@@ -1,0 +1,35 @@
+{
+  "stage": "1A",
+  "launched_at": "2026-12-26T22:45:00+08:00",
+  "native_swarm_members": [
+    {"name": "monitor", "model": "gemini-4-hydrogen-low"},
+    {"name": "skills-architect", "model": "gemini-4-neon-xhigh", "output": "docs/reboot_v9/skills/00_INSTALLED_SKILLS_INDEX.md"},
+    {"name": "narrative-lead", "model": "gemini-4-neon-xhigh", "output": "docs/reboot_v9/narrative/00_EMOTIONAL_ARCHITECTURE.md"},
+    {"name": "art-lead", "model": "gemini-4-neon-xhigh", "output": "docs/reboot_v9/art/00_ASSET_AUDIT_AND_REBOOT_DIRECTION.md"},
+    {"name": "voice-audio-lead", "model": "gemini-4-neon-xhigh", "output": "docs/reboot_v9/audio/voice_cast_index.json"},
+    {"name": "godot-lead", "model": "gemini-4-neon-xhigh", "output": "docs/reboot_v9/tech/00_GODOT_DATA_SCHEMAS_AND_ARCH.md"},
+    {"name": "qa-director", "model": "gemini-4-neon-xhigh", "output": "docs/reboot_v9/qa/00_AUTOMATED_QA_HARNESS_SPEC.md"}
+  ],
+  "delegated_tasks": [
+    {"id": "PM-1", "model": "magpie-codex/codex/gpt-6.3-astra", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A1e4b0e0b-5781-4f7d-ad8a-df596ad1a0c4", "output": "docs/reboot_v9/product/01_title_and_vision.md"},
+    {"id": "PM-2", "model": "magpie-codex/codex/gpt-6.3-astra", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3Abff299fd-6d24-478f-b28d-3e8e76a20ff3", "output": "docs/reboot_v9/product/02_implicit_profiling_prd.md"},
+    {"id": "PM-3", "model": "magpie-codex/codex/gpt-6.3-astra", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A35e280c5-234a-4472-8be2-93baa33ba85b", "output": "docs/reboot_v9/product/03_core_gameplay_prd.md"},
+    {"id": "PM-4", "model": "magpie-codex/codex/gpt-6.3-astra", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A0e59a1f9-780f-47f4-8524-8b43d8b368a3", "output": "docs/reboot_v9/product/04_voice_interaction_prd.md"},
+    {"id": "SUP-1", "model": "magpie-codex/workbuddy/deepseek-v4.1-flash", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3Adf2c3ec7-2448-475c-a032-6af94e137ede", "output": "docs/reboot_v9/supervision/00_baseline_defect_autopsy.md"},
+    {"id": "SUP-2", "model": "magpie-codex/workbuddy/deepseek-v4.1-flash", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3Aaa619bca-a33a-44f9-ad5e-3baa907fd020", "output": "docs/reboot_v9/supervision/01_anti_slacking_audit_rubric.md"},
+    {"id": "RES-1", "model": "magpie-codex/workbuddy/kimi-k3.1-pro", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A7fd7938d-ac2a-41c7-94d7-afdfa28822ca", "output": "docs/reboot_v9/research/01_masterpiece_benchmarks.md"},
+    {"id": "ART-1", "model": "magpie-codex/workbuddy/kimi-k3.1-pro", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A37737713-2ded-41b8-901c-9305d9d4598c", "output": "docs/reboot_v9/art/01_cn_night_dusk_spaces.md"},
+    {"id": "ART-2", "model": "magpie-codex/workbuddy-ai/glm-5.3", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A86cf43aa-8189-4558-bd21-ca14785ac06e", "output": "docs/reboot_v9/art/02_cn_day_home_spaces.md"},
+    {"id": "ART-3", "model": "magpie-codex/auto/deepseek-v4-pro", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A418333f7-54a2-40c6-b244-9978f6858c69", "output": "docs/reboot_v9/art/03_godot_visual_pipeline.md"},
+    {"id": "AUD-1", "model": "magpie-codex/workbuddy/deepseek-v4.1-flash", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A3095e41a-95a4-4676-baf8-268cacf36b5b", "output": "docs/reboot_v9/audio/01_voice_cast_youth.md"},
+    {"id": "AUD-2", "model": "magpie-codex/workbuddy/deepseek-v4.1-flash", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A196faef6-85b5-41de-9265-5a0331b070d1", "output": "docs/reboot_v9/audio/02_voice_cast_adult_elder.md"},
+    {"id": "AUD-3", "model": "magpie-codex/auto/deepseek-v4-pro", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3Aece2746a-2376-4d89-ad9c-7d9474d2fc64", "output": "docs/reboot_v9/audio/03_voice_tech_pipeline.md"},
+    {"id": "NAR-1", "model": "cursor/grok-4.7", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3Aeb4eb407-7f42-4b4a-a003-0491a278a0e5", "output": "docs/reboot_v9/narrative/01_cohort_young_urban_beats.md"},
+    {"id": "NAR-2", "model": "cursor/grok-4.7", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A32725a57-4d02-496c-b482-165ec184c7e0", "output": "docs/reboot_v9/narrative/02_cohort_family_intimate_beats.md"},
+    {"id": "NAR-3", "model": "magpie-codex/workbuddy/kimi-k3.1-pro", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A8ea5bb53-146b-4b63-8fa1-2b4ea6147cad", "output": "docs/reboot_v9/narrative/03_anti_cringe_writing_guide.md"},
+    {"id": "UX-1", "model": "magpie-codex/workbuddy-ai/glm-5.3", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A6e2e198b-c1bc-4c84-8ef1-29e3506f3241", "output": "docs/reboot_v9/ux/01_minimal_cinema_ui_spec.md"},
+    {"id": "SKL-1", "model": "magpie-codex/auto/deepseek-v4-pro", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A9d9e7754-e472-45c4-a907-c3051d8a1b0e", "output": "docs/reboot_v9/skills/01_godogen_rules.md"},
+    {"id": "SKL-2", "model": "magpie-codex/workbuddy/deepseek-v4.1-flash", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A236395b8-efa1-46f3-a422-77b6e10772f4", "output": "docs/reboot_v9/skills/02_ccgs_studio_sop.md"},
+    {"id": "SKL-3", "model": "magpie-codex/workbuddy/deepseek-v4.1-flash", "taskId": "node:delegated-task:command%3Amcp%3Ad038e7a2-6142-4522-81e6-986f49a7246f%3Adelegate-task%3A7369564f-2fa4-41a4-a699-0315e27853de", "output": "docs/reboot_v9/skills/03_awesome_gamedev_extract.md"}
+  ]
+}

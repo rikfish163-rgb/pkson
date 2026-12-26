@@ -1,0 +1,59 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{
+  "assertions_failed": 0,
+  "assertions_passed": 145,
+  "cases": [
+    {
+      "failed": 0,
+      "name": "test_implicit_profile_sensing",
+      "passed": 20,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_six_tracks_and_routes_reachability_and_distinctness",
+      "passed": 21,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_branch_rule_priority_and_tiebreak",
+      "passed": 2,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_story_json_route_distinctness",
+      "passed": 34,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_irreversible_family_boundary_filtering",
+      "passed": 17,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_warmth_ledger_atomic_save_and_zero_residue_rollback",
+      "passed": 24,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_warmth_ledger_tmp_recovery_and_memory_only",
+      "passed": 7,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_zero_forbidden_telemetry_keys",
+      "passed": 20,
+      "status": "PASS"
+    }
+  ],
+  "failures": [],
+  "suite": "test_domain_and_routing",
+  "verdict": "PASS"
+}

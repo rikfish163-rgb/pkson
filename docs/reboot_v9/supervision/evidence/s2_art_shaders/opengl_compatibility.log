@@ -1,0 +1,70 @@
+WorkerThreadPool: 24 threads, 7 max low-priority.
+Accessibility: AccessKit driver loaded.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+SDL: Init OK!
+Xshape 1.1 detected.
+Xinerama 1.1 detected.
+Xrandr 1.6 detected.
+Xrender 0.11 detected.
+Xinput 2.2 detected.
+XInput: Refreshing devices.
+XInput: No touch devices found.
+Input method started.
+Detecting GPUs, set DRI_PRIME in the environment to override GPU detection logic.
+Only one GPU found, using default.
+Accessibility: window 0 adapter created.
+XcursorGetTheme could not get cursor theme
+DBus 1.12.20 detected.
+FreeDesktopScreenSaver: Acquired screensaver inhibition cookie: 536976655
+Using "default" pen tablet driver...
+Shader 'CanvasSdfShaderGLES3' SHA256: 5ba880b9200b66abea1ac98c2cf8efc515011707fa06f3df527215d250904cf3
+Shader 'SkeletonShaderGLES3' SHA256: 12333045d30b11eeba336cd84e11281b51f4e8c0fbb378385aedcd2071796667
+Shader 'ParticlesShaderGLES3' SHA256: 56571f5dc48f6f4914ede9d792051834a05e776b8674acf603d705f818ed2026
+Shader 'ParticlesCopyShaderGLES3' SHA256: 8f9f3df4982d41a38aa6de1ca05f0cd9b4583c810432c3855dd4365e9cc8fb59
+Shader 'CopyShaderGLES3' SHA256: 0bd892a1d3945b01326c0859ca013d34a80380f57e600ce6008cd984fea99b74
+Shader 'CubemapFilterShaderGLES3' SHA256: d50c0d260343954a2dda8d8654fd4504407eb759501ca55ea3114d39be8fd40f
+Shader 'GlowShaderGLES3' SHA256: bb66ff63c1d6de511b30d0bcafd1ebfd306ac0eabbaad9c4046bfbef12a2b77c
+Shader 'PostShaderGLES3' SHA256: 841302034852955fcb8d88959d2f467a2c4bf8de07ff0e81f7df42fd5a82bfb9
+Shader 'FeedShaderGLES3' SHA256: 399700ea0ce6c3d0bff810ad11846d60919795914492fa627f7971ba36ba90b8
+Shader 'CanvasShaderGLES3' SHA256: 73a588e5c7c06eb58e046b641b0f743209758f6a2d6b20a6962ef674880d95e6
+Shader 'CanvasOcclusionShaderGLES3' SHA256: b7a0d3fb27daead842c5f21b3870ef80cf99d11a07b6a6fa148f431de8516950
+Shader 'SceneShaderGLES3' SHA256: 06954c8752887ca641394dd8258f522c061b289abbac2f1a3c4567c0c8be077f
+Shader 'SkyShaderGLES3' SHA256: 4f3fdff095297b6d62ddc83fd2cc51496134a5bdc5c1b1bed90111602820d635
+Shader 'TexBlitShaderGLES3' SHA256: 2a0cb649ff8939656d9aa27fbde4ee58fd9bc958647afb01a49f24eee2bea376
+OpenGL API 3.3.0 NVIDIA 580.196.07 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070
+
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://audit.tscn remapped: res://audit.tscn
+Loading resource: res://audit.gd remapped: res://audit.gd
+Completed load for: 'res://audit.gd' remapped 'res://audit.gd' at thread -1
+Completed load for: 'res://audit.tscn' remapped 'res://audit.tscn' at thread -1
+Loading resource: res://shaders/cinema_warm_grade.gdshader remapped: res://shaders/cinema_warm_grade.gdshader
+Completed load for: 'res://shaders/cinema_warm_grade.gdshader' remapped 'res://shaders/cinema_warm_grade.gdshader' at thread -1
+SHADER_LOADED res://shaders/cinema_warm_grade.gdshader uniforms=vignette_strength,grain_amount,warm_lift,warm_tint,center_safe_radius,exposure,reduced_motion,grade_enabled
+Loading resource: res://shaders/condensation_wipe.gdshader remapped: res://shaders/condensation_wipe.gdshader
+Completed load for: 'res://shaders/condensation_wipe.gdshader' remapped 'res://shaders/condensation_wipe.gdshader' at thread -1
+SHADER_LOADED res://shaders/condensation_wipe.gdshader uniforms=wipe_mask,glass_mask,fog_amount,fog_color,clear_lod,refraction_px,rain_amount,edge_gain,breath,reduced_motion
+Loading resource: res://shaders/diegetic_warm_rim.gdshader remapped: res://shaders/diegetic_warm_rim.gdshader
+Completed load for: 'res://shaders/diegetic_warm_rim.gdshader' remapped 'res://shaders/diegetic_warm_rim.gdshader' at thread -1
+SHADER_LOADED res://shaders/diegetic_warm_rim.gdshader uniforms=response_mask,response_amount,response_tint,rim_power,warm_fill,breath,reduced_motion
+Loading resource: res://shaders/rain_window_25d.gdshader remapped: res://shaders/rain_window_25d.gdshader
+Completed load for: 'res://shaders/rain_window_25d.gdshader' remapped 'res://shaders/rain_window_25d.gdshader' at thread -1
+SHADER_LOADED res://shaders/rain_window_25d.gdshader uniforms=rain_amount,fog_amount,time_scale,wind_tilt,drop_scale,highlight_gain,tint_color,glass_mask,reduced_motion
+Loading resource: res://shaders/sunbeam_dust_25d.gdshader remapped: res://shaders/sunbeam_dust_25d.gdshader
+Completed load for: 'res://shaders/sunbeam_dust_25d.gdshader' remapped 'res://shaders/sunbeam_dust_25d.gdshader' at thread -1
+SHADER_LOADED res://shaders/sunbeam_dust_25d.gdshader uniforms=beam_mask,beam_tint,beam_strength,dust_amount,dust_speed,modulate_amp,night_cap,light_phase,reduced_motion
+Loading resource: res://shaders/warm_steam_rise.gdshader remapped: res://shaders/warm_steam_rise.gdshader
+Completed load for: 'res://shaders/warm_steam_rise.gdshader' remapped 'res://shaders/warm_steam_rise.gdshader' at thread -1
+SHADER_LOADED res://shaders/warm_steam_rise.gdshader uniforms=steam_amount,rise_speed,curl_amp,steam_tint,noise_tex,octaves,soft_edge,reduced_motion
+SHADER_AUDIT_RENDER_OK
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Accessibility: window 0 adapter destroyed.

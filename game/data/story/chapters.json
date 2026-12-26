@@ -1,0 +1,795 @@
+{
+  "schema_version": 1,
+  "contract_ref": "res://data/story/story_schema_contract.json",
+  "string_table_ref": "res://data/story/strings_zh.json",
+  "voice_manifest_ref": "res://data/audio/voice_manifest.json",
+  "game": {
+    "id": "save_some_for_tomorrow",
+    "title_zh": "给明天留一份",
+    "title_en": "Save Some for Tomorrow",
+    "title_key": "title.game_name",
+    "subtitle_en_key": "title.subtitle_en",
+    "time_span": "周五 21:47 → 周一清晨",
+    "full_run_target_minutes": [
+      12,
+      18
+    ],
+    "showcase_slice_target_minutes": [
+      3.5,
+      4.5
+    ],
+    "title_scene_id": "scene_00_title_warm_window",
+    "start_event_id": "P0_BUS",
+    "finale_event_id": "act4_love_others",
+    "finale_scene_event_alias": "A4_FINALE_KEEPSAKE"
+  },
+  "event_aliases": {
+    "A3_DOORSTEP": "act3_being_loved",
+    "A3_VOICE_NOTE": "act3_being_loved",
+    "A3_STILL_MOMENT": "act3_being_loved",
+    "A4_REMEMBER_SOMEONE": "act4_love_others",
+    "A4_SMALL_GESTURE": "act4_love_others",
+    "A4_VOICE_OR_FOLD": "act4_love_others",
+    "A4_FINALE_KEEPSAKE": "act4_love_others"
+  },
+  "scenes": {
+    "scene_00": {
+      "scene_id": "scene_00_title_warm_window",
+      "stage_id": "scene_00_title_warm_window",
+      "plate_path": "res://assets/scenes/scene_00_title_warm_window.png",
+      "role": "title_and_warm_window",
+      "default_lighting_mood": "WARM_LAMP",
+      "ambience_zone": "balcony_rain"
+    },
+    "scene_01": {
+      "scene_id": "scene_01_rain_commute_store",
+      "stage_id": "scene_01_rain_commute_store",
+      "plate_path": "res://assets/scenes/scene_01_rain_commute_store.png",
+      "role": "prologue_bus_and_24h_store",
+      "default_lighting_mood": "RAIN_NIGHT",
+      "ambience_zone": "rain_commute_store"
+    },
+    "scene_02": {
+      "scene_id": "scene_02_apt_night_desk",
+      "stage_id": "scene_02_apt_night_desk",
+      "plate_path": "res://assets/scenes/scene_02_apt_night_desk.png",
+      "role": "act1_night_desk_and_act2_indoor",
+      "default_lighting_mood": "WARM_LAMP",
+      "ambience_zone": "room_night_rain"
+    },
+    "scene_03": {
+      "scene_id": "scene_03_hallway_outage_awning",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "plate_path": "res://assets/scenes/scene_03_hallway_outage_awning.png",
+      "role": "prologue_door_and_act2_outage_awning",
+      "default_lighting_mood": "RAIN_NIGHT",
+      "ambience_zone": "hallway_and_awning"
+    },
+    "scene_04": {
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "stage_id": "scene_04_dusk_doorway_kitchen",
+      "plate_path": "res://assets/scenes/scene_04_dusk_doorway_kitchen.png",
+      "role": "act3_dusk_doorway_and_act4_evening",
+      "default_lighting_mood": "STEAM_DUSK",
+      "ambience_zone": "dusk_doorway_kitchen"
+    },
+    "scene_05": {
+      "scene_id": "scene_05_morning_open_window",
+      "stage_id": "scene_05_morning_open_window",
+      "plate_path": "res://assets/scenes/scene_05_morning_open_window.png",
+      "role": "act4_finale_morning_window",
+      "default_lighting_mood": "MORNING_SUN",
+      "ambience_zone": "morning_window"
+    }
+  },
+  "chapters": [
+    {
+      "chapter_id": "chapter_00_prologue",
+      "order": 0,
+      "pillar": "SELF_LOVE",
+      "pillar_role": "QUIET_SENSING",
+      "title_key": "chapter.prologue.title",
+      "display_title": "回到灯下",
+      "day_index": 1,
+      "time_span": "周五 21:47",
+      "beats_file": "res://data/story/beats_prologue.json",
+      "primary_scene_short_id": "scene_01",
+      "primary_scene_id": "scene_01_rain_commute_store",
+      "entry_event_id": "P0_BUS",
+      "exit_event_id": "P0_DOOR",
+      "next_chapter_id": "chapter_01_act1",
+      "next_event_id": "A1_LIGHT_PHONE",
+      "pm6_pacing_anchors": [
+        "P0_VOICE#0:03_pause",
+        "P0_DOOR#5.0s_steam_hold"
+      ],
+      "events": [
+        {
+          "event_id": "P0_BUS",
+          "scene_short_id": "scene_01",
+          "scene_id": "scene_01_rain_commute_store",
+          "lighting_mood": "RAIN_NIGHT",
+          "included_in_showcase": true,
+          "next_events": [
+            "P0_STORE"
+          ]
+        },
+        {
+          "event_id": "P0_STORE",
+          "scene_short_id": "scene_01",
+          "scene_id": "scene_01_rain_commute_store",
+          "lighting_mood": "CONVENIENCE_NEON",
+          "included_in_showcase": true,
+          "next_events": [
+            "P0_VOICE"
+          ]
+        },
+        {
+          "event_id": "P0_VOICE",
+          "scene_short_id": "scene_01",
+          "scene_id": "scene_01_rain_commute_store",
+          "lighting_mood": "RAIN_NIGHT",
+          "included_in_showcase": true,
+          "next_events": [
+            "P0_DOOR"
+          ]
+        },
+        {
+          "event_id": "P0_DOOR",
+          "scene_short_id": "scene_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "lighting_mood": "RAIN_NIGHT",
+          "included_in_showcase": true,
+          "mandatory_silence_aftertaste_sec": 5.0,
+          "next_events": [
+            "A1_LIGHT_PHONE"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_01_act1",
+      "order": 1,
+      "pillar": "SELF_LOVE",
+      "pillar_role": "ACT_I_SELF_LOVE",
+      "title_key": "chapter.act1.title",
+      "display_title": "先吃一口热的",
+      "day_index": 1,
+      "time_span": "周五 23:47 → 周六清晨",
+      "beats_file": "res://data/story/beats_act1.json",
+      "primary_scene_short_id": "scene_02",
+      "primary_scene_id": "scene_02_apt_night_desk",
+      "entry_event_id": "A1_LIGHT_PHONE",
+      "exit_event_id": "A1_SAVE_TOMORROW",
+      "next_chapter_id": "chapter_02_act2",
+      "next_event_id": "A2_BLACKOUT",
+      "events": [
+        {
+          "event_id": "A1_LIGHT_PHONE",
+          "scene_short_id": "scene_02",
+          "scene_id": "scene_02_apt_night_desk",
+          "lighting_mood": "RAIN_NIGHT",
+          "pm6_pacing_function": "turn_down_outside_noise",
+          "establish_hold_sec": 3.5,
+          "aftertaste_hold_sec": 3.0,
+          "included_in_showcase": true,
+          "next_events": [
+            "A1_HOT_MEAL"
+          ]
+        },
+        {
+          "event_id": "A1_HOT_MEAL",
+          "scene_short_id": "scene_02",
+          "scene_id": "scene_02_apt_night_desk",
+          "lighting_mood": "WARM_LAMP",
+          "pm6_pacing_function": "body_gets_warmth_first",
+          "establish_hold_sec": 3.5,
+          "aftertaste_hold_sec": 5.0,
+          "protected_beat": "hold_warm_cup_5s_and_porridge_still_hot",
+          "included_in_showcase": true,
+          "next_events": [
+            "A1_TANGERINE"
+          ]
+        },
+        {
+          "event_id": "A1_TANGERINE",
+          "scene_short_id": "scene_02",
+          "scene_id": "scene_02_apt_night_desk",
+          "lighting_mood": "WARM_LAMP",
+          "pm6_pacing_function": "restore_own_rhythm",
+          "establish_hold_sec": 3.0,
+          "aftertaste_hold_sec": 3.5,
+          "included_in_showcase": true,
+          "next_events": [
+            "A1_SAVE_TOMORROW"
+          ]
+        },
+        {
+          "event_id": "A1_SAVE_TOMORROW",
+          "scene_short_id": "scene_02",
+          "scene_id": "scene_02_apt_night_desk",
+          "lighting_mood": "MORNING_SUN",
+          "pm6_pacing_function": "extend_care_to_morning",
+          "establish_hold_sec": 3.5,
+          "aftertaste_hold_sec": 4.0,
+          "included_in_showcase": true,
+          "next_events": [
+            "A2_BLACKOUT"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_02_act2",
+      "order": 2,
+      "pillar": "UNDERSTAND_LOVE",
+      "pillar_role": "ACT_II_UNDERSTAND_LOVE",
+      "title_key": "chapter.act2.title",
+      "display_title": "停电二十分钟",
+      "day_index": 2,
+      "time_span": "周六 19:42 → 20:02",
+      "beats_file": "res://data/story/beats_act2.json",
+      "primary_scene_short_id": "scene_03",
+      "primary_scene_id": "scene_03_hallway_outage_awning",
+      "entry_event_id": "A2_BLACKOUT",
+      "exit_event_id": "A2_RETURN",
+      "next_chapter_id": "chapter_03_act3",
+      "next_event_id": "A3_DOORSTEP",
+      "events": [
+        {
+          "event_id": "A2_BLACKOUT",
+          "scene_short_id": "scene_02",
+          "scene_id": "scene_02_apt_night_desk",
+          "lighting_mood": "RAIN_NIGHT",
+          "included_in_showcase": true,
+          "next_events": [
+            "A2_HANDS"
+          ]
+        },
+        {
+          "event_id": "A2_HANDS",
+          "scene_short_id": "scene_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "lighting_mood": "RAIN_NIGHT",
+          "included_in_showcase": true,
+          "next_events": [
+            "A2_R6_STAIR",
+            "A2_R1_CHEN",
+            "A2_R2_ZHEN",
+            "A2_R3_ZHOU",
+            "A2_R4_QIAO",
+            "A2_R5_PENG"
+          ]
+        },
+        {
+          "event_id": "A2_R6_STAIR",
+          "scene_short_id": "scene_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "lighting_mood": "RAIN_NIGHT",
+          "route_key": "self",
+          "overlay_when_family_boundary_locked": true,
+          "included_in_showcase": true,
+          "next_events": [
+            "A2_R1_CHEN",
+            "A2_R2_ZHEN",
+            "A2_R3_ZHOU",
+            "A2_R4_QIAO",
+            "A2_R5_PENG",
+            "A2_RETURN"
+          ]
+        },
+        {
+          "event_id": "A2_R1_CHEN",
+          "scene_short_id": "scene_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "lighting_mood": "WARM_LAMP",
+          "route_key": "chen",
+          "included_in_showcase": true,
+          "next_events": [
+            "A2_RETURN"
+          ]
+        },
+        {
+          "event_id": "A2_R2_ZHEN",
+          "scene_short_id": "scene_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "lighting_mood": "CONVENIENCE_NEON",
+          "route_key": "zhen",
+          "included_in_showcase": true,
+          "next_events": [
+            "A2_RETURN"
+          ]
+        },
+        {
+          "event_id": "A2_R3_ZHOU",
+          "scene_short_id": "scene_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "lighting_mood": "RAIN_NIGHT",
+          "route_key": "zhou",
+          "included_in_showcase": true,
+          "next_events": [
+            "A2_RETURN"
+          ]
+        },
+        {
+          "event_id": "A2_R4_QIAO",
+          "scene_short_id": "scene_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "lighting_mood": "WARM_LAMP",
+          "route_key": "qiao",
+          "included_in_showcase": true,
+          "next_events": [
+            "A2_RETURN"
+          ]
+        },
+        {
+          "event_id": "A2_R5_PENG",
+          "scene_short_id": "scene_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "lighting_mood": "WARM_LAMP",
+          "route_key": "gu",
+          "included_in_showcase": true,
+          "next_events": [
+            "A2_RETURN"
+          ]
+        },
+        {
+          "event_id": "A2_RETURN",
+          "scene_short_id": "scene_02",
+          "scene_id": "scene_02_apt_night_desk",
+          "lighting_mood": "WARM_LAMP",
+          "included_in_showcase": true,
+          "next_events": [
+            "A3_DOORSTEP"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_03_act3",
+      "order": 3,
+      "pillar": "BEING_LOVED",
+      "pillar_role": "ACT_III_BEING_LOVED",
+      "title_key": "chapter.act3.title",
+      "display_title": "门把上的余温",
+      "day_index": 3,
+      "time_span": "周日 17:42 → 18:20",
+      "beats_file": "res://data/story/beats_act3.json",
+      "primary_scene_short_id": "scene_04",
+      "primary_scene_id": "scene_04_dusk_doorway_kitchen",
+      "entry_event_id": "act3_being_loved",
+      "entry_event_alias": "A3_DOORSTEP",
+      "exit_event_id": "act3_being_loved",
+      "next_chapter_id": "chapter_04_act4",
+      "next_event_id": "act4_love_others",
+      "pm6_voice_differentiation_rule": "Differentiate all 6 speakers by rhythm, hesitation pause, and daily habit rather than repeating uniform 'no rush' phrasing.",
+      "events": [
+        {
+          "event_id": "A3_DOORSTEP",
+          "scene_short_id": "scene_04",
+          "scene_id": "scene_04_dusk_doorway_kitchen",
+          "lighting_mood": "STEAM_DUSK",
+          "included_in_showcase": true,
+          "next_events": [
+            "A3_VOICE_NOTE"
+          ]
+        },
+        {
+          "event_id": "A3_VOICE_NOTE",
+          "scene_short_id": "scene_04",
+          "scene_id": "scene_04_dusk_doorway_kitchen",
+          "lighting_mood": "WARM_LAMP",
+          "included_in_showcase": true,
+          "next_events": [
+            "A3_STILL_MOMENT"
+          ]
+        },
+        {
+          "event_id": "A3_STILL_MOMENT",
+          "scene_short_id": "scene_04",
+          "scene_id": "scene_04_dusk_doorway_kitchen",
+          "lighting_mood": "WARM_LAMP",
+          "included_in_showcase": true,
+          "next_events": [
+            "A4_REMEMBER_SOMEONE"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "chapter_04_act4",
+      "order": 4,
+      "pillar": "LOVE_OTHERS",
+      "pillar_role": "ACT_IV_LOVE_OTHERS_AND_FINALE",
+      "title_key": "chapter.act4.title",
+      "display_title": "给明天留一份",
+      "day_index": 4,
+      "time_span": "周日 22:14 → 周一清晨",
+      "beats_file": "res://data/story/beats_act4.json",
+      "primary_scene_short_id": "scene_05",
+      "primary_scene_id": "scene_05_morning_open_window",
+      "entry_event_id": "act4_love_others",
+      "entry_event_alias": "A4_REMEMBER_SOMEONE",
+      "exit_event_id": "act4_love_others",
+      "next_chapter_id": "",
+      "next_event_id": "",
+      "pm6_finale_restraint_rule": {
+        "post_gesture_quiet_hold_sec": 3.0,
+        "forbid_thematic_summary_stacking": true,
+        "keepsake_factual_only": true,
+        "forbid_generic_confession_phrase": true
+      },
+      "events": [
+        {
+          "event_id": "A4_REMEMBER_SOMEONE",
+          "scene_short_id": "scene_04",
+          "scene_id": "scene_04_dusk_doorway_kitchen",
+          "lighting_mood": "WARM_LAMP",
+          "included_in_showcase": true,
+          "next_events": [
+            "A4_SMALL_GESTURE"
+          ]
+        },
+        {
+          "event_id": "A4_SMALL_GESTURE",
+          "scene_short_id": "scene_04",
+          "scene_id": "scene_04_dusk_doorway_kitchen",
+          "lighting_mood": "WARM_LAMP",
+          "included_in_showcase": true,
+          "next_events": [
+            "A4_VOICE_OR_FOLD"
+          ]
+        },
+        {
+          "event_id": "A4_VOICE_OR_FOLD",
+          "scene_short_id": "scene_05",
+          "scene_id": "scene_05_morning_open_window",
+          "lighting_mood": "WARM_LAMP",
+          "included_in_showcase": true,
+          "next_events": [
+            "A4_FINALE_KEEPSAKE"
+          ]
+        },
+        {
+          "event_id": "A4_FINALE_KEEPSAKE",
+          "scene_short_id": "scene_05",
+          "scene_id": "scene_05_morning_open_window",
+          "lighting_mood": "MORNING_SUN",
+          "included_in_showcase": true,
+          "montage_duration_sec": 22.0,
+          "equal_exits": [
+            "EXIT_STAY_HERE",
+            "EXIT_TAKE_PHRASE"
+          ],
+          "next_events": []
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "route_id": "chen",
+      "posture_id": "T1_HARD_CARRY",
+      "prologue_hint": "route_owe_fear",
+      "primary_track": "WORKPLACE",
+      "internal_only": true,
+      "mirror_character": "陈阿婆",
+      "speaker_branch_id": "chen_apo",
+      "act2_event_id": "A2_R1_CHEN",
+      "act3_door_prop": "prop_warm_bag",
+      "act4_gesture_kind": "borrow_garlic",
+      "safe_under_family_lock": true,
+      "default_carryout_key": "carryout.route.chen"
+    },
+    {
+      "route_id": "zhen",
+      "posture_id": "T2_SOCIAL_LOW",
+      "prologue_hint": "route_low_battery",
+      "primary_track": "CAMPUS",
+      "internal_only": true,
+      "mirror_character": "阿珍",
+      "speaker_branch_id": "azhen",
+      "act2_event_id": "A2_R2_ZHEN",
+      "act3_door_prop": "prop_warm_bag",
+      "act4_gesture_kind": "stool_windchime",
+      "safe_under_family_lock": true,
+      "default_carryout_key": "carryout.route.zhen"
+    },
+    {
+      "route_id": "zhou",
+      "posture_id": "T3_SLOW_SPEAK",
+      "prologue_hint": "route_half_sentence",
+      "primary_track": "FAMILY_INTIMATE",
+      "internal_only": true,
+      "mirror_character": "周叔",
+      "speaker_branch_id": "zhoushu",
+      "act2_event_id": "A2_R3_ZHOU",
+      "act3_door_prop": "prop_umbrella",
+      "act4_gesture_kind": "flowerpot_note",
+      "safe_under_family_lock": true,
+      "default_carryout_key": "carryout.route.zhou"
+    },
+    {
+      "route_id": "qiao",
+      "posture_id": "T4_CAREGIVER",
+      "prologue_hint": "route_care_others",
+      "primary_track": "FAMILY_INTIMATE",
+      "internal_only": true,
+      "mirror_character": "乔乔",
+      "speaker_branch_id": "qiaoqiao",
+      "act2_event_id": "A2_R4_QIAO",
+      "act3_door_prop": "prop_noodle_bowl",
+      "act4_gesture_kind": "walk_boundary_meal",
+      "safe_under_family_lock": true,
+      "default_carryout_key": "carryout.route.qiao"
+    },
+    {
+      "route_id": "gu",
+      "posture_id": "T5_SUNDAY_EMPTY",
+      "prologue_hint": "route_evening_empty",
+      "primary_track": "SOLO_URBAN",
+      "internal_only": true,
+      "mirror_character": "小顾",
+      "speaker_branch_id": "xiaogu",
+      "secondary_speaker_branch_id": "pengge",
+      "act2_event_id": "A2_R5_PENG",
+      "act3_door_prop": "prop_calendar_note",
+      "act4_gesture_kind": "sunset_photo",
+      "safe_under_family_lock": true,
+      "family_lock_voice_override": "A3_VO_GU_LOCK",
+      "default_carryout_key": "carryout.route.gu"
+    },
+    {
+      "route_id": "self",
+      "posture_id": "T6_FAMILY_LOCK",
+      "prologue_hint": "route_family_overlay",
+      "primary_track": "SOLO_URBAN",
+      "internal_only": true,
+      "mirror_character": "明早的自己",
+      "speaker_branch_id": "pengge",
+      "secondary_speaker_branch_id": "xiaogu",
+      "act2_event_id": "A2_R6_STAIR",
+      "act3_door_prop": "prop_noodle_bowl",
+      "act4_gesture_kind": "water_lamp",
+      "safe_under_family_lock": true,
+      "default_carryout_key": "carryout.route.self"
+    }
+  ],
+  "family_boundary_locked_policy": {
+    "irreversible": true,
+    "overlay_posture_id": "T6_FAMILY_LOCK",
+    "act2_overlay_event_id": "A2_R6_STAIR",
+    "act3_gu_voice_override": "A3_VO_GU_LOCK",
+    "allowed_act4_routes": [
+      "chen",
+      "zhen",
+      "zhou",
+      "qiao",
+      "gu",
+      "self"
+    ],
+    "forbidden_speaker_branch_ids": [
+      "home_voice_f",
+      "home_voice_m"
+    ],
+    "forbidden_terms_in_player_copy": [
+      "回家",
+      "父母",
+      "妈妈",
+      "爸爸",
+      "和解",
+      "原谅",
+      "家里",
+      "打电话",
+      "他们其实",
+      "刀子嘴豆腐心"
+    ],
+    "exclude_unopened_family_voice_from_keepsake": true,
+    "allow_neighborhood_cantonese_voices": true,
+    "hard_block_is_family_reconcile_prompt": true
+  },
+  "continuity_locks": {
+    "refusal_and_silence": {
+      "quiet_choices_stay_quiet": true,
+      "forbid_overriding_refusal_with_forced_action": true,
+      "act4_gesture_modes": [
+        "active",
+        "quiet"
+      ],
+      "act4_voice_modes": [
+        "mic",
+        "click",
+        "fold",
+        "silence"
+      ]
+    },
+    "keepsake_zero_item_fallback": {
+      "min_items": 0,
+      "fallback_prop_id": "prop_hot_cup",
+      "fallback_id": "morning_cup_fallback",
+      "fallback_string_key": "keepsake.fallback.morning_cup",
+      "allow_still_object_none": true
+    },
+    "cantonese_voice_exclusivity": {
+      "yue_female_003_exclusive_role": "direct_neighborhood_help_call",
+      "forbid_yue_female_003_as_azhen": true,
+      "azhen_locked_anchor": "azhen",
+      "chen_apo_locked_anchor": "chen_apo",
+      "cantonese_auntie_locked_anchor": "cantonese_auntie"
+    },
+    "prop_and_space_reconciliation": {
+      "wind_chime_material": "dishwashing_sponge",
+      "forbid_cloth_wind_chime_drift": true,
+      "prologue_thermos_owner": "azhen",
+      "act3_chen_thermos_distinct_prop": "chen_apo_taped_thermos",
+      "apartment_layout": "single_room_rental_no_living_room",
+      "forbid_invented_living_room": true,
+      "qiao_meal_dropoff_location": "qiao_apartment_doorway"
+    },
+    "cross_act_state_fields": [
+      "door_item",
+      "voice_listen",
+      "still_object",
+      "still_place",
+      "reply_mode",
+      "phone_face",
+      "voice_locale",
+      "keepsake_items"
+    ]
+  },
+  "showcase_slice": {
+    "run_mode": "SHOWCASE_SLICE",
+    "shared_engine_source": true,
+    "target_duration_sec": [
+      210,
+      270
+    ],
+    "node_sequence": [
+      {
+        "event_id": "P0_BUS",
+        "scene_id": "scene_01_rain_commute_store",
+        "focus_beats": [
+          "P0_1_01",
+          "P0_1_04"
+        ]
+      },
+      {
+        "event_id": "P0_STORE",
+        "scene_id": "scene_01_rain_commute_store",
+        "focus_beats": [
+          "P0_2_02",
+          "P0_2_03"
+        ]
+      },
+      {
+        "event_id": "P0_VOICE",
+        "scene_id": "scene_01_rain_commute_store",
+        "focus_beats": [
+          "P0_3_02",
+          "P0_3_03_A"
+        ]
+      },
+      {
+        "event_id": "P0_DOOR",
+        "scene_id": "scene_03_hallway_outage_awning",
+        "focus_beats": [
+          "P0_4_02",
+          "P0_4_08"
+        ]
+      },
+      {
+        "event_id": "A1_LIGHT_PHONE",
+        "scene_id": "scene_02_apt_night_desk",
+        "focus_beats": [
+          "A1_1_05"
+        ]
+      },
+      {
+        "event_id": "A1_HOT_MEAL",
+        "scene_id": "scene_02_apt_night_desk",
+        "focus_beats": [
+          "A1_2_06"
+        ]
+      },
+      {
+        "event_id": "A1_TANGERINE",
+        "scene_id": "scene_02_apt_night_desk",
+        "focus_beats": [
+          "A1_3_03",
+          "A1_3_04"
+        ]
+      },
+      {
+        "event_id": "A1_SAVE_TOMORROW",
+        "scene_id": "scene_02_apt_night_desk",
+        "focus_beats": [
+          "A1_4_04",
+          "A1_4_06"
+        ]
+      },
+      {
+        "event_id": "A2_BLACKOUT",
+        "scene_id": "scene_02_apt_night_desk",
+        "focus_beats": [
+          "A2_1_03",
+          "A2_1_07"
+        ]
+      },
+      {
+        "event_id": "A2_HANDS",
+        "scene_id": "scene_03_hallway_outage_awning",
+        "focus_beats": [
+          "A2_2_03",
+          "A2_2_05"
+        ]
+      },
+      {
+        "event_id": "A2_MIRROR_ACTIVE",
+        "scene_id": "scene_03_hallway_outage_awning",
+        "dynamic_route_events": [
+          "A2_R6_STAIR",
+          "A2_R1_CHEN",
+          "A2_R2_ZHEN",
+          "A2_R3_ZHOU",
+          "A2_R4_QIAO",
+          "A2_R5_PENG"
+        ]
+      },
+      {
+        "event_id": "A2_RETURN",
+        "scene_id": "scene_02_apt_night_desk",
+        "focus_beats": [
+          "A2_9_02"
+        ]
+      },
+      {
+        "event_id": "A3_DOORSTEP",
+        "scene_id": "scene_04_dusk_doorway_kitchen",
+        "focus_beats": [
+          "a3_1_02_chen",
+          "a3_1_03_item"
+        ]
+      },
+      {
+        "event_id": "A3_VOICE_NOTE",
+        "scene_id": "scene_04_dusk_doorway_kitchen",
+        "focus_beats": [
+          "a3_2_03",
+          "a3_2_04_chen_a"
+        ]
+      },
+      {
+        "event_id": "A3_STILL_MOMENT",
+        "scene_id": "scene_04_dusk_doorway_kitchen",
+        "focus_beats": [
+          "a3_3_04"
+        ]
+      },
+      {
+        "event_id": "A4_SMALL_GESTURE",
+        "scene_id": "scene_04_dusk_doorway_kitchen",
+        "focus_beats": [
+          "a4_2_chen_01",
+          "a4_2_zhen_02"
+        ]
+      },
+      {
+        "event_id": "A4_VOICE_OR_FOLD",
+        "scene_id": "scene_05_morning_open_window",
+        "focus_beats": [
+          "a4_3_01"
+        ]
+      },
+      {
+        "event_id": "A4_FINALE_KEEPSAKE",
+        "scene_id": "scene_05_morning_open_window",
+        "focus_beats": [
+          "a4_4_01_montage",
+          "a4_4_05_exits"
+        ]
+      }
+    ]
+  },
+  "hero_lines_manifest_ref": "res://data/audio/hero_lines_manifest.json",
+  "story_voice_bindings_ref": "res://data/audio/story_voice_bindings.json"
+}

@@ -1,0 +1,3996 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "source_standard": ".agents/skills/localize/SKILL.md",
+  "limits": {
+    "subtitle_target_max_chars": 22,
+    "subtitle_default_max_chars": 24,
+    "subtitle_large_font_max_chars": 16,
+    "subtitle_hard_max_chars": 28,
+    "choice_min_chars": 3,
+    "choice_target_max_chars": 8,
+    "choice_hard_max_chars": 12,
+    "choice_explicit_1char_allowlist": [
+      "嗯"
+    ],
+    "title_button_2char_allowlist": [
+      "进入",
+      "继续"
+    ]
+  },
+  "strings": {
+    "title.game_name": "给明天留一份",
+    "title.subtitle_en": "Save Some for Tomorrow",
+    "title.btn.enter": "进入",
+    "title.btn.continue": "继续",
+    "title.toggle.audio": "声音",
+    "title.toggle.subtitles": "字幕",
+    "chapter.prologue.title": "回到灯下",
+    "chapter.act1.title": "先吃一口热的",
+    "chapter.act2.title": "停电二十分钟",
+    "chapter.act3.title": "门把上的余温",
+    "chapter.act4.title": "给明天留一份",
+    "hud.corner.tooltip": "暂停与手账",
+    "hud.mic.listening": "正在轻听",
+    "hud.mic.hold_fallback": "长按也可以",
+    "hud.subtitle.off_notice": "字幕已关",
+    "hud.subtitle.on_notice": "字幕已开",
+    "voice.status.hold_to_listen": "按住听",
+    "voice.status.paused": "已暂停",
+    "voice.status.replay": "再听一遍",
+    "voice.status.unread": "未听",
+    "voice.elapsed_fmt": "{elapsed}",
+    "voice.duration_fmt": "{seconds}\"",
+    "voice.preview.arrived": "到了回我一声，不急。",
+    "voice.act3.tone_chen": "桶先放着，楼道灯我叫人看了。",
+    "voice.act3.tone_zhen": "门口甜馒头还软，明早再留。",
+    "voice.act3.tone_zhou": "伞擦干了，明早路滑。",
+    "voice.act3.tone_qiao": "碗还热着，奶粉有人送了。",
+    "voice.act3.tone_gu": "路过买多了一份，放楼下柜子。",
+    "voice.act3.tone_gu_lock": "不想说话也行，我在一楼。",
+    "voice.act3.tone_self": "碗放门边了，先趁热吃。",
+    "pm6.act2.parcel": "寄来的，先放着。",
+    "pm6.act2.greens": "两把，半价。",
+    "pm6.act4.qiao_boundary": "我送到这儿。",
+    "pause.title": "先停一会儿",
+    "pause.btn.resume": "回到屋里",
+    "pause.btn.keepsake": "翻开手账",
+    "pause.btn.return_title": "回到窗前",
+    "pause.btn.quit": "合上这页",
+    "settings.section.audio": "声音",
+    "settings.audio.master": "总音量",
+    "settings.audio.voice": "人声",
+    "settings.audio.music": "音乐",
+    "settings.audio.ambience": "雨与环境",
+    "settings.section.reading": "阅读与交互",
+    "settings.subtitles.label": "单行字幕",
+    "settings.font_scale.label": "字号",
+    "settings.font_scale.normal": "标准",
+    "settings.font_scale.medium": "稍大",
+    "settings.font_scale.large": "大字",
+    "settings.tap_replace_drag": "轻点替代拖动",
+    "settings.reduced_motion": "减少晃动",
+    "settings.mic.label": "轻声开麦模式",
+    "settings.mic.note": "仅本地感应，不录音不上传。",
+    "settings.mic.unavailable": "当前无麦，长按同等有效。",
+    "settings.boundary.label": "家庭关系边界保护",
+    "settings.boundary.locked_note": "已开启，本局不出现家庭线。",
+    "settings.state.on": "开",
+    "settings.state.off": "关",
+    "keepsake.title": "这个周末留下的事",
+    "keepsake.section.self": "自己照顾自己",
+    "keepsake.section.held": "有人留了位置",
+    "keepsake.section.give": "想递出去的话",
+    "keepsake.empty": "桌上还空着。",
+    "keepsake.btn.echo": "再听一下",
+    "keepsake.btn.remove": "抹去这一条",
+    "keepsake.btn.close": "合上手账",
+    "keepsake.removed_notice": "这一条已抹去。",
+    "keepsake.moment.p0_bus_sat": "你垫好纸，在靠窗坐下了。",
+    "keepsake.moment.p0_bus_greens": "你把青菜袋往里挪了半座。",
+    "keepsake.moment.p0_store_warm": "你在便利店把饭团加热了。",
+    "keepsake.moment.p0_store_drink": "你多带了一杯热饮。",
+    "keepsake.moment.p0_voice_kept": "你把语音留到了现在。",
+    "keepsake.moment.p0_voice_listened": "你把那条语音听完了。",
+    "keepsake.moment.p0_phone_down": "你把手机扣在了桌上。",
+    "keepsake.moment.p0_door_porridge": "门把上的粥还温着。",
+    "keepsake.moment.a1_lamp_on": "你按亮了桌边的暖灯。",
+    "keepsake.moment.a1_paper_aside": "你把没改完的纸推开了。",
+    "keepsake.moment.a1_hot_meal": "今晚先吃了一口热的。",
+    "keepsake.moment.a1_tangerine": "你慢慢剥开了一颗橘子。",
+    "keepsake.moment.a1_save_tomorrow": "你给明早留了一份。",
+    "keepsake.moment.a2_garlic": "隔着门缝，你帮阿婆剥了蒜。",
+    "keepsake.moment.a2_chime": "雨棚下，风铃包着海绵。",
+    "keepsake.moment.a2_zhou_note": "门缝底下有一张旧挂历纸。",
+    "keepsake.moment.a2_porridge": "停电时，你把那碗粥喝完了。",
+    "keepsake.moment.a2_greens": "有人记得把香菜另放。",
+    "keepsake.moment.a2_stair_sit": "楼梯口并排坐了一会儿。",
+    "keepsake.moment.a3_door_taken": "门边那份余温拿进屋了。",
+    "keepsake.moment.a3_door_left": "你把门边的东西先搁着。",
+    "keepsake.moment.a3_still_visible": "你把旧物放在看得见的地方。",
+    "keepsake.moment.a4_garlic_borrow": "你端着小碗去借了两瓣蒜。",
+    "keepsake.moment.a4_stool_chime": "你扶正了凳子，包好了风铃。",
+    "keepsake.moment.a4_flowerpot": "你把阳台花盆垫稳了。",
+    "keepsake.moment.a4_qiao_meal": "你陪到了电梯口，留了热饭。",
+    "keepsake.moment.a4_sunset": "你拍下了楼边的晚霞。",
+    "keepsake.moment.a4_water_lamp": "你给明早倒了温水，留了灯。",
+    "keepsake.moment.a4_folded_seal": "你把那张纸折好，盖了印。",
+    "keepsake.moment.a4_short_line": "你把那句话留在了桌边。",
+    "keepsake.moment.a4_quiet_rest": "今晚你把门关好，先歇下了。",
+    "keepsake.fallback.morning_cup": "桌上留着一只晨光里的空杯。",
+    "choice.common.stay_quiet": "先不说话",
+    "choice.common.leave_it": "先不动",
+    "choice.common.flip_phone": "先扣下手机",
+    "choice.common.hold_listen": "按住听听",
+    "choice.common.take_in": "拿进屋",
+    "choice.common.leave_door": "先留门边",
+    "choice.a3.reply_en": "嗯",
+    "choice.a3.reply_seen": "我看到了",
+    "choice.a3.reply_later": "先不回",
+    "choice.a4.sweet": "要甜的",
+    "choice.a4.savory": "要咸的",
+    "choice.a4.either": "都行吧",
+    "choice.a4.keep_water": "先留着",
+    "choice.a4.drink_water": "先喝掉",
+    "choice.a4.lamp_off": "关灯吧",
+    "choice.a4.speak_soft": "轻说一句",
+    "choice.a4.pick_line": "点一句",
+    "choice.a4.fold_paper": "不说话",
+    "choice.a4.dont_send": "先不发",
+    "choice.a4.one_more_clove": "再多一瓣",
+    "choice.a4.head_back": "先回去了",
+    "choice.a4.qiao_stop": "我送到这儿",
+    "finale.exit.stay": "留在这里",
+    "finale.exit.take": "带走一句",
+    "finale.copied_notice": "已复制这句短话。",
+    "finale.ending_caption": "给明天留一份。",
+    "finale.ledger_caption": "桌上的东西还在。",
+    "finale.btn.roam_done": "合上这页",
+    "carryout.route.chen": "蒜我收下了，明早烧面。",
+    "carryout.route.zhen": "凳子摆好了，明早见。",
+    "carryout.route.zhou": "风小了，谢谢。",
+    "carryout.route.qiao": "热饭放门口了，先吃。",
+    "carryout.route.gu": "刚拍的晚霞，不急回。",
+    "carryout.route.self": "我先睡了，温水放桌边。",
+    "carryout.short.received": "我收到了。",
+    "carryout.short.sleep_now": "我先睡了。",
+    "carryout.short.thanks": "谢谢你。",
+    "carryout.short.tomorrow": "明天见。",
+    "carryout.short.sleep": "先睡。",
+    "a11y.prop.fog_glass": "起雾的玻璃",
+    "a11y.prop.warm_bag": "门把上的保温袋",
+    "a11y.prop.calendar_note": "旧挂历纸条",
+    "a11y.prop.phone": "桌上的手机",
+    "a11y.prop.desk_lamp": "暖黄台灯",
+    "a11y.prop.noodle_bowl": "冒热气的瓷碗",
+    "a11y.prop.tangerine": "一颗橘子",
+    "a11y.prop.radio": "旧收音机",
+    "a11y.prop.rain_window": "老式推拉窗",
+    "a11y.prop.fold_seal": "折纸与印章",
+    "P0_S01": "下一站，巷口。",
+    "P0_C01": "垫纸坐下",
+    "P0_C02": "站到门边",
+    "P0_C03": "挪开菜袋",
+    "P0_S02": "饭团要加热吗",
+    "P0_C04": "加热再吃",
+    "P0_C05": "拿冷的走",
+    "P0_C06": "多带热饮",
+    "P0_S03": "好了，小心烫。",
+    "P0_S04": "袋子给你。",
+    "P0_S05": "这杯烫，慢点拿。",
+    "P0_C07": "点开听听",
+    "P0_C08": "先看预览",
+    "P0_C09": "先扣下手机",
+    "P0_S06": "到了回我一声。",
+    "P0_S07": "不急。",
+    "P0_S08": "我先去热个饭。",
+    "P0_S09": "伞我放门边了。",
+    "P0_S10": "锅里还温着。",
+    "P0_S11": "阿珍多盛了一盒。",
+    "P0_S12": "我一个人吃不完。",
+    "P0_S13": "不饿就明早再喝。",
+    "P0_S14": "桶不用急着还。",
+    "P0_C10": "拿进屋",
+    "P0_C11": "门口站会儿",
+    "P0_C12": "先放门外",
+    "A1_S01": "23:47。",
+    "A1_T3_S01": "窗关严实点。",
+    "A1_T5_S01": "周六有风，出门多穿点。",
+    "A1_S04": "第六版，又退回来了。",
+    "A1_C01": "扣下手机",
+    "A1_C02": "开台灯",
+    "A1_C03": "开两格",
+    "A1_C05": "推开纸",
+    "A1_C06": "摘下手表",
+    "A1_C07": "先不动",
+    "A1_C08": "先洗碗",
+    "A1_S05": "水开了。",
+    "A1_C09": "倒热水",
+    "A1_C10": "热姜粥",
+    "A1_C11": "下一碗面",
+    "A1_S06": "面要坨了。",
+    "A1_S07": "粥还热着。",
+    "A1_S08": "更晚可能有更大的雨势。",
+    "A1_S09": "堆衣服的椅子，家家都有。",
+    "A1_S10": "要帮手就出声。",
+    "A1_T3_S02": "衣架收进来了。",
+    "A1_T5_S02": "周六空着也行。",
+    "A1_C12": "慢慢剥",
+    "A1_C13": "随手掰开",
+    "A1_C14": "先拿着",
+    "A1_C15": "留一瓣",
+    "A1_C16": "放回碗里",
+    "A1_C17": "先搁着",
+    "A1_C18": "放进冷冻",
+    "A1_C19": "装进保温",
+    "A1_C20": "今晚不留",
+    "A1_C21": "压在杯底",
+    "A1_C22": "放在窗边",
+    "A1_C23": "先不写",
+    "A1_S11": "雨停了。",
+    "A1_T3_S03": "明早再说。",
+    "A1_T5_S03": "周六早上。",
+    "A2_S01": "19:42。",
+    "A2_S02": "停电了。",
+    "A2_S03": "应急灯亮了。",
+    "A2_S04": "谁家还有蜡烛？",
+    "A2_S05": "慢点，扶着墙。",
+    "A2_S06": "电筒借我一下。",
+    "A2_S07": "周末回来吗。",
+    "A2_C01": "拿起电筒",
+    "A2_C02": "点上蜡烛",
+    "A2_C03": "先用手机",
+    "A2_C04": "去楼道",
+    "A2_C05": "去阳台",
+    "A2_C06": "先不出门",
+    "A2_S08": "沙沙的。",
+    "A2_C07": "慢慢拧",
+    "A2_C08": "停在杂波",
+    "A2_C09": "关上收音",
+    "A2_S09": "更晚可能有更大的雨势。",
+    "A2_S10": "今晚小区检修。",
+    "A2_C10": "擦开玻璃",
+    "A2_C11": "擦一半",
+    "A2_C12": "先不擦",
+    "A2_C13": "掰一半",
+    "A2_C14": "先拿着",
+    "A2_C15": "先不动",
+    "A2_S11": "帮我看看这袋蒜。",
+    "A2_C16": "隔门看看",
+    "A2_C17": "开门一条",
+    "A2_C18": "先不敲",
+    "A2_S12": "坏了就扔。",
+    "A2_C19": "剥两瓣蒜",
+    "A2_C20": "把蒜放下",
+    "A2_S13": "他们寄的，先不拆。",
+    "A2_S14": "蒜你拿两瓣。",
+    "A2_C21": "留下两瓣",
+    "A2_C22": "装进袋里",
+    "A2_C23": "先不说话",
+    "A2_S15": "要帮手就出声。",
+    "A2_TASTE_ZH": "你今晚一定要试。",
+    "A2_C24": "坐到棚下",
+    "A2_C25": "包紧风铃",
+    "A2_C26": "先不上前",
+    "A2_NOTE_ZHEN": "停电。粥在灶上。",
+    "A2_S16": "粥还热着。",
+    "A2_S17": "你坐你的。",
+    "A2_C27": "喝一口粥",
+    "A2_C28": "把碗盖上",
+    "A2_C29": "坐着听雨",
+    "A2_C30": "接过衣架",
+    "A2_C31": "往里收衣",
+    "A2_C32": "先看着",
+    "A2_NOTE_ZHOU": "风大，衣服往里收。",
+    "A2_C33": "收下纸条",
+    "A2_C34": "塞回门缝",
+    "A2_C35": "先不看",
+    "A2_NOTE_ZHOU_BACK": "风小了。",
+    "A2_S18": "嗯。",
+    "A2_C36": "挂上橘皮",
+    "A2_C37": "先留着",
+    "A2_C38": "先不挂",
+    "A2_S19": "奶瓶掉了。",
+    "A2_C39": "捡起奶瓶",
+    "A2_C40": "扶住袋子",
+    "A2_C41": "先问一声",
+    "A2_S20": "你先把这碗喝完。",
+    "A2_S21": "剩下的我来。",
+    "A2_C42": "先坐下喝",
+    "A2_C43": "把粥喝完",
+    "A2_C44": "碗先捧着",
+    "A2_S22": "你今天吃过没有。",
+    "A2_C45": "说吃过了",
+    "A2_C46": "还没吃完",
+    "A2_C47": "先不回答",
+    "A2_S23": "青菜半价，买了两把。",
+    "A2_C48": "跟在后面",
+    "A2_C49": "站在棚边",
+    "A2_C50": "先不跟",
+    "A2_S24": "她不吃香菜。",
+    "A2_S25": "香菜另放。",
+    "A2_S26": "以前这菜要焯一下。",
+    "A2_C51": "递一只袋",
+    "A2_C52": "把伞抖干",
+    "A2_C53": "先站着",
+    "A2_S27": "灯修到几点？",
+    "A2_C54": "坐到台阶",
+    "A2_C55": "站一会儿",
+    "A2_C56": "先上楼",
+    "A2_S28": "今晚吃啥。",
+    "A2_S29": "我这份多了。",
+    "A2_S30": "不急。",
+    "A2_C57": "说停电了",
+    "A2_C58": "分一口饭",
+    "A2_S31": "来电了。",
+    "A2_S32": "二十分钟。",
+    "A2_C59": "关掉电筒",
+    "A2_C60": "吹灭蜡烛",
+    "A2_C61": "留一盏灯",
+    "A3_S00": "17:42。",
+    "A3_S01": "桶还温着。",
+    "A3_S02": "半个馒头。",
+    "A3_S03": "伞是干的。",
+    "A3_S04": "碗还冒热气。",
+    "A3_S05": "楼下柜子。",
+    "A3_S06": "碗还温着。",
+    "A3_C_TAKE_IN": "拿进屋",
+    "A3_C_LEAVE_DOOR": "先留门边",
+    "A3_C_LEAVE_STILL": "先不动",
+    "A3_C_GO_LOCKER": "下楼去取",
+    "A3_C_LEAVE_LOCKER": "先留柜里",
+    "A3_S07": "有一条语音。",
+    "A3_S08": "要帮手就出声。",
+    "A3_C_HOLD_LISTEN": "按住听听",
+    "A3_C_PHONE_DOWN": "先扣下",
+    "A3_C_LEAVE_PHONE": "先放着",
+    "A3_VO_CHEN_A": "保温桶先放你那儿。",
+    "A3_VO_CHEN_B": "别急着洗。",
+    "A3_VO_CHEN_C": "楼道灯我叫人看了。",
+    "A3_VO_CHEN_D": "你慢慢走。",
+    "A3_VO_CHEN_YUE_A": "個保溫桶你先放住。",
+    "A3_VO_CHEN_YUE_B": "唔使急住洗。",
+    "A3_VO_CHEN_YUE_C": "樓梯燈我叫人睇過。",
+    "A3_VO_CHEN_YUE_D": "你慢慢行。",
+    "A3_VO_CHEN_Y_A": "保温桶你先放着。",
+    "A3_VO_CHEN_Y_B": "不用急着洗。",
+    "A3_VO_CHEN_Y_C": "楼道灯我让人看过。",
+    "A3_VO_ZHEN_A": "门口那个馒头是甜的。",
+    "A3_VO_ZHEN_B": "今天不用回我。",
+    "A3_VO_ZHEN_C": "明早想吃，我再留。",
+    "A3_VO_ZHEN_YUE_A": "门口嗰个馒头系甜嘅。",
+    "A3_VO_ZHEN_YUE_B": "今日唔使回我。",
+    "A3_VO_ZHEN_YUE_C": "听朝想食，我再留。",
+    "A3_VO_ZHOU_A": "伞我擦干了，放你门边。",
+    "A3_VO_ZHOU_B": "明早路滑。",
+    "A3_VO_ZHOU_C": "不用还。",
+    "A3_VO_QIAO_A": "碗还热着，你先喝。",
+    "A3_VO_QIAO_B": "今天不用下来。",
+    "A3_VO_QIAO_C": "奶粉彭哥送过了。",
+    "A3_VO_GU_A": "路过那家店，买多了一份。",
+    "A3_VO_GU_B": "放楼下柜子了。",
+    "A3_VO_GU_C": "不想见面，也行。",
+    "A3_VO_GU_L_A": "今天不用解释。",
+    "A3_VO_GU_L_B": "想坐会儿，我在一楼。",
+    "A3_VO_GU_L_C": "想一个人待着，也行。",
+    "A3_VO_SELF_A": "碗在门边，还温着。",
+    "A3_VO_SELF_B": "你先吃。",
+    "A3_VO_SELF_C": "不用回我。",
+    "A3_C_REPLAY": "再听一遍",
+    "A3_C_PUT_DOWN": "先放下",
+    "A3_C_PLACE_VISIBLE": "收在看得见的地方",
+    "A3_C_PLACE_ASIDE": "先轻轻搁着",
+    "A3_C_TAP_EN": "嗯",
+    "A3_C_TAP_SEEN": "我看到了",
+    "A3_C_NO_REPLY": "先不回",
+    "A4_S00": "22:14。",
+    "A4_S01": "门里的灯还亮着。",
+    "A4_C_CHEN_KNOCK": "去敲门",
+    "A4_C_CHEN_WAIT": "先不敲",
+    "A4_C_CHEN_LISTEN": "只听一会儿",
+    "A4_S02": "楼下的凳子歪着。",
+    "A4_C_ZHEN_DOWN": "下楼去",
+    "A4_C_ZHEN_TOMORROW": "明早再说",
+    "A4_C_ZHEN_LOOK": "看看就好",
+    "A4_S03": "风小了一点。",
+    "A4_C_ZHOU_BALCONY": "去阳台",
+    "A4_C_ZHOU_STILL": "先不动",
+    "A4_C_ZHOU_NOTE": "收纸条",
+    "A4_S04": "电梯口有人等。",
+    "A4_C_QIAO_WALK": "陪到楼下",
+    "A4_C_QIAO_MEAL": "留份热饭",
+    "A4_C_QIAO_STAY": "今天不出门",
+    "A4_S05": "云还没散。",
+    "A4_C_GU_PHOTO": "拍晚霞",
+    "A4_C_GU_STAY": "先不上楼",
+    "A4_C_GU_PHONE": "关手机",
+    "A4_S06": "水快凉了。",
+    "A4_C_SELF_KEEP": "给自己留",
+    "A4_C_SELF_SLEEP": "先睡觉",
+    "A4_C_SELF_LAMP": "留一盏灯",
+    "A4_S10": "谁啊？",
+    "A4_S11": "蒜还没坏。",
+    "A4_S12": "我来借两瓣蒜。",
+    "A4_S13": "就两瓣？",
+    "A4_S14": "够不够？",
+    "A4_S15": "明早烧面。",
+    "A4_S16": "多放一瓣。",
+    "A4_C_CHEN_THANKS": "谢谢阿婆",
+    "A4_C_CHEN_PAUSE": "再等一下",
+    "A4_C_CHEN_BACK": "先回去",
+    "A4_S20": "凳子别坐湿的。",
+    "A4_S21": "明早甜的？",
+    "A4_C_ZHEN_SWEET": "要甜的",
+    "A4_C_ZHEN_SALTY": "要咸的",
+    "A4_C_ZHEN_EITHER": "都行吧",
+    "A4_S30": "风小了，谢谢。",
+    "A4_C_ZHOU_ANON": "不署名",
+    "A4_C_ZHOU_SIGN": "写名字",
+    "A4_C_ZHOU_TAKE": "带回去",
+    "A4_S40": "我今天只能陪到这里。",
+    "A4_S41": "明早我放你门口。",
+    "A4_S42": "热饭放你门口。",
+    "A4_C_QIAO_PM": "明天下午",
+    "A4_C_QIAO_FINE": "先这样",
+    "A4_C_QIAO_NONOTE": "不留字",
+    "A4_S50": "不用急着回。",
+    "A4_C_GU_CAP": "配一句话",
+    "A4_C_GU_ONLY": "只发照片",
+    "A4_C_GU_RECALL": "先撤回",
+    "A4_S60": "给明早。",
+    "A4_C_SELF_LEAVE": "先留着",
+    "A4_C_SELF_DRINK": "先喝掉",
+    "A4_C_SELF_OFF": "关灯吧",
+    "A4_S70": "22:31。",
+    "A4_C_VOICE_MIC": "轻说一句",
+    "A4_C_VOICE_CLICK": "点一句",
+    "A4_C_VOICE_FOLD": "不说话",
+    "A4_S71": "……嗯。",
+    "A4_C_PHRASE_STILL": "我还在",
+    "A4_C_PHRASE_THANKS": "谢谢你",
+    "A4_C_PHRASE_TMW": "明天见",
+    "A4_S75": "我收到了。",
+    "A4_C_PHRASE_GOT": "我收到了",
+    "A4_C_PHRASE_SLEEP": "先睡吧",
+    "A4_S80": "这个周末留下的事。",
+    "A4_S81": "给明天留一份。",
+    "A4_C_EXIT_STAY": "留在这里",
+    "A4_C_EXIT_TAKE": "带走一句"
+  },
+  "entries": {
+    "title.game_name": {
+      "text": "给明天留一份",
+      "context": {
+        "screen": "TitleScreen",
+        "max_chars": 12,
+        "notes": "Canonical Chinese title locked by Master Reboot Charter."
+      }
+    },
+    "title.subtitle_en": {
+      "text": "Save Some for Tomorrow",
+      "context": {
+        "screen": "TitleScreen",
+        "max_chars": 28,
+        "notes": "Understated English subtitle under Chinese title."
+      }
+    },
+    "title.btn.enter": {
+      "text": "进入",
+      "context": {
+        "screen": "TitleScreen",
+        "max_chars": 4,
+        "notes": "Starts a fresh playthrough. Quiet borderless text button."
+      }
+    },
+    "title.btn.continue": {
+      "text": "继续",
+      "context": {
+        "screen": "TitleScreen",
+        "max_chars": 4,
+        "notes": "Shown only when a valid save slot exists."
+      }
+    },
+    "title.toggle.audio": {
+      "text": "声音",
+      "context": {
+        "screen": "TitleScreen",
+        "max_chars": 4,
+        "notes": "Subtle corner toggle accessible label."
+      }
+    },
+    "title.toggle.subtitles": {
+      "text": "字幕",
+      "context": {
+        "screen": "TitleScreen",
+        "max_chars": 4,
+        "notes": "Subtle corner 1-click subtitle toggle."
+      }
+    },
+    "chapter.prologue.title": {
+      "text": "回到灯下",
+      "context": {
+        "screen": "ChapterMetadata",
+        "max_chars": 10,
+        "notes": "Internal/pause chapter name; never repeated as persistent HUD banner."
+      }
+    },
+    "chapter.act1.title": {
+      "text": "先吃一口热的",
+      "context": {
+        "screen": "ChapterMetadata",
+        "max_chars": 10,
+        "notes": "Act I title (Self-Love pillar)."
+      }
+    },
+    "chapter.act2.title": {
+      "text": "停电二十分钟",
+      "context": {
+        "screen": "ChapterMetadata",
+        "max_chars": 10,
+        "notes": "Act II title (Understand Love pillar)."
+      }
+    },
+    "chapter.act3.title": {
+      "text": "门把上的余温",
+      "context": {
+        "screen": "ChapterMetadata",
+        "max_chars": 10,
+        "notes": "Act III title (Being Loved pillar)."
+      }
+    },
+    "chapter.act4.title": {
+      "text": "给明天留一份",
+      "context": {
+        "screen": "ChapterMetadata",
+        "max_chars": 10,
+        "notes": "Act IV & Finale title (Love Others pillar)."
+      }
+    },
+    "hud.corner.tooltip": {
+      "text": "暂停与手账",
+      "context": {
+        "screen": "CinemaHUD",
+        "max_chars": 8,
+        "notes": "Hover/focus accessible tooltip for the single subtle corner icon."
+      }
+    },
+    "hud.mic.listening": {
+      "text": "正在轻听",
+      "context": {
+        "screen": "CinemaHUD",
+        "max_chars": 8,
+        "notes": "Shown gently only when opt-in local mic presence sensor is active."
+      }
+    },
+    "hud.mic.hold_fallback": {
+      "text": "长按也可以",
+      "context": {
+        "screen": "CinemaHUD",
+        "max_chars": 8,
+        "notes": "Zero-mic parity whisper shown only on idle >= 12s."
+      }
+    },
+    "hud.subtitle.off_notice": {
+      "text": "字幕已关",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Transient feedback when toggling captions off."
+      }
+    },
+    "hud.subtitle.on_notice": {
+      "text": "字幕已开",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Transient feedback when toggling captions on."
+      }
+    },
+    "voice.status.hold_to_listen": {
+      "text": "按住听",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 6,
+        "notes": "Compact hint inside voice card when untouched."
+      }
+    },
+    "voice.status.paused": {
+      "text": "已暂停",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 6,
+        "notes": "State label when released at 0:03 or mid-note."
+      }
+    },
+    "voice.status.replay": {
+      "text": "再听一遍",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 6,
+        "notes": "Neutral replay action after voice ends."
+      }
+    },
+    "voice.status.unread": {
+      "text": "未听",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 4,
+        "notes": "Accessible state for unread dot."
+      }
+    },
+    "voice.elapsed_fmt": {
+      "text": "{elapsed}",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 8,
+        "placeholders": {
+          "elapsed": "Formatted MM:SS elapsed time"
+        },
+        "notes": "Named placeholder per localize skill."
+      }
+    },
+    "voice.duration_fmt": {
+      "text": "{seconds}\"",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 6,
+        "placeholders": {
+          "seconds": "Integer duration in seconds, e.g. 12"
+        },
+        "notes": "WeChat-style seconds badge."
+      }
+    },
+    "voice.preview.arrived": {
+      "text": "到了回我一声，不急。",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 16,
+        "notes": "Prologue P0_VOICE lockscreen preview line."
+      }
+    },
+    "voice.act3.tone_chen": {
+      "text": "桶先放着，楼道灯我叫人看了。",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 16,
+        "notes": "PM-6 differentiated Act III tone: Chen Apo elder corridor practicality."
+      }
+    },
+    "voice.act3.tone_zhen": {
+      "text": "门口甜馒头还软，明早再留。",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 16,
+        "notes": "PM-6 differentiated Act III tone: A-Zhen breakfast-stall cadence."
+      }
+    },
+    "voice.act3.tone_zhou": {
+      "text": "伞擦干了，明早路滑。",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 16,
+        "notes": "PM-6 differentiated Act III tone: Uncle Zhou terse weather-first care."
+      }
+    },
+    "voice.act3.tone_qiao": {
+      "text": "碗还热着，奶粉有人送了。",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 16,
+        "notes": "PM-6 §4 tightened Qiao line removing logistical tone."
+      }
+    },
+    "voice.act3.tone_gu": {
+      "text": "路过买多了一份，放楼下柜子。",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 16,
+        "notes": "PM-6 differentiated Act III tone: Xiao Gu casual peer dropoff."
+      }
+    },
+    "voice.act3.tone_gu_lock": {
+      "text": "不想说话也行，我在一楼。",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 16,
+        "notes": "PM-6 differentiated Act III tone: boundary-locked zero-pressure peer presence."
+      }
+    },
+    "voice.act3.tone_self": {
+      "text": "碗放门边了，先趁热吃。",
+      "context": {
+        "screen": "WeChatVoiceBar",
+        "max_chars": 16,
+        "notes": "PM-6 differentiated Act III tone: Peng Ge brisk drop-and-leave warmth."
+      }
+    },
+    "pm6.act2.parcel": {
+      "text": "寄来的，先放着。",
+      "context": {
+        "screen": "SubtitleBar",
+        "max_chars": 16,
+        "notes": "PM-6 §4 tightened Act II parcel line (removes over-explanatory '他们')."
+      }
+    },
+    "pm6.act2.greens": {
+      "text": "两把，半价。",
+      "context": {
+        "screen": "SubtitleBar",
+        "max_chars": 16,
+        "notes": "PM-6 §4 tightened Act II greens line (natural spoken brevity)."
+      }
+    },
+    "pm6.act4.qiao_boundary": {
+      "text": "我送到这儿。",
+      "context": {
+        "screen": "SubtitleBar",
+        "max_chars": 16,
+        "notes": "PM-6 §4 tightened Act IV Qiao boundary line (removes preachy '只能')."
+      }
+    },
+    "pause.title": {
+      "text": "先停一会儿",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Calm pause sheet header."
+      }
+    },
+    "pause.btn.resume": {
+      "text": "回到屋里",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Closes pause sheet and resumes scene."
+      }
+    },
+    "pause.btn.keepsake": {
+      "text": "翻开手账",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Opens WarmKeepsakeJournal."
+      }
+    },
+    "pause.btn.return_title": {
+      "text": "回到窗前",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Returns cleanly to TitleScreen after saving."
+      }
+    },
+    "pause.btn.quit": {
+      "text": "合上这页",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Clean exit button on desktop."
+      }
+    },
+    "settings.section.audio": {
+      "text": "声音",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Audio slider group heading."
+      }
+    },
+    "settings.audio.master": {
+      "text": "总音量",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Master bus volume label."
+      }
+    },
+    "settings.audio.voice": {
+      "text": "人声",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Voice_Close + Voice_Diegetic slider label."
+      }
+    },
+    "settings.audio.music": {
+      "text": "音乐",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Music bus slider label."
+      }
+    },
+    "settings.audio.ambience": {
+      "text": "雨与环境",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Ambience bus slider label."
+      }
+    },
+    "settings.section.reading": {
+      "text": "阅读与交互",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Accessibility & reading section heading."
+      }
+    },
+    "settings.subtitles.label": {
+      "text": "单行字幕",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Subtitle ON/OFF toggle."
+      }
+    },
+    "settings.font_scale.label": {
+      "text": "字号",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Font scale selector (1.0x / 1.2x / 1.35x)."
+      }
+    },
+    "settings.font_scale.normal": {
+      "text": "标准",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 4,
+        "notes": "1.0x font scale."
+      }
+    },
+    "settings.font_scale.medium": {
+      "text": "稍大",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 4,
+        "notes": "1.2x font scale."
+      }
+    },
+    "settings.font_scale.large": {
+      "text": "大字",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 4,
+        "notes": "1.35x elder-friendly font scale."
+      }
+    },
+    "settings.tap_replace_drag": {
+      "text": "轻点替代拖动",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 10,
+        "notes": "Accessibility toggle converting drag wipes into taps."
+      }
+    },
+    "settings.reduced_motion": {
+      "text": "减少晃动",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 8,
+        "notes": "Reduced parallax and fade motion toggle."
+      }
+    },
+    "settings.mic.label": {
+      "text": "轻声开麦模式",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 10,
+        "notes": "Opt-in local-only microphone presence sensor toggle."
+      }
+    },
+    "settings.mic.note": {
+      "text": "仅本地感应，不录音不上传。",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 16,
+        "notes": "Privacy fact shown under mic toggle."
+      }
+    },
+    "settings.mic.unavailable": {
+      "text": "当前无麦，长按同等有效。",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 16,
+        "notes": "Shown cleanly if mic absent or forced unavailable; zero guilt."
+      }
+    },
+    "settings.boundary.label": {
+      "text": "家庭关系边界保护",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 12,
+        "notes": "Manual opt-in switch for irreversible family_boundary_locked."
+      }
+    },
+    "settings.boundary.locked_note": {
+      "text": "已开启，本局不出现家庭线。",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 16,
+        "notes": "Neutral factual state once locked."
+      }
+    },
+    "settings.state.on": {
+      "text": "开",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 2,
+        "notes": "Toggle ON state."
+      }
+    },
+    "settings.state.off": {
+      "text": "关",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 2,
+        "notes": "Toggle OFF state."
+      }
+    },
+    "keepsake.title": {
+      "text": "这个周末留下的事",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 12,
+        "notes": "Factual linen-paper journal title."
+      }
+    },
+    "keepsake.section.self": {
+      "text": "自己照顾自己",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 10,
+        "notes": "Section 1 heading (Self-Love moments)."
+      }
+    },
+    "keepsake.section.held": {
+      "text": "有人留了位置",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 10,
+        "notes": "Section 2 heading (Understood & Being Loved moments)."
+      }
+    },
+    "keepsake.section.give": {
+      "text": "想递出去的话",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 10,
+        "notes": "Section 3 heading (Love Others / Tomorrow's Self moments)."
+      }
+    },
+    "keepsake.empty": {
+      "text": "桌上还空着。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 10,
+        "notes": "Neutral empty-section fact, zero guilt."
+      }
+    },
+    "keepsake.btn.echo": {
+      "text": "再听一下",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 6,
+        "notes": "Plays linked short ambient/voice echo."
+      }
+    },
+    "keepsake.btn.remove": {
+      "text": "抹去这一条",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 8,
+        "notes": "Triggers atomic hard-delete and room prop rollback with zero guilt confirmation."
+      }
+    },
+    "keepsake.btn.close": {
+      "text": "合上手账",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 6,
+        "notes": "Closes journal back to scene."
+      }
+    },
+    "keepsake.removed_notice": {
+      "text": "这一条已抹去。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 10,
+        "notes": "Brief neutral confirmation after hard-delete."
+      }
+    },
+    "keepsake.moment.p0_bus_sat": {
+      "text": "你垫好纸，在靠窗坐下了。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "bus_sat_self",
+        "notes": "Factual record of P0_BUS tissue sit."
+      }
+    },
+    "keepsake.moment.p0_bus_greens": {
+      "text": "你把青菜袋往里挪了半座。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "bus_moved_greens",
+        "notes": "Factual record of P0_BUS moving greens bag."
+      }
+    },
+    "keepsake.moment.p0_store_warm": {
+      "text": "你在便利店把饭团加热了。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "store_ate_warm_now",
+        "notes": "Factual record of P0_STORE warm riceball."
+      }
+    },
+    "keepsake.moment.p0_store_drink": {
+      "text": "你多带了一杯热饮。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "store_extra_drink",
+        "notes": "Factual record of P0_STORE extra hot drink."
+      }
+    },
+    "keepsake.moment.p0_voice_kept": {
+      "text": "你把语音留到了现在。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "voice_preview_only",
+        "notes": "Replaces SUP-8 F-01/F-07 buggy line; never mentions family/home."
+      }
+    },
+    "keepsake.moment.p0_voice_listened": {
+      "text": "你把那条语音听完了。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "voice_listened",
+        "notes": "Factual record of listening to voice note."
+      }
+    },
+    "keepsake.moment.p0_phone_down": {
+      "text": "你把手机扣在了桌上。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "voice_flipped",
+        "notes": "Factual record of flipping phone face-down."
+      }
+    },
+    "keepsake.moment.p0_door_porridge": {
+      "text": "门把上的粥还温着。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "door_took_bag",
+        "notes": "Factual record of P0_DOOR warm porridge bag."
+      }
+    },
+    "keepsake.moment.a1_lamp_on": {
+      "text": "你按亮了桌边的暖灯。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "lamp_on",
+        "notes": "Factual record of A1_LIGHT_PHONE."
+      }
+    },
+    "keepsake.moment.a1_paper_aside": {
+      "text": "你把没改完的纸推开了。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "paper_pushed_aside",
+        "notes": "Replaces SUP-8 F-07 nonexistent cold-water push."
+      }
+    },
+    "keepsake.moment.a1_hot_meal": {
+      "text": "今晚先吃了一口热的。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "ate_hot_meal",
+        "notes": "Factual record of A1_HOT_MEAL."
+      }
+    },
+    "keepsake.moment.a1_tangerine": {
+      "text": "你慢慢剥开了一颗橘子。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "peeled_tangerine",
+        "notes": "Factual record of A1_TANGERINE."
+      }
+    },
+    "keepsake.moment.a1_save_tomorrow": {
+      "text": "你给明早留了一份。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "saved_for_tomorrow",
+        "notes": "Factual record of A1_SAVE_TOMORROW."
+      }
+    },
+    "keepsake.moment.a2_garlic": {
+      "text": "隔着门缝，你帮阿婆剥了蒜。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "garlic_peeled_shared",
+        "notes": "Factual record of A2_R1_CHEN."
+      }
+    },
+    "keepsake.moment.a2_chime": {
+      "text": "雨棚下，风铃包着海绵。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "chime_sponge_seen",
+        "notes": "Factual record of A2_R2_ZHEN."
+      }
+    },
+    "keepsake.moment.a2_zhou_note": {
+      "text": "门缝底下有一张旧挂历纸。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "zhou_note_kept",
+        "notes": "Factual record of A2_R3_ZHOU."
+      }
+    },
+    "keepsake.moment.a2_porridge": {
+      "text": "停电时，你把那碗粥喝完了。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "porridge_bowl_finished",
+        "notes": "Factual record of A2_R4_QIAO."
+      }
+    },
+    "keepsake.moment.a2_greens": {
+      "text": "有人记得把香菜另放。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "greens_habit_heard",
+        "notes": "Factual record of A2_R5_PENG."
+      }
+    },
+    "keepsake.moment.a2_stair_sit": {
+      "text": "楼梯口并排坐了一会儿。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "stair_sat",
+        "notes": "Factual record of A2_R6_STAIR family-safe overlay."
+      }
+    },
+    "keepsake.moment.a3_door_taken": {
+      "text": "门边那份余温拿进屋了。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "door_item_taken_in",
+        "notes": "Factual record of A3_DOORSTEP."
+      }
+    },
+    "keepsake.moment.a3_door_left": {
+      "text": "你把门边的东西先搁着。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "door_item_left",
+        "notes": "Equal-dignity factual record of leaving doorstep item."
+      }
+    },
+    "keepsake.moment.a3_still_visible": {
+      "text": "你把旧物放在看得见的地方。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "still_place_visible",
+        "notes": "Factual record of A3_STILL_MOMENT."
+      }
+    },
+    "keepsake.moment.a4_garlic_borrow": {
+      "text": "你端着小碗去借了两瓣蒜。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "gesture_borrow_garlic",
+        "notes": "Factual record of Act IV Chen route."
+      }
+    },
+    "keepsake.moment.a4_stool_chime": {
+      "text": "你扶正了凳子，包好了风铃。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "gesture_stool_windchime",
+        "notes": "Factual record of Act IV Zhen route."
+      }
+    },
+    "keepsake.moment.a4_flowerpot": {
+      "text": "你把阳台花盆垫稳了。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "gesture_flowerpot_note",
+        "notes": "Factual record of Act IV Zhou route."
+      }
+    },
+    "keepsake.moment.a4_qiao_meal": {
+      "text": "你陪到了电梯口，留了热饭。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "gesture_walk_boundary_meal",
+        "notes": "Factual record of Act IV Qiao route."
+      }
+    },
+    "keepsake.moment.a4_sunset": {
+      "text": "你拍下了楼边的晚霞。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "gesture_sunset_photo",
+        "notes": "Factual record of Act IV Gu route."
+      }
+    },
+    "keepsake.moment.a4_water_lamp": {
+      "text": "你给明早倒了温水，留了灯。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "gesture_water_lamp",
+        "notes": "Factual record of Act IV Self route."
+      }
+    },
+    "keepsake.moment.a4_folded_seal": {
+      "text": "你把那张纸折好，盖了印。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "a4_folded_seal",
+        "notes": "Factual record of A4_VOICE_OR_FOLD fold path."
+      }
+    },
+    "keepsake.moment.a4_short_line": {
+      "text": "你把那句话留在了桌边。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "a4_short_line",
+        "notes": "Factual record of A4_VOICE_OR_FOLD spoken/click path."
+      }
+    },
+    "keepsake.moment.a4_quiet_rest": {
+      "text": "今晚你把门关好，先歇下了。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "gesture_quiet_rest",
+        "notes": "SUP-9 BLOCKER-1: equal-dignity factual record when player chose refusal/quiet rest."
+      }
+    },
+    "keepsake.fallback.morning_cup": {
+      "text": "桌上留着一只晨光里的空杯。",
+      "context": {
+        "screen": "WarmKeepsakeJournal",
+        "max_chars": 16,
+        "flag": "morning_cup_fallback",
+        "notes": "SUP-9 BLOCKER-2: graceful 0-item fallback when Act III ended with still_object=none."
+      }
+    },
+    "choice.common.stay_quiet": {
+      "text": "先不说话",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Equal-dignity quiet option."
+      }
+    },
+    "choice.common.leave_it": {
+      "text": "先不动",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Equal-dignity pause/leave option."
+      }
+    },
+    "choice.common.flip_phone": {
+      "text": "先扣下手机",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Flipping phone face-down."
+      }
+    },
+    "choice.common.hold_listen": {
+      "text": "按住听听",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Listening to voice message."
+      }
+    },
+    "choice.common.take_in": {
+      "text": "拿进屋",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Bringing doorstep item indoors."
+      }
+    },
+    "choice.common.leave_door": {
+      "text": "先留门边",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Leaving doorstep item for later without penalty."
+      }
+    },
+    "choice.a3.reply_en": {
+      "text": "嗯",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Explicit 1-character minimal response specified in Act III script."
+      }
+    },
+    "choice.a3.reply_seen": {
+      "text": "我看到了",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Minimal low-burden voice-note reply."
+      }
+    },
+    "choice.a3.reply_later": {
+      "text": "先不回",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Equal-dignity non-reply."
+      }
+    },
+    "choice.a4.sweet": {
+      "text": "要甜的",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "SUP-8 F-14 fix: 3-char natural spoken Chinese for Zhen route."
+      }
+    },
+    "choice.a4.savory": {
+      "text": "要咸的",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "SUP-8 F-14 fix: 3-char natural spoken Chinese for Zhen route."
+      }
+    },
+    "choice.a4.either": {
+      "text": "都行吧",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "SUP-8 F-14 fix: 3-char natural spoken Chinese for Zhen route."
+      }
+    },
+    "choice.a4.keep_water": {
+      "text": "先留着",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "SUP-8 F-14 fix: 3-char pill for Self route warm cup."
+      }
+    },
+    "choice.a4.drink_water": {
+      "text": "先喝掉",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "SUP-8 F-14 fix: 3-char pill for Self route warm cup."
+      }
+    },
+    "choice.a4.lamp_off": {
+      "text": "关灯吧",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "SUP-8 F-14 fix: 3-char pill for Self route night lamp."
+      }
+    },
+    "choice.a4.speak_soft": {
+      "text": "轻说一句",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Optional local-mic whisper path."
+      }
+    },
+    "choice.a4.pick_line": {
+      "text": "点一句",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Zero-mic click path."
+      }
+    },
+    "choice.a4.fold_paper": {
+      "text": "不说话",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "Silent fold-and-stamp or pure silence path."
+      }
+    },
+    "choice.a4.dont_send": {
+      "text": "先不发",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "SUP-9 BLOCKER-1: Gu route pre-send quiet option keeping photo local."
+      }
+    },
+    "choice.a4.one_more_clove": {
+      "text": "再多一瓣",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "SUP-9 BLOCKER-1: Chen route active follow-up choice."
+      }
+    },
+    "choice.a4.head_back": {
+      "text": "先回去了",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "SUP-9 BLOCKER-1: Chen route quiet brief-return choice."
+      }
+    },
+    "choice.a4.qiao_stop": {
+      "text": "我送到这儿",
+      "context": {
+        "screen": "ChoicePills",
+        "max_chars": 8,
+        "notes": "PM-6 §4 tightened Qiao elevator boundary pill."
+      }
+    },
+    "finale.exit.stay": {
+      "text": "留在这里",
+      "context": {
+        "screen": "FinaleMontageView",
+        "max_chars": 8,
+        "notes": "Equal-dignity exit: remain in sunlit morning room."
+      }
+    },
+    "finale.exit.take": {
+      "text": "带走一句",
+      "context": {
+        "screen": "FinaleMontageView",
+        "max_chars": 8,
+        "notes": "Equal-dignity exit: copies ONLY player's chosen short phrase to clipboard (zero watermark)."
+      }
+    },
+    "finale.copied_notice": {
+      "text": "已复制这句短话。",
+      "context": {
+        "screen": "FinaleMontageView",
+        "max_chars": 12,
+        "notes": "Transient clipboard confirmation without any sharing prompt."
+      }
+    },
+    "finale.ending_caption": {
+      "text": "给明天留一份。",
+      "context": {
+        "screen": "FinaleMontageView",
+        "max_chars": 16,
+        "notes": "Final closing single-line subtitle."
+      }
+    },
+    "finale.ledger_caption": {
+      "text": "桌上的东西还在。",
+      "context": {
+        "screen": "FinaleMontageView",
+        "max_chars": 16,
+        "notes": "PM-6 §5 restraint polish: factual visual cue rather than thematic summary."
+      }
+    },
+    "finale.btn.roam_done": {
+      "text": "合上这页",
+      "context": {
+        "screen": "FinaleMontageView",
+        "max_chars": 8,
+        "notes": "Clean return/exit after roaming morning room."
+      }
+    },
+    "carryout.route.chen": {
+      "text": "蒜我收下了，明早烧面。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "SUP-8 F-08 grounded neighbor phrase; never unearned confession."
+      }
+    },
+    "carryout.route.zhen": {
+      "text": "凳子摆好了，明早见。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "SUP-8 F-08 grounded Zhen route carry-out."
+      }
+    },
+    "carryout.route.zhou": {
+      "text": "风小了，谢谢。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "PM-6 §3 protected beat #5 verbatim Zhou route carry-out."
+      }
+    },
+    "carryout.route.qiao": {
+      "text": "热饭放门口了，先吃。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "PM-6 trimmed concrete Qiao route carry-out."
+      }
+    },
+    "carryout.route.gu": {
+      "text": "刚拍的晚霞，不急回。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "PM-6 trimmed casual peer Gu route carry-out."
+      }
+    },
+    "carryout.route.self": {
+      "text": "我先睡了，温水放桌边。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "PM-6 trimmed Self / boundary-protected carry-out, zero summary tone."
+      }
+    },
+    "carryout.short.received": {
+      "text": "我收到了。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "Universal low-shame carry-out phrase."
+      }
+    },
+    "carryout.short.sleep_now": {
+      "text": "我先睡了。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "PM-6 §4 exact replacement removing confession tone."
+      }
+    },
+    "carryout.short.thanks": {
+      "text": "谢谢你。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "Universal low-shame carry-out phrase."
+      }
+    },
+    "carryout.short.tomorrow": {
+      "text": "明天见。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "Universal low-shame carry-out phrase."
+      }
+    },
+    "carryout.short.sleep": {
+      "text": "先睡。",
+      "context": {
+        "screen": "FinaleCarryOut",
+        "max_chars": 16,
+        "notes": "Universal low-shame carry-out phrase."
+      }
+    },
+    "a11y.prop.fog_glass": {
+      "text": "起雾的玻璃",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only; never shown as tutorial banner."
+      }
+    },
+    "a11y.prop.warm_bag": {
+      "text": "门把上的保温袋",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only."
+      }
+    },
+    "a11y.prop.calendar_note": {
+      "text": "旧挂历纸条",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only."
+      }
+    },
+    "a11y.prop.phone": {
+      "text": "桌上的手机",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only."
+      }
+    },
+    "a11y.prop.desk_lamp": {
+      "text": "暖黄台灯",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only."
+      }
+    },
+    "a11y.prop.noodle_bowl": {
+      "text": "冒热气的瓷碗",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only."
+      }
+    },
+    "a11y.prop.tangerine": {
+      "text": "一颗橘子",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only."
+      }
+    },
+    "a11y.prop.radio": {
+      "text": "旧收音机",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only."
+      }
+    },
+    "a11y.prop.rain_window": {
+      "text": "老式推拉窗",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only."
+      }
+    },
+    "a11y.prop.fold_seal": {
+      "text": "折纸与印章",
+      "context": {
+        "screen": "Accessibility",
+        "max_chars": 10,
+        "notes": "Screen-reader/focus label only."
+      }
+    },
+    "P0_S01": {
+      "text": "下一站，巷口。",
+      "context": {
+        "screen": "Dialogue:P0_BUS",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_1_03 (AMBIENT_OVERHEARD)."
+      }
+    },
+    "P0_C01": {
+      "text": "垫纸坐下",
+      "context": {
+        "screen": "Choice:P0_BUS",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_1_04:P0_1_04_SIT."
+      }
+    },
+    "P0_C02": {
+      "text": "站到门边",
+      "context": {
+        "screen": "Choice:P0_BUS",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_1_04:P0_1_04_STAND."
+      }
+    },
+    "P0_C03": {
+      "text": "挪开菜袋",
+      "context": {
+        "screen": "Choice:P0_BUS",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_1_04:P0_1_04_BAG."
+      }
+    },
+    "P0_S02": {
+      "text": "饭团要加热吗",
+      "context": {
+        "screen": "Dialogue:P0_STORE",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_2_03 (SPOKEN_VOICE)."
+      }
+    },
+    "P0_C04": {
+      "text": "加热再吃",
+      "context": {
+        "screen": "Choice:P0_STORE",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_2_03:P0_2_03_HEAT."
+      }
+    },
+    "P0_C05": {
+      "text": "拿冷的走",
+      "context": {
+        "screen": "Choice:P0_STORE",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_2_03:P0_2_03_COLD."
+      }
+    },
+    "P0_C06": {
+      "text": "多带热饮",
+      "context": {
+        "screen": "Choice:P0_STORE",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_2_03:P0_2_03_DRINK."
+      }
+    },
+    "P0_S03": {
+      "text": "好了，小心烫。",
+      "context": {
+        "screen": "Dialogue:P0_STORE",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_2_04_HEAT (SPOKEN_VOICE)."
+      }
+    },
+    "P0_S04": {
+      "text": "袋子给你。",
+      "context": {
+        "screen": "Dialogue:P0_STORE",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_2_04_COLD (SPOKEN_VOICE)."
+      }
+    },
+    "P0_S05": {
+      "text": "这杯烫，慢点拿。",
+      "context": {
+        "screen": "Dialogue:P0_STORE",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_2_04_DRINK (SPOKEN_VOICE)."
+      }
+    },
+    "P0_C07": {
+      "text": "点开听听",
+      "context": {
+        "screen": "Choice:P0_VOICE",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_3_02:P0_3_02_LISTEN."
+      }
+    },
+    "P0_C08": {
+      "text": "先看预览",
+      "context": {
+        "screen": "Choice:P0_VOICE",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_3_02:P0_3_02_PREVIEW."
+      }
+    },
+    "P0_C09": {
+      "text": "先扣下手机",
+      "context": {
+        "screen": "Choice:P0_VOICE",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_3_02:P0_3_02_FLIP."
+      }
+    },
+    "P0_S06": {
+      "text": "到了回我一声。",
+      "context": {
+        "screen": "Dialogue:P0_VOICE",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_3_03_A (SPOKEN_VOICE)."
+      }
+    },
+    "P0_S07": {
+      "text": "不急。",
+      "context": {
+        "screen": "Dialogue:P0_VOICE",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_3_03_B (SPOKEN_VOICE)."
+      }
+    },
+    "P0_S08": {
+      "text": "我先去热个饭。",
+      "context": {
+        "screen": "Dialogue:P0_VOICE",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_3_04_PEER (SPOKEN_VOICE)."
+      }
+    },
+    "P0_S09": {
+      "text": "伞我放门边了。",
+      "context": {
+        "screen": "Dialogue:P0_VOICE",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_3_04_ZHOU (SPOKEN_VOICE)."
+      }
+    },
+    "P0_S10": {
+      "text": "锅里还温着。",
+      "context": {
+        "screen": "Dialogue:P0_VOICE",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:P0_3_04_HOME (SPOKEN_VOICE)."
+      }
+    },
+    "P0_S11": {
+      "text": "阿珍多盛了一盒。",
+      "context": {
+        "screen": "Dialogue:P0_DOOR",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:p0_door_note_1 (PROP_NOTE)."
+      }
+    },
+    "P0_S12": {
+      "text": "我一个人吃不完。",
+      "context": {
+        "screen": "Dialogue:P0_DOOR",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:p0_door_note_2 (PROP_NOTE)."
+      }
+    },
+    "P0_S13": {
+      "text": "不饿就明早再喝。",
+      "context": {
+        "screen": "Dialogue:P0_DOOR",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:p0_door_note_3 (PROP_NOTE)."
+      }
+    },
+    "P0_S14": {
+      "text": "桶不用急着还。",
+      "context": {
+        "screen": "Dialogue:P0_DOOR",
+        "max_chars": 22,
+        "notes": "Synced from beats_prologue.json:p0_door_note_4 (PROP_NOTE)."
+      }
+    },
+    "P0_C10": {
+      "text": "拿进屋",
+      "context": {
+        "screen": "Choice:P0_DOOR",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_4_07:P0_4_07_TAKE."
+      }
+    },
+    "P0_C11": {
+      "text": "门口站会儿",
+      "context": {
+        "screen": "Choice:P0_DOOR",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_4_07:P0_4_07_STAND."
+      }
+    },
+    "P0_C12": {
+      "text": "先放门外",
+      "context": {
+        "screen": "Choice:P0_DOOR",
+        "max_chars": 8,
+        "notes": "Synced from beats_prologue.json:P0_4_07:P0_4_07_LEAVE."
+      }
+    },
+    "A1_S01": {
+      "text": "23:47。",
+      "context": {
+        "screen": "Dialogue:A1_LIGHT_PHONE",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_1_02 (QUIET_THOUGHT)."
+      }
+    },
+    "A1_T3_S01": {
+      "text": "窗关严实点。",
+      "context": {
+        "screen": "Dialogue:A1_LIGHT_PHONE",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_1_03_T3 (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A1_T5_S01": {
+      "text": "周六有风，出门多穿点。",
+      "context": {
+        "screen": "Dialogue:A1_LIGHT_PHONE",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_1_03_T5 (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A1_S04": {
+      "text": "第六版，又退回来了。",
+      "context": {
+        "screen": "Dialogue:A1_LIGHT_PHONE",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_1_03_DEF (QUIET_THOUGHT)."
+      }
+    },
+    "A1_C01": {
+      "text": "扣下手机",
+      "context": {
+        "screen": "Choice:A1_LIGHT_PHONE",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_1_05:A1_1_05_PHONE."
+      }
+    },
+    "A1_C02": {
+      "text": "开台灯",
+      "context": {
+        "screen": "Choice:A1_LIGHT_PHONE",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_1_05:A1_1_05_LAMP."
+      }
+    },
+    "A1_C03": {
+      "text": "开两格",
+      "context": {
+        "screen": "Choice:A1_LIGHT_PHONE",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_1_05:A1_1_05_TV."
+      }
+    },
+    "A1_C05": {
+      "text": "推开纸",
+      "context": {
+        "screen": "Choice:A1_HOT_MEAL",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_2_03:A1_2_03_PUSH."
+      }
+    },
+    "A1_C06": {
+      "text": "摘下手表",
+      "context": {
+        "screen": "Choice:A1_HOT_MEAL",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_2_03:A1_2_03_WATCH."
+      }
+    },
+    "A1_C07": {
+      "text": "先不动",
+      "context": {
+        "screen": "Choice:A1_HOT_MEAL",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_2_03:A1_2_03_STILL."
+      }
+    },
+    "A1_C08": {
+      "text": "先洗碗",
+      "context": {
+        "screen": "Choice:A1_HOT_MEAL",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_2_03_T4:A1_2_03_WASH."
+      }
+    },
+    "A1_S05": {
+      "text": "水开了。",
+      "context": {
+        "screen": "Dialogue:A1_HOT_MEAL",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_2_04 (QUIET_THOUGHT)."
+      }
+    },
+    "A1_C09": {
+      "text": "倒热水",
+      "context": {
+        "screen": "Choice:A1_HOT_MEAL",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_2_05:A1_2_05_WATER."
+      }
+    },
+    "A1_C10": {
+      "text": "热姜粥",
+      "context": {
+        "screen": "Choice:A1_HOT_MEAL",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_2_05:A1_2_05_PORRIDGE."
+      }
+    },
+    "A1_C11": {
+      "text": "下一碗面",
+      "context": {
+        "screen": "Choice:A1_HOT_MEAL",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_2_05:A1_2_05_NOODLE."
+      }
+    },
+    "A1_S06": {
+      "text": "面要坨了。",
+      "context": {
+        "screen": "Dialogue:A1_HOT_MEAL",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_2_07_NOODLE (QUIET_THOUGHT)."
+      }
+    },
+    "A1_S07": {
+      "text": "粥还热着。",
+      "context": {
+        "screen": "Dialogue:A1_HOT_MEAL",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_2_07_PORRIDGE (QUIET_THOUGHT)."
+      }
+    },
+    "A1_S08": {
+      "text": "更晚可能有更大的雨势。",
+      "context": {
+        "screen": "Dialogue:A1_TANGERINE",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_3_02_WX (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A1_S09": {
+      "text": "堆衣服的椅子，家家都有。",
+      "context": {
+        "screen": "Dialogue:A1_TANGERINE",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_3_02_CHAIR (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A1_S10": {
+      "text": "要帮手就出声。",
+      "context": {
+        "screen": "Dialogue:A1_TANGERINE",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_3_02_YUE (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A1_T3_S02": {
+      "text": "衣架收进来了。",
+      "context": {
+        "screen": "Dialogue:A1_TANGERINE",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_3_02_T3_ZHOU (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A1_T5_S02": {
+      "text": "周六空着也行。",
+      "context": {
+        "screen": "Dialogue:A1_TANGERINE",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_3_02_T5_GU (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A1_C12": {
+      "text": "慢慢剥",
+      "context": {
+        "screen": "Choice:A1_TANGERINE",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_3_03:A1_3_03_SLOW."
+      }
+    },
+    "A1_C13": {
+      "text": "随手掰开",
+      "context": {
+        "screen": "Choice:A1_TANGERINE",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_3_03:A1_3_03_TEAR."
+      }
+    },
+    "A1_C14": {
+      "text": "先拿着",
+      "context": {
+        "screen": "Choice:A1_TANGERINE",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_3_03:A1_3_03_HOLD."
+      }
+    },
+    "A1_C15": {
+      "text": "留一瓣",
+      "context": {
+        "screen": "Choice:A1_TANGERINE",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_3_04:A1_3_04_WEDGE."
+      }
+    },
+    "A1_C16": {
+      "text": "放回碗里",
+      "context": {
+        "screen": "Choice:A1_TANGERINE",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_3_04:A1_3_04_BOWL."
+      }
+    },
+    "A1_C17": {
+      "text": "先搁着",
+      "context": {
+        "screen": "Choice:A1_TANGERINE",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_3_04:A1_3_04_REST."
+      }
+    },
+    "A1_C18": {
+      "text": "放进冷冻",
+      "context": {
+        "screen": "Choice:A1_SAVE_TOMORROW",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_4_03:A1_4_03_FREEZER."
+      }
+    },
+    "A1_C19": {
+      "text": "装进保温",
+      "context": {
+        "screen": "Choice:A1_SAVE_TOMORROW",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_4_03:A1_4_03_BOX."
+      }
+    },
+    "A1_C20": {
+      "text": "今晚不留",
+      "context": {
+        "screen": "Choice:A1_SAVE_TOMORROW",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_4_03:A1_4_03_NONE."
+      }
+    },
+    "A1_C21": {
+      "text": "压在杯底",
+      "context": {
+        "screen": "Choice:A1_SAVE_TOMORROW",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_4_04:A1_4_04_CUP."
+      }
+    },
+    "A1_C22": {
+      "text": "放在窗边",
+      "context": {
+        "screen": "Choice:A1_SAVE_TOMORROW",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_4_04:A1_4_04_SILL."
+      }
+    },
+    "A1_C23": {
+      "text": "先不写",
+      "context": {
+        "screen": "Choice:A1_SAVE_TOMORROW",
+        "max_chars": 8,
+        "notes": "Synced from beats_act1.json:A1_4_04:A1_4_04_SKIP."
+      }
+    },
+    "A1_S11": {
+      "text": "雨停了。",
+      "context": {
+        "screen": "Dialogue:A1_SAVE_TOMORROW",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_4_07 (QUIET_THOUGHT)."
+      }
+    },
+    "A1_T3_S03": {
+      "text": "明早再说。",
+      "context": {
+        "screen": "Dialogue:A1_SAVE_TOMORROW",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_4_07_T3_NOTE (PROP_NOTE)."
+      }
+    },
+    "A1_T5_S03": {
+      "text": "周六早上。",
+      "context": {
+        "screen": "Dialogue:A1_SAVE_TOMORROW",
+        "max_chars": 22,
+        "notes": "Synced from beats_act1.json:A1_4_07_T5_NOTE (PROP_NOTE)."
+      }
+    },
+    "A2_S01": {
+      "text": "19:42。",
+      "context": {
+        "screen": "Dialogue:A2_BLACKOUT",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_1_02 (QUIET_THOUGHT)."
+      }
+    },
+    "A2_S02": {
+      "text": "停电了。",
+      "context": {
+        "screen": "Dialogue:A2_BLACKOUT",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_1_03 (QUIET_THOUGHT)."
+      }
+    },
+    "A2_S03": {
+      "text": "应急灯亮了。",
+      "context": {
+        "screen": "Dialogue:A2_BLACKOUT",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_1_04 (QUIET_THOUGHT)."
+      }
+    },
+    "A2_S04": {
+      "text": "谁家还有蜡烛？",
+      "context": {
+        "screen": "Dialogue:A2_BLACKOUT",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_1_05b (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A2_S05": {
+      "text": "慢点，扶着墙。",
+      "context": {
+        "screen": "Dialogue:A2_BLACKOUT",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_1_05c (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A2_S06": {
+      "text": "电筒借我一下。",
+      "context": {
+        "screen": "Dialogue:A2_BLACKOUT",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_1_05d (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A2_S07": {
+      "text": "周末回来吗。",
+      "context": {
+        "screen": "Dialogue:A2_BLACKOUT",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_1_06_T6 (PROP_NOTE)."
+      }
+    },
+    "A2_C01": {
+      "text": "拿起电筒",
+      "context": {
+        "screen": "Choice:A2_BLACKOUT",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_1_07:A2_1_07_FLASH."
+      }
+    },
+    "A2_C02": {
+      "text": "点上蜡烛",
+      "context": {
+        "screen": "Choice:A2_BLACKOUT",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_1_07:A2_1_07_CANDLE."
+      }
+    },
+    "A2_C03": {
+      "text": "先用手机",
+      "context": {
+        "screen": "Choice:A2_BLACKOUT",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_1_07:A2_1_07_PHONE."
+      }
+    },
+    "A2_C04": {
+      "text": "去楼道",
+      "context": {
+        "screen": "Choice:A2_BLACKOUT",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_1_08:A2_1_08_HALL."
+      }
+    },
+    "A2_C05": {
+      "text": "去阳台",
+      "context": {
+        "screen": "Choice:A2_BLACKOUT",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_1_08:A2_1_08_BALC."
+      }
+    },
+    "A2_C06": {
+      "text": "先不出门",
+      "context": {
+        "screen": "Choice:A2_BLACKOUT",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_1_08:A2_1_08_STAY."
+      }
+    },
+    "A2_S08": {
+      "text": "沙沙的。",
+      "context": {
+        "screen": "Dialogue:A2_HANDS",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_2_02 (QUIET_THOUGHT)."
+      }
+    },
+    "A2_C07": {
+      "text": "慢慢拧",
+      "context": {
+        "screen": "Choice:A2_HANDS",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_2_03:A2_2_03_TUNE."
+      }
+    },
+    "A2_C08": {
+      "text": "停在杂波",
+      "context": {
+        "screen": "Choice:A2_HANDS",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_2_03:A2_2_03_STATIC."
+      }
+    },
+    "A2_C09": {
+      "text": "关上收音",
+      "context": {
+        "screen": "Choice:A2_HANDS",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_2_03:A2_2_03_OFF."
+      }
+    },
+    "A2_S09": {
+      "text": "更晚可能有更大的雨势。",
+      "context": {
+        "screen": "Dialogue:A2_HANDS",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_2_03_WX (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A2_S10": {
+      "text": "今晚小区检修。",
+      "context": {
+        "screen": "Dialogue:A2_HANDS",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_2_03_NOTICE (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A2_C10": {
+      "text": "擦开玻璃",
+      "context": {
+        "screen": "Choice:A2_HANDS",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_2_05:A2_2_05_WIPE."
+      }
+    },
+    "A2_C11": {
+      "text": "擦一半",
+      "context": {
+        "screen": "Choice:A2_HANDS",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_2_05:A2_2_05_HALF."
+      }
+    },
+    "A2_C12": {
+      "text": "先不擦",
+      "context": {
+        "screen": "Choice:A2_HANDS",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_2_05:A2_2_05_SKIP."
+      }
+    },
+    "A2_C13": {
+      "text": "掰一半",
+      "context": {
+        "screen": "Choice:A2_HANDS",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_2_06:A2_2_06_SHARE."
+      }
+    },
+    "A2_C14": {
+      "text": "先拿着",
+      "context": {
+        "screen": "Choice:A2_HANDS",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_2_06:A2_2_06_HOLD."
+      }
+    },
+    "A2_C15": {
+      "text": "先不动",
+      "context": {
+        "screen": "Choice:A2_HANDS",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_2_06:A2_2_06_LEAVE."
+      }
+    },
+    "A2_S11": {
+      "text": "帮我看看这袋蒜。",
+      "context": {
+        "screen": "Dialogue:A2_R1_CHEN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_3_02 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C16": {
+      "text": "隔门看看",
+      "context": {
+        "screen": "Choice:A2_R1_CHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_3_03:A2_3_03_LOOK."
+      }
+    },
+    "A2_C17": {
+      "text": "开门一条",
+      "context": {
+        "screen": "Choice:A2_R1_CHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_3_03:A2_3_03_OPEN."
+      }
+    },
+    "A2_C18": {
+      "text": "先不敲",
+      "context": {
+        "screen": "Choice:A2_R1_CHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_3_03:A2_3_03_SKIP."
+      }
+    },
+    "A2_S12": {
+      "text": "坏了就扔。",
+      "context": {
+        "screen": "Dialogue:A2_R1_CHEN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_3_04 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C19": {
+      "text": "剥两瓣蒜",
+      "context": {
+        "screen": "Choice:A2_R1_CHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_3_04:A2_3_04_PEEL."
+      }
+    },
+    "A2_C20": {
+      "text": "把蒜放下",
+      "context": {
+        "screen": "Choice:A2_R1_CHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_3_04:A2_3_04_PUT."
+      }
+    },
+    "A2_S13": {
+      "text": "他们寄的，先不拆。",
+      "context": {
+        "screen": "Dialogue:A2_R1_CHEN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_3_06 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_S14": {
+      "text": "蒜你拿两瓣。",
+      "context": {
+        "screen": "Dialogue:A2_R1_CHEN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_3_07 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C21": {
+      "text": "留下两瓣",
+      "context": {
+        "screen": "Choice:A2_R1_CHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_3_07:A2_3_07_LEAVE."
+      }
+    },
+    "A2_C22": {
+      "text": "装进袋里",
+      "context": {
+        "screen": "Choice:A2_R1_CHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_3_07:A2_3_07_BAG."
+      }
+    },
+    "A2_C23": {
+      "text": "先不说话",
+      "context": {
+        "screen": "Choice:A2_R1_CHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_3_07:A2_3_07_QUIET."
+      }
+    },
+    "A2_S15": {
+      "text": "要帮手就出声。",
+      "context": {
+        "screen": "Dialogue:A2_R2_ZHEN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_4_03 (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A2_TASTE_ZH": {
+      "text": "你今晚一定要试。",
+      "context": {
+        "screen": "Dialogue:A2_R2_ZHEN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_4_03_TASTE (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A2_C24": {
+      "text": "坐到棚下",
+      "context": {
+        "screen": "Choice:A2_R2_ZHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_4_04:A2_4_04_SIT."
+      }
+    },
+    "A2_C25": {
+      "text": "包紧风铃",
+      "context": {
+        "screen": "Choice:A2_R2_ZHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_4_04:A2_4_04_WRAP."
+      }
+    },
+    "A2_C26": {
+      "text": "先不上前",
+      "context": {
+        "screen": "Choice:A2_R2_ZHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_4_04:A2_4_04_BACK."
+      }
+    },
+    "A2_NOTE_ZHEN": {
+      "text": "停电。粥在灶上。",
+      "context": {
+        "screen": "Dialogue:A2_R2_ZHEN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_4_05 (PROP_NOTE)."
+      }
+    },
+    "A2_S16": {
+      "text": "粥还热着。",
+      "context": {
+        "screen": "Dialogue:A2_R2_ZHEN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_4_05_LID (QUIET_THOUGHT)."
+      }
+    },
+    "A2_S17": {
+      "text": "你坐你的。",
+      "context": {
+        "screen": "Dialogue:A2_R2_ZHEN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_4_06 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C27": {
+      "text": "喝一口粥",
+      "context": {
+        "screen": "Choice:A2_R2_ZHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_4_07:A2_4_07_SIP."
+      }
+    },
+    "A2_C28": {
+      "text": "把碗盖上",
+      "context": {
+        "screen": "Choice:A2_R2_ZHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_4_07:A2_4_07_LID."
+      }
+    },
+    "A2_C29": {
+      "text": "坐着听雨",
+      "context": {
+        "screen": "Choice:A2_R2_ZHEN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_4_07:A2_4_07_RAIN."
+      }
+    },
+    "A2_C30": {
+      "text": "接过衣架",
+      "context": {
+        "screen": "Choice:A2_R3_ZHOU",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_5_03:A2_5_03_TAKE."
+      }
+    },
+    "A2_C31": {
+      "text": "往里收衣",
+      "context": {
+        "screen": "Choice:A2_R3_ZHOU",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_5_03:A2_5_03_PULL."
+      }
+    },
+    "A2_C32": {
+      "text": "先看着",
+      "context": {
+        "screen": "Choice:A2_R3_ZHOU",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_5_03:A2_5_03_LOOK."
+      }
+    },
+    "A2_NOTE_ZHOU": {
+      "text": "风大，衣服往里收。",
+      "context": {
+        "screen": "Dialogue:A2_R3_ZHOU",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_5_04 (PROP_NOTE)."
+      }
+    },
+    "A2_C33": {
+      "text": "收下纸条",
+      "context": {
+        "screen": "Choice:A2_R3_ZHOU",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_5_05:A2_5_05_KEEP."
+      }
+    },
+    "A2_C34": {
+      "text": "塞回门缝",
+      "context": {
+        "screen": "Choice:A2_R3_ZHOU",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_5_05:A2_5_05_BACK."
+      }
+    },
+    "A2_C35": {
+      "text": "先不看",
+      "context": {
+        "screen": "Choice:A2_R3_ZHOU",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_5_05:A2_5_05_SKIP."
+      }
+    },
+    "A2_NOTE_ZHOU_BACK": {
+      "text": "风小了。",
+      "context": {
+        "screen": "Dialogue:A2_R3_ZHOU",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_5_05_BACKWRITE (PROP_NOTE)."
+      }
+    },
+    "A2_S18": {
+      "text": "嗯。",
+      "context": {
+        "screen": "Dialogue:A2_R3_ZHOU",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_5_06 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C36": {
+      "text": "挂上橘皮",
+      "context": {
+        "screen": "Choice:A2_R3_ZHOU",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_5_07:A2_5_07_HANG."
+      }
+    },
+    "A2_C37": {
+      "text": "先留着",
+      "context": {
+        "screen": "Choice:A2_R3_ZHOU",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_5_07:A2_5_07_KEEP."
+      }
+    },
+    "A2_C38": {
+      "text": "先不挂",
+      "context": {
+        "screen": "Choice:A2_R3_ZHOU",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_5_07:A2_5_07_SKIP."
+      }
+    },
+    "A2_S19": {
+      "text": "奶瓶掉了。",
+      "context": {
+        "screen": "Dialogue:A2_R4_QIAO",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_6_02 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C39": {
+      "text": "捡起奶瓶",
+      "context": {
+        "screen": "Choice:A2_R4_QIAO",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_6_03:A2_6_03_PICK."
+      }
+    },
+    "A2_C40": {
+      "text": "扶住袋子",
+      "context": {
+        "screen": "Choice:A2_R4_QIAO",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_6_03:A2_6_03_BAG."
+      }
+    },
+    "A2_C41": {
+      "text": "先问一声",
+      "context": {
+        "screen": "Choice:A2_R4_QIAO",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_6_03:A2_6_03_ASK."
+      }
+    },
+    "A2_S20": {
+      "text": "你先把这碗喝完。",
+      "context": {
+        "screen": "Dialogue:A2_R4_QIAO",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_6_04a (SPOKEN_VOICE)."
+      }
+    },
+    "A2_S21": {
+      "text": "剩下的我来。",
+      "context": {
+        "screen": "Dialogue:A2_R4_QIAO",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_6_04b (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C42": {
+      "text": "先坐下喝",
+      "context": {
+        "screen": "Choice:A2_R4_QIAO",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_6_05:A2_6_05_SIT."
+      }
+    },
+    "A2_C43": {
+      "text": "把粥喝完",
+      "context": {
+        "screen": "Choice:A2_R4_QIAO",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_6_05:A2_6_05_FINISH."
+      }
+    },
+    "A2_C44": {
+      "text": "碗先捧着",
+      "context": {
+        "screen": "Choice:A2_R4_QIAO",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_6_05:A2_6_05_HOLD."
+      }
+    },
+    "A2_S22": {
+      "text": "你今天吃过没有。",
+      "context": {
+        "screen": "Dialogue:A2_R4_QIAO",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_6_06 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C45": {
+      "text": "说吃过了",
+      "context": {
+        "screen": "Choice:A2_R4_QIAO",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_6_07:A2_6_07_ATE."
+      }
+    },
+    "A2_C46": {
+      "text": "还没吃完",
+      "context": {
+        "screen": "Choice:A2_R4_QIAO",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_6_07:A2_6_07_NOT."
+      }
+    },
+    "A2_C47": {
+      "text": "先不回答",
+      "context": {
+        "screen": "Choice:A2_R4_QIAO",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_6_07:A2_6_07_SKIP."
+      }
+    },
+    "A2_S23": {
+      "text": "青菜半价，买了两把。",
+      "context": {
+        "screen": "Dialogue:A2_R5_PENG",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_7_02 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C48": {
+      "text": "跟在后面",
+      "context": {
+        "screen": "Choice:A2_R5_PENG",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_7_03:A2_7_03_FOLLOW."
+      }
+    },
+    "A2_C49": {
+      "text": "站在棚边",
+      "context": {
+        "screen": "Choice:A2_R5_PENG",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_7_03:A2_7_03_STAND."
+      }
+    },
+    "A2_C50": {
+      "text": "先不跟",
+      "context": {
+        "screen": "Choice:A2_R5_PENG",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_7_03:A2_7_03_BACK."
+      }
+    },
+    "A2_S24": {
+      "text": "她不吃香菜。",
+      "context": {
+        "screen": "Dialogue:A2_R5_PENG",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_7_04 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_S25": {
+      "text": "香菜另放。",
+      "context": {
+        "screen": "Dialogue:A2_R5_PENG",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_7_04_ALT (SPOKEN_VOICE)."
+      }
+    },
+    "A2_S26": {
+      "text": "以前这菜要焯一下。",
+      "context": {
+        "screen": "Dialogue:A2_R5_PENG",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_7_05 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C51": {
+      "text": "递一只袋",
+      "context": {
+        "screen": "Choice:A2_R5_PENG",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_7_06:A2_7_06_BAG."
+      }
+    },
+    "A2_C52": {
+      "text": "把伞抖干",
+      "context": {
+        "screen": "Choice:A2_R5_PENG",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_7_06:A2_7_06_UMBRELLA."
+      }
+    },
+    "A2_C53": {
+      "text": "先站着",
+      "context": {
+        "screen": "Choice:A2_R5_PENG",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_7_06:A2_7_06_STAND."
+      }
+    },
+    "A2_S27": {
+      "text": "灯修到几点？",
+      "context": {
+        "screen": "Dialogue:A2_R6_STAIR",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_8_02 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C54": {
+      "text": "坐到台阶",
+      "context": {
+        "screen": "Choice:A2_R6_STAIR",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_8_03:A2_8_03_SIT."
+      }
+    },
+    "A2_C55": {
+      "text": "站一会儿",
+      "context": {
+        "screen": "Choice:A2_R6_STAIR",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_8_03:A2_8_03_STAND."
+      }
+    },
+    "A2_C56": {
+      "text": "先上楼",
+      "context": {
+        "screen": "Choice:A2_R6_STAIR",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_8_03:A2_8_03_UP."
+      }
+    },
+    "A2_S28": {
+      "text": "今晚吃啥。",
+      "context": {
+        "screen": "Dialogue:A2_R6_STAIR",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_8_04a (SPOKEN_VOICE)."
+      }
+    },
+    "A2_S29": {
+      "text": "我这份多了。",
+      "context": {
+        "screen": "Dialogue:A2_R6_STAIR",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_8_04b (SPOKEN_VOICE)."
+      }
+    },
+    "A2_S30": {
+      "text": "不急。",
+      "context": {
+        "screen": "Dialogue:A2_R6_STAIR",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_8_05 (SPOKEN_VOICE)."
+      }
+    },
+    "A2_C57": {
+      "text": "说停电了",
+      "context": {
+        "screen": "Choice:A2_R6_STAIR",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_8_06:A2_8_06_FACT."
+      }
+    },
+    "A2_C58": {
+      "text": "分一口饭",
+      "context": {
+        "screen": "Choice:A2_R6_STAIR",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_8_06:A2_8_06_SHARE."
+      }
+    },
+    "A2_S31": {
+      "text": "来电了。",
+      "context": {
+        "screen": "Dialogue:A2_RETURN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_9_02 (QUIET_THOUGHT)."
+      }
+    },
+    "A2_S32": {
+      "text": "二十分钟。",
+      "context": {
+        "screen": "Dialogue:A2_RETURN",
+        "max_chars": 22,
+        "notes": "Synced from beats_act2.json:A2_9_03 (QUIET_THOUGHT)."
+      }
+    },
+    "A2_C59": {
+      "text": "关掉电筒",
+      "context": {
+        "screen": "Choice:A2_RETURN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_9_04:A2_9_04_FLASH."
+      }
+    },
+    "A2_C60": {
+      "text": "吹灭蜡烛",
+      "context": {
+        "screen": "Choice:A2_RETURN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_9_04:A2_9_04_CANDLE."
+      }
+    },
+    "A2_C61": {
+      "text": "留一盏灯",
+      "context": {
+        "screen": "Choice:A2_RETURN",
+        "max_chars": 8,
+        "notes": "Synced from beats_act2.json:A2_9_04:A2_9_04_LAMP."
+      }
+    },
+    "A3_S00": {
+      "text": "17:42。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:root (time_card_line_key)."
+      }
+    },
+    "A3_S01": {
+      "text": "桶还温着。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_1_02_chen (PROP_NOTE)."
+      }
+    },
+    "A3_S02": {
+      "text": "半个馒头。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_1_02_zhen (PROP_NOTE)."
+      }
+    },
+    "A3_S03": {
+      "text": "伞是干的。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_1_02_zhou (PROP_NOTE)."
+      }
+    },
+    "A3_S04": {
+      "text": "碗还冒热气。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_1_02_qiao (PROP_NOTE)."
+      }
+    },
+    "A3_S05": {
+      "text": "楼下柜子。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_1_02_gu (PROP_NOTE)."
+      }
+    },
+    "A3_S06": {
+      "text": "碗还温着。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_1_02_self (PROP_NOTE)."
+      }
+    },
+    "A3_C_TAKE_IN": {
+      "text": "拿进屋",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_1_03_item:a3_take_in."
+      }
+    },
+    "A3_C_LEAVE_DOOR": {
+      "text": "先留门边",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_1_03_item:a3_leave_door."
+      }
+    },
+    "A3_C_LEAVE_STILL": {
+      "text": "先不动",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_1_03_item:a3_leave_still."
+      }
+    },
+    "A3_C_GO_LOCKER": {
+      "text": "下楼去取",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_1_03_gu:a3_go_locker."
+      }
+    },
+    "A3_C_LEAVE_LOCKER": {
+      "text": "先留柜里",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_1_03_gu:a3_leave_locker."
+      }
+    },
+    "A3_S07": {
+      "text": "有一条语音。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_1_05_phone_up (PROP_NOTE)."
+      }
+    },
+    "A3_S08": {
+      "text": "要帮手就出声。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_hall_yue (AMBIENT_OVERHEARD)."
+      }
+    },
+    "A3_C_HOLD_LISTEN": {
+      "text": "按住听听",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_2_02:a3_hold_listen."
+      }
+    },
+    "A3_C_PHONE_DOWN": {
+      "text": "先扣下",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_2_02:a3_phone_face_down."
+      }
+    },
+    "A3_C_LEAVE_PHONE": {
+      "text": "先放着",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_2_02:a3_leave_phone."
+      }
+    },
+    "A3_VO_CHEN_A": {
+      "text": "保温桶先放你那儿。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_B": {
+      "text": "别急着洗。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_C": {
+      "text": "楼道灯我叫人看了。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_D": {
+      "text": "你慢慢走。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_d (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_YUE_A": {
+      "text": "個保溫桶你先放住。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_yue_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_YUE_B": {
+      "text": "唔使急住洗。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_yue_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_YUE_C": {
+      "text": "樓梯燈我叫人睇過。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_yue_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_YUE_D": {
+      "text": "你慢慢行。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_yue_d (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_Y_A": {
+      "text": "保温桶你先放着。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_yue_gloss_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_Y_B": {
+      "text": "不用急着洗。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_yue_gloss_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_CHEN_Y_C": {
+      "text": "楼道灯我让人看过。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_chen_yue_gloss_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_ZHEN_A": {
+      "text": "门口那个馒头是甜的。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_zhen_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_ZHEN_B": {
+      "text": "今天不用回我。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_zhen_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_ZHEN_C": {
+      "text": "明早想吃，我再留。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_zhen_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_ZHEN_YUE_A": {
+      "text": "门口嗰个馒头系甜嘅。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_zhen_yue_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_ZHEN_YUE_B": {
+      "text": "今日唔使回我。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_zhen_yue_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_ZHEN_YUE_C": {
+      "text": "听朝想食，我再留。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_zhen_yue_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_ZHOU_A": {
+      "text": "伞我擦干了，放你门边。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_zhou_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_ZHOU_B": {
+      "text": "明早路滑。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_zhou_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_ZHOU_C": {
+      "text": "不用还。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_zhou_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_QIAO_A": {
+      "text": "碗还热着，你先喝。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_qiao_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_QIAO_B": {
+      "text": "今天不用下来。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_qiao_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_QIAO_C": {
+      "text": "奶粉彭哥送过了。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_qiao_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_GU_A": {
+      "text": "路过那家店，买多了一份。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_gu_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_GU_B": {
+      "text": "放楼下柜子了。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_gu_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_GU_C": {
+      "text": "不想见面，也行。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_gu_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_GU_L_A": {
+      "text": "今天不用解释。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_gu_lock_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_GU_L_B": {
+      "text": "想坐会儿，我在一楼。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_gu_lock_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_GU_L_C": {
+      "text": "想一个人待着，也行。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_gu_lock_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_SELF_A": {
+      "text": "碗在门边，还温着。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_self_a (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_SELF_B": {
+      "text": "你先吃。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_self_b (SPOKEN_VOICE)."
+      }
+    },
+    "A3_VO_SELF_C": {
+      "text": "不用回我。",
+      "context": {
+        "screen": "Dialogue:act3_being_loved",
+        "max_chars": 22,
+        "notes": "Synced from beats_act3.json:a3_2_04_self_c (SPOKEN_VOICE)."
+      }
+    },
+    "A3_C_REPLAY": {
+      "text": "再听一遍",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_2_05:a3_replay."
+      }
+    },
+    "A3_C_PUT_DOWN": {
+      "text": "先放下",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_2_05:a3_put_phone."
+      }
+    },
+    "A3_C_PLACE_VISIBLE": {
+      "text": "收在看得见的地方",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_3_04:a3_place_visible."
+      }
+    },
+    "A3_C_PLACE_ASIDE": {
+      "text": "先轻轻搁着",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_3_04:a3_place_aside."
+      }
+    },
+    "A3_C_TAP_EN": {
+      "text": "嗯",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_3_05:a3_tap_en."
+      }
+    },
+    "A3_C_TAP_SEEN": {
+      "text": "我看到了",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_3_05:a3_tap_seen."
+      }
+    },
+    "A3_C_NO_REPLY": {
+      "text": "先不回",
+      "context": {
+        "screen": "Choice:act3_being_loved",
+        "max_chars": 8,
+        "notes": "Synced from beats_act3.json:a3_3_05:a3_no_reply."
+      }
+    },
+    "A4_S00": {
+      "text": "22:14。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_1_01 (QUIET_THOUGHT)."
+      }
+    },
+    "A4_S01": {
+      "text": "门里的灯还亮着。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_1_06_chen (QUIET_THOUGHT)."
+      }
+    },
+    "A4_C_CHEN_KNOCK": {
+      "text": "去敲门",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_chen:a4_r_chen_knock."
+      }
+    },
+    "A4_C_CHEN_WAIT": {
+      "text": "先不敲",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_chen:a4_r_chen_wait."
+      }
+    },
+    "A4_C_CHEN_LISTEN": {
+      "text": "只听一会儿",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_chen:a4_r_chen_listen."
+      }
+    },
+    "A4_S02": {
+      "text": "楼下的凳子歪着。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_1_06_zhen (QUIET_THOUGHT)."
+      }
+    },
+    "A4_C_ZHEN_DOWN": {
+      "text": "下楼去",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_zhen:a4_r_zhen_down."
+      }
+    },
+    "A4_C_ZHEN_TOMORROW": {
+      "text": "明早再说",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_zhen:a4_r_zhen_tmw."
+      }
+    },
+    "A4_C_ZHEN_LOOK": {
+      "text": "看看就好",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_zhen:a4_r_zhen_look."
+      }
+    },
+    "A4_S03": {
+      "text": "风小了一点。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_1_06_zhou (QUIET_THOUGHT)."
+      }
+    },
+    "A4_C_ZHOU_BALCONY": {
+      "text": "去阳台",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_zhou:a4_r_zhou_balcony."
+      }
+    },
+    "A4_C_ZHOU_STILL": {
+      "text": "先不动",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_zhou:a4_r_zhou_still."
+      }
+    },
+    "A4_C_ZHOU_NOTE": {
+      "text": "收纸条",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_zhou:a4_r_zhou_note."
+      }
+    },
+    "A4_S04": {
+      "text": "电梯口有人等。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_1_06_qiao (QUIET_THOUGHT)."
+      }
+    },
+    "A4_C_QIAO_WALK": {
+      "text": "陪到楼下",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_qiao:a4_r_qiao_walk."
+      }
+    },
+    "A4_C_QIAO_MEAL": {
+      "text": "留份热饭",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_qiao:a4_r_qiao_meal."
+      }
+    },
+    "A4_C_QIAO_STAY": {
+      "text": "今天不出门",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_qiao:a4_r_qiao_stay."
+      }
+    },
+    "A4_S05": {
+      "text": "云还没散。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_1_06_gu (QUIET_THOUGHT)."
+      }
+    },
+    "A4_C_GU_PHOTO": {
+      "text": "拍晚霞",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_gu:a4_r_gu_photo."
+      }
+    },
+    "A4_C_GU_STAY": {
+      "text": "先不上楼",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_gu:a4_r_gu_stay."
+      }
+    },
+    "A4_C_GU_PHONE": {
+      "text": "关手机",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_gu:a4_r_gu_phone."
+      }
+    },
+    "A4_S06": {
+      "text": "水快凉了。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_1_06_self (QUIET_THOUGHT)."
+      }
+    },
+    "A4_C_SELF_KEEP": {
+      "text": "给自己留",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_self:a4_r_self_keep."
+      }
+    },
+    "A4_C_SELF_SLEEP": {
+      "text": "先睡觉",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_self:a4_r_self_sleep."
+      }
+    },
+    "A4_C_SELF_LAMP": {
+      "text": "留一盏灯",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_1_06_self:a4_r_self_lamp."
+      }
+    },
+    "A4_S10": {
+      "text": "谁啊？",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_chen_01 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_S11": {
+      "text": "蒜还没坏。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_chen_02 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_S12": {
+      "text": "我来借两瓣蒜。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_chen_03 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_S13": {
+      "text": "就两瓣？",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_chen_04 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_S14": {
+      "text": "够不够？",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_chen_05 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_S15": {
+      "text": "明早烧面。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_chen_06 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_S16": {
+      "text": "多放一瓣。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_chen_07 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_C_CHEN_THANKS": {
+      "text": "谢谢阿婆",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_chen_07:a4_g_chen_thanks."
+      }
+    },
+    "A4_C_CHEN_PAUSE": {
+      "text": "再等一下",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_chen_07:a4_g_chen_pause."
+      }
+    },
+    "A4_C_CHEN_BACK": {
+      "text": "先回去",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_chen_07:a4_g_chen_back."
+      }
+    },
+    "A4_S20": {
+      "text": "凳子别坐湿的。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_zhen_02 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_S21": {
+      "text": "明早甜的？",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_zhen_03 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_C_ZHEN_SWEET": {
+      "text": "要甜的",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_zhen_03:a4_g_zhen_sweet."
+      }
+    },
+    "A4_C_ZHEN_SALTY": {
+      "text": "要咸的",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_zhen_03:a4_g_zhen_salty."
+      }
+    },
+    "A4_C_ZHEN_EITHER": {
+      "text": "都行吧",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_zhen_03:a4_g_zhen_either."
+      }
+    },
+    "A4_S30": {
+      "text": "风小了，谢谢。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_zhou_02 (PROP_NOTE)."
+      }
+    },
+    "A4_C_ZHOU_ANON": {
+      "text": "不署名",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_zhou_02:a4_g_zhou_anon."
+      }
+    },
+    "A4_C_ZHOU_SIGN": {
+      "text": "写名字",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_zhou_02:a4_g_zhou_sign."
+      }
+    },
+    "A4_C_ZHOU_TAKE": {
+      "text": "带回去",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_zhou_02:a4_g_zhou_take."
+      }
+    },
+    "A4_S40": {
+      "text": "我今天只能陪到这里。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_qiao_02 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_S41": {
+      "text": "明早我放你门口。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_qiao_03 (SPOKEN_VOICE)."
+      }
+    },
+    "A4_S42": {
+      "text": "热饭放你门口。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_qiao_04 (PROP_NOTE)."
+      }
+    },
+    "A4_C_QIAO_PM": {
+      "text": "明天下午",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_qiao_04:a4_g_qiao_pm."
+      }
+    },
+    "A4_C_QIAO_FINE": {
+      "text": "先这样",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_qiao_04:a4_g_qiao_fine."
+      }
+    },
+    "A4_C_QIAO_NONOTE": {
+      "text": "不留字",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_qiao_04:a4_g_qiao_nonote."
+      }
+    },
+    "A4_S50": {
+      "text": "不用急着回。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_gu_02 (PROP_NOTE)."
+      }
+    },
+    "A4_C_GU_CAP": {
+      "text": "配一句话",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_gu_02:a4_g_gu_cap."
+      }
+    },
+    "A4_C_GU_ONLY": {
+      "text": "只发照片",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_gu_02:a4_g_gu_only."
+      }
+    },
+    "A4_C_GU_RECALL": {
+      "text": "先撤回",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_gu_02:a4_g_gu_recall."
+      }
+    },
+    "A4_S60": {
+      "text": "给明早。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_2_self_02 (QUIET_THOUGHT)."
+      }
+    },
+    "A4_C_SELF_LEAVE": {
+      "text": "先留着",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_self_02:a4_g_self_leave."
+      }
+    },
+    "A4_C_SELF_DRINK": {
+      "text": "先喝掉",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_self_02:a4_g_self_drink."
+      }
+    },
+    "A4_C_SELF_OFF": {
+      "text": "关灯吧",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_2_self_02:a4_g_self_off."
+      }
+    },
+    "A4_S70": {
+      "text": "22:31。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_3_01 (QUIET_THOUGHT)."
+      }
+    },
+    "A4_C_VOICE_MIC": {
+      "text": "轻说一句",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_3_01:a4_v_mic."
+      }
+    },
+    "A4_C_VOICE_CLICK": {
+      "text": "点一句",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_3_01:a4_v_click."
+      }
+    },
+    "A4_C_VOICE_FOLD": {
+      "text": "不说话",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_3_01:a4_v_fold."
+      }
+    },
+    "A4_S71": {
+      "text": "……嗯。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_3_02_mic (SPOKEN_VOICE)."
+      }
+    },
+    "A4_C_PHRASE_STILL": {
+      "text": "我还在",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_3_02_mic:a4_m_still."
+      }
+    },
+    "A4_C_PHRASE_THANKS": {
+      "text": "谢谢你",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_3_02_mic:a4_m_thanks."
+      }
+    },
+    "A4_C_PHRASE_TMW": {
+      "text": "明天见",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_3_02_mic:a4_m_tmw."
+      }
+    },
+    "A4_S75": {
+      "text": "我收到了。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_3_02_click (PROP_NOTE)."
+      }
+    },
+    "A4_C_PHRASE_GOT": {
+      "text": "我收到了",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_3_02_click:a4_k_got."
+      }
+    },
+    "A4_C_PHRASE_SLEEP": {
+      "text": "先睡吧",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_3_02_click:a4_k_sleep."
+      }
+    },
+    "A4_S80": {
+      "text": "这个周末留下的事。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_4_04_journal (PROP_NOTE)."
+      }
+    },
+    "A4_S81": {
+      "text": "给明天留一份。",
+      "context": {
+        "screen": "Dialogue:act4_love_others",
+        "max_chars": 22,
+        "notes": "Synced from beats_act4.json:a4_4_05_exits (QUIET_THOUGHT)."
+      }
+    },
+    "A4_C_EXIT_STAY": {
+      "text": "留在这里",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_4_05_exits:a4_exit_stay."
+      }
+    },
+    "A4_C_EXIT_TAKE": {
+      "text": "带走一句",
+      "context": {
+        "screen": "Choice:act4_love_others",
+        "max_chars": 8,
+        "notes": "Synced from beats_act4.json:a4_4_05_exits:a4_exit_take."
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "manifest_version": "v1",
+  "format": "ndjson",
+  "base_token": "Cdj8b6gazaFV82sLtbOconK9nsd",
+  "table_id": "tblJDpfn517Uhx8J",
+  "rev": 61,
+  "timezone": "Asia/Shanghai",
+  "query_context": {
+    "field_scope": "all_fields",
+    "record_scope": "all_records"
+  },
+  "requested_limit": 2000,
+  "records_count": 5,
+  "page_count": 1,
+  "has_more": false,
+  "record_file": "/home/dianrobot/pkson/docs/reboot_v9/feishu_upper_half_snapshot/ideas_topics.ndjson",
+  "record_file_size_bytes": 3838,
+  "manifest_file": "/home/dianrobot/pkson/docs/reboot_v9/feishu_upper_half_snapshot/ideas_topics.manifest.json",
+  "columns": {
+    "record_id": {
+      "physical_type": "string",
+      "stats": {
+        "max_length": 16
+      },
+      "example": "reczz28pn5JRDlw1"
+    },
+    "已进原型": {
+      "field_id": "fld95Vm29q",
+      "field_type": "checkbox",
+      "physical_type": "boolean",
+      "stats": {
+        "true_count": 5
+      },
+      "example": true
+    },
+    "想法 / 议题": {
+      "field_id": "fldiFxlMUr",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 130
+      },
+      "example": "Godot 4 + Android 导出模板 + JDK / Android SDK 缺失组件 配齐"
+    },
+    "截图 / 草图": {
+      "field_id": "fldKeKYTdL",
+      "field_type": "attachment",
+      "physical_type": "array<struct<file_token string, size number, name string>>",
+      "stats": {
+        "empty_count": 5,
+        "max_length": 0,
+        "avg_length": 0
+      },
+      "hint": "All values are empty; type inference may be ambiguous. Avoid analyzing this column unless required."
+    },
+    "提出人": {
+      "field_id": "fldjEv4sH1",
+      "field_type": "created_by",
+      "physical_type": "array<struct<id string, name string>>",
+      "stats": {
+        "empty_count": 0,
+        "max_length": 1,
+        "avg_length": 1
+      },
+      "example": [
+        {
+          "id": "ou_f9a8d215404f6095b781d8fc7e95f241",
+          "name": "何泰生"
+        }
+      ]
+    },
+    "提出时间": {
+      "field_id": "fldreWJnx8",
+      "field_type": "created_at",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "min": "2026-12-25T21:00:30.000+08:00",
+        "max": "2026-12-25T22:35:55.000+08:00"
+      },
+      "example": "2026-12-25T21:00:30.000+08:00"
+    },
+    "标签": {
+      "field_id": "fldnEInU59",
+      "field_type": "select",
+      "physical_type": "array<string>",
+      "stats": {
+        "empty_count": 0,
+        "max_length": 2,
+        "avg_length": 1.6
+      },
+      "example": [
+        "技术方案"
+      ]
+    },
+    "状态": {
+      "field_id": "fldGiZvrMW",
+      "field_type": "select",
+      "physical_type": "array<string>",
+      "stats": {
+        "empty_count": 0,
+        "max_length": 1,
+        "avg_length": 1
+      },
+      "example": [
+        "已采用"
+      ]
+    },
+    "结论": {
+      "field_id": "fldQSZt0Tv",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 166
+      },
+      "example": "确立 Godot 4.8 离线优先四端构建管线（Win/Linux/Android/Web），配置自动化导出、字集裁剪与五层 QA 门禁。"
+    },
+    "说明与参考": {
+      "field_id": "fldB78Av8E",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 97
+      },
+      "example": "https://hustdian.feishu.cn/docx/MnpHd0GpMo49wlxjGj3cadlJnLc"
+    }
+  }
+}

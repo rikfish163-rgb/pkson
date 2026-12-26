@@ -1,0 +1,11 @@
+{
+  "tool": "check_godot_project",
+  "schema": 1,
+  "root": "/home/dianrobot/pkson/game",
+  "files_checked": 267,
+  "error_count": 0,
+  "warning_count": 0,
+  "errors": [],
+  "warnings": [],
+  "truncated": false
+}

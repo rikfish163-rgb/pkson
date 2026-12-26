@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 《字不听话》 (Unruly Words) contributors
+Copyright (c) 2026 《给明天留一份》 (Save Some for Tomorrow) contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,6 +20,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Note: the MIT License covers the project's original code. Third-party assets
-keep their own licenses; see unruly_words/assets/external/SOURCES.md and
-unruly_words/AI_DISCLOSURE.md.
+Note: This MIT License covers the project's original scripts, shaders, and
+tooling for 《给明天留一份》 (Save Some for Tomorrow). Third-party open-source
+engines, fonts, and audio corpora keep their own licenses; see
+game/ASSETS_LICENSES.md and game/AI_DISCLOSURE.md.

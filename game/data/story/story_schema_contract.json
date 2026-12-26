@@ -1,0 +1,552 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pkson.local/schemas/reboot_v9/story_schema_contract.v1.json",
+  "title": "Save Some for Tomorrow (给明天留一份) v9.0 Story Data & Runtime Contract",
+  "description": "Canonical JSON schema and normative validation contract shared across chapters.json, beats_{prologue,act1,act2,act3,act4}.json, strings_zh.json, and Godot 4.8 StoryRuntime / BranchRouter. Enforces SUP-8 (audit_s1b_scripts.md) and SUP-10 (audit_s2_specs_alignment.md) fixes: AUD-4 buses only (Voice_Close/Voice_Diegetic), zero duplicate screen-text subtitles, zero 回家/reconcile leaks under family_boundary_locked, and strict cinema copy caps.",
+  "schema_version": 1,
+  "canonical_vocabularies": {
+    "scene_ids": [
+      "scene_00_title_warm_window",
+      "scene_01_rain_commute_store",
+      "scene_02_apt_night_desk",
+      "scene_03_hallway_outage_awning",
+      "scene_04_dusk_doorway_kitchen",
+      "scene_05_morning_open_window"
+    ],
+    "scene_short_aliases": {
+      "scene_00": "scene_00_title_warm_window",
+      "scene_01": "scene_01_rain_commute_store",
+      "scene_02": "scene_02_apt_night_desk",
+      "scene_03": "scene_03_hallway_outage_awning",
+      "scene_04": "scene_04_dusk_doorway_kitchen",
+      "scene_05": "scene_05_morning_open_window"
+    },
+    "emotional_pillars": [
+      "SELF_LOVE",
+      "UNDERSTAND_LOVE",
+      "BEING_LOVED",
+      "LOVE_OTHERS"
+    ],
+    "primary_tracks": [
+      "UNSET",
+      "CAMPUS",
+      "WORKPLACE",
+      "SOLO_URBAN",
+      "FAMILY_INTIMATE"
+    ],
+    "route_ids": [
+      "chen",
+      "zhen",
+      "zhou",
+      "qiao",
+      "gu",
+      "self"
+    ],
+    "posture_ids": [
+      "T1_HARD_CARRY",
+      "T2_SOCIAL_LOW",
+      "T3_SLOW_SPEAK",
+      "T4_CAREGIVER",
+      "T5_SUNDAY_EMPTY",
+      "T6_FAMILY_LOCK"
+    ],
+    "dialect_affinities": [
+      "MANDARIN",
+      "SOUTHERN_SOFT",
+      "CANTONESE"
+    ],
+    "self_erasure_patterns": [
+      "UNSET",
+      "OVER_FUNCTIONING",
+      "SHUTDOWN",
+      "SILENCE_ACHE"
+    ],
+    "run_modes": [
+      "FULL_RUN",
+      "SHOWCASE_SLICE"
+    ],
+    "lighting_moods": [
+      "RAIN_NIGHT",
+      "CONVENIENCE_NEON",
+      "WARM_LAMP",
+      "STEAM_DUSK",
+      "MORNING_SUN"
+    ],
+    "delivery_modes": [
+      "SPOKEN_VOICE",
+      "AMBIENT_OVERHEARD",
+      "QUIET_THOUGHT",
+      "PROP_NOTE"
+    ],
+    "gesture_kinds": [
+      "TAP_TOUCH",
+      "HOLD_WARMTH",
+      "DRAG_WIPE",
+      "SLIDE_OPEN",
+      "VOICE_OR_HOLD"
+    ],
+    "gesture_verbs": [
+      "WIPE",
+      "POUR",
+      "PEEL",
+      "HOLD",
+      "PLACE",
+      "FLIP"
+    ],
+    "aud4_voice_buses": [
+      "Voice_Close",
+      "Voice_Diegetic"
+    ],
+    "aud4_all_buses": [
+      "Master",
+      "Music",
+      "MusicDuck",
+      "Ambience",
+      "SFX",
+      "Voice_Close",
+      "Voice_Diegetic",
+      "UI",
+      "MicCapture"
+    ],
+    "forbidden_legacy_buses": [
+      "BGM",
+      "Foley",
+      "Voice",
+      "VoiceClose",
+      "VoiceRoom",
+      "VoiceStreet"
+    ],
+    "locked_speaker_branch_ids": [
+      "chen_apo",
+      "azhen",
+      "zhoushu",
+      "xiaogu",
+      "qiaoqiao",
+      "pengge",
+      "convenience_clerk",
+      "night_radio_host",
+      "cantonese_auntie",
+      "cantonese_uncle",
+      "child_corridor",
+      "teen_corridor",
+      "home_voice_f",
+      "home_voice_m"
+    ],
+    "canonical_prop_ids": [
+      "prop_tissue_pack",
+      "prop_veg_bag",
+      "prop_fog_glass",
+      "prop_riceball",
+      "prop_phone",
+      "prop_rain_window",
+      "prop_voice_lamp",
+      "prop_warm_bag",
+      "prop_calendar_note",
+      "prop_hot_cup",
+      "prop_noodle_bowl",
+      "prop_tangerine",
+      "prop_radio",
+      "prop_desk_lamp",
+      "prop_thermos",
+      "prop_fold_seal"
+    ]
+  },
+  "sup8_normative_invariants": {
+    "subtitle_rules": {
+      "rendered_lines_max": 1,
+      "target_max_chars": 22,
+      "default_scale_max_chars": 24,
+      "large_scale_max_chars": 16,
+      "absolute_hard_max_chars": 28,
+      "forbid_duplicate_static_ui_text": true,
+      "forbid_narrating_visible_action": true,
+      "forbid_ambient_bed_wav_as_subtitled_dialogue": true,
+      "no_identical_cue_within_sec": 10.0,
+      "min_display_sec": 1.0,
+      "max_reading_cps": 9.0,
+      "min_silence_ratio": 0.3
+    },
+    "choice_rules": {
+      "max_pills": 3,
+      "min_chars": 3,
+      "target_max_chars": 8,
+      "hard_max_chars": 12,
+      "explicit_1char_allowlist": ["嗯"],
+      "forbid_personality_or_moral_labels": true,
+      "require_equal_dignity_quiet_or_pause_path": true
+    },
+    "family_boundary_locked_rules": {
+      "irreversible": true,
+      "hard_block_event_flag": "is_family_reconcile_prompt",
+      "forbidden_speaker_branch_ids": ["home_voice_f", "home_voice_m"],
+      "forbidden_substrings_when_locked": [
+        "回家",
+        "父母",
+        "妈妈",
+        "爸爸",
+        "和解",
+        "原谅",
+        "家里",
+        "打电话",
+        "他们其实",
+        "刀子嘴豆腐心"
+      ],
+      "forbid_mentioning_unopened_family_voice_in_keepsake": true,
+      "allow_neighbor_cantonese_voices": true
+    },
+    "anti_cringe_and_clean_slate_blacklist": [
+      "字不听话",
+      "WordBoard",
+      "词块",
+      "拼字格",
+      "三笔短笺",
+      "六关",
+      "你值得被温柔以待",
+      "一切都会好起来的",
+      "明天会更好",
+      "加油你最棒",
+      "学会爱自己才能",
+      "疗愈",
+      "治愈之旅",
+      "内在小孩",
+      "课题分离",
+      "原生家庭创伤",
+      "回避型依恋",
+      "讨好型人格",
+      "情绪价值",
+      "正能量",
+      "恭喜解锁",
+      "好感度",
+      "温暖值+"
+    ],
+    "keepsake_invariants": {
+      "allow_zero_to_n_items": true,
+      "min_keepsake_items": 0,
+      "zero_item_fallback_id": "morning_cup_fallback",
+      "zero_item_fallback_prop_id": "prop_hot_cup",
+      "forbid_hardcoded_index_assumption": true,
+      "forbid_unearned_generic_i_love_you": true,
+      "forbid_fabricated_unplayed_actions": true,
+      "clipboard_carryout_zero_watermark": true,
+      "clipboard_carryout_never_auto_send": true
+    },
+    "sup9_continuity_invariants": {
+      "refusal_choices_never_force_action": true,
+      "choice_must_precede_controlled_action": true,
+      "act4_gesture_modes": ["active", "quiet"],
+      "act4_voice_modes": ["mic", "click", "fold", "silence"],
+      "forbid_null_voice_mode": true,
+      "phone_face_enum": ["up", "down", "muted"],
+      "voice_listen_enum": ["unopened", "partial", "finished", "replayed"],
+      "still_object_enum": ["note_cup", "tangerine_peel", "photo", "none"],
+      "forbid_cross_speaker_wav_reuse": true,
+      "yue_female_003_exclusive_owner": "direct_neighborhood_help_call",
+      "wind_chime_material": "dishwashing_sponge",
+      "chen_apo_thermos_distinct_from_azhen_prologue_bag": true,
+      "forbid_invented_living_room": true
+    },
+    "telemetry_privacy_invariants": {
+      "forbidden_save_keys": [
+        "hesitation_ms",
+        "hesitation_sec",
+        "retry_count",
+        "retries",
+        "idle_seconds",
+        "dwell_ms",
+        "mic_pcm",
+        "mic_recording",
+        "audio_recording_path",
+        "voice_transcript_raw"
+      ]
+    }
+  },
+  "loader_normalization_contract": {
+    "description": "StoryRuntime accepts both multi-event act bundles (events: SceneEventDef[]) and single-event act files (top-level event_id + beats: DialogueBeat[]), normalizing both into SceneEventDef resources mapped to game/scripts/domain/*.gd.",
+    "supported_beats_file_shapes": ["act_bundle", "single_event_act"],
+    "alias_rejection_policy": "Reject legacy voice bus strings (VoiceClose, VoiceRoom, VoiceStreet, Voice, BGM, Foley) at validation time; only Voice_Close and Voice_Diegetic are valid in shipped JSON.",
+    "speaker_mode_rule": "Any beat where the player speaks aloud or uses the opt-in mic must use delivery_mode='SPOKEN_VOICE' (or allow_mic_voice_response=true), never delivery_mode='QUIET_THOUGHT'."
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/ActBundleFile" },
+    { "$ref": "#/$defs/SingleEventActFile" }
+  ],
+  "$defs": {
+    "SceneId": {
+      "type": "string",
+      "enum": [
+        "scene_00_title_warm_window",
+        "scene_01_rain_commute_store",
+        "scene_02_apt_night_desk",
+        "scene_03_hallway_outage_awning",
+        "scene_04_dusk_doorway_kitchen",
+        "scene_05_morning_open_window"
+      ]
+    },
+    "EmotionalPillar": {
+      "type": "string",
+      "enum": ["SELF_LOVE", "UNDERSTAND_LOVE", "BEING_LOVED", "LOVE_OTHERS"]
+    },
+    "PrimaryTrack": {
+      "type": "string",
+      "enum": ["UNSET", "CAMPUS", "WORKPLACE", "SOLO_URBAN", "FAMILY_INTIMATE"]
+    },
+    "RouteId": {
+      "type": "string",
+      "enum": ["chen", "zhen", "zhou", "qiao", "gu", "self"]
+    },
+    "RouteOrPostureId": {
+      "type": "string",
+      "enum": [
+        "chen",
+        "zhen",
+        "zhou",
+        "qiao",
+        "gu",
+        "self",
+        "T1_HARD_CARRY",
+        "T2_SOCIAL_LOW",
+        "T3_SLOW_SPEAK",
+        "T4_CAREGIVER",
+        "T5_SUNDAY_EMPTY",
+        "T6_FAMILY_LOCK"
+      ]
+    },
+    "LightingMood": {
+      "type": "string",
+      "enum": ["RAIN_NIGHT", "CONVENIENCE_NEON", "WARM_LAMP", "STEAM_DUSK", "MORNING_SUN"]
+    },
+    "DeliveryMode": {
+      "type": "string",
+      "enum": ["SPOKEN_VOICE", "AMBIENT_OVERHEARD", "QUIET_THOUGHT", "PROP_NOTE"]
+    },
+    "GestureKind": {
+      "type": "string",
+      "enum": ["TAP_TOUCH", "HOLD_WARMTH", "DRAG_WIPE", "SLIDE_OPEN", "VOICE_OR_HOLD"]
+    },
+    "GestureVerb": {
+      "type": "string",
+      "enum": ["WIPE", "POUR", "PEEL", "HOLD", "PLACE", "FLIP"]
+    },
+    "VoiceBus": {
+      "type": "string",
+      "enum": ["Voice_Close", "Voice_Diegetic"]
+    },
+    "VoiceCue": {
+      "type": "object",
+      "required": ["cue_id", "bus_name"],
+      "properties": {
+        "cue_id": { "type": "string", "minLength": 1 },
+        "role_pool": { "type": "string" },
+        "stream_path": { "type": "string" },
+        "character_voice_key": { "type": "string" },
+        "speaker_branch_id": { "type": "string" },
+        "bus_name": { "$ref": "#/$defs/VoiceBus" },
+        "volume_db": { "type": "number", "minimum": -24.0, "maximum": 6.0, "default": -1.5 },
+        "pitch_scale": { "type": "number", "minimum": 0.97, "maximum": 1.03, "default": 1.0 },
+        "duck_music_db": { "type": "number", "minimum": -18.0, "maximum": 0.0, "default": -7.0 },
+        "duck_ambience_db": { "type": "number", "minimum": -18.0, "maximum": 0.0, "default": -4.5 },
+        "accessibility_caption": { "type": "string", "maxLength": 24, "default": "" },
+        "is_ambient_bed": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": true
+    },
+    "BeatChoice": {
+      "type": "object",
+      "required": ["choice_id", "label_text"],
+      "properties": {
+        "choice_id": { "type": "string", "minLength": 1 },
+        "choice_key": { "type": "string" },
+        "label_text": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "is_quiet_option": { "type": "boolean", "default": false },
+        "track_nudge": { "$ref": "#/$defs/PrimaryTrack" },
+        "track_weight": { "type": "number", "minimum": 0.0, "maximum": 10.0, "default": 0.0 },
+        "route_nudges": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "dialect_nudge": { "type": "integer", "minimum": -1, "maximum": 2, "default": -1 },
+        "erasure_pattern_nudge": { "type": "string" },
+        "sets_lens_intimacy": { "type": "boolean", "default": false },
+        "sets_lens_ai_fatigue": { "type": "boolean", "default": false },
+        "sets_low_social_battery": { "type": "boolean", "default": false },
+        "locks_family_boundary": { "type": "boolean", "default": false },
+        "pillar_deltas": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": -1.0, "maximum": 1.0 }
+        },
+        "sets_flags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "sets_boundaries": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "jump_to_beat_id": { "type": "string", "default": "" }
+      },
+      "additionalProperties": true
+    },
+    "DialogueBeat": {
+      "type": "object",
+      "required": ["beat_id", "delivery_mode"],
+      "properties": {
+        "beat_id": { "type": "string", "minLength": 1 },
+        "scene_id": { "type": "string" },
+        "line_key": { "type": "string", "default": "" },
+        "delivery_mode": { "$ref": "#/$defs/DeliveryMode" },
+        "speaker_display": { "type": "string", "maxLength": 10, "default": "" },
+        "line_text": { "type": "string", "maxLength": 28, "default": "" },
+        "voice_cue": {
+          "anyOf": [
+            { "$ref": "#/$defs/VoiceCue" },
+            { "type": "null" }
+          ]
+        },
+        "pre_hold_sec": { "type": "number", "minimum": 0.0, "maximum": 10.0, "default": 0.35 },
+        "post_hold_sec": { "type": "number", "minimum": 0.0, "maximum": 10.0, "default": 0.85 },
+        "camera_cue_id": { "type": "string", "default": "" },
+        "stage_cue_id": { "type": "string", "default": "" },
+        "required_flags": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "blocked_by_boundaries": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "required_routes": { "type": "array", "items": { "$ref": "#/$defs/RouteId" } },
+        "forbidden_routes": { "type": "array", "items": { "$ref": "#/$defs/RouteId" } },
+        "require_family_boundary_locked": { "type": ["boolean", "null"] },
+        "is_family_reconcile_prompt": { "type": "boolean", "default": false },
+        "allow_mic_voice_response": { "type": "boolean", "default": false },
+        "mic_fallback_label": { "type": "string", "maxLength": 12, "default": "" },
+        "silence_beat": { "type": "boolean", "default": false },
+        "silence_hold_sec": { "type": "number", "minimum": 0.0, "maximum": 10.0 },
+        "included_in_showcase": { "type": "boolean", "default": false },
+        "choices": {
+          "type": "array",
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/BeatChoice" },
+          "default": []
+        },
+        "next_beat_id": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "TactilePropAction": {
+      "type": "object",
+      "required": ["action_id", "prop_node_id", "gesture_kind"],
+      "properties": {
+        "action_id": { "type": "string", "minLength": 1 },
+        "prop_node_id": { "type": "string", "minLength": 1 },
+        "gesture_kind": { "$ref": "#/$defs/GestureKind" },
+        "gesture_verb": { "$ref": "#/$defs/GestureVerb" },
+        "prompt_icon_id": { "type": "string", "default": "warm_ring" },
+        "prompt_short_hint": { "type": "string", "maxLength": 4, "default": "" },
+        "idle_hint_delay_sec": { "type": "number", "minimum": 4.0, "maximum": 20.0, "default": 12.0 },
+        "hold_fallback_sec": { "type": "number", "minimum": 0.0, "maximum": 5.0, "default": 1.2 },
+        "drag_distance_px": { "type": "number", "minimum": 0.0, "maximum": 400.0, "default": 96.0 },
+        "mic_optional": { "type": "boolean", "default": false },
+        "mic_energy_threshold_db": { "type": "number", "minimum": -55.0, "maximum": -10.0, "default": -34.0 },
+        "mic_sustain_sec": { "type": "number", "minimum": 0.2, "maximum": 4.0, "default": 0.9 },
+        "foley_sfx_id": { "type": "string", "default": "" },
+        "stage_state_after": { "type": "string", "default": "" },
+        "reaction_beat_id": { "type": "string", "default": "" },
+        "track_nudge": { "$ref": "#/$defs/PrimaryTrack" },
+        "track_weight": { "type": "number", "minimum": 0.0, "maximum": 10.0, "default": 0.0 },
+        "locks_family_boundary": { "type": "boolean", "default": false },
+        "pillar_deltas": { "type": "object", "additionalProperties": { "type": "number" } },
+        "sets_flags": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "ledger_pillar": { "type": "integer", "minimum": -1, "maximum": 3, "default": -1 },
+        "ledger_memory_key": { "type": "string", "default": "" },
+        "ledger_memory_text": { "type": "string", "maxLength": 24, "default": "" },
+        "ledger_voice_echo_cue_id": { "type": "string", "default": "" }
+      },
+      "additionalProperties": true
+    },
+    "BranchRule": {
+      "type": "object",
+      "required": ["next_event_id"],
+      "properties": {
+        "next_event_id": { "type": "string", "minLength": 1 },
+        "priority": { "type": "integer", "default": 0 },
+        "match_tracks": { "type": "array", "items": { "$ref": "#/$defs/PrimaryTrack" }, "default": [] },
+        "match_routes": { "type": "array", "items": { "$ref": "#/$defs/RouteOrPostureId" }, "default": [] },
+        "require_family_boundary_locked": { "type": "boolean", "default": false },
+        "required_flags": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "forbidden_flags": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "forbidden_boundaries": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "min_pillar_resonance": { "type": "object", "additionalProperties": { "type": "number" } }
+      },
+      "additionalProperties": true
+    },
+    "SceneEventDef": {
+      "type": "object",
+      "required": ["event_id", "pillar", "stage_id", "beats"],
+      "properties": {
+        "event_id": { "type": "string", "minLength": 1 },
+        "display_title": { "type": "string" },
+        "pillar": { "$ref": "#/$defs/EmotionalPillar" },
+        "day_index": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "time_label": { "type": "string" },
+        "scene_id": { "$ref": "#/$defs/SceneId" },
+        "stage_id": { "$ref": "#/$defs/SceneId" },
+        "entry_camera_cue_id": { "type": "string", "default": "cam_wide" },
+        "lighting_mood": { "$ref": "#/$defs/LightingMood" },
+        "ambience_track_id": { "type": "string", "default": "" },
+        "music_stem_level": { "type": "integer", "minimum": 0, "maximum": 3, "default": 0 },
+        "eligibility_tracks": { "type": "array", "items": { "$ref": "#/$defs/PrimaryTrack" } },
+        "eligibility_routes": { "type": "array", "items": { "type": "string" } },
+        "included_in_showcase": { "type": "boolean", "default": true },
+        "is_family_reconcile_prompt": { "type": "boolean", "default": false },
+        "required_flags": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "blocked_by_boundaries": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "establish_hold_sec": { "type": "number", "minimum": 0.0, "maximum": 8.0, "default": 3.5 },
+        "aftertaste_hold_sec": { "type": "number", "minimum": 0.0, "maximum": 8.0, "default": 3.0 },
+        "beats": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/DialogueBeat" } },
+        "tactile_actions": { "type": "array", "items": { "$ref": "#/$defs/TactilePropAction" }, "default": [] },
+        "required_action_ids": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "next_rules": { "type": "array", "items": { "$ref": "#/$defs/BranchRule" }, "default": [] }
+      },
+      "additionalProperties": true
+    },
+    "ActBundleFile": {
+      "type": "object",
+      "required": ["schema_version", "act_id", "pillar", "scene_id", "events"],
+      "properties": {
+        "schema_version": { "type": "integer", "const": 1 },
+        "act_id": { "type": "string", "minLength": 1 },
+        "display_title": { "type": "string" },
+        "pillar": { "$ref": "#/$defs/EmotionalPillar" },
+        "day_index": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "scene_id": { "$ref": "#/$defs/SceneId" },
+        "stage_id": { "$ref": "#/$defs/SceneId" },
+        "start_event_id": { "type": "string" },
+        "finale_event_id": { "type": "string" },
+        "next_act_event_id": { "type": "string" },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/SceneEventDef" }
+        },
+        "strings": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "maxLength": 28 }
+        }
+      },
+      "additionalProperties": true
+    },
+    "SingleEventActFile": {
+      "allOf": [
+        { "$ref": "#/$defs/SceneEventDef" },
+        {
+          "type": "object",
+          "required": ["schema_version", "scene_id"],
+          "properties": {
+            "schema_version": { "type": "integer", "const": 1 },
+            "strings": {
+              "type": "object",
+              "additionalProperties": { "type": "string", "maxLength": 28 }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

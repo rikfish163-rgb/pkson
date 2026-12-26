@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{
+  "assertions_failed": 0,
+  "assertions_passed": 133,
+  "cases": [
+    {
+      "failed": 0,
+      "name": "test_aud4_nine_buses_and_routing",
+      "passed": 22,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_voice_manifest_loads_and_validates",
+      "passed": 37,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_voice_note_player_play_pause_003_replay",
+      "passed": 25,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_mic_presence_sensor_zero_mic_parity",
+      "passed": 24,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_audio_stage_zero_mic_and_bus_audit",
+      "passed": 25,
+      "status": "PASS"
+    }
+  ],
+  "failures": [],
+  "suite": "test_audio_and_zero_mic",
+  "verdict": "PASS"
+}

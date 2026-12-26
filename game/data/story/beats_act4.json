@@ -1,0 +1,2878 @@
+{
+  "schema_version": 1,
+  "event_id": "act4_love_others",
+  "display_title": "给明天留一份",
+  "pillar": "LOVE_OTHERS",
+  "pillar_id": 3,
+  "day_index": 4,
+  "time_label": "周日 22:14 · 周一清晨",
+  "scene_id": "scene_05_morning_open_window",
+  "stage_id": "scene_05_morning_open_window",
+  "entry_camera_cue_id": "cam_desk_wide",
+  "lighting_mood": "MORNING_SUN",
+  "ambience_track_id": "AMB_MORNING",
+  "music_stem_level": 1,
+  "included_in_showcase": true,
+  "is_family_reconcile_prompt": false,
+  "establish_hold_sec": 3.5,
+  "aftertaste_hold_sec": 4.0,
+  "start_beat_id": "a4_1_01",
+  "time_card_line_key": "A4_S00",
+  "time_card_line_text": "22:14。",
+  "routes": [
+    "chen",
+    "zhen",
+    "zhou",
+    "qiao",
+    "gu",
+    "self"
+  ],
+  "route_table": {
+    "chen": {
+      "mirror": "陈阿婆",
+      "gesture_kind": "borrow_garlic",
+      "keepsake_item_added": "小碗与两瓣蒜",
+      "speaker_display": "陈阿婆",
+      "speaker_branch_id": "chen_apo",
+      "ref_wav": "assets/audio/voices/06_elderly/elderly_female_002.wav",
+      "bus_name": "Voice_Close",
+      "route_phrase": "蒜我收下了。"
+    },
+    "zhen": {
+      "mirror": "阿珍",
+      "gesture_kind": "stool_windchime",
+      "keepsake_item_added": "包好的风铃",
+      "speaker_display": "阿珍",
+      "speaker_branch_id": "azhen",
+      "ref_wav": "assets/audio/voices/05_middle_aged/middle_female_020.wav",
+      "bus_name": "Voice_Close",
+      "route_phrase": "凳子摆好了。"
+    },
+    "zhou": {
+      "mirror": "周叔",
+      "gesture_kind": "flowerpot_note",
+      "keepsake_item_added": "阳台纸条",
+      "speaker_display": "周叔",
+      "speaker_branch_id": "zhoushu",
+      "ref_wav": "assets/audio/voices/05_middle_aged/middle_male_038.wav",
+      "bus_name": "Voice_Close",
+      "route_phrase": "纸条压好了。"
+    },
+    "qiao": {
+      "mirror": "乔乔",
+      "gesture_kind": "walk_boundary_meal",
+      "keepsake_item_added": "留给乔乔的饭盒",
+      "speaker_display": "乔乔",
+      "speaker_branch_id": "qiaoqiao",
+      "ref_wav": "assets/audio/voices/04_adult/adult_female_008.wav",
+      "bus_name": "Voice_Close",
+      "route_phrase": "明天下午见。"
+    },
+    "gu": {
+      "mirror": "小顾",
+      "gesture_kind": "sunset_photo",
+      "keepsake_item_added": "晚霞照片",
+      "speaker_display": "小顾",
+      "speaker_branch_id": "xiaogu",
+      "ref_wav": "assets/audio/voices/04_adult/adult_male_027.wav",
+      "bus_name": "Voice_Close",
+      "route_phrase": "不用急着回。"
+    },
+    "self": {
+      "mirror": "明早的自己",
+      "gesture_kind": "water_lamp",
+      "keepsake_item_added": "温水与微灯",
+      "speaker_display": "明早的自己",
+      "speaker_branch_id": "pengge",
+      "ref_wav": "assets/audio/voices/04_adult/adult_male_011.wav",
+      "bus_name": "Voice_Close",
+      "route_phrase": "明早见。"
+    }
+  },
+  "ambient_voice_bed": {
+    "scene_bed_id": "morning",
+    "bus_name": "Voice_Diegetic",
+    "subtitled": false,
+    "clips": [
+      "assets/audio/voices/02_teen/teen_male_058.wav",
+      "assets/audio/voices/03_young_adult/young_male_056.wav",
+      "assets/audio/voices/04_adult/adult_male_028.wav",
+      "assets/audio/voices/05_middle_aged/middle_male_037.wav",
+      "assets/audio/voices/06_elderly/elderly_male_003.wav"
+    ]
+  },
+  "family_boundary_locked": {
+    "overlay": true,
+    "does_not_replace_route": true,
+    "blocked_speakers": [
+      "mother",
+      "father",
+      "home_voice_f",
+      "home_voice_m"
+    ],
+    "blocked_gesture_targets": [
+      "mother",
+      "father",
+      "parents",
+      "family_home"
+    ],
+    "hide_unhandled_family_voice_in_journal": true,
+    "forbidden_player_facing_terms": [
+      "父母",
+      "妈妈",
+      "爸爸",
+      "回家",
+      "和解",
+      "原谅",
+      "家里",
+      "联系父母",
+      "打电话",
+      "他们其实"
+    ],
+    "warmth_sources": [
+      "neighbor",
+      "friend",
+      "tomorrow_self"
+    ]
+  },
+  "keepsake_items_guard": {
+    "min_items": 1,
+    "max_items": 3,
+    "allow_fewer_than_three": true,
+    "forbid_fabricated_items": true,
+    "render_mode": "iterate_existing_only",
+    "empty_fallback_stage_cue": "desk_warm_lamp_only",
+    "slot_guards": [
+      {
+        "slot_index": 0,
+        "require_len_gte": 1,
+        "skip_if_absent": true
+      },
+      {
+        "slot_index": 1,
+        "require_len_gte": 2,
+        "skip_if_absent": true
+      },
+      {
+        "slot_index": 2,
+        "require_len_gte": 3,
+        "skip_if_absent": true
+      }
+    ]
+  },
+  "state_enums": {
+    "route": [
+      "chen",
+      "zhen",
+      "zhou",
+      "qiao",
+      "gu",
+      "self"
+    ],
+    "family_boundary_locked": [
+      true,
+      false
+    ],
+    "gesture_target": [
+      "chen",
+      "zhen",
+      "zhou",
+      "qiao",
+      "gu",
+      "self"
+    ],
+    "gesture_kind": [
+      "borrow_garlic",
+      "stool_windchime",
+      "flowerpot_note",
+      "walk_boundary_meal",
+      "sunset_photo",
+      "water_lamp"
+    ],
+    "voice_mode": [
+      "mic",
+      "click",
+      "fold"
+    ],
+    "keepsake_exit": [
+      "stay",
+      "take"
+    ]
+  },
+  "implicit_tracks": {
+    "T1_HARD_CARRY": "允许只留一件小物，不要求一次全拿",
+    "T2_SOCIAL_LOW": "每条路线保留不敲门、不开口或折纸路径",
+    "T3_SLOW_SPEAK": "开麦、点句、折纸三路平权，无倒计时",
+    "T4_CAREGIVER": "乔乔路线明确边界与互留热饭",
+    "T5_SUNDAY_EMPTY": "小顾路线发完晚霞即安静，不催回复",
+    "T6_FAMILY_LOCK": "严守 family_boundary_locked 禁区，终幕仅保留可承受关系"
+  },
+  "copy_caps": {
+    "preferred_subtitle_chars": 22,
+    "hard_subtitle_chars": 24,
+    "choice_min_chars": 3,
+    "choice_max_chars": 8,
+    "max_choice_pills": 3
+  },
+  "montage_frames": [
+    {
+      "frame_id": "a4_m_01",
+      "start_sec": 0.0,
+      "end_sec": 7.0,
+      "duration_sec": 7.0,
+      "transition": "冷杯到热茶",
+      "camera_cue_id": "cam_montage_cup",
+      "stage_cue_id": "montage_01_cold_cup_to_hot_tea",
+      "foley_sfx_id": "SFX_POUR_TEA",
+      "subtitled": false
+    },
+    {
+      "frame_id": "a4_m_02",
+      "start_sec": 7.0,
+      "end_sec": 14.0,
+      "duration_sec": 7.0,
+      "transition": "雨窗到推开的晨光窗",
+      "camera_cue_id": "cam_montage_window",
+      "stage_cue_id": "montage_02_rain_to_morning_window",
+      "foley_sfx_id": "SFX_WINDOW_OPEN",
+      "subtitled": false
+    },
+    {
+      "frame_id": "a4_m_03",
+      "start_sec": 14.0,
+      "end_sec": 22.0,
+      "duration_sec": 8.0,
+      "transition": "空桌到本局实际留下的物件",
+      "camera_cue_id": "cam_montage_desk_keepsakes",
+      "stage_cue_id": "montage_03_empty_desk_to_actual_keepsakes",
+      "foley_sfx_id": "SFX_MORNING_BREEZE",
+      "subtitled": false,
+      "render_actual_keepsakes_only": true
+    }
+  ],
+  "journal_entries": [
+    {
+      "entry_id": "a4_j_door_in",
+      "text": "你把门边的东西拿进了屋。",
+      "required_flags": [
+        "door_item_taken_in"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act3"
+    },
+    {
+      "entry_id": "a4_j_door_left",
+      "text": "你把门边的东西先留着。",
+      "required_flags": [
+        "door_item_left_at_door"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act3"
+    },
+    {
+      "entry_id": "a4_j_voice_done",
+      "text": "你把那条语音听完了。",
+      "required_flags": [
+        "voice_listen_finished"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act3"
+    },
+    {
+      "entry_id": "a4_j_phone_down",
+      "text": "你把手机先扣下了。",
+      "required_flags": [
+        "phone_face_down"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act3"
+    },
+    {
+      "entry_id": "a4_j_garlic",
+      "text": "你去门边借了两瓣蒜。",
+      "required_flags": [
+        "gesture_borrow_garlic"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act4"
+    },
+    {
+      "entry_id": "a4_j_stool",
+      "text": "你扶正了凳子，包好风铃。",
+      "required_flags": [
+        "gesture_stool_windchime"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act4"
+    },
+    {
+      "entry_id": "a4_j_pot",
+      "text": "你把阳台的花盆垫稳了。",
+      "required_flags": [
+        "gesture_flowerpot_note"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act4"
+    },
+    {
+      "entry_id": "a4_j_qiao_meal",
+      "text": "你把热饭留在了乔乔门口。",
+      "required_flags": [
+        "gesture_walk_boundary_meal"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act4"
+    },
+    {
+      "entry_id": "a4_j_sunset",
+      "text": "你拍下晚霞发给了小顾。",
+      "required_flags": [
+        "gesture_sunset_photo"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act4"
+    },
+    {
+      "entry_id": "a4_j_water",
+      "text": "你给明早留了温水和小灯。",
+      "required_flags": [
+        "gesture_water_lamp"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act4"
+    },
+    {
+      "entry_id": "a4_j_fold",
+      "text": "你把纸折好，盖上了印。",
+      "required_flags": [
+        "voice_mode_fold"
+      ],
+      "required_any_flags": [],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act4"
+    },
+    {
+      "entry_id": "a4_j_phrase",
+      "text": "你把那句短话留了下来。",
+      "required_flags": [],
+      "required_any_flags": [
+        "voice_mode_mic",
+        "voice_mode_click"
+      ],
+      "blocked_when_family_boundary_locked": false,
+      "source_act": "act4"
+    }
+  ],
+  "keepsake_exits": {
+    "equal_dignity": true,
+    "zero_scores_or_labels": true,
+    "stay": {
+      "choice_id": "a4_exit_stay",
+      "label_text": "留在这里",
+      "behavior": "stay_in_warm_room_relisten_echoes",
+      "countdown_sec": 0
+    },
+    "take": {
+      "choice_id": "a4_exit_take",
+      "label_text": "带走一句",
+      "behavior": "copy_player_selected_short_phrase_only",
+      "zero_ads": true,
+      "zero_watermark": true,
+      "zero_auto_send": true,
+      "default_phrase": "明天见。"
+    }
+  },
+  "strings": {
+    "A4_S00": "22:14。",
+    "A4_S01": "门里的灯还亮着。",
+    "A4_S02": "楼下的凳子歪着。",
+    "A4_S03": "风小了一点。",
+    "A4_S04": "电梯口有人等。",
+    "A4_S05": "云还没散。",
+    "A4_S06": "水快凉了。",
+    "A4_S10": "谁啊？",
+    "A4_S11": "蒜还没坏。",
+    "A4_S12": "我来借两瓣蒜。",
+    "A4_S13": "就两瓣？",
+    "A4_S14": "够不够？",
+    "A4_S15": "明早烧面。",
+    "A4_S16": "多放一瓣。",
+    "A4_S20": "凳子别坐湿的。",
+    "A4_S21": "明早甜的？",
+    "A4_S30": "风小了，谢谢。",
+    "A4_S40": "我今天只能陪到这里。",
+    "A4_S41": "明早我放你门口。",
+    "A4_S42": "热饭放你门口。",
+    "A4_S50": "不用急着回。",
+    "A4_S51": "云像以前。",
+    "A4_S52": "刚拍的。",
+    "A4_S53": "不急回。",
+    "A4_S60": "给明早。",
+    "A4_S61": "先睡。",
+    "A4_S62": "灯留一盏。",
+    "A4_S70": "22:31。",
+    "A4_S71": "……嗯。",
+    "A4_S72": "我还在。",
+    "A4_S73": "谢谢你。",
+    "A4_S74": "明天见。",
+    "A4_S75": "我收到了。",
+    "A4_S76": "先睡。",
+    "A4_S80": "这个周末留下的事。",
+    "A4_S81": "给明天留一份。",
+    "A4_C_CHEN_KNOCK": "去敲门",
+    "A4_C_CHEN_WAIT": "先不敲",
+    "A4_C_CHEN_LISTEN": "只听一会儿",
+    "A4_C_ZHEN_DOWN": "下楼去",
+    "A4_C_ZHEN_TOMORROW": "明早再说",
+    "A4_C_ZHEN_LOOK": "看看就好",
+    "A4_C_ZHOU_BALCONY": "去阳台",
+    "A4_C_ZHOU_STILL": "先不动",
+    "A4_C_ZHOU_NOTE": "收纸条",
+    "A4_C_QIAO_WALK": "陪到楼下",
+    "A4_C_QIAO_MEAL": "留份热饭",
+    "A4_C_QIAO_STAY": "今天不出门",
+    "A4_C_GU_PHOTO": "拍晚霞",
+    "A4_C_GU_STAY": "先不上楼",
+    "A4_C_GU_PHONE": "关手机",
+    "A4_C_SELF_KEEP": "给自己留",
+    "A4_C_SELF_SLEEP": "先睡觉",
+    "A4_C_SELF_LAMP": "留一盏灯",
+    "A4_C_CHEN_THANKS": "谢谢阿婆",
+    "A4_C_CHEN_PAUSE": "再等一下",
+    "A4_C_CHEN_BACK": "先回去",
+    "A4_C_ZHEN_SWEET": "要甜的",
+    "A4_C_ZHEN_SALTY": "要咸的",
+    "A4_C_ZHEN_EITHER": "都行吧",
+    "A4_C_ZHOU_ANON": "不署名",
+    "A4_C_ZHOU_SIGN": "写名字",
+    "A4_C_ZHOU_TAKE": "带回去",
+    "A4_C_QIAO_PM": "明天下午",
+    "A4_C_QIAO_FINE": "先这样",
+    "A4_C_QIAO_NONOTE": "不留字",
+    "A4_C_GU_CAP": "配一句话",
+    "A4_C_GU_ONLY": "只发照片",
+    "A4_C_GU_RECALL": "先撤回",
+    "A4_C_SELF_LEAVE": "先留着",
+    "A4_C_SELF_DRINK": "先喝掉",
+    "A4_C_SELF_OFF": "关灯吧",
+    "A4_C_VOICE_MIC": "轻说一句",
+    "A4_C_VOICE_CLICK": "点一句",
+    "A4_C_VOICE_FOLD": "不说话",
+    "A4_C_PHRASE_STILL": "我还在",
+    "A4_C_PHRASE_THANKS": "谢谢你",
+    "A4_C_PHRASE_TMW": "明天见",
+    "A4_C_PHRASE_GOT": "我收到了",
+    "A4_C_PHRASE_SLEEP": "先睡吧",
+    "A4_C_EXIT_STAY": "留在这里",
+    "A4_C_EXIT_TAKE": "带走一句"
+  },
+  "voice_notes": {
+    "A4_VO_CHEN_01": {
+      "voice_note_id": "A4_VO_CHEN_01",
+      "route": "chen",
+      "speaker_display": "陈阿婆",
+      "speaker_branch_id": "chen_apo",
+      "duration_sec": 3.6,
+      "pause_cue_sec": 1.8,
+      "cantonese_optional": false,
+      "subtitle": "谁啊？",
+      "subtitles": [
+        "谁啊？",
+        "蒜还没坏。"
+      ],
+      "subtitle_keys": [
+        "A4_S10",
+        "A4_S11"
+      ],
+      "spoken_text": "谁啊？……蒜还没坏。",
+      "allow_mic_voice_response": false,
+      "bus_name": "Voice_Close",
+      "ref_wav": "assets/audio/voices/06_elderly/elderly_female_002.wav",
+      "family_boundary_locked_only": false,
+      "blocked_when_family_boundary_locked": false,
+      "locale": "zh-CN",
+      "scene_id": "scene_05_morning_open_window",
+      "warmth_eligible": true
+    },
+    "A4_VO_CHEN_02": {
+      "voice_note_id": "A4_VO_CHEN_02",
+      "route": "chen",
+      "speaker_display": "陈阿婆",
+      "speaker_branch_id": "chen_apo",
+      "duration_sec": 4.8,
+      "pause_cue_sec": 2.2,
+      "cantonese_optional": false,
+      "subtitle": "就两瓣？",
+      "subtitles": [
+        "就两瓣？",
+        "够不够？",
+        "明早烧面。",
+        "多放一瓣。"
+      ],
+      "subtitle_keys": [
+        "A4_S13",
+        "A4_S14",
+        "A4_S15",
+        "A4_S16"
+      ],
+      "spoken_text": "就两瓣？够不够？明早烧面，多放一瓣。",
+      "allow_mic_voice_response": false,
+      "bus_name": "Voice_Close",
+      "ref_wav": "assets/audio/voices/06_elderly/elderly_female_002.wav",
+      "family_boundary_locked_only": false,
+      "blocked_when_family_boundary_locked": false,
+      "locale": "zh-CN",
+      "scene_id": "scene_05_morning_open_window",
+      "warmth_eligible": true
+    },
+    "A4_VO_ZHEN_01": {
+      "voice_note_id": "A4_VO_ZHEN_01",
+      "route": "zhen",
+      "speaker_display": "阿珍",
+      "speaker_branch_id": "azhen",
+      "duration_sec": 3.8,
+      "pause_cue_sec": 2.0,
+      "cantonese_optional": false,
+      "subtitle": "凳子别坐湿的。",
+      "subtitles": [
+        "凳子别坐湿的。",
+        "明早甜的？"
+      ],
+      "subtitle_keys": [
+        "A4_S20",
+        "A4_S21"
+      ],
+      "spoken_text": "凳子别坐湿的。……明早甜的？",
+      "allow_mic_voice_response": false,
+      "bus_name": "Voice_Close",
+      "ref_wav": "assets/audio/voices/05_middle_aged/middle_female_020.wav",
+      "family_boundary_locked_only": false,
+      "blocked_when_family_boundary_locked": false,
+      "locale": "zh-CN",
+      "scene_id": "scene_05_morning_open_window",
+      "warmth_eligible": true
+    },
+    "A4_VO_QIAO_01": {
+      "voice_note_id": "A4_VO_QIAO_01",
+      "route": "qiao",
+      "speaker_display": "乔乔",
+      "speaker_branch_id": "qiaoqiao",
+      "duration_sec": 2.6,
+      "pause_cue_sec": 1.5,
+      "cantonese_optional": false,
+      "subtitle": "明早我放你门口。",
+      "subtitles": [
+        "明早我放你门口。"
+      ],
+      "subtitle_keys": [
+        "A4_S41"
+      ],
+      "spoken_text": "明早我放你门口。",
+      "allow_mic_voice_response": false,
+      "bus_name": "Voice_Close",
+      "ref_wav": "assets/audio/voices/04_adult/adult_female_008.wav",
+      "family_boundary_locked_only": false,
+      "blocked_when_family_boundary_locked": false,
+      "locale": "zh-CN",
+      "scene_id": "scene_05_morning_open_window",
+      "warmth_eligible": true
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "a4_1_01",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S00",
+      "line_text": "22:14。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 3.5,
+      "post_hold_sec": 1.0,
+      "camera_cue_id": "cam_desk_wide",
+      "stage_cue_id": "sunday_late_night_establish",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_1_02_item_a",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": true,
+      "lighting_mood_override": "WARM_LAMP"
+    },
+    {
+      "beat_id": "a4_1_02_item_a",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 2.5,
+      "camera_cue_id": "cam_keepsake_a",
+      "stage_cue_id": "keepsake_echo_slot_0",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_1_03_item_b",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true,
+      "keepsake_slot_index": 0,
+      "min_keepsake_count": 1,
+      "skip_if_keepsake_count_lt": 1,
+      "skip_to_beat_id": "a4_1_05_route_dispatch",
+      "echo_source": "actual_interactions[0]"
+    },
+    {
+      "beat_id": "a4_1_03_item_b",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 2.2,
+      "camera_cue_id": "cam_keepsake_b",
+      "stage_cue_id": "keepsake_echo_slot_1",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_1_04_item_c",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true,
+      "keepsake_slot_index": 1,
+      "min_keepsake_count": 2,
+      "skip_if_keepsake_count_lt": 2,
+      "skip_to_beat_id": "a4_1_05_route_dispatch",
+      "echo_source": "actual_interactions[1]"
+    },
+    {
+      "beat_id": "a4_1_04_item_c",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 2.0,
+      "camera_cue_id": "cam_keepsake_c",
+      "stage_cue_id": "keepsake_echo_slot_2",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_1_05_route_dispatch",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true,
+      "keepsake_slot_index": 2,
+      "min_keepsake_count": 3,
+      "skip_if_keepsake_count_lt": 3,
+      "skip_to_beat_id": "a4_1_05_route_dispatch",
+      "echo_source": "actual_interactions[2]"
+    },
+    {
+      "beat_id": "a4_1_05_route_dispatch",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.2,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_desk_wide",
+      "stage_cue_id": "route_cue_focus",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "",
+      "next_by_route": {
+        "chen": "a4_1_06_chen",
+        "zhen": "a4_1_06_zhen",
+        "zhou": "a4_1_06_zhou",
+        "qiao": "a4_1_06_qiao",
+        "gu": "a4_1_06_gu",
+        "self": "a4_1_06_self"
+      },
+      "included_in_showcase": false,
+      "silence": true
+    },
+    {
+      "beat_id": "a4_1_06_chen",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S01",
+      "line_text": "门里的灯还亮着。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 2.5,
+      "camera_cue_id": "cam_door_crack",
+      "stage_cue_id": "hall_light_steady",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "chen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_r_chen_knock",
+          "choice_key": "A4_C_CHEN_KNOCK",
+          "label_text": "去敲门",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "a4_target_chen"
+          ],
+          "jump_to_beat_id": "a4_2_chen_01",
+          "sets_state": {
+            "gesture_target": "chen"
+          }
+        },
+        {
+          "choice_id": "a4_r_chen_wait",
+          "choice_key": "A4_C_CHEN_WAIT",
+          "label_text": "先不敲",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "a4_target_chen",
+            "a4_remember_quiet"
+          ],
+          "jump_to_beat_id": "a4_2_chen_01",
+          "sets_state": {
+            "gesture_target": "chen"
+          }
+        },
+        {
+          "choice_id": "a4_r_chen_listen",
+          "choice_key": "A4_C_CHEN_LISTEN",
+          "label_text": "只听一会儿",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "a4_target_chen",
+            "a4_remember_quiet"
+          ],
+          "jump_to_beat_id": "a4_2_chen_01",
+          "sets_state": {
+            "gesture_target": "chen"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false
+    },
+    {
+      "beat_id": "a4_1_06_zhen",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S02",
+      "line_text": "楼下的凳子歪着。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 2.5,
+      "camera_cue_id": "cam_window_down",
+      "stage_cue_id": "awning_light_visible",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "zhen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_r_zhen_down",
+          "choice_key": "A4_C_ZHEN_DOWN",
+          "label_text": "下楼去",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "a4_target_zhen"
+          ],
+          "jump_to_beat_id": "a4_2_zhen_01",
+          "sets_state": {
+            "gesture_target": "zhen"
+          }
+        },
+        {
+          "choice_id": "a4_r_zhen_tmw",
+          "choice_key": "A4_C_ZHEN_TOMORROW",
+          "label_text": "明早再说",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "a4_target_zhen",
+            "a4_remember_quiet"
+          ],
+          "jump_to_beat_id": "a4_2_zhen_01",
+          "sets_state": {
+            "gesture_target": "zhen"
+          }
+        },
+        {
+          "choice_id": "a4_r_zhen_look",
+          "choice_key": "A4_C_ZHEN_LOOK",
+          "label_text": "看看就好",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "a4_target_zhen",
+            "a4_remember_quiet"
+          ],
+          "jump_to_beat_id": "a4_2_zhen_01",
+          "sets_state": {
+            "gesture_target": "zhen"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false
+    },
+    {
+      "beat_id": "a4_1_06_zhou",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S03",
+      "line_text": "风小了一点。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 2.5,
+      "camera_cue_id": "cam_balcony_edge",
+      "stage_cue_id": "balcony_pot_shadow",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "zhou"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_r_zhou_balcony",
+          "choice_key": "A4_C_ZHOU_BALCONY",
+          "label_text": "去阳台",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "a4_target_zhou"
+          ],
+          "jump_to_beat_id": "a4_2_zhou_01",
+          "sets_state": {
+            "gesture_target": "zhou"
+          }
+        },
+        {
+          "choice_id": "a4_r_zhou_still",
+          "choice_key": "A4_C_ZHOU_STILL",
+          "label_text": "先不动",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "a4_target_zhou",
+            "a4_remember_quiet"
+          ],
+          "jump_to_beat_id": "a4_2_zhou_01",
+          "sets_state": {
+            "gesture_target": "zhou"
+          }
+        },
+        {
+          "choice_id": "a4_r_zhou_note",
+          "choice_key": "A4_C_ZHOU_NOTE",
+          "label_text": "收纸条",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "a4_target_zhou"
+          ],
+          "jump_to_beat_id": "a4_2_zhou_01",
+          "sets_state": {
+            "gesture_target": "zhou"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false
+    },
+    {
+      "beat_id": "a4_1_06_qiao",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S04",
+      "line_text": "电梯口有人等。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 2.5,
+      "camera_cue_id": "cam_elevator_glow",
+      "stage_cue_id": "elevator_light_on",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "qiao"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_r_qiao_walk",
+          "choice_key": "A4_C_QIAO_WALK",
+          "label_text": "陪到楼下",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "a4_target_qiao"
+          ],
+          "jump_to_beat_id": "a4_2_qiao_01",
+          "sets_state": {
+            "gesture_target": "qiao"
+          }
+        },
+        {
+          "choice_id": "a4_r_qiao_meal",
+          "choice_key": "A4_C_QIAO_MEAL",
+          "label_text": "留份热饭",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "a4_target_qiao"
+          ],
+          "jump_to_beat_id": "a4_2_qiao_01",
+          "sets_state": {
+            "gesture_target": "qiao"
+          }
+        },
+        {
+          "choice_id": "a4_r_qiao_stay",
+          "choice_key": "A4_C_QIAO_STAY",
+          "label_text": "今天不出门",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "a4_target_qiao",
+            "a4_remember_quiet"
+          ],
+          "jump_to_beat_id": "a4_2_qiao_01",
+          "sets_state": {
+            "gesture_target": "qiao"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false
+    },
+    {
+      "beat_id": "a4_1_06_gu",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S05",
+      "line_text": "云还没散。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 2.5,
+      "camera_cue_id": "cam_window_sky",
+      "stage_cue_id": "sunset_photo_glint",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "gu"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_r_gu_photo",
+          "choice_key": "A4_C_GU_PHOTO",
+          "label_text": "拍晚霞",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "a4_target_gu"
+          ],
+          "jump_to_beat_id": "a4_2_gu_01",
+          "sets_state": {
+            "gesture_target": "gu"
+          }
+        },
+        {
+          "choice_id": "a4_r_gu_stay",
+          "choice_key": "A4_C_GU_STAY",
+          "label_text": "先不上楼",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "a4_target_gu",
+            "a4_remember_quiet"
+          ],
+          "jump_to_beat_id": "a4_2_gu_01",
+          "sets_state": {
+            "gesture_target": "gu"
+          }
+        },
+        {
+          "choice_id": "a4_r_gu_phone",
+          "choice_key": "A4_C_GU_PHONE",
+          "label_text": "关手机",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "a4_target_gu",
+            "a4_remember_quiet"
+          ],
+          "jump_to_beat_id": "a4_2_gu_01",
+          "sets_state": {
+            "gesture_target": "gu"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false
+    },
+    {
+      "beat_id": "a4_1_06_self",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S06",
+      "line_text": "水快凉了。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 2.5,
+      "camera_cue_id": "cam_desk_kettle",
+      "stage_cue_id": "empty_cup_spot",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "self"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_r_self_keep",
+          "choice_key": "A4_C_SELF_KEEP",
+          "label_text": "给自己留",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "a4_target_self"
+          ],
+          "jump_to_beat_id": "a4_2_self_01",
+          "sets_state": {
+            "gesture_target": "self"
+          }
+        },
+        {
+          "choice_id": "a4_r_self_sleep",
+          "choice_key": "A4_C_SELF_SLEEP",
+          "label_text": "先睡觉",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "a4_target_self",
+            "a4_remember_quiet"
+          ],
+          "jump_to_beat_id": "a4_2_self_01",
+          "sets_state": {
+            "gesture_target": "self"
+          }
+        },
+        {
+          "choice_id": "a4_r_self_lamp",
+          "choice_key": "A4_C_SELF_LAMP",
+          "label_text": "留一盏灯",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "a4_target_self"
+          ],
+          "jump_to_beat_id": "a4_2_self_01",
+          "sets_state": {
+            "gesture_target": "self"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false
+    },
+    {
+      "beat_id": "a4_2_chen_01",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "line_key": "A4_S10",
+      "line_text": "谁啊？",
+      "voice_cue": {
+        "cue_id": "A4_VO_CHEN_01A",
+        "role_pool": "elderly_neighbor",
+        "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+        "character_voice_key": "chen_apo",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": null,
+      "pre_hold_sec": 0.8,
+      "post_hold_sec": 0.6,
+      "camera_cue_id": "cam_door_hand",
+      "stage_cue_id": "chen_door_crack_open",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "chen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_chen_02",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "character_spoken"
+    },
+    {
+      "beat_id": "a4_2_chen_02",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "line_key": "A4_S11",
+      "line_text": "蒜还没坏。",
+      "voice_cue": {
+        "cue_id": "A4_VO_CHEN_01B",
+        "role_pool": "elderly_neighbor",
+        "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+        "character_voice_key": "chen_apo",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": null,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 0.8,
+      "camera_cue_id": "cam_door_garlic",
+      "stage_cue_id": "chen_holds_garlic_bag",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "chen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_chen_03",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "speaker_mode": "character_spoken"
+    },
+    {
+      "beat_id": "a4_2_chen_03",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "",
+      "line_key": "A4_S12",
+      "line_text": "我来借两瓣蒜。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 0.9,
+      "camera_cue_id": "cam_small_bowl",
+      "stage_cue_id": "player_holds_small_bowl",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "chen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_chen_04",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "speaker_mode": "player_spoken"
+    },
+    {
+      "beat_id": "a4_2_chen_04",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "line_key": "A4_S13",
+      "line_text": "就两瓣？",
+      "voice_cue": {
+        "cue_id": "A4_VO_CHEN_02A",
+        "role_pool": "elderly_neighbor",
+        "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+        "character_voice_key": "chen_apo",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": null,
+      "pre_hold_sec": 0.35,
+      "post_hold_sec": 0.5,
+      "camera_cue_id": "cam_small_bowl",
+      "stage_cue_id": "chen_places_two_cloves",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "chen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_chen_05",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "speaker_mode": "character_spoken"
+    },
+    {
+      "beat_id": "a4_2_chen_05",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "line_key": "A4_S14",
+      "line_text": "够不够？",
+      "voice_cue": {
+        "cue_id": "A4_VO_CHEN_02B",
+        "role_pool": "elderly_neighbor",
+        "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+        "character_voice_key": "chen_apo",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": null,
+      "pre_hold_sec": 0.25,
+      "post_hold_sec": 1.0,
+      "camera_cue_id": "cam_small_bowl",
+      "stage_cue_id": "player_nods_quietly",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "chen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_chen_06",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "speaker_mode": "character_spoken"
+    },
+    {
+      "beat_id": "a4_2_chen_06",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "line_key": "A4_S15",
+      "line_text": "明早烧面。",
+      "voice_cue": {
+        "cue_id": "A4_VO_CHEN_02C",
+        "role_pool": "elderly_neighbor",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_chen.ogg",
+        "character_voice_key": "chen_apo",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": null,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 0.6,
+      "camera_cue_id": "cam_door_crack",
+      "stage_cue_id": "chen_door_closing",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "chen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_chen_07",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "speaker_mode": "character_spoken"
+    },
+    {
+      "beat_id": "a4_2_chen_07",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "line_key": "A4_S16",
+      "line_text": "多放一瓣。",
+      "voice_cue": {
+        "cue_id": "A4_VO_CHEN_02D",
+        "role_pool": "elderly_neighbor",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_chen.ogg",
+        "character_voice_key": "chen_apo",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": null,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 2.0,
+      "camera_cue_id": "cam_door_crack",
+      "stage_cue_id": "hall_light_dims_strip",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "chen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_g_chen_thanks",
+          "choice_key": "A4_C_CHEN_THANKS",
+          "label_text": "谢谢阿婆",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "gesture_borrow_garlic"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "borrow_garlic"
+          }
+        },
+        {
+          "choice_id": "a4_g_chen_pause",
+          "choice_key": "A4_C_CHEN_PAUSE",
+          "label_text": "再等一下",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "gesture_borrow_garlic"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "borrow_garlic"
+          }
+        },
+        {
+          "choice_id": "a4_g_chen_back",
+          "choice_key": "A4_C_CHEN_BACK",
+          "label_text": "先回去",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "gesture_borrow_garlic"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "borrow_garlic"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "character_spoken",
+      "sets_flags": [
+        "gesture_borrow_garlic"
+      ],
+      "keepsake_item_added": "小碗与两瓣蒜"
+    },
+    {
+      "beat_id": "a4_2_zhen_01",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 1.5,
+      "post_hold_sec": 1.0,
+      "camera_cue_id": "cam_awning_ground",
+      "stage_cue_id": "stool_righted_windchime_wrapped",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "zhen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_zhen_02",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true
+    },
+    {
+      "beat_id": "a4_2_zhen_02",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "阿珍",
+      "line_key": "A4_S20",
+      "line_text": "凳子别坐湿的。",
+      "voice_cue": {
+        "cue_id": "A4_VO_ZHEN_01A",
+        "role_pool": "middle_aged_shopkeeper",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_zhen.ogg",
+        "character_voice_key": "azhen",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 1.2,
+      "camera_cue_id": "cam_awning_stall",
+      "stage_cue_id": "azhen_looks_up_briefly",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "zhen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_zhen_03",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "character_spoken"
+    },
+    {
+      "beat_id": "a4_2_zhen_03",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "阿珍",
+      "line_key": "A4_S21",
+      "line_text": "明早甜的？",
+      "voice_cue": {
+        "cue_id": "A4_VO_ZHEN_01B",
+        "role_pool": "middle_aged_shopkeeper",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_zhen.ogg",
+        "character_voice_key": "azhen",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": null,
+      "pre_hold_sec": 0.35,
+      "post_hold_sec": 2.0,
+      "camera_cue_id": "cam_awning_windchime",
+      "stage_cue_id": "windchime_steady",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "zhen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_g_zhen_sweet",
+          "choice_key": "A4_C_ZHEN_SWEET",
+          "label_text": "要甜的",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "gesture_stool_windchime"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "stool_windchime"
+          }
+        },
+        {
+          "choice_id": "a4_g_zhen_salty",
+          "choice_key": "A4_C_ZHEN_SALTY",
+          "label_text": "要咸的",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "gesture_stool_windchime"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "stool_windchime"
+          }
+        },
+        {
+          "choice_id": "a4_g_zhen_either",
+          "choice_key": "A4_C_ZHEN_EITHER",
+          "label_text": "都行吧",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "gesture_stool_windchime"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "stool_windchime"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "character_spoken",
+      "sets_flags": [
+        "gesture_stool_windchime"
+      ],
+      "keepsake_item_added": "包好的风铃"
+    },
+    {
+      "beat_id": "a4_2_zhou_01",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 1.2,
+      "post_hold_sec": 1.2,
+      "camera_cue_id": "cam_balcony_pot",
+      "stage_cue_id": "flowerpot_shifted_wedged",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "zhou"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_zhou_02",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true
+    },
+    {
+      "beat_id": "a4_2_zhou_02",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "PROP_NOTE",
+      "speaker_display": "",
+      "line_key": "A4_S30",
+      "line_text": "风小了，谢谢。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 1.8,
+      "camera_cue_id": "cam_balcony_note",
+      "stage_cue_id": "note_tucked_under_pot",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "zhou"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_g_zhou_anon",
+          "choice_key": "A4_C_ZHOU_ANON",
+          "label_text": "不署名",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "gesture_flowerpot_note"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "flowerpot_note"
+          }
+        },
+        {
+          "choice_id": "a4_g_zhou_sign",
+          "choice_key": "A4_C_ZHOU_SIGN",
+          "label_text": "写名字",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "gesture_flowerpot_note"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "flowerpot_note"
+          }
+        },
+        {
+          "choice_id": "a4_g_zhou_take",
+          "choice_key": "A4_C_ZHOU_TAKE",
+          "label_text": "带回去",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "gesture_flowerpot_note"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "flowerpot_note"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "prop_note",
+      "sets_flags": [
+        "gesture_flowerpot_note"
+      ],
+      "keepsake_item_added": "阳台纸条"
+    },
+    {
+      "beat_id": "a4_2_qiao_01",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 1.5,
+      "post_hold_sec": 0.8,
+      "camera_cue_id": "cam_elevator_lobby",
+      "stage_cue_id": "stroller_steadied_into_lift",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "qiao"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_qiao_02",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true
+    },
+    {
+      "beat_id": "a4_2_qiao_02",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "",
+      "line_key": "A4_S40",
+      "line_text": "我今天只能陪到这里。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.35,
+      "post_hold_sec": 1.0,
+      "camera_cue_id": "cam_elevator_door",
+      "stage_cue_id": "player_boundary_spoken",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "qiao"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_qiao_03",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "player_spoken"
+    },
+    {
+      "beat_id": "a4_2_qiao_03",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "乔乔",
+      "line_key": "A4_S41",
+      "line_text": "明早我放你门口。",
+      "voice_cue": {
+        "cue_id": "A4_VO_QIAO_01A",
+        "role_pool": "adult_mother",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_qiao.ogg",
+        "character_voice_key": "qiaoqiao",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": null,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 1.5,
+      "camera_cue_id": "cam_elevator_door",
+      "stage_cue_id": "elevator_rises_quietly",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "qiao"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_qiao_04",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "character_spoken"
+    },
+    {
+      "beat_id": "a4_2_qiao_04",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "PROP_NOTE",
+      "speaker_display": "",
+      "line_key": "A4_S42",
+      "line_text": "热饭放你门口。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.5,
+      "post_hold_sec": 1.6,
+      "camera_cue_id": "cam_qiao_door_meal",
+      "stage_cue_id": "warm_meal_placed_at_qiao_door",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "qiao"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_g_qiao_pm",
+          "choice_key": "A4_C_QIAO_PM",
+          "label_text": "明天下午",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "gesture_walk_boundary_meal"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "walk_boundary_meal"
+          }
+        },
+        {
+          "choice_id": "a4_g_qiao_fine",
+          "choice_key": "A4_C_QIAO_FINE",
+          "label_text": "先这样",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "gesture_walk_boundary_meal"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "walk_boundary_meal"
+          }
+        },
+        {
+          "choice_id": "a4_g_qiao_nonote",
+          "choice_key": "A4_C_QIAO_NONOTE",
+          "label_text": "不留字",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "gesture_walk_boundary_meal"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "walk_boundary_meal"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "speaker_mode": "prop_note",
+      "sets_flags": [
+        "gesture_walk_boundary_meal"
+      ],
+      "keepsake_item_added": "留给乔乔的饭盒"
+    },
+    {
+      "beat_id": "a4_2_gu_01",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 2.0,
+      "post_hold_sec": 1.2,
+      "camera_cue_id": "cam_window_phone",
+      "stage_cue_id": "sunset_shutter_captured",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "gu"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_gu_02",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true
+    },
+    {
+      "beat_id": "a4_2_gu_02",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "PROP_NOTE",
+      "speaker_display": "",
+      "line_key": "A4_S50",
+      "line_text": "不用急着回。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 2.0,
+      "camera_cue_id": "cam_desk_phone_up",
+      "stage_cue_id": "sunset_photo_sent_quietly",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "gu"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_g_gu_cap",
+          "choice_key": "A4_C_GU_CAP",
+          "label_text": "配一句话",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "gesture_sunset_photo"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "sunset_photo"
+          }
+        },
+        {
+          "choice_id": "a4_g_gu_only",
+          "choice_key": "A4_C_GU_ONLY",
+          "label_text": "只发照片",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "gesture_sunset_photo"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "sunset_photo"
+          }
+        },
+        {
+          "choice_id": "a4_g_gu_recall",
+          "choice_key": "A4_C_GU_RECALL",
+          "label_text": "先撤回",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "gesture_sunset_photo"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "sunset_photo"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "prop_note",
+      "sets_flags": [
+        "gesture_sunset_photo"
+      ],
+      "keepsake_item_added": "晚霞照片",
+      "optional_caption_keys": [
+        "A4_S51",
+        "A4_S52",
+        "A4_S53"
+      ]
+    },
+    {
+      "beat_id": "a4_2_self_01",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 1.5,
+      "post_hold_sec": 1.5,
+      "camera_cue_id": "cam_desk_cup_lamp",
+      "stage_cue_id": "warm_water_poured_lamp_on",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "self"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_2_self_02",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true
+    },
+    {
+      "beat_id": "a4_2_self_02",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_SMALL_GESTURE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S60",
+      "line_text": "给明早。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 2.0,
+      "camera_cue_id": "cam_desk_cup_lamp",
+      "stage_cue_id": "low_lamp_halo_steady",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "self"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_g_self_leave",
+          "choice_key": "A4_C_SELF_LEAVE",
+          "label_text": "先留着",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "gesture_water_lamp"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "water_lamp"
+          }
+        },
+        {
+          "choice_id": "a4_g_self_drink",
+          "choice_key": "A4_C_SELF_DRINK",
+          "label_text": "先喝掉",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "gesture_water_lamp"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "water_lamp"
+          }
+        },
+        {
+          "choice_id": "a4_g_self_off",
+          "choice_key": "A4_C_SELF_OFF",
+          "label_text": "关灯吧",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "gesture_water_lamp"
+          ],
+          "jump_to_beat_id": "a4_3_01",
+          "sets_state": {
+            "gesture_kind": "water_lamp"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "player_quiet",
+      "sets_flags": [
+        "gesture_water_lamp"
+      ],
+      "keepsake_item_added": "温水与微灯",
+      "optional_caption_keys": [
+        "A4_S60",
+        "A4_S61",
+        "A4_S62"
+      ]
+    },
+    {
+      "beat_id": "a4_3_01",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_VOICE_OR_FOLD",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S70",
+      "line_text": "22:31。",
+      "voice_cue": null,
+      "voice_note": {
+        "speaker_display": "",
+        "speaker_branch_id": "",
+        "duration_sec": 1.2,
+        "pause_cue_sec": 3.0,
+        "cantonese_optional": false,
+        "subtitle": "",
+        "allow_mic_voice_response": true,
+        "zero_mic_parity_choices": [
+          "轻说一句",
+          "点一句",
+          "不说话"
+        ],
+        "hold_fallback_sec": 1.2,
+        "mic_optional": true,
+        "zero_upload": true,
+        "zero_persist_pcm": true,
+        "bus_name": "Voice_Close"
+      },
+      "pre_hold_sec": 1.8,
+      "post_hold_sec": 1.5,
+      "camera_cue_id": "cam_desk_paper_stamp",
+      "stage_cue_id": "fold_paper_stamp_ready",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": true,
+      "mic_fallback_label": "点一句",
+      "choices": [
+        {
+          "choice_id": "a4_v_mic",
+          "choice_key": "A4_C_VOICE_MIC",
+          "label_text": "轻说一句",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "voice_mode_mic"
+          ],
+          "jump_to_beat_id": "a4_3_02_mic",
+          "sets_state": {
+            "voice_mode": "mic"
+          }
+        },
+        {
+          "choice_id": "a4_v_click",
+          "choice_key": "A4_C_VOICE_CLICK",
+          "label_text": "点一句",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "voice_mode_click"
+          ],
+          "jump_to_beat_id": "a4_3_02_click",
+          "sets_state": {
+            "voice_mode": "click"
+          }
+        },
+        {
+          "choice_id": "a4_v_fold",
+          "choice_key": "A4_C_VOICE_FOLD",
+          "label_text": "不说话",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "voice_mode_fold"
+          ],
+          "jump_to_beat_id": "a4_3_02_fold",
+          "sets_state": {
+            "voice_mode": "fold"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "player_mic_or_tap"
+    },
+    {
+      "beat_id": "a4_3_02_mic",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_VOICE_OR_FOLD",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "",
+      "line_key": "A4_S71",
+      "line_text": "……嗯。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.5,
+      "post_hold_sec": 2.0,
+      "camera_cue_id": "cam_phone_closeup",
+      "stage_cue_id": "mic_red_dot_no_countdown",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": true,
+      "mic_fallback_label": "明天见",
+      "choices": [
+        {
+          "choice_id": "a4_m_still",
+          "choice_key": "A4_C_PHRASE_STILL",
+          "label_text": "我还在",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "phrase_selected"
+          ],
+          "jump_to_beat_id": "a4_4_01_montage",
+          "sets_state": {
+            "selected_phrase": "我还在。"
+          }
+        },
+        {
+          "choice_id": "a4_m_thanks",
+          "choice_key": "A4_C_PHRASE_THANKS",
+          "label_text": "谢谢你",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "phrase_selected"
+          ],
+          "jump_to_beat_id": "a4_4_01_montage",
+          "sets_state": {
+            "selected_phrase": "谢谢你。"
+          }
+        },
+        {
+          "choice_id": "a4_m_tmw",
+          "choice_key": "A4_C_PHRASE_TMW",
+          "label_text": "明天见",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "phrase_selected"
+          ],
+          "jump_to_beat_id": "a4_4_01_montage",
+          "sets_state": {
+            "selected_phrase": "明天见。"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "speaker_mode": "player_mic",
+      "keepsake_item_added": "很短的语音",
+      "optional_spoken_phrase_keys": [
+        "A4_S71",
+        "A4_S72",
+        "A4_S73",
+        "A4_S74"
+      ]
+    },
+    {
+      "beat_id": "a4_3_02_click",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_VOICE_OR_FOLD",
+      "delivery_mode": "PROP_NOTE",
+      "speaker_display": "",
+      "line_key": "A4_S75",
+      "line_text": "我收到了。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 1.8,
+      "camera_cue_id": "cam_desk_note",
+      "stage_cue_id": "short_phrase_on_note",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_k_got",
+          "choice_key": "A4_C_PHRASE_GOT",
+          "label_text": "我收到了",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "phrase_selected"
+          ],
+          "jump_to_beat_id": "a4_4_01_montage",
+          "sets_state": {
+            "selected_phrase": "我收到了。"
+          }
+        },
+        {
+          "choice_id": "a4_k_tmw",
+          "choice_key": "A4_C_PHRASE_TMW",
+          "label_text": "明天见",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "phrase_selected"
+          ],
+          "jump_to_beat_id": "a4_4_01_montage",
+          "sets_state": {
+            "selected_phrase": "明天见。"
+          }
+        },
+        {
+          "choice_id": "a4_k_sleep",
+          "choice_key": "A4_C_PHRASE_SLEEP",
+          "label_text": "先睡吧",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "phrase_selected"
+          ],
+          "jump_to_beat_id": "a4_4_01_montage",
+          "sets_state": {
+            "selected_phrase": "先睡。"
+          }
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "speaker_mode": "player_tap_note",
+      "keepsake_item_added": "短句便签",
+      "optional_spoken_phrase_keys": [
+        "A4_S75",
+        "A4_S76",
+        "A4_S74",
+        "A4_S73"
+      ]
+    },
+    {
+      "beat_id": "a4_3_02_fold",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_VOICE_OR_FOLD",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.8,
+      "post_hold_sec": 2.5,
+      "camera_cue_id": "cam_desk_paper_stamp",
+      "stage_cue_id": "paper_folded_and_stamped",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_4_01_montage",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true,
+      "speaker_mode": "quiet_physical",
+      "keepsake_item_added": "折纸印章",
+      "sets_flags": [
+        "voice_mode_fold"
+      ]
+    },
+    {
+      "beat_id": "a4_4_01_montage",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_FINALE_KEEPSAKE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 7.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_montage_cup",
+      "stage_cue_id": "montage_01_cold_cup_to_hot_tea",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_4_02_montage",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": true,
+      "montage_frame_index": 0,
+      "duration_sec": 7.0
+    },
+    {
+      "beat_id": "a4_4_02_montage",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_FINALE_KEEPSAKE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 7.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_montage_window",
+      "stage_cue_id": "montage_02_rain_to_morning_window",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_4_03_montage",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": true,
+      "montage_frame_index": 1,
+      "duration_sec": 7.0,
+      "lighting_mood_override": "MORNING_SUN"
+    },
+    {
+      "beat_id": "a4_4_03_montage",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_FINALE_KEEPSAKE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 8.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_montage_desk_keepsakes",
+      "stage_cue_id": "montage_03_empty_desk_to_actual_keepsakes",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_4_04_journal",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": true,
+      "montage_frame_index": 2,
+      "duration_sec": 8.0,
+      "render_actual_keepsakes_only": true
+    },
+    {
+      "beat_id": "a4_4_04_journal",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_FINALE_KEEPSAKE",
+      "delivery_mode": "PROP_NOTE",
+      "speaker_display": "",
+      "line_key": "A4_S80",
+      "line_text": "这个周末留下的事。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 1.0,
+      "post_hold_sec": 3.0,
+      "camera_cue_id": "cam_journal_sheet",
+      "stage_cue_id": "factual_journal_open",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a4_4_05_exits",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": false,
+      "speaker_mode": "prop_note",
+      "journal_min_entries": 3,
+      "journal_max_entries": 5,
+      "zero_scores_or_labels": true
+    },
+    {
+      "beat_id": "a4_4_05_exits",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_FINALE_KEEPSAKE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "A4_S81",
+      "line_text": "给明天留一份。",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.8,
+      "post_hold_sec": 4.0,
+      "camera_cue_id": "cam_morning_window_desk",
+      "stage_cue_id": "morning_sun_red_glow_soft",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [
+        {
+          "choice_id": "a4_exit_stay",
+          "choice_key": "A4_C_EXIT_STAY",
+          "label_text": "留在这里",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "keepsake_exit_stay"
+          ],
+          "jump_to_beat_id": "a4_4_06_end",
+          "sets_state": {
+            "keepsake_exit": "stay"
+          },
+          "equal_dignity_exit": true
+        },
+        {
+          "choice_id": "a4_exit_take",
+          "choice_key": "A4_C_EXIT_TAKE",
+          "label_text": "带走一句",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "keepsake_exit_take"
+          ],
+          "jump_to_beat_id": "a4_4_06_end",
+          "sets_state": {
+            "keepsake_exit": "take"
+          },
+          "equal_dignity_exit": true,
+          "clipboard_phrase_only": true
+        }
+      ],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": true,
+      "silence": true
+    },
+    {
+      "beat_id": "a4_4_06_end",
+      "scene_id": "scene_05_morning_open_window",
+      "act_scene": "A4_FINALE_KEEPSAKE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 4.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_morning_window_open",
+      "stage_cue_id": "finale_free_stay_ready",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": true,
+      "end_event": true
+    }
+  ],
+  "tactile_actions": [
+    {
+      "action_id": "a4_touch_keepsake",
+      "prop_node_id": "keepsake_slot_any",
+      "gesture_kind": "TAP_TOUCH",
+      "gesture_verb": "HOLD",
+      "prompt_icon_id": "warm_ring",
+      "prompt_short_hint": "轻触小物",
+      "idle_hint_delay_sec": 12.0,
+      "hold_fallback_sec": 1.2,
+      "foley_sfx_id": "SFX_KEEPSAKE_ECHO",
+      "stage_state_after": "keepsake_echo_played",
+      "scene_id": "scene_05_morning_open_window",
+      "canonical_prop_id": "prop_fold_seal"
+    },
+    {
+      "action_id": "a4_knock_chen_door",
+      "prop_node_id": "chen_wood_door",
+      "required_routes": [
+        "chen"
+      ],
+      "gesture_kind": "TAP_TOUCH",
+      "gesture_verb": "PLACE",
+      "prompt_icon_id": "warm_ring",
+      "prompt_short_hint": "轻叩门",
+      "idle_hint_delay_sec": 12.0,
+      "foley_sfx_id": "SFX_DOOR_KNOCK_SOFT",
+      "sets_flags": [
+        "gesture_borrow_garlic"
+      ],
+      "scene_id": "scene_05_morning_open_window",
+      "canonical_prop_id": "prop_warm_bag"
+    },
+    {
+      "action_id": "a4_wrap_windchime",
+      "prop_node_id": "awning_windchime",
+      "required_routes": [
+        "zhen"
+      ],
+      "gesture_kind": "DRAG_WIPE",
+      "gesture_verb": "PLACE",
+      "prompt_icon_id": "warm_ring",
+      "prompt_short_hint": "包好风铃",
+      "idle_hint_delay_sec": 12.0,
+      "foley_sfx_id": "SFX_CLOTH_WRAP",
+      "sets_flags": [
+        "gesture_stool_windchime"
+      ],
+      "scene_id": "scene_05_morning_open_window",
+      "canonical_prop_id": "prop_rain_window"
+    },
+    {
+      "action_id": "a4_wedge_flowerpot",
+      "prop_node_id": "balcony_flowerpot",
+      "required_routes": [
+        "zhou"
+      ],
+      "gesture_kind": "DRAG_WIPE",
+      "gesture_verb": "PLACE",
+      "prompt_icon_id": "warm_ring",
+      "prompt_short_hint": "垫稳花盆",
+      "idle_hint_delay_sec": 12.0,
+      "foley_sfx_id": "SFX_POT_SLIDE",
+      "sets_flags": [
+        "gesture_flowerpot_note"
+      ],
+      "scene_id": "scene_05_morning_open_window",
+      "canonical_prop_id": "prop_rain_window"
+    },
+    {
+      "action_id": "a4_place_qiao_meal",
+      "prop_node_id": "qiao_door_mealbox",
+      "required_routes": [
+        "qiao"
+      ],
+      "gesture_kind": "TAP_TOUCH",
+      "gesture_verb": "PLACE",
+      "prompt_icon_id": "warm_ring",
+      "prompt_short_hint": "放好热饭",
+      "idle_hint_delay_sec": 12.0,
+      "foley_sfx_id": "SFX_MEALBOX_PLACE",
+      "sets_flags": [
+        "gesture_walk_boundary_meal"
+      ],
+      "scene_id": "scene_05_morning_open_window",
+      "canonical_prop_id": "prop_noodle_bowl"
+    },
+    {
+      "action_id": "a4_capture_sunset",
+      "prop_node_id": "phone_shutter",
+      "required_routes": [
+        "gu"
+      ],
+      "gesture_kind": "TAP_TOUCH",
+      "gesture_verb": "PLACE",
+      "prompt_icon_id": "warm_ring",
+      "prompt_short_hint": "拍晚霞",
+      "idle_hint_delay_sec": 12.0,
+      "foley_sfx_id": "SFX_SHUTTER_SOFT",
+      "sets_flags": [
+        "gesture_sunset_photo"
+      ],
+      "scene_id": "scene_05_morning_open_window",
+      "canonical_prop_id": "prop_phone"
+    },
+    {
+      "action_id": "a4_pour_warm_water",
+      "prop_node_id": "desk_kettle_cup",
+      "required_routes": [
+        "self"
+      ],
+      "gesture_kind": "HOLD_WARMTH",
+      "gesture_verb": "POUR",
+      "prompt_icon_id": "warm_ring",
+      "prompt_short_hint": "倒温水",
+      "idle_hint_delay_sec": 12.0,
+      "hold_fallback_sec": 1.2,
+      "foley_sfx_id": "SFX_POUR_WATER",
+      "sets_flags": [
+        "gesture_water_lamp"
+      ],
+      "scene_id": "scene_05_morning_open_window",
+      "canonical_prop_id": "prop_hot_cup"
+    },
+    {
+      "action_id": "a4_voice_or_fold",
+      "prop_node_id": "desk_paper_and_phone",
+      "gesture_kind": "VOICE_OR_HOLD",
+      "gesture_verb": "HOLD",
+      "prompt_icon_id": "warm_ring",
+      "prompt_short_hint": "留一句",
+      "idle_hint_delay_sec": 12.0,
+      "hold_fallback_sec": 1.2,
+      "mic_optional": true,
+      "foley_sfx_id": "SFX_PAPER_FOLD_STAMP",
+      "stage_state_after": "voice_or_fold_done",
+      "scene_id": "scene_05_morning_open_window",
+      "canonical_prop_id": "prop_fold_seal"
+    },
+    {
+      "action_id": "a4_open_morning_window",
+      "prop_node_id": "morning_window_latch",
+      "gesture_kind": "SLIDE_OPEN",
+      "gesture_verb": "WIPE",
+      "prompt_icon_id": "warm_ring",
+      "prompt_short_hint": "推开晨窗",
+      "idle_hint_delay_sec": 12.0,
+      "drag_distance_px": 96.0,
+      "foley_sfx_id": "SFX_WINDOW_OPEN",
+      "stage_state_after": "morning_window_opened",
+      "scene_id": "scene_05_morning_open_window",
+      "canonical_prop_id": "prop_rain_window"
+    }
+  ],
+  "required_action_ids": [],
+  "next_rules": [],
+  "showcase_beat_ids": [
+    "a4_1_01",
+    "a4_1_06_chen",
+    "a4_1_06_zhen",
+    "a4_1_06_zhou",
+    "a4_1_06_qiao",
+    "a4_1_06_gu",
+    "a4_1_06_self",
+    "a4_2_chen_01",
+    "a4_2_chen_07",
+    "a4_2_zhen_02",
+    "a4_2_zhen_03",
+    "a4_2_zhou_02",
+    "a4_2_qiao_02",
+    "a4_2_qiao_03",
+    "a4_2_gu_02",
+    "a4_2_self_02",
+    "a4_3_01",
+    "a4_4_01_montage",
+    "a4_4_02_montage",
+    "a4_4_03_montage",
+    "a4_4_04_journal",
+    "a4_4_05_exits"
+  ],
+  "skeleton_beat_count": 41
+}

@@ -1,0 +1,174 @@
+WorkerThreadPool: 24 threads, 7 max low-priority.
+Accessibility: AccessKit driver loaded.
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+TextServer: Added interface "Dummy" (dummy)
+TextServer: Added interface "ICU / HarfBuzz / Graphite (Built-in)" (advanced)
+SDL: Init OK!
+Xshape 1.1 detected.
+Xinerama 1.1 detected.
+Xrandr 1.6 detected.
+Xrender 0.11 detected.
+Xinput 2.2 detected.
+XInput: Refreshing devices.
+XInput: No touch devices found.
+Input method started.
+Accessibility: window 0 adapter created.
+Devices:
+  #0: NVIDIA NVIDIA GeForce RTX 3070 - Supported, Discrete
+Optional Vulkan device extension VK_EXT_fragment_density_map not found
+Optional Vulkan device extension VK_EXT_fragment_density_map2 not found
+Optional Vulkan device extension VK_QCOM_fragment_density_map_offset not found
+Optional Vulkan device extension VK_EXT_astc_decode_mode not found
+Optional Vulkan device extension VK_EXT_texture_compression_astc_hdr not found
+Optional Vulkan device extension VK_NV_ray_tracing_validation not found
+Optional Vulkan device extension VK_EXT_debug_marker not found
+- Vulkan Fragment Shading Rate supported:
+  Pipeline fragment shading rate
+  Primitive fragment shading rate
+  Attachment fragment shading rate, min texel size: (16, 16), max texel size: (16, 16), max fragment size: (4, 4)
+- Vulkan Fragment Density Map not supported
+- Vulkan multiview supported:
+  max view count: 32
+  max instances: 134217727
+- Vulkan subgroup:
+  size: 32
+  min size: 32
+  max size: 32
+  stages: STAGE_VERTEX, STAGE_TESSELLATION_CONTROL, STAGE_TESSELLATION_EVALUATION, STAGE_GEOMETRY, STAGE_FRAGMENT, STAGE_COMPUTE, STAGE_RAYGEN_KHR, STAGE_ANY_HIT_KHR, STAGE_CLOSEST_HIT_KHR, STAGE_MISS_KHR, STAGE_INTERSECTION_KHR, STAGE_CALLABLE_KHR, STAGE_TASK_NV, STAGE_MESH_NV
+  supported ops: FEATURE_BASIC, FEATURE_VOTE, FEATURE_ARITHMETIC, FEATURE_BALLOT, FEATURE_SHUFFLE, FEATURE_SHUFFLE_RELATIVE, FEATURE_CLUSTERED, FEATURE_QUAD, FEATURE_PARTITIONED_NV
+  quad operations in all stages
+- Vulkan Acceleration Structure supported
+  min acceleration structure scratch offset alignment: 128
+- Vulkan Raytracing supported
+  shader group handle size: 32
+  shader group handle alignment: 32
+  shader group handle size aligned: 32
+  shader group base alignment: 64
+Vulkan 1.4.312 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070
+Startup PSO cache (0.0 MiB)
+XcursorGetTheme could not get cursor theme
+DBus 1.12.20 detected.
+FreeDesktopScreenSaver: Acquired screensaver inhibition cookie: 429314943
+Using "default" pen tablet driver...
+Creating VMA small objects pool for memory type index 1
+Shader 'CanvasSdfShaderRD' (group 0) SHA256: de5d8cb5ef3ae3c080b87b7048cf9b0b0081267558c795112e7d23668b54e7f6
+Shader cache miss for CanvasSdfShaderRD/de5d8cb5ef3ae3c080b87b7048cf9b0b0081267558c795112e7d23668b54e7f6/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SkeletonShaderRD' (group 0) SHA256: 1f2102b63cea6fb37fb14861ecf6868b825d78c215882f63ee3f1943a9cde6d0
+Shader cache miss for SkeletonShaderRD/1f2102b63cea6fb37fb14861ecf6868b825d78c215882f63ee3f1943a9cde6d0/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SortShaderRD' (group 0) SHA256: 03d2fe19c5e7786784cf7b77eabe8145aa5fb2f787dab17e52ea7577b3de0951
+Shader cache miss for SortShaderRD/03d2fe19c5e7786784cf7b77eabe8145aa5fb2f787dab17e52ea7577b3de0951/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ParticlesShaderRD' (group 0) SHA256: f937d029cb327074843f6153a00a442abf4ab5973bdbbb4040aacd27336eee41
+Shader cache miss for ParticlesShaderRD/f937d029cb327074843f6153a00a442abf4ab5973bdbbb4040aacd27336eee41/07b5904b662900d90454c39c46885098de79aa4c
+Shader 'ParticlesCopyShaderRD' (group 0) SHA256: 3f0c2eeb234d708d5e97cb8c78a78daa7e31e3b7a9d785b44eb677309d15ece1
+Shader cache miss for ParticlesCopyShaderRD/3f0c2eeb234d708d5e97cb8c78a78daa7e31e3b7a9d785b44eb677309d15ece1/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CanvasShaderRD' (group 0) SHA256: f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CanvasOcclusionShaderRD' (group 0) SHA256: 2f7654cb6c756e3f8ec96f895e7e2aa35afcd5c4cf51b08c1e1110b79e7c9fb6
+Shader cache miss for CanvasOcclusionShaderRD/2f7654cb6c756e3f8ec96f895e7e2aa35afcd5c4cf51b08c1e1110b79e7c9fb6/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/90b96afad25c311837b639f3c9d81d610d9b7ee9
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/8f9335de72e837eeead40640cc01fddc5baf5a7c
+Shader 'TexBlitShaderRD' (group 0) SHA256: 4e13765cbae784a02f3cac0e3c0c1101d055b85ceb969c17013f1a1490c77273
+Shader cache miss for TexBlitShaderRD/4e13765cbae784a02f3cac0e3c0c1101d055b85ceb969c17013f1a1490c77273/1e8995c9eb0e9b0b053035999de68595c521a33e
+Ubershaders: Enabled
+Shader 'SceneForwardMobileShaderRD' (group 0) SHA256: 7871252324a46853b2a4b135eec31175cff4d10bc9a027a97f01a80996cb2b88
+Shader 'SceneForwardMobileShaderRD' (group 1) SHA256: 2fcb910769169d4402082e57a213b7e758830195386e221442919ebb9ee14ad2
+Shader 'SceneForwardMobileShaderRD' (group 2) SHA256: fc2f35a47ab90c67448d379519c3ad34b2d6fa95bc1d8611e7449f583a32668a
+Shader 'SceneForwardMobileShaderRD' (group 3) SHA256: 855da37671826711ec3443125478844268c54c52e4d1dd2011265f37c6625ee5
+Shader cache miss for SceneForwardMobileShaderRD/fc2f35a47ab90c67448d379519c3ad34b2d6fa95bc1d8611e7449f583a32668a/188dbcfbda6d0e9c5ff65997ed836295ddd8b63b
+Shader cache miss for SceneForwardMobileShaderRD/fc2f35a47ab90c67448d379519c3ad34b2d6fa95bc1d8611e7449f583a32668a/d405ec8e1b0a93aaa83ff5c0c8a469c932974132
+Shader cache miss for SceneForwardMobileShaderRD/fc2f35a47ab90c67448d379519c3ad34b2d6fa95bc1d8611e7449f583a32668a/a784797763b72ce058effad41b273eb697df9814
+Shader 'SkyShaderRD' (group 0) SHA256: 058d237d055809e086495979944bccc4e191e74974178c5c9b5fdc9f4281eef6
+Shader cache miss for SkyShaderRD/058d237d055809e086495979944bccc4e191e74974178c5c9b5fdc9f4281eef6/0fa1946a11e1cca806ebfe4b3b4ac7f723d8b701
+Shader cache miss for SkyShaderRD/058d237d055809e086495979944bccc4e191e74974178c5c9b5fdc9f4281eef6/ff1961ca0c4c55a79eb12f819a7b6345801bbbaf
+Shader 'BokehDofRasterShaderRD' (group 0) SHA256: 765b61f33dcef9457f9aac09b6088c8a7add077fd4445a10aaafddd7cc4f098f
+Shader cache miss for BokehDofRasterShaderRD/765b61f33dcef9457f9aac09b6088c8a7add077fd4445a10aaafddd7cc4f098f/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'BlurRasterShaderRD' (group 0) SHA256: 08a3052562a3c62a83ead29a56eb90b6fa82f864f62d2e8375c067bbe5f74a01
+Shader cache miss for BlurRasterShaderRD/08a3052562a3c62a83ead29a56eb90b6fa82f864f62d2e8375c067bbe5f74a01/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CopyShaderRD' (group 0) SHA256: 9469bad684f85549e66168d285f4b5e13cfdc24c1aaa5572750f402f19a1bed2
+Shader cache miss for CopyShaderRD/9469bad684f85549e66168d285f4b5e13cfdc24c1aaa5572750f402f19a1bed2/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CopyToFbShaderRD' (group 0) SHA256: a6ad40f1dce31a24401d8f8385b38d8c79b898c243a8078e93066f89b04d4a26
+Shader cache miss for CopyToFbShaderRD/a6ad40f1dce31a24401d8f8385b38d8c79b898c243a8078e93066f89b04d4a26/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CubeToDpShaderRD' (group 0) SHA256: 31d0fea1b66516b8606ac966792c1c38c23e464d68596d4a8dfd4f7ea2f655fb
+Shader cache miss for CubeToDpShaderRD/31d0fea1b66516b8606ac966792c1c38c23e464d68596d4a8dfd4f7ea2f655fb/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'CubeToOctmapShaderRD' (group 0) SHA256: 12a4c5e54274dd00543406d07a725ee59f150e419d48b002598676279894c3df
+Shader cache miss for CubeToOctmapShaderRD/12a4c5e54274dd00543406d07a725ee59f150e419d48b002598676279894c3df/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'OctmapDownsamplerShaderRD' (group 0) SHA256: 6875724ea7a7788d9ee6ba3d13ece8012ba8bc3762fbc887eb3e4c3d0d7a917f
+Shader cache miss for OctmapDownsamplerShaderRD/6875724ea7a7788d9ee6ba3d13ece8012ba8bc3762fbc887eb3e4c3d0d7a917f/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'OctmapFilterShaderRD' (group 0) SHA256: c52dbb37ca3fb890dee759d62c7f81ff9daaf903db6e385b8ad101ec8a8e8097
+Shader cache miss for OctmapFilterShaderRD/c52dbb37ca3fb890dee759d62c7f81ff9daaf903db6e385b8ad101ec8a8e8097/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'OctmapRoughnessShaderRD' (group 0) SHA256: 5f0a47589d2a99e4e182ca8f26cf4735c2994c24d773b6a1cd6256aad09a908e
+Shader cache miss for OctmapRoughnessShaderRD/5f0a47589d2a99e4e182ca8f26cf4735c2994c24d773b6a1cd6256aad09a908e/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SpecularMergeShaderRD' (group 0) SHA256: af53a9e465ea66d580e048f0d2c4ce1b7656a9e668245cf2c828698b9eaff63c
+Shader cache miss for SpecularMergeShaderRD/af53a9e465ea66d580e048f0d2c4ce1b7656a9e668245cf2c828698b9eaff63c/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ShadowFrustumShaderRD' (group 0) SHA256: d66bc7882c38ed339bdcca6c6ca19290496e2ca67322bb1bebf75ae3bc546228
+Shader cache miss for ShadowFrustumShaderRD/d66bc7882c38ed339bdcca6c6ca19290496e2ca67322bb1bebf75ae3bc546228/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'MotionVectorsShaderRD' (group 0) SHA256: 80b7af8d0d8e00d693a710add49f1311de6f71e5fab473edff72fe56f1c790b6
+Shader cache miss for MotionVectorsShaderRD/80b7af8d0d8e00d693a710add49f1311de6f71e5fab473edff72fe56f1c790b6/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'LuminanceReduceRasterShaderRD' (group 0) SHA256: 045220ed675ab83b7fe8059ea797be0be5b440d1bfec428561b2b67e04a44c83
+Shader cache miss for LuminanceReduceRasterShaderRD/045220ed675ab83b7fe8059ea797be0be5b440d1bfec428561b2b67e04a44c83/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SmaaEdgeDetectionShaderRD' (group 0) SHA256: ba1f7b553db8c590800d18ec57d7697dcdc80ce7ae4caf18a62ad00b2b05f7a3
+Shader cache miss for SmaaEdgeDetectionShaderRD/ba1f7b553db8c590800d18ec57d7697dcdc80ce7ae4caf18a62ad00b2b05f7a3/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SmaaWeightCalculationShaderRD' (group 0) SHA256: 1d571e5bdaae67fa923ee8b3a8393c899ed61ace9d07da8631bc72bff7e52dbb
+Shader cache miss for SmaaWeightCalculationShaderRD/1d571e5bdaae67fa923ee8b3a8393c899ed61ace9d07da8631bc72bff7e52dbb/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'SmaaBlendingShaderRD' (group 0) SHA256: a148f1677e513ec915399a4513361d1d53e14b22faa9ab25bd43775f07023778
+Shader cache miss for SmaaBlendingShaderRD/a148f1677e513ec915399a4513361d1d53e14b22faa9ab25bd43775f07023778/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'TonemapMobileShaderRD' (group 0) SHA256: f3a9ad3d2d39ac3f21df41455fb6825102751a5c34c871819b750a31ea1c66cd
+Shader cache miss for TonemapMobileShaderRD/f3a9ad3d2d39ac3f21df41455fb6825102751a5c34c871819b750a31ea1c66cd/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'VrsShaderRD' (group 0) SHA256: a1b470ab810e5cf0a3bad108f586ed46a25eca78e2dd1d6e7483889b948947b3
+Shader cache miss for VrsShaderRD/a1b470ab810e5cf0a3bad108f586ed46a25eca78e2dd1d6e7483889b948947b3/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'ResolveRasterShaderRD' (group 0) SHA256: 8bf0ad63b550c09661fcf4da8999cef42581da8bc2a9cae61df6554ecd2fef9b
+Shader cache miss for ResolveRasterShaderRD/8bf0ad63b550c09661fcf4da8999cef42581da8bc2a9cae61df6554ecd2fef9b/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+Shader 'BlitShaderRD' (group 0) SHA256: e103d4823eae209223dbd79b5149bac8bb0a409582ec9ec67a90a4addcd8595f
+
+Shader cache miss for BlitShaderRD/e103d4823eae209223dbd79b5149bac8bb0a409582ec9ec67a90a4addcd8595f/8305c75c1294a9f00656f0f14344bb8bedcfe4e7
+TextServer: Primary interface set to: "ICU / HarfBuzz / Graphite (Built-in)" (advanced).
+Shader cache miss for SceneForwardMobileShaderRD/fc2f35a47ab90c67448d379519c3ad34b2d6fa95bc1d8611e7449f583a32668a/066dbf70124689b818782391f43a42760b693018
+Shader cache miss for SceneForwardMobileShaderRD/fc2f35a47ab90c67448d379519c3ad34b2d6fa95bc1d8611e7449f583a32668a/066dbf70124689b818782391f43a42760b693018
+Shader cache miss for SceneForwardMobileShaderRD/fc2f35a47ab90c67448d379519c3ad34b2d6fa95bc1d8611e7449f583a32668a/689c0d4c26071bcb187c92e01e01462f323c91ae
+Shader cache miss for SceneForwardMobileShaderRD/fc2f35a47ab90c67448d379519c3ad34b2d6fa95bc1d8611e7449f583a32668a/689c0d4c26071bcb187c92e01e01462f323c91ae
+TextureStreaming settings: enabled=0, budget_mb=512, min_lod=0, max_lod=3
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/c2f7efc3419efdd79fabd056897820a83f2ac2c9
+CORE API HASH: 1042805133
+EDITOR API HASH: 4070343878
+SceneTreeFTI: traversal method DEFAULT
+Loaded system CA certificates
+Loading resource: res://audit.tscn remapped: res://audit.tscn
+Loading resource: res://audit.gd remapped: res://audit.gd
+Completed load for: 'res://audit.gd' remapped 'res://audit.gd' at thread -1
+Completed load for: 'res://audit.tscn' remapped 'res://audit.tscn' at thread -1
+Loading resource: res://shaders/cinema_warm_grade.gdshader remapped: res://shaders/cinema_warm_grade.gdshader
+Completed load for: 'res://shaders/cinema_warm_grade.gdshader' remapped 'res://shaders/cinema_warm_grade.gdshader' at thread -1
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/5fe5248305c8619ee565c1e044ed5e5c3b9535e3
+SHADER_LOADED res://shaders/cinema_warm_grade.gdshader uniforms=vignette_strength,grain_amount,warm_lift,warm_tint,center_safe_radius,exposure,reduced_motion,grade_enabled
+Loading resource: res://shaders/condensation_wipe.gdshader remapped: res://shaders/condensation_wipe.gdshader
+Completed load for: 'res://shaders/condensation_wipe.gdshader' remapped 'res://shaders/condensation_wipe.gdshader' at thread -1
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/8f8782b3fcdc8d4462a7bec203b57c92c1c5cf07
+SHADER_LOADED res://shaders/condensation_wipe.gdshader uniforms=wipe_mask,glass_mask,fog_amount,fog_color,clear_lod,refraction_px,rain_amount,edge_gain,breath,reduced_motion
+Loading resource: res://shaders/diegetic_warm_rim.gdshader remapped: res://shaders/diegetic_warm_rim.gdshader
+Completed load for: 'res://shaders/diegetic_warm_rim.gdshader' remapped 'res://shaders/diegetic_warm_rim.gdshader' at thread -1
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/1546b93fecaf17dfb0250e450ab1bd5ff8a9d9da
+SHADER_LOADED res://shaders/diegetic_warm_rim.gdshader uniforms=response_mask,response_amount,response_tint,rim_power,warm_fill,breath,reduced_motion
+Loading resource: res://shaders/rain_window_25d.gdshader remapped: res://shaders/rain_window_25d.gdshader
+Completed load for: 'res://shaders/rain_window_25d.gdshader' remapped 'res://shaders/rain_window_25d.gdshader' at thread -1
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/a7ec898870879c777df481e4ea2258bd1bb6ca9b
+SHADER_LOADED res://shaders/rain_window_25d.gdshader uniforms=rain_amount,fog_amount,time_scale,wind_tilt,drop_scale,highlight_gain,tint_color,glass_mask,reduced_motion
+Loading resource: res://shaders/sunbeam_dust_25d.gdshader remapped: res://shaders/sunbeam_dust_25d.gdshader
+Completed load for: 'res://shaders/sunbeam_dust_25d.gdshader' remapped 'res://shaders/sunbeam_dust_25d.gdshader' at thread -1
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/8daacb75de371185e6b813d1a0a9f025d286f3a8
+SHADER_LOADED res://shaders/sunbeam_dust_25d.gdshader uniforms=beam_mask,beam_tint,beam_strength,dust_amount,dust_speed,modulate_amp,night_cap,light_phase,reduced_motion
+Loading resource: res://shaders/warm_steam_rise.gdshader remapped: res://shaders/warm_steam_rise.gdshader
+Completed load for: 'res://shaders/warm_steam_rise.gdshader' remapped 'res://shaders/warm_steam_rise.gdshader' at thread -1
+Shader cache miss for CanvasShaderRD/f40e4803146802f9b7592c37d4305f35a365b9bc99427679cbf13c45af2994d3/d8dae3ca42ff48c97f30737418166ec3658069c6
+SHADER_LOADED res://shaders/warm_steam_rise.gdshader uniforms=steam_amount,rise_speed,curl_amp,steam_tint,noise_tex,octaves,soft_edge,reduced_motion
+SHADER_AUDIT_RENDER_OK
+XR: Clearing primary interface
+XR: Removed interface "Native mobile"
+XR: Removed interface "OpenXR"
+Freeing Default Tex_Blit Shader
+MultiUmaBuffer 'SceneState::uniform_buffers' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer 'RENDER_LIST_OPAQUE' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer 'RENDER_LIST_ALPHA' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer 'RENDER_LIST_SECONDARY' used a total of 0 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+MultiUmaBuffer 'CANVAS_INSTANCE_DATA' used a total of 1 buffers. A large number may indicate a waste of VRAM and can be brought down by tweaking MAX_EXTRA_BUFFERS for this buffer.
+Accessibility: window 0 adapter destroyed.
+Updated PSO cache (1.3 MiB)

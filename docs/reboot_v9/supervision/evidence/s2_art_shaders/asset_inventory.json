@@ -1,0 +1,73 @@
+{
+  "checked_directories": [
+    "game/assets/scenes",
+    "game/assets/props"
+  ],
+  "png_count": 0,
+  "png_files": [],
+  "asset_report_invocations": 0,
+  "luminance_checked": 0,
+  "luminance_thresholds": {
+    "lum_mean": [
+      0.18,
+      0.7
+    ],
+    "dark_pixel_ratio_max": 0.15,
+    "oversat_px_max": 0.03
+  },
+  "expected_scene_composites": 6,
+  "missing_scene_composites": [
+    "game/assets/scenes/scene_00_title_warm_window.png",
+    "game/assets/scenes/scene_01_rain_commute_store.png",
+    "game/assets/scenes/scene_02_apt_night_desk.png",
+    "game/assets/scenes/scene_03_hallway_outage_awning.png",
+    "game/assets/scenes/scene_04_dusk_doorway_kitchen.png",
+    "game/assets/scenes/scene_05_morning_open_window.png"
+  ],
+  "expected_scene_split_plates": 24,
+  "missing_scene_split_plates": [
+    "game/assets/scenes/scene_00_title_warm_window/00_far.png",
+    "game/assets/scenes/scene_00_title_warm_window/01_mid.png",
+    "game/assets/scenes/scene_00_title_warm_window/02_hero.png",
+    "game/assets/scenes/scene_00_title_warm_window/03_foreground.png",
+    "game/assets/scenes/scene_01_rain_commute_store/00_far.png",
+    "game/assets/scenes/scene_01_rain_commute_store/01_mid.png",
+    "game/assets/scenes/scene_01_rain_commute_store/02_hero.png",
+    "game/assets/scenes/scene_01_rain_commute_store/03_foreground.png",
+    "game/assets/scenes/scene_02_apt_night_desk/00_far.png",
+    "game/assets/scenes/scene_02_apt_night_desk/01_mid.png",
+    "game/assets/scenes/scene_02_apt_night_desk/02_hero.png",
+    "game/assets/scenes/scene_02_apt_night_desk/03_foreground.png",
+    "game/assets/scenes/scene_03_hallway_outage_awning/00_far.png",
+    "game/assets/scenes/scene_03_hallway_outage_awning/01_mid.png",
+    "game/assets/scenes/scene_03_hallway_outage_awning/02_hero.png",
+    "game/assets/scenes/scene_03_hallway_outage_awning/03_foreground.png",
+    "game/assets/scenes/scene_04_dusk_doorway_kitchen/00_far.png",
+    "game/assets/scenes/scene_04_dusk_doorway_kitchen/01_mid.png",
+    "game/assets/scenes/scene_04_dusk_doorway_kitchen/02_hero.png",
+    "game/assets/scenes/scene_04_dusk_doorway_kitchen/03_foreground.png",
+    "game/assets/scenes/scene_05_morning_open_window/00_far.png",
+    "game/assets/scenes/scene_05_morning_open_window/01_mid.png",
+    "game/assets/scenes/scene_05_morning_open_window/02_hero.png",
+    "game/assets/scenes/scene_05_morning_open_window/03_foreground.png"
+  ],
+  "expected_prop_base_pngs": 16,
+  "missing_prop_base_pngs": [
+    "game/assets/props/prop_tissue_pack.png",
+    "game/assets/props/prop_veg_bag.png",
+    "game/assets/props/prop_fog_glass.png",
+    "game/assets/props/prop_riceball.png",
+    "game/assets/props/prop_phone.png",
+    "game/assets/props/prop_rain_window.png",
+    "game/assets/props/prop_voice_lamp.png",
+    "game/assets/props/prop_warm_bag.png",
+    "game/assets/props/prop_calendar_note.png",
+    "game/assets/props/prop_hot_cup.png",
+    "game/assets/props/prop_noodle_bowl.png",
+    "game/assets/props/prop_tangerine.png",
+    "game/assets/props/prop_radio.png",
+    "game/assets/props/prop_desk_lamp.png",
+    "game/assets/props/prop_thermos.png",
+    "game/assets/props/prop_fold_seal.png"
+  ]
+}

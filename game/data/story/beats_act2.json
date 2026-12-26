@@ -1,0 +1,5467 @@
+{
+  "schema_version": 1,
+  "act_id": "act2_understand_love",
+  "display_title": "停电二十分钟",
+  "pillar": "UNDERSTAND_LOVE",
+  "day_index": 2,
+  "time_span": "周六 19:42 → 20:02",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "stage_id": "scene_03_hallway_outage_awning",
+  "start_event_id": "A2_BLACKOUT",
+  "finale_event_id": "A2_RETURN",
+  "next_act_event_id": "act3_being_loved",
+  "lighting_mood": "RAIN_NIGHT",
+  "music_stem_level": 0,
+  "subtitle_max_chars": 22,
+  "choice_min_chars": 3,
+  "choice_max_chars": 8,
+  "max_choice_pills": 3,
+  "routes": {
+    "T1_HARD_CARRY": {
+      "mirror": "chen_apo",
+      "event_id": "A2_R1_CHEN"
+    },
+    "T2_SOCIAL_LOW": {
+      "mirror": "azhen",
+      "event_id": "A2_R2_ZHEN"
+    },
+    "T3_SLOW_SPEAK": {
+      "mirror": "zhoushu",
+      "event_id": "A2_R3_ZHOU"
+    },
+    "T4_CAREGIVER": {
+      "mirror": "qiaoqiao",
+      "event_id": "A2_R4_QIAO"
+    },
+    "T5_SUNDAY_EMPTY": {
+      "mirror": "pengge",
+      "event_id": "A2_R5_PENG"
+    },
+    "T6_FAMILY_LOCK": {
+      "mirror": "xiaogu",
+      "event_id": "A2_R6_STAIR",
+      "overlay": true
+    }
+  },
+  "overlay_rule": {
+    "when_family_boundary_locked": "play A2_R6_STAIR after A2_HANDS, then highest mirror",
+    "forbid_voice_keys": [
+      "home_voice_f",
+      "home_voice_m"
+    ],
+    "forbid_reconcile": true,
+    "is_family_reconcile_prompt": false
+  },
+  "evidence_keys": [
+    "blackout_light",
+    "radio_lock",
+    "balcony_fog",
+    "garlic",
+    "parcel_seen",
+    "chime_sponge",
+    "zhou_note",
+    "porridge_bowl",
+    "greens_habit",
+    "stair_sit",
+    "sweet_potato",
+    "power_back"
+  ],
+  "voice_role_keys": [
+    "chen_apo",
+    "azhen",
+    "zhoushu",
+    "qiaoqiao",
+    "pengge",
+    "xiaogu",
+    "cantonese_auntie",
+    "cantonese_uncle",
+    "child_corridor",
+    "teen_corridor",
+    "night_radio_host",
+    "hallway_elder",
+    "hallway_middle"
+  ],
+  "events": [
+    {
+      "event_id": "A2_BLACKOUT",
+      "display_title": "停电",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 2,
+      "time_label": "周六 · 19:42",
+      "scene_id": "scene_02_apt_night_desk",
+      "stage_id": "scene_02_apt_night_desk",
+      "entry_camera_cue_id": "cam_desk_window",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "AMB_RAIN",
+      "music_stem_level": 0,
+      "eligibility_routes": [],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 4.0,
+      "aftertaste_hold_sec": 3.0,
+      "beats": [
+        {
+          "beat_id": "A2_1_01",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_desk_window",
+          "stage_cue_id": "establish_rain_room",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "AMB_RAIN"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "入镜呼吸，无字"
+        },
+        {
+          "beat_id": "A2_1_02",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "A2_S01",
+          "line_text": "19:42。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 1.5,
+          "camera_cue_id": "cam_clock",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "只报钟点"
+        },
+        {
+          "beat_id": "A2_1_03",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "A2_S02",
+          "line_text": "停电了。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.5,
+          "camera_cue_id": "cam_ceiling",
+          "stage_cue_id": "lights_die",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "SFX_FLICKER",
+            "SFX_FRIDGE_DIE"
+          ],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_1_04",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "A2_S03",
+          "line_text": "应急灯亮了。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_door_amber",
+          "stage_cue_id": "emerg_amber",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "SFX_EMERG"
+          ],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_1_05a",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "AMBIENT_OVERHEARD",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": {
+            "cue_id": "VO_HALL_CHILD",
+            "role_pool": "child_corridor",
+            "character_voice_key": "child_corridor",
+            "bus_name": "Voice_Diegetic",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_child_corridor.ogg",
+            "volume_db": -3.0,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "child_female_002"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 1.2,
+          "camera_cue_id": "cam_door",
+          "stage_cue_id": "hall_voices",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "儿童床声，无字幕"
+        },
+        {
+          "beat_id": "A2_1_05b",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "AMBIENT_OVERHEARD",
+          "speaker_display": "",
+          "line_key": "A2_S04",
+          "line_text": "谁家还有蜡烛？",
+          "voice_cue": {
+            "cue_id": "VO_HALL_MID",
+            "role_pool": "zhoushu",
+            "character_voice_key": "zhoushu",
+            "bus_name": "Voice_Diegetic",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/anchors/zhoushu.ogg",
+            "volume_db": -3.0,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "middle_male_004",
+            "speaker_branch_id": "zhoushu"
+          },
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 1.3,
+          "camera_cue_id": "cam_door",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_1_05c",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "AMBIENT_OVERHEARD",
+          "speaker_display": "",
+          "line_key": "A2_S05",
+          "line_text": "慢点，扶着墙。",
+          "voice_cue": {
+            "cue_id": "VO_HALL_ELDER",
+            "role_pool": "chen_apo",
+            "character_voice_key": "chen_apo",
+            "bus_name": "Voice_Diegetic",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/anchors/chen_apo.ogg",
+            "volume_db": -3.0,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "elderly_female_006",
+            "speaker_branch_id": "chen_apo"
+          },
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 1.3,
+          "camera_cue_id": "cam_door",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_1_05d",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "AMBIENT_OVERHEARD",
+          "speaker_display": "",
+          "line_key": "A2_S06",
+          "line_text": "电筒借我一下。",
+          "voice_cue": {
+            "cue_id": "VO_HALL_YUE",
+            "role_pool": "cantonese_uncle",
+            "character_voice_key": "cantonese_uncle",
+            "bus_name": "Voice_Diegetic",
+            "dialect_affinity": "CANTONESE",
+            "stream_path": "res://assets/audio/voices/lines/a2_cantonese_uncle.ogg",
+            "volume_db": -3.0,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "電筒借我一下。",
+            "ref_id": "yue_male_005"
+          },
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_door",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "粤语原声，字幕可懂短句"
+        },
+        {
+          "beat_id": "A2_1_06_T1",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_opposite_door",
+          "stage_cue_id": "first_look_flashlight_gap",
+          "route_filter": {
+            "match_routes": [
+              "T1_HARD_CARRY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_1_06_T2",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_window_awning",
+          "stage_cue_id": "first_look_chime_soft",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_1_06_T3",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_balcony",
+          "stage_cue_id": "first_look_hanger",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_1_06_T4",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_downstairs",
+          "stage_cue_id": "first_look_bottle",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_1_06_T5",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_phone_window",
+          "stage_cue_id": "first_look_greens",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_1_06_T6",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "PROP_NOTE",
+          "speaker_display": "",
+          "line_key": "A2_S07",
+          "line_text": "周末回来吗。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_phone",
+          "stage_cue_id": "lockscreen_family_preview",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": [],
+            "require_family_boundary_locked": true
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "仅预览，不播父母声，不配 home_voice"
+        },
+        {
+          "beat_id": "A2_1_07",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_hands_light",
+          "stage_cue_id": "choose_light",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_1_07_FLASH",
+              "choice_key": "A2_C01",
+              "label_text": "拿起电筒",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "blackout_light_flashlight"
+              ],
+              "sets_evidence": {
+                "blackout_light": "flashlight"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_1_07_CANDLE",
+              "choice_key": "A2_C02",
+              "label_text": "点上蜡烛",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "blackout_light_candle"
+              ],
+              "sets_evidence": {
+                "blackout_light": "candle"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_1_07_PHONE",
+              "choice_key": "A2_C03",
+              "label_text": "先用手机",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "blackout_light_phone"
+              ],
+              "sets_evidence": {
+                "blackout_light": "phone"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "闲置 4s 后出胶囊；不选写入 blackout_light=none"
+        },
+        {
+          "beat_id": "A2_1_08",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_door_choice",
+          "stage_cue_id": "leave_or_stay",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_1_08_HALL",
+              "choice_key": "A2_C04",
+              "label_text": "去楼道",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "went_hallway"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_1_08_BALC",
+              "choice_key": "A2_C05",
+              "label_text": "去阳台",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "went_balcony"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_1_08_STAY",
+              "choice_key": "A2_C06",
+              "label_text": "先不出门",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "stayed_inside"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "act_take_flashlight",
+          "prop_node_id": "prop_drawer_flashlight",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "电筒",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_FLASH",
+          "stage_state_after": "flashlight_on",
+          "reaction_beat_id": "A2_1_07",
+          "sets_flags": [
+            "blackout_light_flashlight"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_desk_lamp"
+        },
+        {
+          "action_id": "act_light_candle",
+          "prop_node_id": "prop_stove_candle",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "蜡烛",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_CANDLE",
+          "stage_state_after": "candle_on",
+          "reaction_beat_id": "A2_1_07",
+          "sets_flags": [
+            "blackout_light_candle"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_desk_lamp"
+        },
+        {
+          "action_id": "act_use_phone",
+          "prop_node_id": "prop_phone",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "手机",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "",
+          "stage_state_after": "phone_face_up",
+          "reaction_beat_id": "A2_1_07",
+          "sets_flags": [
+            "blackout_light_phone"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_phone"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "A2_HANDS",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "A2_HANDS",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "A2_HANDS",
+      "display_title": "手边小事",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 2,
+      "time_label": "周六 · 19:46",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "entry_camera_cue_id": "cam_radio",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "AMB_RAIN",
+      "music_stem_level": 0,
+      "eligibility_routes": [],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 3.5,
+      "aftertaste_hold_sec": 3.5,
+      "beats": [
+        {
+          "beat_id": "A2_2_01",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_radio",
+          "stage_cue_id": "radio_establish",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "AMB_RAIN"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_2_02",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "A2_S08",
+          "line_text": "沙沙的。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.5,
+          "camera_cue_id": "cam_radio",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "SFX_RADIO_TUNE"
+          ],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_2_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_radio_dial",
+          "stage_cue_id": "tune_radio",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_2_03_TUNE",
+              "choice_key": "A2_C07",
+              "label_text": "慢慢拧",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "radio_lock_tuned"
+              ],
+              "sets_evidence": {
+                "radio_lock": "tuned"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_2_03_STATIC",
+              "choice_key": "A2_C08",
+              "label_text": "停在杂波",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "radio_lock_static"
+              ],
+              "sets_evidence": {
+                "radio_lock": "static"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            },
+            {
+              "choice_id": "A2_2_03_OFF",
+              "choice_key": "A2_C09",
+              "label_text": "关上收音",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "radio_lock_off"
+              ],
+              "sets_evidence": {
+                "radio_lock": "off"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "T2 杂波更长；T6 不出现家庭谈话节目"
+        },
+        {
+          "beat_id": "A2_2_03_WX",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "AMBIENT_OVERHEARD",
+          "speaker_display": "",
+          "line_key": "A2_S09",
+          "line_text": "更晚可能有更大的雨势。",
+          "voice_cue": {
+            "cue_id": "VO_WX",
+            "role_pool": "night_radio_host",
+            "character_voice_key": "night_radio_host",
+            "bus_name": "Voice_Diegetic",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/direct/teen_female_014.ogg",
+            "volume_db": -3.0,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "更晚可能會有更大的雨勢。",
+            "ref_id": "teen_female_014"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "cam_radio",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "radio_lock_tuned"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "调准后气象；原声可播 teen_female_014"
+        },
+        {
+          "beat_id": "A2_2_03_NOTICE",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "AMBIENT_OVERHEARD",
+          "speaker_display": "",
+          "line_key": "A2_S10",
+          "line_text": "今晚小区检修。",
+          "voice_cue": {
+            "cue_id": "VO_RADIO_NOTICE",
+            "role_pool": "night_radio_host",
+            "character_voice_key": "night_radio_host",
+            "bus_name": "Voice_Diegetic",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a1_night_radio_host.ogg",
+            "volume_db": -3.0,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "teen_female_014"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "cam_radio",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "radio_lock_tuned"
+            ],
+            "forbidden_flags": [
+              "played_weather"
+            ]
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "可替换 S09 的台宣"
+        },
+        {
+          "beat_id": "A2_2_04",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_fog_glass",
+          "stage_cue_id": "balcony_fog",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "AMB_AWNING"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 3.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_2_05",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_fog_glass",
+          "stage_cue_id": "wipe_glass",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_2_05_WIPE",
+              "choice_key": "A2_C10",
+              "label_text": "擦开玻璃",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "balcony_fog_wiped"
+              ],
+              "sets_evidence": {
+                "balcony_fog": "wiped"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_2_05_HALF",
+              "choice_key": "A2_C11",
+              "label_text": "擦一半",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "balcony_fog_half"
+              ],
+              "sets_evidence": {
+                "balcony_fog": "half"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_2_05_SKIP",
+              "choice_key": "A2_C12",
+              "label_text": "先不擦",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "balcony_fog_untouched"
+              ],
+              "sets_evidence": {
+                "balcony_fog": "untouched"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [
+            "SFX_GLASS"
+          ],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_2_06",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_sweet_potato",
+          "stage_cue_id": "sweet_potato",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_2_06_SHARE",
+              "choice_key": "A2_C13",
+              "label_text": "掰一半",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "sweet_potato_shared"
+              ],
+              "sets_evidence": {
+                "sweet_potato": "shared"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_2_06_HOLD",
+              "choice_key": "A2_C14",
+              "label_text": "先拿着",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "sweet_potato_held"
+              ],
+              "sets_evidence": {
+                "sweet_potato": "held"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_2_06_LEAVE",
+              "choice_key": "A2_C15",
+              "label_text": "先不动",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "sweet_potato_untouched"
+              ],
+              "sets_evidence": {
+                "sweet_potato": "untouched"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_2_06_MIC",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.5,
+          "camera_cue_id": "cam_sweet_potato",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "sweet_potato_held"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": true,
+          "mic_fallback_label": "轻按停留片刻",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "捧热薯可选轻呼；无麦长按等效"
+        },
+        {
+          "beat_id": "A2_2_07",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_route_focus",
+          "stage_cue_id": "route_split",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "按主轨交焦点；T6 先交楼梯口。不出现轨名"
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "act_tune_radio",
+          "prop_node_id": "prop_radio",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "收音",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_RADIO_TUNE",
+          "stage_state_after": "tuned",
+          "reaction_beat_id": "A2_2_03",
+          "sets_flags": [
+            "radio_lock_tuned"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_radio"
+        },
+        {
+          "action_id": "act_wipe_glass",
+          "prop_node_id": "prop_fog_glass",
+          "gesture_kind": "DRAG_WIPE",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "擦雾",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_GLASS",
+          "stage_state_after": "wiped",
+          "reaction_beat_id": "A2_2_05",
+          "sets_flags": [
+            "balcony_fog_wiped"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_fog_glass"
+        },
+        {
+          "action_id": "act_hold_potato",
+          "prop_node_id": "prop_sweet_potato",
+          "gesture_kind": "HOLD_WARMTH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "暖手",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": true,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "",
+          "stage_state_after": "held",
+          "reaction_beat_id": "A2_2_06",
+          "sets_flags": [
+            "sweet_potato_held"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_veg_bag"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "A2_R6_STAIR",
+          "priority": 100,
+          "match_routes": [],
+          "require_family_boundary_locked": true,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R1_CHEN",
+          "priority": 50,
+          "match_routes": [
+            "T1_HARD_CARRY"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R2_ZHEN",
+          "priority": 50,
+          "match_routes": [
+            "T2_SOCIAL_LOW"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R3_ZHOU",
+          "priority": 50,
+          "match_routes": [
+            "T3_SLOW_SPEAK"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R4_QIAO",
+          "priority": 50,
+          "match_routes": [
+            "T4_CAREGIVER"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R5_PENG",
+          "priority": 50,
+          "match_routes": [
+            "T5_SUNDAY_EMPTY"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R1_CHEN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "A2_R6_STAIR",
+          "priority": 100,
+          "match_routes": [],
+          "require_family_boundary_locked": true,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R1_CHEN",
+          "priority": 50,
+          "match_routes": [
+            "T1_HARD_CARRY"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R2_ZHEN",
+          "priority": 50,
+          "match_routes": [
+            "T2_SOCIAL_LOW"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R3_ZHOU",
+          "priority": 50,
+          "match_routes": [
+            "T3_SLOW_SPEAK"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R4_QIAO",
+          "priority": 50,
+          "match_routes": [
+            "T4_CAREGIVER"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R5_PENG",
+          "priority": 50,
+          "match_routes": [
+            "T5_SUNDAY_EMPTY"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R1_CHEN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "A2_R1_CHEN",
+      "display_title": "门缝看蒜",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 2,
+      "time_label": "周六 · 19:50",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "entry_camera_cue_id": "cam_opposite_door",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "AMB_HALL",
+      "music_stem_level": 0,
+      "eligibility_routes": [
+        "T1_HARD_CARRY"
+      ],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 4.0,
+      "aftertaste_hold_sec": 4.5,
+      "beats": [
+        {
+          "beat_id": "A2_3_01",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_opposite_door",
+          "stage_cue_id": "chen_gap",
+          "route_filter": {
+            "match_routes": [
+              "T1_HARD_CARRY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "AMB_HALL"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_3_02",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "陈阿婆",
+          "line_key": "A2_S11",
+          "line_text": "帮我看看这袋蒜。",
+          "voice_cue": {
+            "cue_id": "VO_CHEN_GARLIC",
+            "role_pool": "chen_apo",
+            "character_voice_key": "chen_apo",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "elderly_female_002"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_door_gap",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T1_HARD_CARRY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_3_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_door_gap",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T1_HARD_CARRY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_3_03_LOOK",
+              "choice_key": "A2_C16",
+              "label_text": "隔门看看",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "chen_looked_gap"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_3_03_OPEN",
+              "choice_key": "A2_C17",
+              "label_text": "开门一条",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "chen_opened_inch"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_3_03_SKIP",
+              "choice_key": "A2_C18",
+              "label_text": "先不敲",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "chen_did_not_knock",
+                "garlic_untouched"
+              ],
+              "sets_evidence": {
+                "garlic": "untouched"
+              },
+              "jump_to_beat_id": "A2_3_08",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_3_04",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "陈阿婆",
+          "line_key": "A2_S12",
+          "line_text": "坏了就扔。",
+          "voice_cue": {
+            "cue_id": "VO_CHEN_TOSS",
+            "role_pool": "chen_apo",
+            "character_voice_key": "chen_apo",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "elderly_female_002"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_garlic_hands",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T1_HARD_CARRY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_3_04_PEEL",
+              "choice_key": "A2_C19",
+              "label_text": "剥两瓣蒜",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "garlic_peeled_shared"
+              ],
+              "sets_evidence": {
+                "garlic": "peeled_shared"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_3_04_PUT",
+              "choice_key": "A2_C20",
+              "label_text": "把蒜放下",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "garlic_held"
+              ],
+              "sets_evidence": {
+                "garlic": "held"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_3_04_HOLD",
+              "choice_key": "A2_C14",
+              "label_text": "先拿着",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "garlic_held"
+              ],
+              "sets_evidence": {
+                "garlic": "held"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [
+            "SFX_GARLIC"
+          ],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_3_05",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_parcel",
+          "stage_cue_id": "parcel_unopened",
+          "route_filter": {
+            "match_routes": [
+              "T1_HARD_CARRY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "无字幕；手电停盒上 >=1.2s 才写 parcel_seen",
+          "evidence_watch": {
+            "flag": "parcel_seen",
+            "prop": "prop_parcel",
+            "hold_sec": 1.2
+          }
+        },
+        {
+          "beat_id": "A2_3_06",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "陈阿婆",
+          "line_key": "A2_S13",
+          "line_text": "他们寄的，先不拆。",
+          "voice_cue": {
+            "cue_id": "VO_CHEN_PARCEL",
+            "role_pool": "chen_apo",
+            "character_voice_key": "chen_apo",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "elderly_female_002"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_parcel",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T1_HARD_CARRY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "她的儿女，不是玩家家里"
+        },
+        {
+          "beat_id": "A2_3_07",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "陈阿婆",
+          "line_key": "A2_S14",
+          "line_text": "蒜你拿两瓣。",
+          "voice_cue": {
+            "cue_id": "VO_CHEN_TAKE",
+            "role_pool": "chen_apo",
+            "character_voice_key": "chen_apo",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "elderly_female_002"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_garlic_hands",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T1_HARD_CARRY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_3_07_LEAVE",
+              "choice_key": "A2_C21",
+              "label_text": "留下两瓣",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "garlic_left_two"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_3_07_BAG",
+              "choice_key": "A2_C22",
+              "label_text": "装进袋里",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "garlic_sorted_bad"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_3_07_QUIET",
+              "choice_key": "A2_C23",
+              "label_text": "先不说话",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "chen_kept_light"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_3_08",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.5,
+          "camera_cue_id": "cam_hall_after",
+          "stage_cue_id": "chen_aftertaste",
+          "route_filter": {
+            "match_routes": [
+              "T1_HARD_CARRY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "act_peel_garlic",
+          "prop_node_id": "prop_garlic",
+          "gesture_kind": "SLIDE_OPEN",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "剥蒜",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_GARLIC",
+          "stage_state_after": "peeled_shared",
+          "reaction_beat_id": "A2_3_04",
+          "sets_flags": [
+            "garlic_peeled_shared"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_veg_bag"
+        },
+        {
+          "action_id": "act_watch_parcel",
+          "prop_node_id": "prop_parcel",
+          "gesture_kind": "HOLD_WARMTH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "看看",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "",
+          "stage_state_after": "seen",
+          "reaction_beat_id": "A2_3_05",
+          "sets_flags": [
+            "parcel_seen"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_veg_bag"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "A2_R2_ZHEN",
+      "display_title": "棚下不叫醒",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 2,
+      "time_label": "周六 · 19:50",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "entry_camera_cue_id": "cam_awning",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "AMB_AWNING",
+      "music_stem_level": 0,
+      "eligibility_routes": [
+        "T2_SOCIAL_LOW"
+      ],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 4.0,
+      "aftertaste_hold_sec": 5.0,
+      "beats": [
+        {
+          "beat_id": "A2_4_01",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_awning",
+          "stage_cue_id": "chime_sponge",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "SFX_SPONGE"
+          ],
+          "ambience_ids": [
+            "AMB_AWNING"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_4_02",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_zhen_doze",
+          "stage_cue_id": "zhen_nap",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_4_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "AMBIENT_OVERHEARD",
+          "speaker_display": "",
+          "line_key": "A2_S15",
+          "line_text": "要帮手就出声。",
+          "voice_cue": {
+            "cue_id": "VO_YUE_HELP",
+            "role_pool": "cantonese_auntie",
+            "character_voice_key": "cantonese_auntie",
+            "bus_name": "Voice_Diegetic",
+            "dialect_affinity": "CANTONESE",
+            "stream_path": "res://assets/audio/voices/direct/yue_female_003.ogg",
+            "volume_db": -3.0,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "到時需要幫手就出聲。",
+            "ref_id": "yue_female_003"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.5,
+          "camera_cue_id": "cam_alley",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "粤语原声，字幕普通话可懂短句"
+        },
+        {
+          "beat_id": "A2_4_03_TASTE",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "AMBIENT_OVERHEARD",
+          "speaker_display": "",
+          "line_key": "A2_TASTE_ZH",
+          "line_text": "你今晚一定要试。",
+          "voice_cue": {
+            "cue_id": "VO_YUE_TASTE",
+            "role_pool": "cantonese_auntie",
+            "character_voice_key": "cantonese_auntie",
+            "bus_name": "Voice_Diegetic",
+            "dialect_affinity": "CANTONESE",
+            "stream_path": "res://assets/audio/voices/direct/yue_female_008.ogg",
+            "volume_db": -3.0,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "你今晚一定要試啊。",
+            "ref_id": "yue_female_003"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "cam_alley",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "可选远声；T6 可留，街坊不是家人"
+        },
+        {
+          "beat_id": "A2_4_04",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_awning",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_4_04_SIT",
+              "choice_key": "A2_C24",
+              "label_text": "坐到棚下",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "zhen_sat_awning",
+                "chime_sponge_seen"
+              ],
+              "sets_evidence": {
+                "chime_sponge": "seen"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_4_04_WRAP",
+              "choice_key": "A2_C25",
+              "label_text": "包紧风铃",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "chime_sponge_wrapped"
+              ],
+              "sets_evidence": {
+                "chime_sponge": "wrapped"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_4_04_BACK",
+              "choice_key": "A2_C26",
+              "label_text": "先不上前",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "zhen_stayed_back",
+                "chime_sponge_untouched"
+              ],
+              "sets_evidence": {
+                "chime_sponge": "untouched"
+              },
+              "jump_to_beat_id": "A2_4_08",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "不提供叫醒胶囊"
+        },
+        {
+          "beat_id": "A2_4_05",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "PROP_NOTE",
+          "speaker_display": "",
+          "line_key": "A2_NOTE_ZHEN",
+          "line_text": "停电。粥在灶上。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_porridge_note",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "纸面字默认不升常驻字幕；无障碍可朗读"
+        },
+        {
+          "beat_id": "A2_4_05_LID",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "A2_S16",
+          "line_text": "粥还热着。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "cam_porridge",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [
+              "porridge_lid_opened"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_4_06",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "阿珍",
+          "line_key": "A2_S17",
+          "line_text": "你坐你的。",
+          "voice_cue": {
+            "cue_id": "VO_ZHEN_SIT",
+            "role_pool": "azhen",
+            "character_voice_key": "azhen",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_azhen_porridge.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "middle_female_020"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_zhen_doze",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "若玩家一直没出声，可不说，只把碗外推半寸"
+        },
+        {
+          "beat_id": "A2_4_07",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_porridge",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": true,
+          "mic_fallback_label": "轻按停留片刻",
+          "choices": [
+            {
+              "choice_id": "A2_4_07_SIP",
+              "choice_key": "A2_C27",
+              "label_text": "喝一口粥",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "porridge_bowl_half"
+              ],
+              "sets_evidence": {
+                "porridge_bowl": "half"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_4_07_LID",
+              "choice_key": "A2_C28",
+              "label_text": "把碗盖上",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "porridge_bowl_untouched"
+              ],
+              "sets_evidence": {
+                "porridge_bowl": "untouched"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            },
+            {
+              "choice_id": "A2_4_07_RAIN",
+              "choice_key": "A2_C29",
+              "label_text": "坐着听雨",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "porridge_bowl_untouched"
+              ],
+              "sets_evidence": {
+                "porridge_bowl": "untouched"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [
+            "SFX_BOWL"
+          ],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_4_08",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 5.0,
+          "camera_cue_id": "cam_awning_after",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T2_SOCIAL_LOW"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 5.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "act_wrap_chime",
+          "prop_node_id": "prop_chime_sponge",
+          "gesture_kind": "HOLD_WARMTH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "风铃",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_SPONGE",
+          "stage_state_after": "wrapped",
+          "reaction_beat_id": "A2_4_04",
+          "sets_flags": [
+            "chime_sponge_wrapped"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_rain_window"
+        },
+        {
+          "action_id": "act_open_porridge",
+          "prop_node_id": "prop_congee_pot",
+          "gesture_kind": "SLIDE_OPEN",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "揭盖",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_BOWL",
+          "stage_state_after": "lid_open",
+          "reaction_beat_id": "A2_4_05_LID",
+          "sets_flags": [
+            "porridge_lid_opened"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_noodle_bowl"
+        },
+        {
+          "action_id": "act_hold_bowl",
+          "prop_node_id": "prop_porridge_bowl",
+          "gesture_kind": "VOICE_OR_HOLD",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "捧碗",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": true,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_BOWL",
+          "stage_state_after": "held",
+          "reaction_beat_id": "A2_4_07",
+          "sets_flags": [
+            "porridge_bowl_half"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_noodle_bowl"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "A2_R3_ZHOU",
+      "display_title": "竹竿与纸条",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 2,
+      "time_label": "周六 · 19:50",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "entry_camera_cue_id": "cam_balcony_rail",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "AMB_RAIN",
+      "music_stem_level": 0,
+      "eligibility_routes": [
+        "T3_SLOW_SPEAK"
+      ],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 4.0,
+      "aftertaste_hold_sec": 4.5,
+      "beats": [
+        {
+          "beat_id": "A2_5_01",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_balcony_rail",
+          "stage_cue_id": "hanger_out",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "AMB_RAIN"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_5_02",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_bamboo",
+          "stage_cue_id": "bamboo_hook",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "SFX_BAMBOO"
+          ],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_5_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_bamboo",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_5_03_TAKE",
+              "choice_key": "A2_C30",
+              "label_text": "接过衣架",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "zhou_took_hanger"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_5_03_PULL",
+              "choice_key": "A2_C31",
+              "label_text": "往里收衣",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "zhou_pulled_clothes"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_5_03_LOOK",
+              "choice_key": "A2_C32",
+              "label_text": "先看着",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "zhou_watched"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_5_04",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "PROP_NOTE",
+          "speaker_display": "",
+          "line_key": "A2_NOTE_ZHOU",
+          "line_text": "风大，衣服往里收。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_door_note",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "SFX_PAPER"
+          ],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "纸面自明，默认不升第二行字幕"
+        },
+        {
+          "beat_id": "A2_5_05",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_door_note",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_5_05_KEEP",
+              "choice_key": "A2_C33",
+              "label_text": "收下纸条",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "zhou_note_kept"
+              ],
+              "sets_evidence": {
+                "zhou_note": "kept"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_5_05_BACK",
+              "choice_key": "A2_C34",
+              "label_text": "塞回门缝",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "zhou_note_returned"
+              ],
+              "sets_evidence": {
+                "zhou_note": "returned"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_5_05_SKIP",
+              "choice_key": "A2_C35",
+              "label_text": "先不看",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "zhou_note_unread"
+              ],
+              "sets_evidence": {
+                "zhou_note": "unread"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_5_05_BACKWRITE",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "PROP_NOTE",
+          "speaker_display": "",
+          "line_key": "A2_NOTE_ZHOU_BACK",
+          "line_text": "风小了。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [
+              "zhou_note_returned"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "翻面可写可不写"
+        },
+        {
+          "beat_id": "A2_5_06",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "周叔",
+          "line_key": "A2_S18",
+          "line_text": "嗯。",
+          "voice_cue": {
+            "cue_id": "VO_ZHOU_EN",
+            "role_pool": "zhoushu",
+            "character_voice_key": "zhoushu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_zhou_balcony.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "middle_male_038"
+          },
+          "pre_hold_sec": 0.3,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_door_gap",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [
+              "zhou_note_returned"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "不出声合法"
+        },
+        {
+          "beat_id": "A2_5_07",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_orange_peel",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [
+              "act1_orange_peel_kept"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_5_07_HANG",
+              "choice_key": "A2_C36",
+              "label_text": "挂上橘皮",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "orange_lamp_hung"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_5_07_KEEP",
+              "choice_key": "A2_C37",
+              "label_text": "先留着",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "orange_peel_kept"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            },
+            {
+              "choice_id": "A2_5_07_SKIP",
+              "choice_key": "A2_C38",
+              "label_text": "先不挂",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "orange_lamp_skipped"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "无橘皮则跳过，不补道具"
+        },
+        {
+          "beat_id": "A2_5_08",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.5,
+          "camera_cue_id": "cam_two_balconies",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T3_SLOW_SPEAK"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "act_take_hanger",
+          "prop_node_id": "prop_hanger",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "衣架",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_BAMBOO",
+          "stage_state_after": "inside",
+          "reaction_beat_id": "A2_5_03",
+          "sets_flags": [
+            "zhou_took_hanger"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_rain_window"
+        },
+        {
+          "action_id": "act_keep_note",
+          "prop_node_id": "prop_calendar_note",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "纸条",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_PAPER",
+          "stage_state_after": "kept",
+          "reaction_beat_id": "A2_5_05",
+          "sets_flags": [
+            "zhou_note_kept"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_calendar_note"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "A2_R4_QIAO",
+      "display_title": "按住先喝粥",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 2,
+      "time_label": "周六 · 19:50",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "entry_camera_cue_id": "cam_awning_low",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "AMB_AWNING",
+      "music_stem_level": 0,
+      "eligibility_routes": [
+        "T4_CAREGIVER"
+      ],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 4.0,
+      "aftertaste_hold_sec": 4.5,
+      "beats": [
+        {
+          "beat_id": "A2_6_01",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_awning_low",
+          "stage_cue_id": "bottle_roll",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "AMB_AWNING"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_6_02",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "乔乔",
+          "line_key": "A2_S19",
+          "line_text": "奶瓶掉了。",
+          "voice_cue": {
+            "cue_id": "VO_QIAO_BOTTLE",
+            "role_pool": "qiaoqiao",
+            "character_voice_key": "qiaoqiao",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_qiaoqiao_bottle.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_female_008"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.5,
+          "camera_cue_id": "cam_bottle",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "也可只靠画面"
+        },
+        {
+          "beat_id": "A2_6_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_bottle",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_6_03_PICK",
+              "choice_key": "A2_C39",
+              "label_text": "捡起奶瓶",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "qiao_picked_bottle"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_6_03_BAG",
+              "choice_key": "A2_C40",
+              "label_text": "扶住袋子",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "qiao_held_bag"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_6_03_ASK",
+              "choice_key": "A2_C41",
+              "label_text": "先问一声",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "qiao_paused_hand"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_6_04a",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "阿珍",
+          "line_key": "A2_S20",
+          "line_text": "你先把这碗喝完。",
+          "voice_cue": {
+            "cue_id": "VO_ZHEN_DRINK",
+            "role_pool": "azhen",
+            "character_voice_key": "azhen",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_azhen_porridge.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "middle_female_020"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_bowl_press",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "SFX_BOWL"
+          ],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_6_04b",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "阿珍",
+          "line_key": "A2_S21",
+          "line_text": "剩下的我来。",
+          "voice_cue": {
+            "cue_id": "VO_ZHEN_REST",
+            "role_pool": "azhen",
+            "character_voice_key": "azhen",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_azhen_porridge.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "middle_female_020"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.5,
+          "camera_cue_id": "cam_bowl_press",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "与上句分两拍，不同屏"
+        },
+        {
+          "beat_id": "A2_6_05",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_stool_bowl",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": true,
+          "mic_fallback_label": "轻按停留片刻",
+          "choices": [
+            {
+              "choice_id": "A2_6_05_SIT",
+              "choice_key": "A2_C42",
+              "label_text": "先坐下喝",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "porridge_bowl_half"
+              ],
+              "sets_evidence": {
+                "porridge_bowl": "half"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_6_05_FINISH",
+              "choice_key": "A2_C43",
+              "label_text": "把粥喝完",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "porridge_bowl_finished"
+              ],
+              "sets_evidence": {
+                "porridge_bowl": "finished"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_6_05_HOLD",
+              "choice_key": "A2_C44",
+              "label_text": "碗先捧着",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "porridge_bowl_held"
+              ],
+              "sets_evidence": {
+                "porridge_bowl": "held"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_6_06",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "乔乔",
+          "line_key": "A2_S22",
+          "line_text": "你今天吃过没有。",
+          "voice_cue": {
+            "cue_id": "VO_QIAO_EAT",
+            "role_pool": "qiaoqiao",
+            "character_voice_key": "qiaoqiao",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_qiaoqiao_bottle.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_female_008"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_qiao",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_6_07",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_qiao",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_6_07_ATE",
+              "choice_key": "A2_C45",
+              "label_text": "说吃过了",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "qiao_answered_ate"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_6_07_NOT",
+              "choice_key": "A2_C46",
+              "label_text": "还没吃完",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "qiao_answered_not_yet"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_6_07_SKIP",
+              "choice_key": "A2_C47",
+              "label_text": "先不回答",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "qiao_no_answer"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_6_08",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.5,
+          "camera_cue_id": "cam_awning_after",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T4_CAREGIVER"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "act_pick_bottle",
+          "prop_node_id": "prop_milk_bottle",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "奶瓶",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "",
+          "stage_state_after": "returned",
+          "reaction_beat_id": "A2_6_03",
+          "sets_flags": [
+            "qiao_picked_bottle"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_hot_cup"
+        },
+        {
+          "action_id": "act_sit_drink",
+          "prop_node_id": "prop_porridge_bowl",
+          "gesture_kind": "HOLD_WARMTH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "喝粥",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": true,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "SFX_BOWL",
+          "stage_state_after": "half",
+          "reaction_beat_id": "A2_6_05",
+          "sets_flags": [
+            "porridge_bowl_half"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_noodle_bowl"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "A2_R5_PENG",
+      "display_title": "香菜另放",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 2,
+      "time_label": "周六 · 19:50",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "entry_camera_cue_id": "cam_awning_bags",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "AMB_AWNING",
+      "music_stem_level": 0,
+      "eligibility_routes": [
+        "T5_SUNDAY_EMPTY"
+      ],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 4.0,
+      "aftertaste_hold_sec": 4.5,
+      "beats": [
+        {
+          "beat_id": "A2_7_01",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_awning_bags",
+          "stage_cue_id": "greens_bags",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "AMB_AWNING"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_7_02",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "陈阿婆",
+          "line_key": "A2_S23",
+          "line_text": "青菜半价，买了两把。",
+          "voice_cue": {
+            "cue_id": "VO_CHEN_GREENS",
+            "role_pool": "chen_apo",
+            "character_voice_key": "chen_apo",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "elderly_female_002"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_chen_umbrella",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "T5 主戏走雨棚青菜；T1 不同局抢戏"
+        },
+        {
+          "beat_id": "A2_7_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_awning_bags",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_7_03_FOLLOW",
+              "choice_key": "A2_C48",
+              "label_text": "跟在后面",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "peng_followed"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_7_03_STAND",
+              "choice_key": "A2_C49",
+              "label_text": "站在棚边",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "peng_stood_edge"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_7_03_BACK",
+              "choice_key": "A2_C50",
+              "label_text": "先不跟",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "peng_did_not_follow"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_7_04",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "彭哥",
+          "line_key": "A2_S24",
+          "line_text": "她不吃香菜。",
+          "voice_cue": {
+            "cue_id": "VO_PENG_CORIANDER",
+            "role_pool": "pengge",
+            "character_voice_key": "pengge",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_pengge_greens.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_011"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_coriander",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "同场只出 S24 或 S25 一句"
+        },
+        {
+          "beat_id": "A2_7_04_ALT",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "陈阿婆",
+          "line_key": "A2_S25",
+          "line_text": "香菜另放。",
+          "voice_cue": {
+            "cue_id": "VO_CHEN_CORIANDER",
+            "role_pool": "chen_apo",
+            "character_voice_key": "chen_apo",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "elderly_female_002"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": [
+              "heard_peng_coriander"
+            ]
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "可替换 S24，不同屏叠字"
+        },
+        {
+          "beat_id": "A2_7_05",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "陈阿婆",
+          "line_key": "A2_S26",
+          "line_text": "以前这菜要焯一下。",
+          "voice_cue": {
+            "cue_id": "VO_CHEN_BLANCH",
+            "role_pool": "chen_apo",
+            "character_voice_key": "chen_apo",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "elderly_female_002"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_greens",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_7_06",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_awning_bags",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_7_06_BAG",
+              "choice_key": "A2_C51",
+              "label_text": "递一只袋",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "peng_passed_bag"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_7_06_UMBRELLA",
+              "choice_key": "A2_C52",
+              "label_text": "把伞抖干",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "peng_shook_umbrella"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_7_06_STAND",
+              "choice_key": "A2_C53",
+              "label_text": "先站着",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "peng_stood_still"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_7_07",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_own_bag",
+          "stage_cue_id": "solo_quiet",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "无字幕总结周末空"
+        },
+        {
+          "beat_id": "A2_7_08",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.5,
+          "camera_cue_id": "cam_awning_after",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [
+              "T5_SUNDAY_EMPTY"
+            ],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "act_pass_bag",
+          "prop_node_id": "prop_greens_bag",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "青菜",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "",
+          "stage_state_after": "handed",
+          "reaction_beat_id": "A2_7_06",
+          "sets_flags": [
+            "peng_passed_bag"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_veg_bag"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "A2_RETURN",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "evidence_defaults": {
+        "greens_habit_if_heard": "heard",
+        "greens_habit_if_missed": "missed",
+        "hear_beats": [
+          "A2_7_04",
+          "A2_7_04_ALT"
+        ]
+      },
+      "route_exclusive_with": {
+        "chen_apo_primary": "T5 uses awning greens; T1 uses door garlic; one primary per run"
+      }
+    },
+    {
+      "event_id": "A2_R6_STAIR",
+      "display_title": "楼梯口",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 2,
+      "time_label": "周六 · 19:49",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "entry_camera_cue_id": "cam_stair",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "AMB_HALL",
+      "music_stem_level": 0,
+      "eligibility_routes": [
+        "T6_FAMILY_LOCK"
+      ],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 4.0,
+      "aftertaste_hold_sec": 4.5,
+      "beats": [
+        {
+          "beat_id": "A2_8_01",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_stair",
+          "stage_cue_id": "stair_sit",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": [],
+            "require_family_boundary_locked": true
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "AMB_HALL"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_8_02",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "小顾",
+          "line_key": "A2_S27",
+          "line_text": "灯修到几点？",
+          "voice_cue": {
+            "cue_id": "VO_GU_LIGHT",
+            "role_pool": "xiaogu",
+            "character_voice_key": "xiaogu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_xiaogu_stair.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_027"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_stair",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": [],
+            "require_family_boundary_locked": true
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "只谈停电"
+        },
+        {
+          "beat_id": "A2_8_03",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_stair",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": [],
+            "require_family_boundary_locked": true
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_8_03_SIT",
+              "choice_key": "A2_C54",
+              "label_text": "坐到台阶",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "stair_sit_sat"
+              ],
+              "sets_evidence": {
+                "stair_sit": "sat"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_8_03_STAND",
+              "choice_key": "A2_C55",
+              "label_text": "站一会儿",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "stair_sit_stood"
+              ],
+              "sets_evidence": {
+                "stair_sit": "stood"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_8_03_UP",
+              "choice_key": "A2_C56",
+              "label_text": "先上楼",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "stair_sit_left"
+              ],
+              "sets_evidence": {
+                "stair_sit": "left"
+              },
+              "jump_to_beat_id": "A2_8_07",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_8_04a",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "小顾",
+          "line_key": "A2_S28",
+          "line_text": "今晚吃啥。",
+          "voice_cue": {
+            "cue_id": "VO_GU_DINNER",
+            "role_pool": "xiaogu",
+            "character_voice_key": "xiaogu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_xiaogu_stair.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_027"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "cam_stair",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": [
+              "stair_sit_left"
+            ],
+            "require_family_boundary_locked": true
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_8_04b",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "小顾",
+          "line_key": "A2_S29",
+          "line_text": "我这份多了。",
+          "voice_cue": {
+            "cue_id": "VO_GU_EXTRA",
+            "role_pool": "xiaogu",
+            "character_voice_key": "xiaogu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_xiaogu_stair.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_027"
+          },
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_lunchbox",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": [
+              "stair_sit_left"
+            ],
+            "require_family_boundary_locked": true
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_8_05",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "小顾",
+          "line_key": "A2_S30",
+          "line_text": "不急。",
+          "voice_cue": {
+            "cue_id": "VO_GU_NOHURRY",
+            "role_pool": "xiaogu",
+            "character_voice_key": "xiaogu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/a2_xiaogu_stair.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_027"
+          },
+          "pre_hold_sec": 0.25,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_phone",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": [
+              "stair_sit_left"
+            ],
+            "require_family_boundary_locked": true
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "看见家里预览也不问；不播父母声"
+        },
+        {
+          "beat_id": "A2_8_06",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_stair",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": [
+              "stair_sit_left"
+            ],
+            "require_family_boundary_locked": true
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_8_06_FACT",
+              "choice_key": "A2_C57",
+              "label_text": "说停电了",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "stair_said_outage"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_8_06_SHARE",
+              "choice_key": "A2_C58",
+              "label_text": "分一口饭",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "stair_shared_food"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_8_06_QUIET",
+              "choice_key": "A2_C23",
+              "label_text": "先不说话",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "stair_kept_quiet"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "没有聊聊家里胶囊"
+        },
+        {
+          "beat_id": "A2_8_07",
+          "scene_id": "scene_03_hallway_outage_awning",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.5,
+          "camera_cue_id": "cam_stair_door",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": [],
+            "require_family_boundary_locked": true
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "act_sit_stair",
+          "prop_node_id": "prop_stair_step",
+          "gesture_kind": "HOLD_WARMTH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "坐下",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "",
+          "stage_state_after": "sat",
+          "reaction_beat_id": "A2_8_03",
+          "sets_flags": [
+            "stair_sit_sat"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_voice_lamp"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "A2_R1_CHEN",
+          "priority": 50,
+          "match_routes": [
+            "T1_HARD_CARRY"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R2_ZHEN",
+          "priority": 50,
+          "match_routes": [
+            "T2_SOCIAL_LOW"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R3_ZHOU",
+          "priority": 50,
+          "match_routes": [
+            "T3_SLOW_SPEAK"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R4_QIAO",
+          "priority": 50,
+          "match_routes": [
+            "T4_CAREGIVER"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R5_PENG",
+          "priority": 50,
+          "match_routes": [
+            "T5_SUNDAY_EMPTY"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R5_PENG",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "A2_R1_CHEN",
+          "priority": 50,
+          "match_routes": [
+            "T1_HARD_CARRY"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R2_ZHEN",
+          "priority": 50,
+          "match_routes": [
+            "T2_SOCIAL_LOW"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R3_ZHOU",
+          "priority": 50,
+          "match_routes": [
+            "T3_SLOW_SPEAK"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R4_QIAO",
+          "priority": 50,
+          "match_routes": [
+            "T4_CAREGIVER"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R5_PENG",
+          "priority": 50,
+          "match_routes": [
+            "T5_SUNDAY_EMPTY"
+          ],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        },
+        {
+          "next_event_id": "A2_R5_PENG",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    },
+    {
+      "event_id": "A2_RETURN",
+      "display_title": "来电",
+      "pillar": "UNDERSTAND_LOVE",
+      "day_index": 2,
+      "time_label": "周六 · 20:02",
+      "scene_id": "scene_02_apt_night_desk",
+      "stage_id": "scene_02_apt_night_desk",
+      "entry_camera_cue_id": "cam_window",
+      "lighting_mood": "RAIN_NIGHT",
+      "ambience_track_id": "AMB_RAIN",
+      "music_stem_level": 0,
+      "eligibility_routes": [],
+      "included_in_showcase": true,
+      "is_family_reconcile_prompt": false,
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "establish_hold_sec": 3.5,
+      "aftertaste_hold_sec": 3.5,
+      "beats": [
+        {
+          "beat_id": "A2_9_01",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_window",
+          "stage_cue_id": "relay_click",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [
+            "SFX_FLICKER"
+          ],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_9_02",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "A2_S31",
+          "line_text": "来电了。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.5,
+          "camera_cue_id": "cam_ceiling",
+          "stage_cue_id": "power_back",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_9_03",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "A2_S32",
+          "line_text": "二十分钟。",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 2.0,
+          "camera_cue_id": "cam_clock",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_9_04",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.2,
+          "post_hold_sec": 3.0,
+          "camera_cue_id": "cam_hands_light",
+          "stage_cue_id": "",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [
+            {
+              "choice_id": "A2_9_04_FLASH",
+              "choice_key": "A2_C59",
+              "label_text": "关掉电筒",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "power_back_flashlight_off"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_9_04_CANDLE",
+              "choice_key": "A2_C60",
+              "label_text": "吹灭蜡烛",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "power_back_candle_out"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "A2_9_04_LAMP",
+              "choice_key": "A2_C61",
+              "label_text": "留一盏灯",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "power_back_lamp_left"
+              ],
+              "sets_evidence": {},
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "UNDERSTAND_LOVE": 0.02
+              }
+            }
+          ],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        },
+        {
+          "beat_id": "A2_9_05",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 4.0,
+          "camera_cue_id": "cam_evidence",
+          "stage_cue_id": "look_back_prop",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": true,
+          "silence_hold_sec": 4.0,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": "只回看本局实际物证，没发生的不补拍"
+        },
+        {
+          "beat_id": "A2_9_06",
+          "scene_id": "scene_02_apt_night_desk",
+          "delivery_mode": "QUIET_THOUGHT",
+          "speaker_display": "",
+          "line_key": "",
+          "line_text": "",
+          "voice_cue": null,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 3.5,
+          "camera_cue_id": "cam_window",
+          "stage_cue_id": "act2_end",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [],
+            "forbidden_flags": []
+          },
+          "required_flags": [],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [
+            "AMB_RAIN"
+          ],
+          "silence_beat": true,
+          "silence_hold_sec": 3.5,
+          "optional": false,
+          "is_family_reconcile_prompt": false,
+          "notes": ""
+        }
+      ],
+      "tactile_actions": [
+        {
+          "action_id": "act_leave_lamp",
+          "prop_node_id": "prop_desk_lamp",
+          "gesture_kind": "TAP_TOUCH",
+          "prompt_icon_id": "warm_ring",
+          "prompt_short_hint": "留灯",
+          "idle_hint_delay_sec": 4.0,
+          "hold_fallback_sec": 1.2,
+          "drag_distance_px": 96.0,
+          "mic_optional": false,
+          "mic_energy_threshold_db": -34.0,
+          "mic_sustain_sec": 0.9,
+          "foley_sfx_id": "",
+          "stage_state_after": "lamp_on",
+          "reaction_beat_id": "A2_9_04",
+          "sets_flags": [
+            "power_back_lamp_left"
+          ],
+          "locks_family_boundary": false,
+          "ledger_pillar": -1,
+          "memory_key": "",
+          "ledger_memory_text": "",
+          "ledger_voice_echo_cue_id": "",
+          "canonical_prop_id": "prop_desk_lamp"
+        }
+      ],
+      "required_action_ids": [],
+      "branch_rules": [
+        {
+          "next_event_id": "act3_being_loved",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ],
+      "next_rules": [
+        {
+          "next_event_id": "act3_being_loved",
+          "priority": 0,
+          "match_routes": [],
+          "require_family_boundary_locked": false,
+          "required_flags": [],
+          "forbidden_flags": [],
+          "forbidden_boundaries": [],
+          "min_pillar_resonance": {}
+        }
+      ]
+    }
+  ],
+  "strings": {
+    "A2_S01": "19:42。",
+    "A2_S02": "停电了。",
+    "A2_S03": "应急灯亮了。",
+    "A2_S04": "谁家还有蜡烛？",
+    "A2_S05": "慢点，扶着墙。",
+    "A2_S06": "电筒借我一下。",
+    "A2_S07": "周末回来吗。",
+    "A2_S08": "沙沙的。",
+    "A2_S09": "更晚可能有更大的雨势。",
+    "A2_S10": "今晚小区检修。",
+    "A2_S11": "帮我看看这袋蒜。",
+    "A2_S12": "坏了就扔。",
+    "A2_S13": "他们寄的，先不拆。",
+    "A2_S14": "蒜你拿两瓣。",
+    "A2_S15": "要帮手就出声。",
+    "A2_S16": "粥还热着。",
+    "A2_S17": "你坐你的。",
+    "A2_S18": "嗯。",
+    "A2_S19": "奶瓶掉了。",
+    "A2_S20": "你先把这碗喝完。",
+    "A2_S21": "剩下的我来。",
+    "A2_S22": "你今天吃过没有。",
+    "A2_S23": "青菜半价，买了两把。",
+    "A2_S24": "她不吃香菜。",
+    "A2_S25": "香菜另放。",
+    "A2_S26": "以前这菜要焯一下。",
+    "A2_S27": "灯修到几点？",
+    "A2_S28": "今晚吃啥。",
+    "A2_S29": "我这份多了。",
+    "A2_S30": "不急。",
+    "A2_S31": "来电了。",
+    "A2_S32": "二十分钟。",
+    "A2_NOTE_ZHOU": "风大，衣服往里收。",
+    "A2_NOTE_ZHOU_BACK": "风小了。",
+    "A2_NOTE_ZHEN": "停电。粥在灶上。",
+    "A2_S15_YUE": "到時需要幫手就出聲。",
+    "A2_S09_YUE": "更晚可能會有更大的雨勢。",
+    "A2_S06_YUE": "電筒借我一下。",
+    "A2_TASTE_YUE": "你今晚一定要試啊。",
+    "A2_TASTE_ZH": "你今晚一定要试。",
+    "A2_C01": "拿起电筒",
+    "A2_C02": "点上蜡烛",
+    "A2_C03": "先用手机",
+    "A2_C04": "去楼道",
+    "A2_C05": "去阳台",
+    "A2_C06": "先不出门",
+    "A2_C07": "慢慢拧",
+    "A2_C08": "停在杂波",
+    "A2_C09": "关上收音",
+    "A2_C10": "擦开玻璃",
+    "A2_C11": "擦一半",
+    "A2_C12": "先不擦",
+    "A2_C13": "掰一半",
+    "A2_C14": "先拿着",
+    "A2_C15": "先不动",
+    "A2_C16": "隔门看看",
+    "A2_C17": "开门一条",
+    "A2_C18": "先不敲",
+    "A2_C19": "剥两瓣蒜",
+    "A2_C20": "把蒜放下",
+    "A2_C21": "留下两瓣",
+    "A2_C22": "装进袋里",
+    "A2_C23": "先不说话",
+    "A2_C24": "坐到棚下",
+    "A2_C25": "包紧风铃",
+    "A2_C26": "先不上前",
+    "A2_C27": "喝一口粥",
+    "A2_C28": "把碗盖上",
+    "A2_C29": "坐着听雨",
+    "A2_C30": "接过衣架",
+    "A2_C31": "往里收衣",
+    "A2_C32": "先看着",
+    "A2_C33": "收下纸条",
+    "A2_C34": "塞回门缝",
+    "A2_C35": "先不看",
+    "A2_C36": "挂上橘皮",
+    "A2_C37": "先留着",
+    "A2_C38": "先不挂",
+    "A2_C39": "捡起奶瓶",
+    "A2_C40": "扶住袋子",
+    "A2_C41": "先问一声",
+    "A2_C42": "先坐下喝",
+    "A2_C43": "把粥喝完",
+    "A2_C44": "碗先捧着",
+    "A2_C45": "说吃过了",
+    "A2_C46": "还没吃完",
+    "A2_C47": "先不回答",
+    "A2_C48": "跟在后面",
+    "A2_C49": "站在棚边",
+    "A2_C50": "先不跟",
+    "A2_C51": "递一只袋",
+    "A2_C52": "把伞抖干",
+    "A2_C53": "先站着",
+    "A2_C54": "坐到台阶",
+    "A2_C55": "站一会儿",
+    "A2_C56": "先上楼",
+    "A2_C57": "说停电了",
+    "A2_C58": "分一口饭",
+    "A2_C59": "关掉电筒",
+    "A2_C60": "吹灭蜡烛",
+    "A2_C61": "留一盏灯"
+  }
+}

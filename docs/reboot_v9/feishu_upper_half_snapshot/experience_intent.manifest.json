@@ -1,0 +1,87 @@
+{
+  "manifest_version": "v1",
+  "format": "ndjson",
+  "base_token": "Cdj8b6gazaFV82sLtbOconK9nsd",
+  "table_id": "tblKSPunZvaZff6c",
+  "rev": 15,
+  "timezone": "Asia/Shanghai",
+  "query_context": {
+    "field_scope": "all_fields",
+    "record_scope": "all_records"
+  },
+  "requested_limit": 2000,
+  "records_count": 8,
+  "page_count": 1,
+  "has_more": false,
+  "record_file": "/home/dianrobot/pkson/docs/reboot_v9/feishu_upper_half_snapshot/experience_intent.ndjson",
+  "record_file_size_bytes": 7339,
+  "manifest_file": "/home/dianrobot/pkson/docs/reboot_v9/feishu_upper_half_snapshot/experience_intent.manifest.json",
+  "columns": {
+    "record_id": {
+      "physical_type": "string",
+      "stats": {
+        "max_length": 16
+      },
+      "example": "reczz28pqpkQYrIX"
+    },
+    "v8.0模块标签": {
+      "field_id": "fldMojgeDK",
+      "field_type": "select",
+      "physical_type": "array<string>",
+      "stats": {
+        "empty_count": 0,
+        "max_length": 6,
+        "avg_length": 4.75
+      },
+      "example": [
+        "核心与叙事",
+        "音频与交互",
+        "V1.0 完整正式版"
+      ],
+      "example_truncated": true
+    },
+    "体验意图与方向": {
+      "field_id": "fldLUy3La6",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 151
+      },
+      "example": "围绕「我爱你」完成三层完整递进：自己爱自己 → 有人爱自己 → 自己爱别人"
+    },
+    "搭档想法与扩充": {
+      "field_id": "fldXDIjmjU",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 169
+      },
+      "example": "保留无名红光标这个陪伴位置。开头只看见别人的草稿，最后原来一直替人改字的光标，亲自落进空格变成「我」。\n[v8.0定案] M04/M19 确立无名红光标 Lv.1→Lv.5 五阶视觉与声学演化，绝不起肉麻昵称。"
+    },
+    "模块": {
+      "field_id": "fldh6Ed8WU",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 20
+      },
+      "example": "核心主题"
+    },
+    "状态": {
+      "field_id": "fld5mdrPGW",
+      "field_type": "select",
+      "physical_type": "array<string>",
+      "stats": {
+        "empty_count": 0,
+        "max_length": 1,
+        "avg_length": 1
+      },
+      "example": [
+        "已采用"
+      ]
+    }
+  }
+}

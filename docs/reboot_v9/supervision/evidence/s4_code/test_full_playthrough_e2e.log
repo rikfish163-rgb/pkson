@@ -1,0 +1,43 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+{
+  "assertions_failed": 0,
+  "assertions_passed": 175,
+  "cases": [
+    {
+      "failed": 0,
+      "name": "test_six_demographic_routes_e2e",
+      "passed": 83,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_family_boundary_locked_e2e",
+      "passed": 20,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_pure_silence_playthrough_e2e",
+      "passed": 9,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_warmth_ledger_save_reload_and_atomic_hard_delete_e2e",
+      "passed": 40,
+      "status": "PASS"
+    },
+    {
+      "failed": 0,
+      "name": "test_zero_forbidden_telemetry_keys_on_disk",
+      "passed": 23,
+      "status": "PASS"
+    }
+  ],
+  "failures": [],
+  "playthrough_count": 9,
+  "report_path": "/home/dianrobot/pkson/build/reboot_v9/qa/e2e_playthrough_report.json",
+  "suite": "test_full_playthrough_e2e",
+  "verdict": "PASS"
+}

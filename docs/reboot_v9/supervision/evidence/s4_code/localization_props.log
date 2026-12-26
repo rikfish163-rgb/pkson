@@ -1,0 +1,7 @@
+[check_localization_and_props] verdict=PASS blockers=0 warnings=0 checks=5/5
+game_dir: /home/dianrobot/pkson/game
+  - story_parse: PASS (blockers=0, warnings=0)
+  - localization_single_source: PASS (blockers=0, warnings=0)
+  - prop_canonical_alignment: PASS (blockers=0, warnings=0)
+  - audio_stream_binding: PASS (blockers=0, warnings=0)
+  - legacy_contamination: PASS (blockers=0, warnings=0)

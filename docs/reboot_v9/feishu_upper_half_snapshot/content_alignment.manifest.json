@@ -1,0 +1,88 @@
+{
+  "manifest_version": "v1",
+  "format": "ndjson",
+  "base_token": "Cdj8b6gazaFV82sLtbOconK9nsd",
+  "table_id": "tblZ1ooShkzO7lEO",
+  "rev": 10,
+  "timezone": "Asia/Shanghai",
+  "query_context": {
+    "field_scope": "all_fields",
+    "record_scope": "all_records"
+  },
+  "requested_limit": 2000,
+  "records_count": 9,
+  "page_count": 1,
+  "has_more": false,
+  "record_file": "/home/dianrobot/pkson/docs/reboot_v9/feishu_upper_half_snapshot/content_alignment.ndjson",
+  "record_file_size_bytes": 7270,
+  "manifest_file": "/home/dianrobot/pkson/docs/reboot_v9/feishu_upper_half_snapshot/content_alignment.manifest.json",
+  "columns": {
+    "record_id": {
+      "physical_type": "string",
+      "stats": {
+        "max_length": 16
+      },
+      "example": "reczz28ppOFwqyHn"
+    },
+    "v8.0方案标签": {
+      "field_id": "fldS2ab4P2",
+      "field_type": "select",
+      "physical_type": "array<string>",
+      "stats": {
+        "empty_count": 0,
+        "max_length": 6,
+        "avg_length": 4.222222222222222
+      },
+      "example": [
+        "M01创意支柱",
+        "M03五幕18关",
+        "P0+V1.0同源"
+      ],
+      "example_truncated": true
+    },
+    "对齐备注 / 搭档意见": {
+      "field_id": "fldMXDajm0",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 178
+      },
+      "example": "让玩家先旁观一个普通人。开场只有周日 23:47 和「第六版，又退回来了」。先让人认出自己的处境，路演版不填称谓、年龄或近况。\n[v8.0同步] 全版本废除开局简历问卷：Day 1 共同起点 N0 → INT_01 桌边无标签静物无感分流 L1-L6×A-",
+      "example_truncated": true
+    },
+    "拟定内容与说明": {
+      "field_id": "fldHUvB3lx",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 116
+      },
+      "example": "围绕「我爱你」完成三层完整递进：自己爱自己 → 有人爱自己 → 自己爱别人"
+    },
+    "状态": {
+      "field_id": "fld9g2cSqG",
+      "field_type": "select",
+      "physical_type": "array<string>",
+      "stats": {
+        "empty_count": 0,
+        "max_length": 1,
+        "avg_length": 1
+      },
+      "example": [
+        "已采用"
+      ]
+    },
+    "设计模块": {
+      "field_id": "fldUjo3XL3",
+      "field_type": "text",
+      "physical_type": "string|null",
+      "stats": {
+        "null_count": 0,
+        "max_length": 34
+      },
+      "example": "情绪基调"
+    }
+  }
+}

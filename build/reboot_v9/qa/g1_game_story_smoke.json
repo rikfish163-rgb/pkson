@@ -1,0 +1,51 @@
+{
+  "schema": "pkson.reboot_v9.qa_gate_report.v1",
+  "gate_id": "G1_G3_STATIC",
+  "verdict": "PASS",
+  "generated_at_utc": "2026-12-26T15:18:05.011435+00:00",
+  "git_head_sha": "3e2a449f7cb72942b5f827595b4107ae89036b56",
+  "git_dirty": true,
+  "limits": {
+    "subtitle_target_chars": 22,
+    "subtitle_hard_cap_chars": 28,
+    "choice_target_chars": 8,
+    "choice_hard_cap_chars": 12
+  },
+  "summary": {
+    "files_audited": 2,
+    "subtitles_checked": 80,
+    "choices_checked": 80,
+    "blockers": 0,
+    "warnings": 0
+  },
+  "files": [
+    {
+      "file": "game/data/story/beats_act2.json",
+      "scenes": 9,
+      "beats": 85,
+      "silent_beats": 49,
+      "subtitles_checked": 36,
+      "choices_checked": 63,
+      "max_subtitle_chars": 11,
+      "max_choice_chars": 4,
+      "unreachable_count": 0,
+      "broken_edges_count": 0,
+      "dead_ends_count": 0
+    },
+    {
+      "file": "game/data/story/beats_act3.json",
+      "scenes": 1,
+      "beats": 61,
+      "silent_beats": 17,
+      "subtitles_checked": 44,
+      "choices_checked": 17,
+      "max_subtitle_chars": 12,
+      "max_choice_chars": 8,
+      "unreachable_count": 0,
+      "broken_edges_count": 0,
+      "dead_ends_count": 0
+    }
+  ],
+  "blockers": [],
+  "warnings": []
+}

@@ -1,0 +1,33 @@
+[G3 PASS] runs=14/14 reached Finale | dead_ends=0 | lock_violations=0 | events=17/17
+  Distinctness (15 pairs): text_full min=0.4035 avg=0.4642 | voice_full min=0.4167 avg=0.5732 | branch_acts(A2-A4) text_min=0.4857 voice_min=0.5000
+  Simulated runs:
+    - chen                : finale=True events=14 beats=131 texts=51 voices=25 dead=0 lock_err=0
+    - chen_locked         : finale=True events=15 beats=140 texts=55 voices=29 dead=0 lock_err=0
+    - zhen                : finale=True events=14 beats=125 texts=42 voices=17 dead=0 lock_err=0
+    - zhen_locked         : finale=True events=15 beats=134 texts=46 voices=21 dead=0 lock_err=0
+    - zhou                : finale=True events=14 beats=125 texts=44 voices=17 dead=0 lock_err=0
+    - zhou_locked         : finale=True events=15 beats=134 texts=48 voices=21 dead=0 lock_err=0
+    - qiao                : finale=True events=14 beats=129 texts=46 voices=20 dead=0 lock_err=0
+    - qiao_locked         : finale=True events=15 beats=138 texts=50 voices=24 dead=0 lock_err=0
+    - gu                  : finale=True events=14 beats=128 texts=47 voices=21 dead=0 lock_err=0
+    - gu_locked           : finale=True events=15 beats=137 texts=51 voices=25 dead=0 lock_err=0
+    - self                : finale=True events=15 beats=122 texts=41 voices=16 dead=0 lock_err=0
+    - self_locked         : finale=True events=15 beats=122 texts=41 voices=16 dead=0 lock_err=0
+    - pure_silence_zhen   : finale=True events=14 beats=111 texts=35 voices=13 dead=0 lock_err=0
+    - pure_silence_locked : finale=True events=15 beats=107 texts=33 voices=10 dead=0 lock_err=0
+  Pairwise Jaccard distinctness (6 primary routes):
+    [PASS] chen vs zhen   text_full=0.5000 voice_full=0.6452 | A2-A4 text=0.6087 voice=0.7391
+    [PASS] chen vs zhou   text_full=0.4677 voice_full=0.5517 | A2-A4 text=0.5714 voice=0.6667
+    [PASS] chen vs qiao   text_full=0.4844 voice_full=0.5938 | A2-A4 text=0.6170 voice=0.7391
+    [PASS] chen vs gu     text_full=0.4923 voice_full=0.6061 | A2-A4 text=0.6000 voice=0.7273
+    [PASS] chen vs self   text_full=0.5161 voice_full=0.6774 | A2-A4 text=0.6000 voice=0.7273
+    [PASS] zhen vs zhou   text_full=0.4643 voice_full=0.5833 | A2-A4 text=0.5000 voice=0.5385
+    [PASS] zhen vs qiao   text_full=0.4828 voice_full=0.6296 | A2-A4 text=0.5610 voice=0.6667
+    [PASS] zhen vs gu     text_full=0.4915 voice_full=0.6429 | A2-A4 text=0.5385 voice=0.6471
+    [PASS] zhen vs self   text_full=0.4340 voice_full=0.5652 | A2-A4 text=0.5385 voice=0.6471
+    [PASS] zhou vs qiao   text_full=0.4211 voice_full=0.4583 | A2-A4 text=0.5135 voice=0.5385
+    [PASS] zhou vs gu     text_full=0.4035 voice_full=0.4167 | A2-A4 text=0.4857 voice=0.5000
+    [PASS] zhou vs self   text_full=0.4259 voice_full=0.5000 | A2-A4 text=0.4857 voice=0.5000
+    [PASS] qiao vs gu     text_full=0.4500 voice_full=0.5357 | A2-A4 text=0.5500 voice=0.6471
+    [PASS] qiao vs self   text_full=0.4737 voice_full=0.6154 | A2-A4 text=0.5500 voice=0.6471
+    [PASS] gu vs self     text_full=0.4561 voice_full=0.5769 | A2-A4 text=0.5263 voice=0.6250

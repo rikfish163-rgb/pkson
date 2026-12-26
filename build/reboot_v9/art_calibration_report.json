@@ -1,0 +1,319 @@
+{
+  "scenes": {
+    "scene_00_title_warm_window.png": {
+      "lum_mean": 0.278,
+      "lum_p5": 0.0368,
+      "lum_p50": 0.2387,
+      "lum_p95": 0.7034,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.3361,
+      "warmth_rb": 0.0891,
+      "size": [
+        1280,
+        720
+      ],
+      "file_bytes": 1631435
+    },
+    "scene_01_rain_commute_store.png": {
+      "lum_mean": 0.2485,
+      "lum_p5": 0.0574,
+      "lum_p50": 0.2196,
+      "lum_p95": 0.5822,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.2024,
+      "warmth_rb": -0.0428,
+      "size": [
+        1280,
+        720
+      ],
+      "file_bytes": 1578350
+    },
+    "scene_02_apt_night_desk.png": {
+      "lum_mean": 0.2661,
+      "lum_p5": 0.0428,
+      "lum_p50": 0.2068,
+      "lum_p95": 0.7256,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.2933,
+      "warmth_rb": 0.0987,
+      "size": [
+        1280,
+        720
+      ],
+      "file_bytes": 1412404
+    },
+    "scene_03_hallway_outage_awning.png": {
+      "lum_mean": 0.2475,
+      "lum_p5": 0.0618,
+      "lum_p50": 0.1979,
+      "lum_p95": 0.5989,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.1503,
+      "warmth_rb": 0.0091,
+      "size": [
+        1280,
+        720
+      ],
+      "file_bytes": 1497155
+    },
+    "scene_04_dusk_doorway_kitchen.png": {
+      "lum_mean": 0.3993,
+      "lum_p5": 0.0368,
+      "lum_p50": 0.3585,
+      "lum_p95": 0.8109,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.3107,
+      "warmth_rb": 0.2156,
+      "size": [
+        1280,
+        720
+      ],
+      "file_bytes": 1401823
+    },
+    "scene_05_morning_open_window.png": {
+      "lum_mean": 0.617,
+      "lum_p5": 0.1961,
+      "lum_p50": 0.6273,
+      "lum_p95": 0.9253,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.2044,
+      "warmth_rb": 0.1351,
+      "size": [
+        1280,
+        720
+      ],
+      "file_bytes": 1239718
+    }
+  },
+  "props": {
+    "prop_steaming_bowl": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.302,
+      "transparent_ratio": 0.6741,
+      "file_bytes": 66025
+    },
+    "prop_porridge_bag": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.4353,
+      "transparent_ratio": 0.5314,
+      "file_bytes": 71261
+    },
+    "prop_tangerine_whole": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.4757,
+      "transparent_ratio": 0.4857,
+      "file_bytes": 75091
+    },
+    "prop_tangerine_peeled": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.3664,
+      "transparent_ratio": 0.5976,
+      "file_bytes": 77092
+    },
+    "prop_phone_idle": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.3396,
+      "transparent_ratio": 0.6344,
+      "file_bytes": 57233
+    },
+    "prop_phone_flipped": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.3317,
+      "transparent_ratio": 0.6421,
+      "file_bytes": 52460
+    },
+    "prop_calendar_note": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.4702,
+      "transparent_ratio": 0.4971,
+      "file_bytes": 50251
+    },
+    "prop_hot_mug": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.4907,
+      "transparent_ratio": 0.4692,
+      "file_bytes": 75242
+    },
+    "prop_riceball": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.282,
+      "transparent_ratio": 0.6888,
+      "file_bytes": 61469
+    },
+    "prop_veggie_bag": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.4075,
+      "transparent_ratio": 0.5581,
+      "file_bytes": 82954
+    },
+    "prop_radio": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.4601,
+      "transparent_ratio": 0.5103,
+      "file_bytes": 67970
+    },
+    "prop_desk_lamp": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.2766,
+      "transparent_ratio": 0.6836,
+      "file_bytes": 45571
+    },
+    "prop_red_stool": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.3614,
+      "transparent_ratio": 0.5876,
+      "file_bytes": 77376
+    },
+    "prop_umbrella": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.2319,
+      "transparent_ratio": 0.7345,
+      "file_bytes": 62660
+    },
+    "prop_envelope_stamp": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.3461,
+      "transparent_ratio": 0.6242,
+      "file_bytes": 55340
+    },
+    "prop_sunset_photo": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.4454,
+      "transparent_ratio": 0.5213,
+      "file_bytes": 71544
+    },
+    "prop_tissue_pack": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.3586,
+      "transparent_ratio": 0.6143,
+      "file_bytes": 70612
+    },
+    "prop_fog_glass": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.4997,
+      "transparent_ratio": 0.4776,
+      "file_bytes": 60638
+    },
+    "prop_rain_window": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.5895,
+      "transparent_ratio": 0.3891,
+      "file_bytes": 76349
+    },
+    "prop_voice_lamp": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.3749,
+      "transparent_ratio": 0.6046,
+      "file_bytes": 64562
+    },
+    "prop_thermos": {
+      "size": [
+        256,
+        256
+      ],
+      "opaque_ratio": 0.2473,
+      "transparent_ratio": 0.7263,
+      "file_bytes": 50304
+    }
+  },
+  "keepsakes": {
+    "keepsake_act1.png": {
+      "lum_mean": 0.434,
+      "lum_p50": 0.4029,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.2717,
+      "bytes": 294300
+    },
+    "keepsake_act2.png": {
+      "lum_mean": 0.3686,
+      "lum_p50": 0.2853,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.1344,
+      "bytes": 309390
+    },
+    "keepsake_act3.png": {
+      "lum_mean": 0.4929,
+      "lum_p50": 0.5412,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.2705,
+      "bytes": 296879
+    },
+    "keepsake_act4.png": {
+      "lum_mean": 0.6532,
+      "lum_p50": 0.7345,
+      "dark_pixel_ratio": 0.0,
+      "oversat_pixel_ratio": 0.0,
+      "lit_sat_mean": 0.1902,
+      "bytes": 268801
+    }
+  }
+}

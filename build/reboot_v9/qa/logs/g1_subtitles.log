@@ -1,0 +1,6 @@
+[G1/G3 PASS] files=8 subtitles=136 choices=161 blockers=0 warnings=0
+  - game/data/story/beats_act1.json: subs=15 (max=12), choices=22 (max=4)
+  - game/data/story/beats_act2.json: subs=36 (max=11), choices=63 (max=4)
+  - game/data/story/beats_act3.json: subs=44 (max=12), choices=17 (max=8)
+  - game/data/story/beats_act4.json: subs=27 (max=10), choices=47 (max=5)
+  - game/data/story/beats_prologue.json: subs=14 (max=8), choices=12 (max=5)

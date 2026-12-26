@@ -1,0 +1,198 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070
+
+{
+  "assertions_failed": 0,
+  "assertions_passed": 57,
+  "captured_count": 12,
+  "display_server": "X11",
+  "failures": [],
+  "gallery_dir": "/home/dianrobot/pkson/build/reboot_v9/gallery",
+  "gpu_adapter": "NVIDIA GeForce RTX 3070",
+  "gpu_api_version": "1.4.312",
+  "gpu_vendor": "NVIDIA",
+  "shots": [
+    {
+      "description": "Title Screen — scene_00_title_warm_window",
+      "height": 720,
+      "id": "01_title_warm_window",
+      "mean_luma": 0.4864,
+      "mean_rgb": [
+        0.5234,
+        0.481,
+        0.43
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/01_title_warm_window.png",
+      "size_bytes": 1600751,
+      "std_luma": 0.2105,
+      "width": 1280
+    },
+    {
+      "description": "Prologue — scene_01_rain_commute_store",
+      "height": 720,
+      "id": "02_prologue_rain_commute_store",
+      "mean_luma": 0.558,
+      "mean_rgb": [
+        0.5354,
+        0.5645,
+        0.5596
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/02_prologue_rain_commute_store.png",
+      "size_bytes": 1270366,
+      "std_luma": 0.1994,
+      "width": 1280
+    },
+    {
+      "description": "Act I (爱自己) — scene_02_apt_night_desk",
+      "height": 720,
+      "id": "03_act1_night_desk_self_love",
+      "mean_luma": 0.5989,
+      "mean_rgb": [
+        0.639,
+        0.595,
+        0.519
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/03_act1_night_desk_self_love.png",
+      "size_bytes": 1254496,
+      "std_luma": 0.2224,
+      "width": 1280
+    },
+    {
+      "description": "WeChat VoiceBar paused at 0:03",
+      "height": 720,
+      "id": "04_wechat_voice_bar_003",
+      "mean_luma": 0.6038,
+      "mean_rgb": [
+        0.6415,
+        0.6004,
+        0.5262
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/04_wechat_voice_bar_003.png",
+      "size_bytes": 1241882,
+      "std_luma": 0.2233,
+      "width": 1280
+    },
+    {
+      "description": "Act II (理解爱) — scene_03_hallway_outage_awning",
+      "height": 720,
+      "id": "05_act2_hallway_outage_awning",
+      "mean_luma": 0.5593,
+      "mean_rgb": [
+        0.5633,
+        0.5603,
+        0.5367
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/05_act2_hallway_outage_awning.png",
+      "size_bytes": 1368257,
+      "std_luma": 0.1923,
+      "width": 1280
+    },
+    {
+      "description": "Act III (被人爱) — scene_04_dusk_doorway_kitchen",
+      "height": 720,
+      "id": "06_act3_dusk_doorway_kitchen",
+      "mean_luma": 0.6542,
+      "mean_rgb": [
+        0.7427,
+        0.6411,
+        0.5235
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/06_act3_dusk_doorway_kitchen.png",
+      "size_bytes": 1274619,
+      "std_luma": 0.24,
+      "width": 1280
+    },
+    {
+      "description": "Act IV (爱别人) — scene_05_morning_open_window",
+      "height": 720,
+      "id": "07_act4_morning_open_window",
+      "mean_luma": 0.8063,
+      "mean_rgb": [
+        0.8295,
+        0.809,
+        0.7112
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/07_act4_morning_open_window.png",
+      "size_bytes": 1030056,
+      "std_luma": 0.2055,
+      "width": 1280
+    },
+    {
+      "description": "Warm Keepsake Journal — 3 lived moments",
+      "height": 720,
+      "id": "08_keepsake_journal",
+      "mean_luma": 0.5567,
+      "mean_rgb": [
+        0.5657,
+        0.5569,
+        0.5289
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/08_keepsake_journal.png",
+      "size_bytes": 571221,
+      "std_luma": 0.2722,
+      "width": 1280
+    },
+    {
+      "description": "Finale Montage — lived moments playback",
+      "height": 720,
+      "id": "09_finale_montage",
+      "mean_luma": 0.5213,
+      "mean_rgb": [
+        0.5343,
+        0.5211,
+        0.4854
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/09_finale_montage.png",
+      "size_bytes": 1468312,
+      "std_luma": 0.1472,
+      "width": 1280
+    },
+    {
+      "description": "Finale Exits — equal-dignity endings & carryout phrase",
+      "height": 720,
+      "id": "10_finale_exits",
+      "mean_luma": 0.7721,
+      "mean_rgb": [
+        0.8058,
+        0.7727,
+        0.6671
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/10_finale_exits.png",
+      "size_bytes": 1218248,
+      "std_luma": 0.1712,
+      "width": 1280
+    },
+    {
+      "description": "Quiet Pause & Accessibility Settings",
+      "height": 720,
+      "id": "11_quiet_pause_settings",
+      "mean_luma": 0.2333,
+      "mean_rgb": [
+        0.2209,
+        0.2351,
+        0.252
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/11_quiet_pause_settings.png",
+      "size_bytes": 579556,
+      "std_luma": 0.0738,
+      "width": 1280
+    },
+    {
+      "description": "1.35x Elder Font Scale — single-line <=16 chars + scaled UI",
+      "height": 720,
+      "id": "12_elder_font_135x",
+      "mean_luma": 0.6489,
+      "mean_rgb": [
+        0.7346,
+        0.6363,
+        0.5209
+      ],
+      "path": "/home/dianrobot/pkson/build/reboot_v9/gallery/12_elder_font_135x.png",
+      "size_bytes": 1264400,
+      "std_luma": 0.2489,
+      "width": 1280
+    }
+  ],
+  "suite": "capture_live_gallery",
+  "verdict": "PASS"
+}

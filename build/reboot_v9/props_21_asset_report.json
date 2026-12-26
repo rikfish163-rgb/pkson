@@ -1,0 +1,425 @@
+{
+  "ok": true,
+  "assets": [
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_calendar_note.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 50251,
+      "color_count": 9799,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 32577,
+      "content_bounds": [
+        31,
+        18,
+        225,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_desk_lamp.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 45571,
+      "color_count": 10522,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 44802,
+      "content_bounds": [
+        39,
+        18,
+        217,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_envelope_stamp.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 55340,
+      "color_count": 9276,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 40907,
+      "content_bounds": [
+        18,
+        39,
+        238,
+        217
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_fog_glass.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 60638,
+      "color_count": 18650,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 31303,
+      "content_bounds": [
+        18,
+        48,
+        238,
+        208
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_hot_mug.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 75242,
+      "color_count": 16529,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 30750,
+      "content_bounds": [
+        19,
+        18,
+        237,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_phone_flipped.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 52460,
+      "color_count": 6669,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 42081,
+      "content_bounds": [
+        18,
+        29,
+        238,
+        226
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_phone_idle.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 57233,
+      "color_count": 8363,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 41574,
+      "content_bounds": [
+        18,
+        28,
+        238,
+        227
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_porridge_bag.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 71261,
+      "color_count": 12059,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 34828,
+      "content_bounds": [
+        39,
+        18,
+        217,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_radio.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 67970,
+      "color_count": 14514,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 33440,
+      "content_bounds": [
+        18,
+        38,
+        238,
+        218
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_rain_window.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 76349,
+      "color_count": 10351,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 25503,
+      "content_bounds": [
+        25,
+        18,
+        231,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_red_stool.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 77376,
+      "color_count": 20001,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 38509,
+      "content_bounds": [
+        27,
+        18,
+        229,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_riceball.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 61469,
+      "color_count": 11266,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 45138,
+      "content_bounds": [
+        18,
+        31,
+        238,
+        224
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_steaming_bowl.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 66025,
+      "color_count": 16525,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 44175,
+      "content_bounds": [
+        18,
+        52,
+        238,
+        203
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_sunset_photo.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 71544,
+      "color_count": 21004,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 34164,
+      "content_bounds": [
+        35,
+        18,
+        221,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_tangerine_peeled.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 77092,
+      "color_count": 22188,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 39165,
+      "content_bounds": [
+        18,
+        43,
+        238,
+        212
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_tangerine_whole.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 75091,
+      "color_count": 16940,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 31832,
+      "content_bounds": [
+        18,
+        24,
+        238,
+        231
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_thermos.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 50304,
+      "color_count": 13365,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 47601,
+      "content_bounds": [
+        71,
+        18,
+        185,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_tissue_pack.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 70612,
+      "color_count": 14134,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 40257,
+      "content_bounds": [
+        18,
+        36,
+        238,
+        220
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_umbrella.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 62660,
+      "color_count": 12998,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 48137,
+      "content_bounds": [
+        26,
+        18,
+        230,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_veggie_bag.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 82954,
+      "color_count": 20707,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 36577,
+      "content_bounds": [
+        32,
+        18,
+        223,
+        238
+      ],
+      "problems": []
+    },
+    {
+      "path": "/home/dianrobot/pkson/game/assets/props/prop_voice_lamp.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 256,
+      "height": 256,
+      "bytes": 64562,
+      "color_count": 12645,
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 39620,
+      "content_bounds": [
+        18,
+        51,
+        238,
+        205
+      ],
+      "problems": []
+    }
+  ]
+}

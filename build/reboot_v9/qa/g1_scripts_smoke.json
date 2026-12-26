@@ -1,0 +1,78 @@
+{
+  "schema": "pkson.reboot_v9.qa_gate_report.v1",
+  "gate_id": "G1_G3_STATIC",
+  "verdict": "REJECT",
+  "generated_at_utc": "2026-12-26T15:18:04.974184+00:00",
+  "git_head_sha": "3e2a449f7cb72942b5f827595b4107ae89036b56",
+  "git_dirty": true,
+  "limits": {
+    "subtitle_target_chars": 22,
+    "subtitle_hard_cap_chars": 28,
+    "choice_target_chars": 8,
+    "choice_hard_cap_chars": 12
+  },
+  "summary": {
+    "files_audited": 5,
+    "subtitles_checked": 202,
+    "choices_checked": 165,
+    "blockers": 1,
+    "warnings": 0
+  },
+  "files": [
+    {
+      "file": "docs/reboot_v9/scripts/00_prologue_huidao_dengxia.md",
+      "subtitles_checked": 35,
+      "choices_checked": 24,
+      "max_subtitle_chars": 10,
+      "max_choice_chars": 5,
+      "beat_headings": 0,
+      "silent_beat_headings": 0
+    },
+    {
+      "file": "docs/reboot_v9/scripts/01_act1_love_self.md",
+      "subtitles_checked": 16,
+      "choices_checked": 21,
+      "max_subtitle_chars": 12,
+      "max_choice_chars": 4,
+      "beat_headings": 29,
+      "silent_beat_headings": 6
+    },
+    {
+      "file": "docs/reboot_v9/scripts/02_act2_understand_love.md",
+      "subtitles_checked": 54,
+      "choices_checked": 63,
+      "max_subtitle_chars": 11,
+      "max_choice_chars": 4,
+      "beat_headings": 68,
+      "silent_beat_headings": 24
+    },
+    {
+      "file": "docs/reboot_v9/scripts/03_act3_being_loved.md",
+      "subtitles_checked": 76,
+      "choices_checked": 16,
+      "max_subtitle_chars": 12,
+      "max_choice_chars": 8,
+      "beat_headings": 18,
+      "silent_beat_headings": 6
+    },
+    {
+      "file": "docs/reboot_v9/scripts/04_act4_love_others_finale.md",
+      "subtitles_checked": 21,
+      "choices_checked": 41,
+      "max_subtitle_chars": 8,
+      "max_choice_chars": 5,
+      "beat_headings": 0,
+      "silent_beat_headings": 0
+    }
+  ],
+  "blockers": [
+    {
+      "rule": "G3.5_FAMILY_BOUNDARY_LEDGER_TERM",
+      "location": "docs/reboot_v9/scripts/04_act4_love_others_finale.md:780",
+      "match": "回家",
+      "text": "你把语音留到了回家。",
+      "detail": "Universal ledger entry contains forbidden '回家' term reachable under family_boundary_locked=true."
+    }
+  ],
+  "warnings": []
+}

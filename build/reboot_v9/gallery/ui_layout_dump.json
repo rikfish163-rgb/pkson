@@ -1,0 +1,171 @@
+{
+  "frames": {
+    "01_title_warm_window.png": {
+      "hud_rects": [
+        {
+          "h": 281.6,
+          "node": "TitleScreen",
+          "w": 512.6,
+          "x": 679.8,
+          "y": 100.0
+        }
+      ]
+    },
+    "02_prologue_rain_commute_store.png": {
+      "hud_rects": [
+        {
+          "h": 59.0,
+          "node": "MinimalSubtitleBar",
+          "w": 544.0,
+          "x": 368.0,
+          "y": 633.0
+        },
+        {
+          "h": 47.0,
+          "node": "ChoicePills",
+          "w": 538.0,
+          "x": 371.0,
+          "y": 558.0
+        }
+      ]
+    },
+    "03_act1_night_desk_self_love.png": {
+      "hud_rects": [
+        {
+          "h": 59.0,
+          "node": "MinimalSubtitleBar",
+          "w": 400.0,
+          "x": 440.0,
+          "y": 633.0
+        }
+      ]
+    },
+    "04_wechat_voice_bar_003.png": {
+      "hud_rects": [
+        {
+          "h": 59.0,
+          "node": "MinimalSubtitleBar",
+          "w": 424.0,
+          "x": 428.0,
+          "y": 633.0
+        },
+        {
+          "h": 52.0,
+          "node": "WeChatVoiceBar",
+          "w": 379.0,
+          "x": 450.0,
+          "y": 561.0
+        }
+      ]
+    },
+    "05_act2_hallway_outage_awning.png": {
+      "hud_rects": [
+        {
+          "h": 59.0,
+          "node": "MinimalSubtitleBar",
+          "w": 616.0,
+          "x": 332.0,
+          "y": 633.0
+        },
+        {
+          "h": 47.0,
+          "node": "ChoicePills",
+          "w": 382.0,
+          "x": 449.0,
+          "y": 558.0
+        }
+      ]
+    },
+    "06_act3_dusk_doorway_kitchen.png": {
+      "hud_rects": [
+        {
+          "h": 59.0,
+          "node": "MinimalSubtitleBar",
+          "w": 472.0,
+          "x": 404.0,
+          "y": 633.0
+        }
+      ]
+    },
+    "07_act4_morning_open_window.png": {
+      "hud_rects": [
+        {
+          "h": 59.0,
+          "node": "MinimalSubtitleBar",
+          "w": 496.0,
+          "x": 392.0,
+          "y": 633.0
+        },
+        {
+          "h": 47.0,
+          "node": "ChoicePills",
+          "w": 494.0,
+          "x": 393.0,
+          "y": 558.0
+        }
+      ]
+    },
+    "08_keepsake_journal.png": {
+      "hud_rects": [
+        {
+          "h": 520.0,
+          "node": "WarmKeepsakeJournal",
+          "w": 720.0,
+          "x": 280.0,
+          "y": 100.0
+        }
+      ]
+    },
+    "09_finale_montage.png": {
+      "hud_rects": [
+        {
+          "h": 180.0,
+          "node": "FinaleMontageView",
+          "w": 720.0,
+          "x": 280.0,
+          "y": 480.0
+        }
+      ]
+    },
+    "10_finale_exits.png": {
+      "hud_rects": [
+        {
+          "h": 180.0,
+          "node": "FinaleMontageView",
+          "w": 720.0,
+          "x": 280.0,
+          "y": 480.0
+        }
+      ]
+    },
+    "11_quiet_pause_settings.png": {
+      "hud_rects": [
+        {
+          "h": 480.0,
+          "node": "QuietPauseMenu",
+          "w": 520.0,
+          "x": 380.0,
+          "y": 120.0
+        }
+      ]
+    },
+    "12_elder_font_135x.png": {
+      "hud_rects": [
+        {
+          "h": 74.0,
+          "node": "MinimalSubtitleBar",
+          "w": 544.0,
+          "x": 368.0,
+          "y": 618.0
+        },
+        {
+          "h": 56.0,
+          "node": "ChoicePills",
+          "w": 328.0,
+          "x": 476.0,
+          "y": 534.0
+        }
+      ]
+    }
+  }
+}

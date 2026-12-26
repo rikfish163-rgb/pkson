@@ -1,0 +1,18 @@
+G1_SUBTITLES_AND_SCRIPTS	PASS	report=/home/dianrobot/pkson/build/reboot_v9/qa/g1_subtitles.json
+G3_6ROUTE_SIMULATOR	PASS	report=/home/dianrobot/pkson/build/reboot_v9/qa/g3_6route_sim.json
+G1_LOCALIZATION_AND_PROPS	PASS	script=/home/dianrobot/pkson/tools/reboot_v9/qa/check_localization_and_props.py
+G0_NO_NESTED_PROJECT	PASS	Clean single project.godot under game/
+SKILL_CHECK_GODOT_PROJECT	PASS	json=/home/dianrobot/pkson/build/reboot_v9/qa/skill_check_godot_project.json
+G5_GODOT_HEADLESS_IMPORT	PASS	0 import/script/leak errors
+SKILL_SCRIPTS_COMPILE	PASS	broken=0, 0 script/leak errors
+SKILL_AUDIO_BUSES	PASS	unknown_bus_refs=0
+G2_AUDIO_ASSETS	PASS	report=/home/dianrobot/pkson/build/reboot_v9/qa/g2_audio_assets.json
+GODOT_TEST_DOMAIN_ROUTING	PASS	  "verdict": "PASS" 
+GODOT_TEST_AUDIO_ZERO_MIC	PASS	  "verdict": "PASS" 
+GODOT_TEST_FULL_PLAYTHROUGH_E2E	PASS	  "verdict": "PASS" 
+GODOT_TEST_SCENE_BRIDGE	PASS	SCENE_TRANSITION_BRIDGE_TEST passed=18 failed=0 
+GODOT_TEST_DOMAIN_SMOKE	PASS	DOMAIN_SMOKE passed=52 failed=0 
+GODOT_TEST_UI_ACCESSIBILITY	PASS	UI_ACCESSIBILITY_MATRIX passed=1830 failed=0 offscreen=0 
+GODOT_TEST_SAVE_EXPORT	PASS	SAVE_EXPORT_INTEGRITY passed=96 failed=0 
+GODOT_TEST_PROP_RENDERING	PASS	PROP_STAGE_RENDERING_TEST passed=260 failed=0 
+G4_VISUAL_CAPTURES	PASS	report=/home/dianrobot/pkson/build/reboot_v9/qa/g4_visual_captures.json

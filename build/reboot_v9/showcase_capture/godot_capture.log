@@ -1,0 +1,79 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Vulkan 1.4.312 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3070
+
+Movie Maker mode enabled, recording movie in 1280×720 @ 30 FPS...
+{
+  "display_server": "X11",
+  "duration_sec": 69.74,
+  "errors": [],
+  "fps": 30,
+  "gpu_adapter": "NVIDIA GeForce RTX 3070",
+  "script": "res://tools/record_showcase_demo.gd",
+  "sections": [
+    {
+      "frame": 2,
+      "section": "act0_title_warm_window",
+      "time_sec": 0.07
+    },
+    {
+      "frame": 152,
+      "section": "prologue_rain_bus",
+      "time_sec": 5.07
+    },
+    {
+      "frame": 281,
+      "section": "prologue_store_condensation_wipe",
+      "time_sec": 9.37
+    },
+    {
+      "frame": 470,
+      "section": "prologue_wechat_voice_note",
+      "time_sec": 15.67
+    },
+    {
+      "frame": 626,
+      "section": "prologue_hallway_porridge",
+      "time_sec": 20.87
+    },
+    {
+      "frame": 746,
+      "section": "act1_warm_meal_and_tangerine",
+      "time_sec": 24.87
+    },
+    {
+      "frame": 1079,
+      "section": "act2_hallway_outage_warm_scene",
+      "time_sec": 35.97
+    },
+    {
+      "frame": 1388,
+      "section": "act3_dusk_voice_note_live_waveform",
+      "time_sec": 46.27
+    },
+    {
+      "frame": 1715,
+      "section": "act4_morning_open_window",
+      "time_sec": 57.17
+    },
+    {
+      "frame": 1817,
+      "section": "act4_keepsake_finale_montage",
+      "time_sec": 60.57
+    },
+    {
+      "frame": 1982,
+      "section": "act4_keepsake_equal_exits",
+      "time_sec": 66.07
+    }
+  ],
+  "total_frames": 2092,
+  "verdict": "PASS"
+}
+
+--------------------------------------------------------------------------------
+Done recording movie at path: /home/dianrobot/pkson/build/reboot_v9/showcase_capture/raw/showcase_raw.avi
+2092 frames at 30 FPS (movie length: 00:01:09:22), recorded in 00:01:07 (102% of real-time speed).
+CPU render time: 0.34 seconds (average: 0.16 ms/frame)
+GPU render time: 0.24 seconds (average: 0.12 ms/frame)
+Encoding time: 17.91 seconds (average: 8.56 ms/frame)
+--------------------------------------------------------------------------------

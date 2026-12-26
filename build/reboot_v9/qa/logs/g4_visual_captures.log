@@ -1,0 +1,14 @@
+[G4 PASS] frames=12 pass=12 fix=0 reject=0 global_blockers=0
+  [PASS           ] 01_title_warm_window.png         lum=0.259 dark=0.0% oversat=0.00% HUD=15.7% (pic=84.3%) W=+0.136
+  [PASS           ] 02_prologue_rain_commute_store.png lum=0.317 dark=0.0% oversat=0.00% HUD=6.2% (pic=93.8%) W=+0.003
+  [PASS           ] 03_act1_night_desk_self_love.png lum=0.382 dark=0.0% oversat=0.00% HUD=2.6% (pic=97.4%) W=+0.172
+  [PASS           ] 04_wechat_voice_bar_003.png      lum=0.390 dark=0.0% oversat=0.00% HUD=4.9% (pic=95.2%) W=+0.168
+  [PASS           ] 05_act2_hallway_outage_awning.png lum=0.322 dark=0.0% oversat=0.00% HUD=5.9% (pic=94.1%) W=+0.047
+  [PASS           ] 06_act3_dusk_doorway_kitchen.png lum=0.469 dark=0.0% oversat=0.00% HUD=3.0% (pic=97.0%) W=+0.315
+  [PASS           ] 07_act4_morning_open_window.png  lum=0.675 dark=0.0% oversat=0.00% HUD=5.7% (pic=94.3%) W=+0.178
+  [PASS           ] 08_keepsake_journal.png          lum=0.370 dark=0.0% oversat=0.00% HUD=40.6% (pic=59.4%) W=+0.060
+  [PASS           ] 09_finale_montage.png            lum=0.263 dark=0.0% oversat=0.00% HUD=14.1% (pic=85.9%) W=+0.062
+  [PASS           ] 10_finale_exits.png              lum=0.607 dark=0.0% oversat=0.00% HUD=14.1% (pic=85.9%) W=+0.201
+  [PASS           ] 11_quiet_pause_settings.png      lum=0.049 dark=0.0% oversat=0.00% HUD=27.1% (pic=72.9%) W=-0.009
+  [PASS           ] 12_elder_font_135x.png           lum=0.469 dark=0.0% oversat=0.00% HUD=6.4% (pic=93.6%) W=+0.312
+  [CONTACT SHEET]  /home/dianrobot/pkson/build/reboot_v9/gallery/contact_sheet.png

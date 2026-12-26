@@ -1,0 +1,100 @@
+{
+  "schema": "pkson.reboot_v9.all_gates_report.v1",
+  "overall_verdict": "PASS",
+  "generated_at_utc": "2026-12-26T15:57:50.733956+00:00",
+  "git_head_sha": "3e2a449f7cb72942b5f827595b4107ae89036b56",
+  "git_dirty": true,
+  "failures": 0,
+  "gates": [
+    {
+      "gate_id": "G1_SUBTITLES_AND_SCRIPTS",
+      "status": "PASS",
+      "detail": "report=/home/dianrobot/pkson/build/reboot_v9/qa/g1_subtitles.json"
+    },
+    {
+      "gate_id": "G3_6ROUTE_SIMULATOR",
+      "status": "PASS",
+      "detail": "report=/home/dianrobot/pkson/build/reboot_v9/qa/g3_6route_sim.json"
+    },
+    {
+      "gate_id": "G1_LOCALIZATION_AND_PROPS",
+      "status": "PASS",
+      "detail": "script=/home/dianrobot/pkson/tools/reboot_v9/qa/check_localization_and_props.py"
+    },
+    {
+      "gate_id": "G0_NO_NESTED_PROJECT",
+      "status": "PASS",
+      "detail": "Clean single project.godot under game/"
+    },
+    {
+      "gate_id": "SKILL_CHECK_GODOT_PROJECT",
+      "status": "PASS",
+      "detail": "json=/home/dianrobot/pkson/build/reboot_v9/qa/skill_check_godot_project.json"
+    },
+    {
+      "gate_id": "G5_GODOT_HEADLESS_IMPORT",
+      "status": "PASS",
+      "detail": "0 import/script/leak errors"
+    },
+    {
+      "gate_id": "SKILL_SCRIPTS_COMPILE",
+      "status": "PASS",
+      "detail": "broken=0, 0 script/leak errors"
+    },
+    {
+      "gate_id": "SKILL_AUDIO_BUSES",
+      "status": "PASS",
+      "detail": "unknown_bus_refs=0"
+    },
+    {
+      "gate_id": "G2_AUDIO_ASSETS",
+      "status": "PASS",
+      "detail": "report=/home/dianrobot/pkson/build/reboot_v9/qa/g2_audio_assets.json"
+    },
+    {
+      "gate_id": "GODOT_TEST_DOMAIN_ROUTING",
+      "status": "PASS",
+      "detail": "  \"verdict\": \"PASS\" "
+    },
+    {
+      "gate_id": "GODOT_TEST_AUDIO_ZERO_MIC",
+      "status": "PASS",
+      "detail": "  \"verdict\": \"PASS\" "
+    },
+    {
+      "gate_id": "GODOT_TEST_FULL_PLAYTHROUGH_E2E",
+      "status": "PASS",
+      "detail": "  \"verdict\": \"PASS\" "
+    },
+    {
+      "gate_id": "GODOT_TEST_SCENE_BRIDGE",
+      "status": "PASS",
+      "detail": "SCENE_TRANSITION_BRIDGE_TEST passed=18 failed=0 "
+    },
+    {
+      "gate_id": "GODOT_TEST_DOMAIN_SMOKE",
+      "status": "PASS",
+      "detail": "DOMAIN_SMOKE passed=52 failed=0 "
+    },
+    {
+      "gate_id": "GODOT_TEST_UI_ACCESSIBILITY",
+      "status": "PASS",
+      "detail": "UI_ACCESSIBILITY_MATRIX passed=1830 failed=0 offscreen=0 "
+    },
+    {
+      "gate_id": "GODOT_TEST_SAVE_EXPORT",
+      "status": "PASS",
+      "detail": "SAVE_EXPORT_INTEGRITY passed=96 failed=0 "
+    },
+    {
+      "gate_id": "GODOT_TEST_PROP_RENDERING",
+      "status": "PASS",
+      "detail": "PROP_STAGE_RENDERING_TEST passed=260 failed=0 "
+    },
+    {
+      "gate_id": "G4_VISUAL_CAPTURES",
+      "status": "PASS",
+      "detail": "report=/home/dianrobot/pkson/build/reboot_v9/qa/g4_visual_captures.json"
+    }
+  ]
+}

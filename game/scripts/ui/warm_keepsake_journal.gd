@@ -411,9 +411,9 @@ func _ensure_built() -> void:
 	page_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	page_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page_margin.add_theme_constant_override("margin_left", 36)
-	page_margin.add_theme_constant_override("margin_right", 32)
+	page_margin.add_theme_constant_override("margin_right", 28)
 	page_margin.add_theme_constant_override("margin_top", 28)
-	page_margin.add_theme_constant_override("margin_bottom", 26)
+	page_margin.add_theme_constant_override("margin_bottom", 28)
 	spine_layout.add_child(page_margin)
 
 	var page_vbox := VBoxContainer.new()
@@ -490,13 +490,24 @@ func _ensure_built() -> void:
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.follow_focus = true
+	_scroll.clip_contents = true
+	_apply_warm_scrollbar_theme(_scroll)
 	page_vbox.add_child(_scroll)
+
+	var scroll_pad := MarginContainer.new()
+	scroll_pad.name = "ScrollContentPad"
+	scroll_pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll_pad.add_theme_constant_override("margin_left", 2)
+	scroll_pad.add_theme_constant_override("margin_top", 4)
+	scroll_pad.add_theme_constant_override("margin_right", 12)
+	scroll_pad.add_theme_constant_override("margin_bottom", 28)
+	_scroll.add_child(scroll_pad)
 
 	_sections_root = VBoxContainer.new()
 	_sections_root.name = "SectionsRoot"
 	_sections_root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_sections_root.add_theme_constant_override("separation", 22)
-	_scroll.add_child(_sections_root)
+	scroll_pad.add_child(_sections_root)
 
 	for sec_id: StringName in SECTION_ORDER:
 		var sec_box := VBoxContainer.new()
@@ -987,6 +998,28 @@ func _kill_open_tween() -> void:
 	if _open_tween != null and _open_tween.is_valid():
 		_open_tween.kill()
 	_open_tween = null
+
+
+func _apply_warm_scrollbar_theme(scroll: ScrollContainer) -> void:
+	var vbar: VScrollBar = scroll.get_v_scroll_bar()
+	if vbar == null:
+		return
+	vbar.custom_minimum_size = Vector2(7.0, 0.0)
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0.906, 0.871, 0.808, 0.56)
+	track.set_corner_radius_all(4)
+	track.content_margin_left = 1.0
+	track.content_margin_right = 1.0
+	var grabber := StyleBoxFlat.new()
+	grabber.bg_color = Color(0.745, 0.663, 0.553, 0.78)
+	grabber.set_corner_radius_all(4)
+	var grabber_hover := StyleBoxFlat.new()
+	grabber_hover.bg_color = Color(0.655, 0.553, 0.431, 0.94)
+	grabber_hover.set_corner_radius_all(4)
+	vbar.add_theme_stylebox_override("scroll", track)
+	vbar.add_theme_stylebox_override("grabber", grabber)
+	vbar.add_theme_stylebox_override("grabber_highlight", grabber_hover)
+	vbar.add_theme_stylebox_override("grabber_pressed", grabber_hover)
 
 
 func _make_paper_panel_style() -> StyleBoxFlat:

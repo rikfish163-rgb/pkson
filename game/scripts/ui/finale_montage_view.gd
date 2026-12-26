@@ -70,8 +70,10 @@ const COLOR_EXIT_BORDER: Color = Color(0.792, 0.733, 0.627, 0.95)
 const COLOR_BRASS_FOCUS: Color = Color(0.753, 0.545, 0.286, 1.0)
 const COLOR_INK_PRIMARY: Color = Color(0.169, 0.145, 0.125, 1.0)
 const COLOR_INK_SECONDARY: Color = Color(0.353, 0.314, 0.278, 1.0)
-const COLOR_CAPTION_LIGHT: Color = Color(0.965, 0.941, 0.894, 1.0)
-const COLOR_CAPTION_SCRIM: Color = Color(0.125, 0.149, 0.184, 0.56)
+const COLOR_CAPTION_LIGHT: Color = Color(0.227, 0.180, 0.141, 1.0)
+const COLOR_CAPTION_SCRIM: Color = Color(0.968, 0.949, 0.906, 0.92)
+const COLOR_JOURNAL_CARD_BG: Color = Color(0.968, 0.949, 0.906, 0.92)
+const COLOR_JOURNAL_CARD_BORDER: Color = Color(0.706, 0.620, 0.510, 0.62)
 
 var _ui_built: bool = false
 var _font: Font = null
@@ -119,6 +121,7 @@ var _prop_accent_from: TextureRect = null
 var _prop_accent_to: TextureRect = null
 var _keepsake_vignettes_strip: HBoxContainer = null
 var _keepsake_props_strip: HBoxContainer = null
+var _journal_card: PanelContainer = null
 var _lived_tray: VBoxContainer = null
 var _caption_panel: PanelContainer = null
 var _caption_label: Label = null
@@ -471,6 +474,7 @@ func _apply_montage_at_time(t: float) -> void:
 		else:
 			_caption_panel.visible = false
 			_caption_panel.modulate.a = 0.0
+	_sync_journal_card_visibility()
 
 
 func _complete_montage() -> void:
@@ -480,6 +484,7 @@ func _complete_montage() -> void:
 		return
 	_completed = true
 	_exits_shell.visible = true
+	_sync_journal_card_visibility()
 	if _reduced_motion or not is_inside_tree():
 		_exits_shell.modulate.a = 1.0
 	else:
@@ -556,10 +561,10 @@ func _ensure_built() -> void:
 	safe_margin.name = "FinaleSafeArea"
 	safe_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	safe_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	safe_margin.add_theme_constant_override("margin_left", 64)
-	safe_margin.add_theme_constant_override("margin_right", 64)
-	safe_margin.add_theme_constant_override("margin_top", 32)
-	safe_margin.add_theme_constant_override("margin_bottom", 48)
+	safe_margin.add_theme_constant_override("margin_left", 56)
+	safe_margin.add_theme_constant_override("margin_right", 56)
+	safe_margin.add_theme_constant_override("margin_top", 24)
+	safe_margin.add_theme_constant_override("margin_bottom", 26)
 	add_child(safe_margin)
 
 	var root_vbox := VBoxContainer.new()
@@ -567,75 +572,96 @@ func _ensure_built() -> void:
 	root_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	root_vbox.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root_vbox.add_theme_constant_override("separation", 12)
+	root_vbox.add_theme_constant_override("separation", 10)
 	safe_margin.add_child(root_vbox)
 
+	# Keep upper ~65% completely clear so the morning window, sill, pothos & mug breathe freely.
 	var top_spacer := Control.new()
 	top_spacer.name = "TopBreathingSpace"
 	top_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	top_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root_vbox.add_child(top_spacer)
 
-	var showcase_center := CenterContainer.new()
-	showcase_center.name = "KeepsakeShowcaseCenter"
-	showcase_center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	showcase_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root_vbox.add_child(showcase_center)
+	var card_center := CenterContainer.new()
+	card_center.name = "FinaleCardCenter"
+	card_center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_vbox.add_child(card_center)
 
-	var showcase_row := HBoxContainer.new()
-	showcase_row.name = "KeepsakeShowcaseRow"
-	showcase_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	showcase_row.add_theme_constant_override("separation", 16)
-	showcase_center.add_child(showcase_row)
+	var bottom_card := PanelContainer.new()
+	bottom_card.name = "FinaleJournalCard"
+	bottom_card.custom_minimum_size = Vector2(680.0, 0.0)
+	bottom_card.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bottom_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bottom_card.visible = false
+	bottom_card.add_theme_stylebox_override("panel", _make_journal_card_style())
+	card_center.add_child(bottom_card)
+	_journal_card = bottom_card
+
+	var card_vbox := VBoxContainer.new()
+	card_vbox.name = "FinaleCardContent"
+	card_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card_vbox.add_theme_constant_override("separation", 12)
+	bottom_card.add_child(card_vbox)
+
+	var card_top_row := HBoxContainer.new()
+	card_top_row.name = "KeepsakeShowcaseRow"
+	card_top_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	card_top_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card_top_row.add_theme_constant_override("separation", 16)
+	card_vbox.add_child(card_top_row)
 
 	_keepsake_vignettes_strip = HBoxContainer.new()
 	_keepsake_vignettes_strip.name = "KeepsakeVignettesStrip"
 	_keepsake_vignettes_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_keepsake_vignettes_strip.add_theme_constant_override("separation", 12)
+	_keepsake_vignettes_strip.add_theme_constant_override("separation", 10)
 	_keepsake_vignettes_strip.visible = false
-	showcase_row.add_child(_keepsake_vignettes_strip)
+	card_top_row.add_child(_keepsake_vignettes_strip)
 
 	_keepsake_props_strip = HBoxContainer.new()
 	_keepsake_props_strip.name = "KeepsakePropsStrip"
 	_keepsake_props_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_keepsake_props_strip.add_theme_constant_override("separation", 12)
+	_keepsake_props_strip.add_theme_constant_override("separation", 8)
 	_keepsake_props_strip.visible = false
-	showcase_row.add_child(_keepsake_props_strip)
+	card_top_row.add_child(_keepsake_props_strip)
+
+	var text_echo_col := VBoxContainer.new()
+	text_echo_col.name = "FinaleTextColumn"
+	text_echo_col.alignment = BoxContainer.ALIGNMENT_CENTER
+	text_echo_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text_echo_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	text_echo_col.add_theme_constant_override("separation", 4)
+	card_top_row.add_child(text_echo_col)
 
 	_lived_tray = VBoxContainer.new()
 	_lived_tray.name = "LivedMomentsEcho"
-	_lived_tray.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_lived_tray.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_lived_tray.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_lived_tray.add_theme_constant_override("separation", 8)
+	_lived_tray.add_theme_constant_override("separation", 4)
 	_lived_tray.visible = false
-	root_vbox.add_child(_lived_tray)
-
-	var caption_center := CenterContainer.new()
-	caption_center.name = "CaptionCenter"
-	caption_center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	caption_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root_vbox.add_child(caption_center)
+	text_echo_col.add_child(_lived_tray)
 
 	_caption_panel = PanelContainer.new()
 	_caption_panel.name = "FinaleCaptionPanel"
 	_caption_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_caption_panel.visible = false
-	_caption_panel.add_theme_stylebox_override("panel", _make_caption_scrim_style())
-	caption_center.add_child(_caption_panel)
+	var flat_cap := StyleBoxEmpty.new()
+	_caption_panel.add_theme_stylebox_override("panel", flat_cap)
+	text_echo_col.add_child(_caption_panel)
 
 	_caption_label = Label.new()
 	_caption_label.name = "FinaleCaptionLabel"
 	_caption_label.text = _strings["finale_caption_closing"]
 	_caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_caption_label.add_theme_color_override("font_color", COLOR_CAPTION_LIGHT)
+	_caption_label.add_theme_color_override("font_color", COLOR_INK_PRIMARY)
 	_caption_panel.add_child(_caption_label)
 
 	_exits_shell = VBoxContainer.new()
 	_exits_shell.name = "EqualDignityExitsShell"
 	_exits_shell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_exits_shell.add_theme_constant_override("separation", 14)
+	_exits_shell.add_theme_constant_override("separation", 10)
 	_exits_shell.visible = false
-	root_vbox.add_child(_exits_shell)
+	card_vbox.add_child(_exits_shell)
 
 	_phrase_panel = _build_phrase_tray()
 	_phrase_panel.visible = false
@@ -648,14 +674,14 @@ func _ensure_built() -> void:
 
 	_exits_row = HBoxContainer.new()
 	_exits_row.name = "TwoEqualExits"
-	_exits_row.add_theme_constant_override("separation", 24)
+	_exits_row.add_theme_constant_override("separation", 20)
 	exits_center.add_child(_exits_row)
 
 	_stay_button = Button.new()
 	_stay_button.name = "StayHereButton"
 	_stay_button.text = _strings["finale_exit_stay"]
 	_stay_button.focus_mode = Control.FOCUS_ALL
-	_stay_button.custom_minimum_size = Vector2(210.0, 52.0)
+	_stay_button.custom_minimum_size = Vector2(192.0, 44.0)
 	_stay_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_equal_exit_pill(_stay_button)
 	_stay_button.pressed.connect(_on_stay_here_pressed)
@@ -665,7 +691,7 @@ func _ensure_built() -> void:
 	_take_button.name = "TakePhraseButton"
 	_take_button.text = _strings["finale_exit_take"]
 	_take_button.focus_mode = Control.FOCUS_ALL
-	_take_button.custom_minimum_size = Vector2(210.0, 52.0)
+	_take_button.custom_minimum_size = Vector2(192.0, 44.0)
 	_take_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_equal_exit_pill(_take_button)
 	_take_button.pressed.connect(_on_take_phrase_pressed)
@@ -807,7 +833,7 @@ func _rebuild_lived_moments() -> void:
 			var vrect := TextureRect.new()
 			vrect.name = "FinaleVignetteTexture"
 			vrect.texture = vtex
-			vrect.custom_minimum_size = Vector2(112.0, 70.0)
+			vrect.custom_minimum_size = Vector2(82.0, 52.0)
 			vrect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			vrect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			vrect.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -818,22 +844,24 @@ func _rebuild_lived_moments() -> void:
 		for child: Node in _keepsake_props_strip.get_children():
 			_keepsake_props_strip.remove_child(child)
 			child.queue_free()
-		for pid: StringName in _lived_prop_ids:
+		var prop_limit: int = mini(_lived_prop_ids.size(), 3)
+		for i: int in range(prop_limit):
+			var pid: StringName = _lived_prop_ids[i]
 			var ptex: Texture2D = _load_prop_texture(pid)
 			if ptex == null:
 				continue
 			var tile := PanelContainer.new()
 			tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var tsb := StyleBoxFlat.new()
-			tsb.bg_color = Color(0.957, 0.937, 0.894, 0.86)
+			tsb.bg_color = Color(0.985, 0.968, 0.933, 0.90)
 			tsb.border_color = COLOR_EXIT_BORDER
 			tsb.set_border_width_all(1)
-			tsb.set_corner_radius_all(12)
-			tsb.set_content_margin_all(8.0)
+			tsb.set_corner_radius_all(8)
+			tsb.set_content_margin_all(4.0)
 			tile.add_theme_stylebox_override("panel", tsb)
 			var sprite := TextureRect.new()
 			sprite.texture = ptex
-			sprite.custom_minimum_size = Vector2(68.0, 68.0)
+			sprite.custom_minimum_size = Vector2(44.0, 44.0)
 			sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -848,17 +876,15 @@ func _rebuild_lived_moments() -> void:
 	var display_lines: Array[String] = _lived_moments.duplicate()
 	if display_lines.is_empty():
 		display_lines.append(_strings["finale_morning_cup_fallback"])
-	for detail: String in display_lines:
-		var badge := PanelContainer.new()
-		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		badge.add_theme_stylebox_override("panel", _make_caption_scrim_style())
+	var shown_count: int = mini(display_lines.size(), 2)
+	for i: int in range(shown_count):
 		var lbl := Label.new()
-		lbl.text = detail
+		lbl.text = display_lines[i]
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lbl.add_theme_color_override("font_color", COLOR_CAPTION_LIGHT)
-		lbl.add_theme_font_size_override("font_size", int(round(18.0 * _font_scale)))
-		badge.add_child(lbl)
-		_lived_tray.add_child(badge)
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lbl.add_theme_color_override("font_color", COLOR_INK_SECONDARY)
+		lbl.add_theme_font_size_override("font_size", int(round(16.0 * _font_scale)))
+		_lived_tray.add_child(lbl)
 
 
 func _rebuild_phrase_pills() -> void:
@@ -976,29 +1002,12 @@ func _default_prop_for_pillar(pillar: NarrativeTypes.EmotionalPillar) -> StringN
 	return &"prop_hot_mug"
 
 
-func _update_match_cut_prop_overlay(beat_idx: int, beat_progress: float, total_t: float) -> void:
-	if _prop_accent_from == null or _prop_accent_to == null:
-		return
-	if beat_idx == 2:
-		var fade_out: float = clampf(1.0 - (total_t - BEAT_2_END_SEC) / 1.2, 0.0, 1.0)
+func _update_match_cut_prop_overlay(_beat_idx: int, _beat_progress: float, _total_t: float) -> void:
+	# Disabled translucent center cup/bowl ghost overlay so scene plates remain pure and unobstructed.
+	if _prop_accent_from != null:
 		_prop_accent_from.visible = false
-		_prop_accent_to.visible = fade_out > 0.02 and _prop_accent_to.texture != null
-		_prop_accent_to.modulate.a = fade_out * 0.85
-		return
-
-	var from_id: StringName = &"prop_hot_mug" if beat_idx == 0 else &"prop_umbrella"
-	var to_id: StringName = &"prop_steaming_bowl" if beat_idx == 0 else &"prop_sunset_photo"
-	var tex_a: Texture2D = _load_prop_texture(from_id)
-	var tex_b: Texture2D = _load_prop_texture(to_id)
-	var envelope: float = sin(clampf(beat_progress, 0.0, 1.0) * PI)
-	var mix_t: float = _smooth_ease(beat_progress)
-
-	_prop_accent_from.texture = tex_a
-	_prop_accent_to.texture = tex_b
-	_prop_accent_from.visible = tex_a != null and envelope > 0.02
-	_prop_accent_to.visible = tex_b != null and envelope > 0.02
-	_prop_accent_from.modulate = Color(1.0, 1.0, 1.0, clampf(envelope * (1.0 - mix_t) * 0.92, 0.0, 1.0))
-	_prop_accent_to.modulate = Color(1.0, 1.0, 1.0, clampf(envelope * mix_t * 0.92, 0.0, 1.0))
+	if _prop_accent_to != null:
+		_prop_accent_to.visible = false
 
 
 func _smooth_ease(x: float) -> float:
@@ -1135,6 +1144,20 @@ func _sync_phrase_tray_clearance() -> void:
 		_keepsake_props_strip.visible = (not tray_open) and _completed and (_keepsake_props_strip.get_child_count() > 0)
 	if _lived_tray != null:
 		_lived_tray.visible = (not tray_open) and _completed and (_lived_tray.get_child_count() > 0)
+	_sync_journal_card_visibility()
+
+
+func _sync_journal_card_visibility() -> void:
+	if _journal_card == null:
+		return
+	var any_visible: bool = (
+		(_keepsake_vignettes_strip != null and _keepsake_vignettes_strip.visible)
+		or (_keepsake_props_strip != null and _keepsake_props_strip.visible)
+		or (_lived_tray != null and _lived_tray.visible)
+		or (_caption_panel != null and _caption_panel.visible)
+		or (_exits_shell != null and _exits_shell.visible)
+	)
+	_journal_card.visible = any_visible
 
 
 func _on_phrase_pill_pressed(phrase: String) -> void:
@@ -1173,10 +1196,28 @@ func _kill_tweens() -> void:
 	_notice_tween = null
 
 
+func _make_journal_card_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = COLOR_JOURNAL_CARD_BG
+	sb.border_color = COLOR_JOURNAL_CARD_BORDER
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(14)
+	sb.content_margin_left = 22.0
+	sb.content_margin_right = 22.0
+	sb.content_margin_top = 14.0
+	sb.content_margin_bottom = 14.0
+	sb.shadow_color = Color(0.160, 0.118, 0.078, 0.18)
+	sb.shadow_size = 12
+	sb.shadow_offset = Vector2(0.0, 3.0)
+	return sb
+
+
 func _make_caption_scrim_style() -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = COLOR_CAPTION_SCRIM
-	sb.set_corner_radius_all(8)
+	sb.border_color = COLOR_JOURNAL_CARD_BORDER
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(10)
 	sb.content_margin_left = 18.0
 	sb.content_margin_right = 18.0
 	sb.content_margin_top = 8.0

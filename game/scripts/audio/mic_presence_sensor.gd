@@ -21,21 +21,22 @@ const MAX_FRAMES_PER_POLL: int = 2048
 const SOURCE_MIC: StringName = &"mic"
 const SOURCE_HOLD: StringName = &"hold_fallback"
 
-## Explicit test & QA hook: forces zero-mic fallback mode without mutating saved user preference.
-@export var force_mic_unavailable: bool = false:
-	set(value):
-		if _force_mic_unavailable == value:
-			return
-		_force_mic_unavailable = value
+const MIC_HARDWARE_DISABLED: bool = true
+
+## v9 zero-mic policy: hardware capture is permanently disabled; always operates in hold/tap fallback mode.
+@export var force_mic_unavailable: bool = true:
+	set(_value):
+		_force_mic_unavailable = true
+		_opt_in_enabled = false
 		_reconcile_capture_state()
 	get:
-		return _force_mic_unavailable
+		return true
 
-var _force_mic_unavailable: bool = false
+var _force_mic_unavailable: bool = true
 var _opt_in_enabled: bool = false
 var _monitoring_active: bool = false
 var _hardware_active: bool = false
-var _availability_reason: StringName = &"opt_in_off"
+var _availability_reason: StringName = &"forced_unavailable"
 
 var _threshold_db: float = DEFAULT_THRESHOLD_DB
 var _sustain_sec: float = DEFAULT_SUSTAIN_SEC
@@ -68,14 +69,15 @@ func _exit_tree() -> void:
 
 
 func configure(
-	enabled: bool,
-	forced_unavailable: bool,
+	_enabled: bool,
+	_forced_unavailable: bool,
 	threshold_db: float = DEFAULT_THRESHOLD_DB,
 	sustain_sec: float = DEFAULT_SUSTAIN_SEC,
 	hold_fallback_sec: float = DEFAULT_HOLD_FALLBACK_SEC
 ) -> void:
-	_opt_in_enabled = enabled
-	_force_mic_unavailable = forced_unavailable
+	# v9 zero-mic policy: ignore opt-in / unforce flags; never activate hardware microphone.
+	_opt_in_enabled = false
+	_force_mic_unavailable = true
 	_threshold_db = clampf(threshold_db, -65.0, -6.0)
 	_sustain_sec = maxf(0.1, sustain_sec)
 	_hold_fallback_sec = maxf(0.1, hold_fallback_sec)
@@ -84,15 +86,14 @@ func configure(
 	_reconcile_capture_state()
 
 
-func set_opt_in_enabled(enabled: bool) -> void:
-	if _opt_in_enabled == enabled:
-		return
-	_opt_in_enabled = enabled
+func set_opt_in_enabled(_enabled: bool) -> void:
+	_opt_in_enabled = false
+	_force_mic_unavailable = true
 	_reconcile_capture_state()
 
 
-func set_force_mic_unavailable(forced: bool) -> void:
-	force_mic_unavailable = forced
+func set_force_mic_unavailable(_forced: bool) -> void:
+	force_mic_unavailable = true
 
 
 func set_monitoring_active(active: bool) -> void:
@@ -303,67 +304,18 @@ func _reconcile_capture_state() -> void:
 
 
 func _can_use_hardware_mic() -> bool:
-	if _force_mic_unavailable:
-		return false
-	if not _opt_in_enabled:
-		return false
-	if AudioServer.get_driver_name() == "Dummy":
-		return false
-	if DisplayServer.get_name() == "headless":
-		return false
-	if OS.get_name() == "Android":
-		var granted: PackedStringArray = OS.get_granted_permissions()
-		if not ("android.permission.RECORD_AUDIO" in granted):
-			return false
-	var mic_idx: int = AudioServer.get_bus_index(AudioBusNames.MIC_CAPTURE)
-	if mic_idx < 0:
-		return false
-	return _find_capture_effect(mic_idx) != null
+	return false
 
 
 func _resolve_unavailable_reason() -> StringName:
-	if _force_mic_unavailable:
-		return &"forced_unavailable"
-	if not _opt_in_enabled:
-		return &"opt_in_off"
-	if AudioServer.get_driver_name() == "Dummy" or DisplayServer.get_name() == "headless":
-		return &"dummy_driver"
-	if OS.get_name() == "Android":
-		return &"permission_not_granted"
-	return &"capture_bus_unavailable"
+	return &"forced_unavailable"
 
 
 func _start_hardware_capture() -> void:
-	_enforce_mic_bus_muted()
-	var mic_idx: int = AudioServer.get_bus_index(AudioBusNames.MIC_CAPTURE)
-	if mic_idx < 0:
-		_release_hardware_capture()
-		_availability_reason = &"capture_bus_unavailable"
-		availability_changed.emit(false, _availability_reason)
-		return
-	_capture_effect = _find_capture_effect(mic_idx)
-	if _capture_effect == null:
-		_release_hardware_capture()
-		_availability_reason = &"capture_effect_missing"
-		availability_changed.emit(false, _availability_reason)
-		return
-	if _mic_player == null:
-		_mic_player = AudioStreamPlayer.new()
-		_mic_player.name = "MicCapturePlayer"
-		_mic_player.bus = AudioBusNames.MIC_CAPTURE
-		_mic_player.stream = AudioStreamMicrophone.new()
-		add_child(_mic_player)
-	else:
-		_mic_player.bus = AudioBusNames.MIC_CAPTURE
-		if not (_mic_player.stream is AudioStreamMicrophone):
-			_mic_player.stream = AudioStreamMicrophone.new()
-	_enforce_mic_bus_muted()
-	_capture_effect.clear_buffer()
-	if not _mic_player.playing:
-		_mic_player.play()
-	_hardware_active = _mic_player.playing
-	_availability_reason = &"active" if _hardware_active else &"hardware_start_failed"
-	availability_changed.emit(_hardware_active, _availability_reason)
+	# v9 zero-mic policy: never create microphone capture streams or record hardware audio.
+	_release_hardware_capture()
+	_availability_reason = &"forced_unavailable"
+	availability_changed.emit(false, _availability_reason)
 
 
 func _release_hardware_capture() -> void:

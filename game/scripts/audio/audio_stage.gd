@@ -16,6 +16,10 @@ signal diegetic_bed_started(cue_id: StringName, scene_id: StringName)
 const DEFAULT_MANIFEST_PATH: String = "res://data/audio/voice_manifest.json"
 const HERO_LINES_MANIFEST_PATH: String = "res://data/audio/hero_lines_manifest.json"
 const STORY_VOICE_BINDINGS_PATH: String = "res://data/audio/story_voice_bindings.json"
+## v9 default policy (5B): keep ambient (3), music (4), sfx (11), and dynamic beds/ (35),
+## silence main-line dialogue VO and F5-TTS hero lines, and permanently disable hardware mic.
+const AMBIENT_BEDS_ONLY: bool = true
+const F5_TTS_PATH_SEGMENT: String = "voices/lines/"
 const VOICE_RELATIVE_GAP_DB: float = 1.5
 const MUSIC_BASE_DB: float = -8.0
 const AMBIENCE_BASE_DB: float = -10.0
@@ -111,10 +115,11 @@ var _sfx_by_id: Dictionary[String, Dictionary] = {}
 var _stream_cache: Dictionary[String, AudioStream] = {}
 
 ## Runtime state
+var ambient_beds_only: bool = AMBIENT_BEDS_ONLY
 var _family_boundary_locked: bool = false
 var _active_cue: VoiceCue = null
 var _settings_mic_enabled: bool = false
-var _settings_mic_forced_unavailable: bool = false
+var _settings_mic_forced_unavailable: bool = true
 var _active_ambience_id: String = ""
 var _active_music_stem_level: int = 0
 var _active_bed_scene: String = ""
@@ -147,10 +152,13 @@ var _music_player: AudioStreamPlayer = null
 
 func _ready() -> void:
 	_bed_rng.seed = 104729
+	_settings_mic_enabled = false
+	_settings_mic_forced_unavailable = true
 	_enforce_mic_bus_muted()
 	_build_audio_rig()
 	load_voice_manifest(DEFAULT_MANIFEST_PATH)
-	load_hero_lines_manifest(HERO_LINES_MANIFEST_PATH)
+	if not ambient_beds_only:
+		load_hero_lines_manifest(HERO_LINES_MANIFEST_PATH)
 	load_story_voice_bindings(STORY_VOICE_BINDINGS_PATH)
 	set_process(false)
 
@@ -174,6 +182,9 @@ func load_voice_manifest(manifest_path: String = DEFAULT_MANIFEST_PATH) -> bool:
 
 
 func load_hero_lines_manifest(manifest_path: String = HERO_LINES_MANIFEST_PATH) -> bool:
+	_hero_lines_by_id.clear()
+	if ambient_beds_only:
+		return false
 	if manifest_path == "" or not FileAccess.file_exists(manifest_path):
 		return false
 	var raw_text: String = FileAccess.get_file_as_string(manifest_path)
@@ -185,11 +196,12 @@ func load_hero_lines_manifest(manifest_path: String = HERO_LINES_MANIFEST_PATH) 
 	var voices_raw: Variant = root.get("voices", [])
 	if not (voices_raw is Array):
 		return false
-	_hero_lines_by_id.clear()
 	for item: Variant in (voices_raw as Array):
 		if not (item is Dictionary):
 			continue
 		var entry: Dictionary = item as Dictionary
+		if _is_f5_tts_path(String(entry.get("res_path", ""))):
+			continue
 		var line_id: String = String(entry.get("id", entry.get("cue_id", "")))
 		var cue_id: String = String(entry.get("cue_id", line_id))
 		var script_cue_id: String = String(entry.get("script_cue_id", ""))
@@ -222,6 +234,8 @@ func load_story_voice_bindings(bindings_path: String = STORY_VOICE_BINDINGS_PATH
 			var item: Variant = by_cue[cid_v]
 			if item is Dictionary:
 				var normalized: Dictionary = (item as Dictionary).duplicate()
+				if _is_f5_tts_path(String(normalized.get("res_path", ""))):
+					continue
 				if normalized.has("bus") and not normalized.has("intended_bus"):
 					normalized["intended_bus"] = normalized["bus"]
 				_voices_by_cue_id[str(cid_v)] = normalized
@@ -232,19 +246,28 @@ func load_story_voice_bindings(bindings_path: String = STORY_VOICE_BINDINGS_PATH
 			var item: Variant = by_beat[bid_v]
 			if item is Dictionary:
 				var normalized: Dictionary = (item as Dictionary).duplicate()
+				if _is_f5_tts_path(String(normalized.get("res_path", ""))):
+					continue
 				if normalized.has("bus") and not normalized.has("intended_bus"):
 					normalized["intended_bus"] = normalized["bus"]
 				_voices_by_beat_id[str(bid_v)] = normalized
 	return not _voices_by_beat_id.is_empty()
 
 
+func is_ambient_beds_only() -> bool:
+	return ambient_beds_only
+
+
 func resolve_voice_ogg(beat_id: StringName, voice_key: StringName = &"") -> String:
+	if ambient_beds_only:
+		return ""
 	var bid: String = String(beat_id)
 	if bid != "" and _voices_by_beat_id.has(bid):
 		var beat_entry: Dictionary = _voices_by_beat_id[bid]
 		if _is_entry_blocked_by_family_boundary(beat_entry):
 			return ""
-		return String(beat_entry.get("res_path", ""))
+		var beat_path: String = String(beat_entry.get("res_path", ""))
+		return "" if _is_f5_tts_path(beat_path) else beat_path
 	var vk: String = String(voice_key)
 	if vk != "":
 		if _family_boundary_locked and _is_family_voice_identifier(vk):
@@ -254,7 +277,8 @@ func resolve_voice_ogg(beat_id: StringName, voice_key: StringName = &"") -> Stri
 				var e: Dictionary = table[vk] as Dictionary
 				if _is_entry_blocked_by_family_boundary(e):
 					return ""
-				return String(e.get("res_path", ""))
+				var ep: String = String(e.get("res_path", ""))
+				return "" if _is_f5_tts_path(ep) else ep
 	return ""
 
 
@@ -263,15 +287,20 @@ func play_voice_for_beat(
 	dialect: NarrativeTypes.DialectAffinity = NarrativeTypes.DialectAffinity.MANDARIN,
 	cast_seed: int = 104729
 ) -> bool:
+	if ambient_beds_only:
+		return false
 	var bid: String = String(beat_id)
 	if bid == "" or not _voices_by_beat_id.has(bid):
 		return false
 	var entry: Dictionary = _voices_by_beat_id[bid]
 	if _is_entry_blocked_by_family_boundary(entry):
 		return false
+	var rp: String = String(entry.get("res_path", ""))
+	if _is_f5_tts_path(rp):
+		return false
 	var cue := VoiceCue.new()
 	cue.cue_id = StringName(String(entry.get("cue_id", bid)))
-	cue.stream_path = String(entry.get("res_path", ""))
+	cue.stream_path = rp
 	cue.character_voice_key = StringName(String(entry.get("speaker_branch_id", "")))
 	cue.bus_name = StringName(String(entry.get("intended_bus", entry.get("bus", "Voice_Close"))))
 	play_voice(cue, dialect, cast_seed)
@@ -295,11 +324,11 @@ func apply_settings(settings: Dictionary) -> void:
 	_set_bus_linear(AudioBusNames.VOICE_CLOSE, voice_lin, VOICE_CLOSE_BASE_DB)
 	_set_bus_linear(AudioBusNames.VOICE_DIEGETIC, voice_lin, VOICE_CLOSE_BASE_DB - VOICE_RELATIVE_GAP_DB)
 	_set_bus_linear(AudioBusNames.UI, float(settings.get("ui_linear", 0.85)), UI_BASE_DB)
-	_settings_mic_enabled = bool(settings.get("mic_enabled", _settings_mic_enabled))
-	_settings_mic_forced_unavailable = bool(settings.get("mic_forced_unavailable", _settings_mic_forced_unavailable))
+	_settings_mic_enabled = false
+	_settings_mic_forced_unavailable = true
 	if _mic_sensor != null:
-		_mic_sensor.set_opt_in_enabled(_settings_mic_enabled)
-		_mic_sensor.set_force_mic_unavailable(_settings_mic_forced_unavailable)
+		_mic_sensor.set_opt_in_enabled(false)
+		_mic_sensor.set_force_mic_unavailable(true)
 	_enforce_mic_bus_muted()
 
 
@@ -320,7 +349,7 @@ func play_voice(
 	dialect: NarrativeTypes.DialectAffinity = NarrativeTypes.DialectAffinity.MANDARIN,
 	cast_seed: int = 104729
 ) -> void:
-	if cue == null:
+	if cue == null or ambient_beds_only:
 		return
 	_ensure_rig()
 	var resolved: Dictionary = _resolve_voice_cue(cue, dialect, cast_seed)
@@ -348,6 +377,8 @@ func play_voice_by_id(
 	dialect: NarrativeTypes.DialectAffinity = NarrativeTypes.DialectAffinity.MANDARIN,
 	cast_seed: int = 104729
 ) -> void:
+	if ambient_beds_only:
+		return
 	var cue := VoiceCue.new()
 	cue.cue_id = cue_id
 	var key: String = String(cue_id)
@@ -529,8 +560,8 @@ func configure_mic(action: TactilePropAction) -> void:
 		stop_mic()
 		return
 	_mic_sensor.configure(
-		_settings_mic_enabled,
-		_settings_mic_forced_unavailable,
+		false,
+		true,
 		action.mic_energy_threshold_db,
 		action.mic_sustain_sec,
 		action.hold_fallback_sec
@@ -544,8 +575,8 @@ func configure_mic_for_beat(beat: DialogueBeat) -> void:
 		stop_mic()
 		return
 	_mic_sensor.configure(
-		_settings_mic_enabled,
-		_settings_mic_forced_unavailable,
+		false,
+		true,
 		MicPresenceSensor.DEFAULT_THRESHOLD_DB,
 		MicPresenceSensor.DEFAULT_SUSTAIN_SEC,
 		MicPresenceSensor.DEFAULT_HOLD_FALLBACK_SEC
@@ -557,10 +588,12 @@ func submit_mic_hold_fallback(delta_sec: float, held: bool) -> void:
 	_mic_sensor.submit_hold_fallback(delta_sec, held)
 
 
-func set_force_mic_unavailable(forced: bool) -> void:
-	_settings_mic_forced_unavailable = forced
+func set_force_mic_unavailable(_forced: bool) -> void:
+	_settings_mic_enabled = false
+	_settings_mic_forced_unavailable = true
 	if _mic_sensor != null:
-		_mic_sensor.set_force_mic_unavailable(forced)
+		_mic_sensor.set_opt_in_enabled(false)
+		_mic_sensor.set_force_mic_unavailable(true)
 
 
 func stop_mic() -> void:
@@ -610,11 +643,18 @@ func audit_player_buses() -> Dictionary:
 		"master_players": master_players,
 		"player_buses": bus_map,
 		"mic_bus_muted": AudioServer.is_bus_mute(mic_idx) if mic_idx >= 0 else true,
+		"mic_enabled": false,
+		"mic_forced_unavailable": true,
+		"mic_hardware_active": _mic_sensor.is_mic_hardware_active() if _mic_sensor != null else false,
+		"ambient_beds_only": ambient_beds_only,
 		"manifest_loaded": _manifest_loaded,
 		"voice_entries_indexed": _voices_by_cue_id.size(),
 		"hero_lines_indexed": _hero_lines_by_id.size(),
 		"beat_bindings_indexed": _voices_by_beat_id.size(),
 		"bed_scenes_indexed": _beds_by_scene.size(),
+		"beds_total_indexed": _all_beds.size(),
+		"ambient_assets_indexed": _ambient_by_id.size(),
+		"sfx_assets_indexed": _sfx_by_id.size(),
 	}
 
 
@@ -818,6 +858,13 @@ func _resolve_voice_cue(
 	dialect: NarrativeTypes.DialectAffinity,
 	cast_seed: int
 ) -> Dictionary:
+	if ambient_beds_only:
+		return {
+			"stream": null,
+			"res_path": "",
+			"metadata": {},
+			"blocked": true,
+		}
 	var entry: Dictionary = {}
 	var res_path: String = ""
 
@@ -857,6 +904,14 @@ func _resolve_voice_cue(
 	if res_path == "" and not entry.is_empty():
 		res_path = String(entry.get("res_path", ""))
 
+	if _is_f5_tts_path(res_path):
+		return {
+			"stream": null,
+			"res_path": "",
+			"metadata": {},
+			"blocked": true,
+		}
+
 	var stream: AudioStream = _load_stream_cached(res_path, false)
 	return {
 		"stream": stream,
@@ -864,6 +919,12 @@ func _resolve_voice_cue(
 		"metadata": entry,
 		"blocked": false,
 	}
+
+
+func _is_f5_tts_path(raw_path: String) -> bool:
+	if raw_path.is_empty():
+		return false
+	return raw_path.to_lower().replace("\\", "/").contains(F5_TTS_PATH_SEGMENT)
 
 
 func _is_family_voice_identifier(raw: String) -> bool:
@@ -968,11 +1029,11 @@ func _pick_next_bed_entry(bed_scene: String) -> Dictionary:
 		for item: Variant in raw_scene:
 			if item is Dictionary:
 				var d: Dictionary = item as Dictionary
-				if not _is_entry_blocked_by_family_boundary(d):
+				if not _is_entry_blocked_by_family_boundary(d) and not _is_f5_tts_path(String(d.get("res_path", ""))):
 					pool.append(d)
 	if pool.is_empty():
 		for d: Dictionary in _all_beds:
-			if not _is_entry_blocked_by_family_boundary(d):
+			if not _is_entry_blocked_by_family_boundary(d) and not _is_f5_tts_path(String(d.get("res_path", ""))):
 				pool.append(d)
 	if pool.is_empty():
 		return {}

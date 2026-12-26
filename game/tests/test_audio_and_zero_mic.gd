@@ -348,11 +348,16 @@ func test_mic_presence_sensor_zero_mic_parity() -> bool:
 	sensor.prepare_shutdown()
 	sensor.queue_free()
 
-	# 2. Parity comparison: synthetic RAM PCM breath input reaches identical completion state.
+	# 2. Even when caller attempts to opt in or clear force_mic_unavailable, hardware mic remains disabled.
 	var pcm_sensor: MicPresenceSensor = MicPresenceSensor.new()
 	pcm_sensor.name = "TestMicSensorPcmParity"
 	root.add_child(pcm_sensor)
-	pcm_sensor.configure(false, true, -34.0, 0.9, 1.2)
+	pcm_sensor.configure(true, false, -34.0, 0.9, 1.2)
+	_assert_eq(pcm_sensor.force_mic_unavailable, true, "MicPresenceSensor locks force_mic_unavailable=true")
+	_assert_eq(pcm_sensor.is_mic_available(), false, "MicPresenceSensor locks is_mic_available()=false")
+	_assert_eq(pcm_sensor.is_mic_hardware_active(), false, "MicPresenceSensor never starts hardware capture")
+	_assert_eq(pcm_sensor.is_fallback_mode(), true, "MicPresenceSensor remains in fallback mode")
+	_assert_eq(pcm_sensor.get_availability_reason(), &"forced_unavailable", "locked availability reason == forced_unavailable")
 
 	var silent_frames: PackedVector2Array = _make_pcm_frames(256, 0.0)
 	var breath_frames: PackedVector2Array = _make_pcm_frames(256, 0.08) # ~ -21.9 dBFS (> -34 dBFS)
@@ -393,12 +398,35 @@ func test_audio_stage_zero_mic_and_bus_audit() -> bool:
 	var audit: Dictionary = stage_node.call("audit_player_buses") as Dictionary
 	_assert_eq(int(audit.get("master_player_count", -1)), 0, "AudioStage has ZERO players routed to Master")
 	_assert_eq(bool(audit.get("mic_bus_muted", false)), true, "AudioStage enforces muted MicCapture bus")
+	_assert_eq(bool(audit.get("mic_enabled", true)), false, "AudioStage enforces mic_enabled=false")
+	_assert_eq(bool(audit.get("mic_forced_unavailable", false)), true, "AudioStage enforces mic_forced_unavailable=true")
+	_assert_eq(bool(audit.get("mic_hardware_active", true)), false, "AudioStage never activates hardware mic")
+	_assert_eq(bool(audit.get("ambient_beds_only", false)), true, "AudioStage defaults to ambient_beds_only=true")
+	_assert_eq(bool(stage_node.call("is_ambient_beds_only")), true, "AudioStage is_ambient_beds_only() returns true")
 	_assert_true(int(audit.get("player_count", 0)) >= 4, "AudioStage rig constructs all audio players")
-	_assert_true(int(audit.get("voice_entries_indexed", 0)) >= 60, "AudioStage indexed >= 60 voice entries")
+	_assert_eq(int(audit.get("hero_lines_indexed", -1)), 0, "AudioStage does NOT index F5-TTS hero lines")
+	_assert_eq(int(audit.get("beds_total_indexed", 0)), 35, "AudioStage keeps all 35 ambient voice beds indexed")
+	_assert_eq(int(audit.get("ambient_assets_indexed", 0)), 3, "AudioStage keeps all 3 ambient loops indexed")
 
-	# Zero-mic parity through AudioStage facade
+	# Verify dynamic beds/ playback trigger works on Voice_Diegetic
+	var bed_cue_id: StringName = stage_node.call("trigger_diegetic_bed_now", &"balcony") as StringName
+	_assert_true(bed_cue_id != &"", "AudioStage ambient bed triggers cleanly in ambient_beds_only mode")
+
+	# Verify config files enforce zero-mic and zero F5-TTS active bindings
+	var proj_cfg: String = FileAccess.get_file_as_string("res://project.godot")
+	_assert_true(proj_cfg.contains("driver/enable_input=false"), "project.godot sets driver/enable_input=false")
+	_assert_true(not proj_cfg.contains("driver/enable_input=true"), "project.godot has no driver/enable_input=true")
+	var export_cfg: String = FileAccess.get_file_as_string("res://export_presets.cfg")
+	_assert_true(not export_cfg.contains("record_audio=true"), "export_presets.cfg has ZERO record_audio=true")
+	var bindings_txt: String = FileAccess.get_file_as_string("res://data/audio/story_voice_bindings.json")
+	_assert_true(not bindings_txt.contains("voices/lines/"), "story_voice_bindings.json has ZERO voices/lines/ refs")
+	var sensor_src: String = FileAccess.get_file_as_string("res://scripts/audio/mic_presence_sensor.gd")
+	_assert_true(not sensor_src.contains("AudioStreamMicrophone"), "mic_presence_sensor.gd never references AudioStreamMicrophone")
+
+	# Zero-mic parity through AudioStage facade (even when caller tries to unforce)
 	stage_node.connect("mic_presence_completed", _on_stage_mic_completed)
-	stage_node.call("set_force_mic_unavailable", true)
+	stage_node.call("apply_settings", {"mic_enabled": true, "mic_forced_unavailable": false})
+	stage_node.call("set_force_mic_unavailable", false)
 	var act: TactilePropAction = TactilePropAction.new()
 	act.action_id = &"act1_cool_hot_soup_or_exhale"
 	act.mic_optional = true
@@ -414,10 +442,20 @@ func test_audio_stage_zero_mic_and_bus_audit() -> bool:
 		"AudioStage completes mic interaction via zero-mic hold fallback"
 	)
 
-	# Verify family_boundary_locked refuses BOTH home_voice_f and home_voice_m silently
-	# with ZERO fallback character playback.
+	# Verify main-line & F5-TTS voice cues stay silent under ambient_beds_only
 	_stage_voice_started_count = 0
 	stage_node.connect("voice_started", _on_stage_voice_started)
+	var main_cue: VoiceCue = VoiceCue.new()
+	main_cue.cue_id = &"VO_P0_CLERK_HEAT"
+	main_cue.bus_name = AudioBusNames.VOICE_CLOSE
+	_assert_eq(String(stage_node.call("resolve_voice_ogg", &"P0_2_03", &"VO_P0_CLERK_HEAT")), "", "resolve_voice_ogg silences F5-TTS cue")
+	stage_node.call("play_voice", main_cue, NarrativeTypes.DialectAffinity.MANDARIN, 104729)
+	stage_node.call("play_voice_by_id", &"VO_P0_CLERK_HEAT", NarrativeTypes.DialectAffinity.MANDARIN, 104729)
+	_assert_eq(bool(stage_node.call("play_voice_for_beat", &"P0_2_03", NarrativeTypes.DialectAffinity.MANDARIN, 104729)), false, "play_voice_for_beat silences F5-TTS beat")
+	_assert_eq(_stage_voice_started_count, 0, "ZERO voice_started signals emitted for F5-TTS / main-line cues")
+
+	# Verify family_boundary_locked refuses BOTH home_voice_f and home_voice_m silently
+	# with ZERO fallback character playback.
 	stage_node.call("set_family_boundary_locked", true)
 	_assert_eq(bool(stage_node.call("is_family_boundary_locked")), true, "AudioStage family_boundary_locked set")
 

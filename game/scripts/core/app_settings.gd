@@ -20,7 +20,7 @@ var _values: Dictionary[String, Variant] = {
 	"voice_linear": 1.0,
 	"ui_linear": 0.85,
 	"mic_enabled": false,
-	"mic_forced_unavailable": false,
+	"mic_forced_unavailable": true,
 	"tap_replace_drag": false,
 	"reduced_motion": false,
 	"captions_enabled": true,
@@ -95,12 +95,12 @@ func last_load_status() -> String:
 	return _last_load_status
 
 
-func set_force_mic_unavailable(forced: bool) -> void:
-	apply_patch({"mic_forced_unavailable": forced})
+func set_force_mic_unavailable(_forced: bool) -> void:
+	apply_patch({"mic_enabled": false, "mic_forced_unavailable": true})
 
 
 func is_mic_effectively_enabled() -> bool:
-	return bool(_values.get("mic_enabled", false)) and not bool(_values.get("mic_forced_unavailable", false))
+	return false
 
 
 func toggle_captions() -> void:
@@ -143,9 +143,16 @@ func _apply_cmdline_overrides(args: PackedStringArray) -> void:
 			var val_str: String = arg.substr("--font-scale=".length())
 			_values["font_scale"] = _sanitize_value("font_scale", float(val_str))
 		i += 1
+	# v9 policy: hardware mic capture is permanently disabled.
+	_values["mic_enabled"] = false
+	_values["mic_forced_unavailable"] = true
 
 
 func _sanitize_value(key: String, raw: Variant) -> Variant:
+	if key == "mic_enabled":
+		return false
+	if key == "mic_forced_unavailable":
+		return true
 	if key.ends_with("_linear"):
 		var v: float = float(raw)
 		if is_nan(v) or is_inf(v):
@@ -231,11 +238,16 @@ func _load_from_disk() -> void:
 		else:
 			_last_load_status = String(cand["status"])
 		for key: String in _values.keys():
-			if key == "mic_forced_unavailable":
+			if key == "mic_forced_unavailable" or key == "mic_enabled":
 				continue
 			if data.has(key):
 				_values[key] = _sanitize_value(key, data[key])
+		# Always normalize legacy saves to zero-mic mode.
+		_values["mic_enabled"] = false
+		_values["mic_forced_unavailable"] = true
 		return
+	_values["mic_enabled"] = false
+	_values["mic_forced_unavailable"] = true
 	_last_load_status = "fresh"
 
 
@@ -244,8 +256,9 @@ func _save_to_disk() -> void:
 		return
 	var out: Dictionary[String, Variant] = _values.duplicate(true)
 	out["schema_version"] = SCHEMA_VERSION
-	# Never persist transient QA override to user settings.
-	out["mic_forced_unavailable"] = false
+	# v9 policy: always persist zero-mic flags.
+	out["mic_enabled"] = false
+	out["mic_forced_unavailable"] = true
 	var tmp_path: String = SETTINGS_PATH + ".tmp"
 	var bak_path: String = SETTINGS_PATH + ".bak"
 	var f: FileAccess = FileAccess.open(tmp_path, FileAccess.WRITE)

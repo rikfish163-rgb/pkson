@@ -27,7 +27,7 @@ signal atmosphere_preset_applied(stage_id: StringName, mood: NarrativeTypes.Ligh
 const DESIGN_SIZE: Vector2 = Vector2(1280.0, 720.0)
 const DESIGN_CENTER: Vector2 = Vector2(640.0, 360.0)
 const OVERSCAN_SCALE: float = ParallaxCamera25D.OVERSCAN_SCALE
-const MAX_PROP_HALO_ALPHA: float = 0.28
+const MAX_PROP_HALO_ALPHA: float = 0.56
 
 const SCENE_ASSETS_ROOT: String = "res://assets/scenes"
 const CINEMA_ASSETS_ROOT: String = "res://assets/cinema"
@@ -1261,10 +1261,10 @@ func _create_and_register_prop(
 		visual.texture = prop_tex
 		_fit_prop_visual_scale(visual, prop_tex, hit_size)
 
-	# Display the real hand-drawn RGBA prop sprite blended softly over the painted room plate.
-	# Warm interactive edge response is driven via diegetic_warm_rim.gdshader.
-	visual.modulate = Color(1.0, 1.0, 1.0, 0.96)
-	visual.visible = true
+	# Keep cutout sprite hidden over painted room plates so zero duplicate stickers or floating windows appear.
+	# Real 21 RGBA prop PNGs remain loaded on Texture2D for the Warm Keepsake Journal and Finale cards.
+	visual.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	visual.visible = false
 
 	# Restrained diegetic 2700K golden radial halo shown ONLY when this hotspot is hovered/focused/active.
 	var halo := Sprite2D.new()
@@ -1306,7 +1306,7 @@ func _fit_prop_halo_scale(halo: Sprite2D, hit_size: Vector2) -> void:
 
 
 func _update_prop_focus_halos() -> void:
-	var breath_wave: float = 1.0 if _reduced_motion else (0.84 + 0.16 * sin(_atmosphere_elapsed_sec * 2.2))
+	var breath_wave: float = 1.0 if _reduced_motion else (0.76 + 0.24 * sin(_atmosphere_elapsed_sec * 2.1))
 	for prop_id: StringName in _prop_halos.keys():
 		var halo: Sprite2D = _prop_halos[prop_id]
 		if halo == null or not is_instance_valid(halo):
@@ -1319,16 +1319,20 @@ func _update_prop_focus_halos() -> void:
 				amount = clampf(float(raw_amt), 0.0, 1.0)
 		var visual: Sprite2D = _prop_visuals.get(prop_id, null)
 		if visual != null and is_instance_valid(visual):
-			visual.modulate = Color(1.0, 1.0, 1.0, 0.96)
-			visual.visible = true
+			visual.modulate = Color(1.0, 1.0, 1.0, 0.0)
+			visual.visible = false
+		var tint: Color = _prop_halo_tints.get(prop_id, Color(0.97, 0.78, 0.48, 1.0))
 		if amount > 0.01:
-			var tint: Color = _prop_halo_tints.get(prop_id, Color(0.97, 0.78, 0.48, 1.0))
-			var alpha: float = clampf(amount * 0.36 * breath_wave, 0.0, MAX_PROP_HALO_ALPHA)
+			var alpha: float = clampf((0.26 + amount * 0.30) * breath_wave, 0.0, MAX_PROP_HALO_ALPHA)
 			halo.modulate = Color(tint.r, tint.g, tint.b, alpha)
-			halo.visible = alpha > 0.005
+			halo.visible = true
+		elif _interaction_enabled:
+			# Subtle 2700K idle breathing marker so interactive spots stay legible without hiding painted art.
+			var idle_alpha: float = 0.20 * breath_wave
+			halo.modulate = Color(tint.r, tint.g, tint.b, idle_alpha)
+			halo.visible = idle_alpha > 0.01
 		else:
-			var tint_off: Color = _prop_halo_tints.get(prop_id, Color(0.97, 0.78, 0.48, 1.0))
-			halo.modulate = Color(tint_off.r, tint_off.g, tint_off.b, 0.0)
+			halo.modulate = Color(tint.r, tint.g, tint.b, 0.0)
 			halo.visible = false
 
 

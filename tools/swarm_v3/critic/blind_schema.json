@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BlindPlayerReport",
+  "description": "Lens 1: Zero-context blind player evaluation from raw gameplay frames only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "orientation_3s",
+    "affordance_3s",
+    "feedback_clarity",
+    "theme_resonance",
+    "avg_score",
+    "first_impression_zh",
+    "what_i_think_to_do_zh",
+    "top_confusions",
+    "verdict"
+  ],
+  "properties": {
+    "orientation_3s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "0-10: Within 3 seconds, do I understand where I am and what situation I am in?"
+    },
+    "affordance_3s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "0-10: Within 3 seconds, can I tell what objects are interactive and how to act?"
+    },
+    "feedback_clarity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "0-10: Across sequential frames, is the visual/state response to action obvious?"
+    },
+    "theme_resonance": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "0-10: Do the frames alone convey the emotional theme and core metaphor?"
+    },
+    "avg_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Arithmetic mean of the 4 blind player dimension scores."
+    },
+    "first_impression_zh": {
+      "type": "string",
+      "description": "Honest, unfiltered first impression in Chinese."
+    },
+    "what_i_think_to_do_zh": {
+      "type": "string",
+      "description": "One-sentence guess of what the player believes they should do, in Chinese."
+    },
+    "top_confusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Concrete confusions, dead visual cues, or unclear interactions."
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "REJECT"
+      ],
+      "description": "Binary blind-playtest verdict."
+    }
+  }
+}

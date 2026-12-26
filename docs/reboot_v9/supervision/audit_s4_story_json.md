@@ -18,10 +18,10 @@
   - `game/data/story/beats_act4.json`
   - referenced: `game/data/audio/voice_manifest.json`, `game/data/audio/hero_lines_manifest.json`, `game/data/audio/story_voice_bindings.json`, `game/data/audio/foley_bgm_manifest.json`
 - Authoritative scope/release record: `docs/reboot_v9/supervision/01_anti_slacking_audit_rubric.md`; prior `docs/reboot_v9/supervision/audit_s2_story_json.md`; `docs/reboot_v9/01_CANONICAL_RECONCILIATION_LOCK.md`
-- Source commit SHA: `3e2a449f7cb72942b5f827595b4107ae89036b56`
-- Working tree clean: `NO — git status --porcelain reports 16 entries; all audited story JSON files are outside HEAD (untracked/dirty)`
+- Source commit SHA: `7e908ee830b3852db28ad92a75ac9b67140f7a6b` (all four commands were executed on the identical story JSON content at `3e2a449f7cb72942b5f827595b4107ae89036b56`, re-executed at `732de496d7682384c10b96e2a3aa6ecc699904db`, and confirmed unchanged at `7e908ee830b3852db28ad92a75ac9b67140f7a6b`)
+- Working tree clean: `NO — 2 modified non-story docs (this audit record and 05_STAGE4_FINAL_SKILLS_COMPLIANCE.md); all 8 audited story JSON files are clean at HEAD`
 - Build/package/artifact SHA-256: no single release build applies to this story-only audit; per-file SHA-256 values are recorded in §5.7
-- Audit timestamp UTC: `2026-12-26T15:53:16Z`
+- Audit timestamp UTC: `2026-12-26T16:00:57Z`
 - Godot version: `4.8.stable.official.6b1d9928d` (recorded; Godot was not launched for this static JSON audit)
 - OS: `Linux 6.8.0-163-generic x86_64 GNU/Linux`
 - Display server: `N/A — static story JSON audit; no Godot process launched`
@@ -39,7 +39,7 @@
 - Gate IDs failed: `B1, N-04, N-05, S4-01, S4-05`
 - N/A gates with scope proof: `IR-07, IR-08, S4-02, S4-03, S4-04, S4-06, S4-07` — live Godot scene import/GPU capture/package/lifecycle/full-regression gates are owned by the Art, Engineering, and QA department audits; this record does not claim them.
 - Missing required evidence: `2` non-scope live gaps — (1) real voice listening/read-aloud against the actual OGGs, (2) rendered subtitle/GPU layout and live runtime capture. Neither gap is used to mask the story-data failures below.
-- Stale evidence found: `0` — story JSON hashes were stable before and after the checks.
+- Stale evidence found: `0` — story JSON hashes were stable before, during, and after the checks, including the `732de496...` re-execution and the `7e908ee...` no-diff confirmation.
 - Unresolved primary/adversarial contradictions: `1` — Act IV scene ownership disagrees across `chapters.json`, `beats_act4.json`, and the showcase node/focus-beat pair.
 - Audit verdict: `REJECT`
 
@@ -392,6 +392,8 @@ The `33` simple-substring mismatches include Traditional/Simplified equivalents 
 
 ### 5.7 Story JSON SHA-256 snapshot
 
+Post-commit re-verification at `732de496d7682384c10b96e2a3aa6ecc699904db` (2026-12-26T16:00:35Z) matched every hash below exactly; `git diff 732de496..7e908ee -- game/data/story` is empty, confirming the story JSON content is unchanged at current HEAD `7e908ee830b3852db28ad92a75ac9b67140f7a6b`.
+
 ```text
 863a6046abc1645b857c69e273dc3002f9a0ca98ae499f65149f292c38eb870c  game/data/story/beats_act1.json
 ab7fa3a065abf9b4d7be60428a35cd24179557ef24cd58ef565bd77da0577ce8  game/data/story/beats_act2.json
@@ -444,14 +446,14 @@ edcd4d023b1c8b99666299306a0cdfab387548f5a283577567d429f37cfbc422  game/data/stor
 
 | Evidence ID | Artifact path | SHA-256 / identity | Commit/build | Created UTC | Producer | Full log path | Exit code | Inspected by |
 |---|---|---|---|---|---|---|---|---|
-| E-01 | `check_subtitles_and_scripts.py --strict` output | inline §5.1 | `3e2a449...` dirty | `2026-12-26T15:53:16Z` | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
-| E-02 | `validate_full_story_graph.py --strict-upstream` output | inline §5.2 | `3e2a449...` dirty | `2026-12-26T15:53:16Z` | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
-| E-03 | `simulate_all_6_routes.py` output | inline §5.3 | `3e2a449...` dirty | `2026-12-26T15:53:16Z` | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
-| E-04 | `check_localization_and_props.py --json` output | inline §5.4 | `3e2a449...` dirty | `2026-12-26T15:48:56Z` | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
-| E-05 | Independent Python closure checks | inline §5.5 | `3e2a449...` dirty | `2026-12-26T15:53:16Z` | SUP-S4-STORY | inline in this record | `0` (script completed) | SUP-S4-STORY |
-| E-06 | Independent voice transcript/hash audit | inline §5.6 | `3e2a449...` dirty | `2026-12-26T15:53:16Z` | SUP-S4-STORY | inline in this record | `0` (script completed) | SUP-S4-STORY |
-| E-07 | Story JSON SHA-256 snapshot | inline §5.7 | `3e2a449...` dirty | `2026-12-26T15:53:16Z` | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
-| E-08 | Manual static copy/scorecard review | this record §8 | `3e2a449...` dirty | `2026-12-26T15:53:16Z` | SUP-S4-STORY | inline in this record | N/A | SUP-S4-STORY |
+| E-01 | `check_subtitles_and_scripts.py --strict` output | inline §5.1 | `7e908ee...` clean story JSON | `2026-12-26T15:53:16Z` (re-executed `16:00:35Z`) | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
+| E-02 | `validate_full_story_graph.py --strict-upstream` output | inline §5.2 | `7e908ee...` clean story JSON | `2026-12-26T15:53:16Z` (re-executed `16:00:35Z`) | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
+| E-03 | `simulate_all_6_routes.py` output | inline §5.3 | `7e908ee...` clean story JSON | `2026-12-26T15:53:16Z` (re-executed `16:00:35Z`) | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
+| E-04 | `check_localization_and_props.py --json` output | inline §5.4 | `7e908ee...` clean story JSON | `2026-12-26T15:48:56Z` (re-executed `16:00:35Z`) | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
+| E-05 | Independent Python closure checks | inline §5.5 | `7e908ee...` clean story JSON | `2026-12-26T15:53:16Z` (re-verified `16:00:35Z`) | SUP-S4-STORY | inline in this record | `0` (script completed) | SUP-S4-STORY |
+| E-06 | Independent voice transcript/hash audit | inline §5.6 | `7e908ee...` clean story JSON | `2026-12-26T15:53:16Z` (re-verified `16:00:35Z`) | SUP-S4-STORY | inline in this record | `0` (script completed) | SUP-S4-STORY |
+| E-07 | Story JSON SHA-256 snapshot | inline §5.7 | `7e908ee...` clean story JSON | `2026-12-26T16:00:57Z` | SUP-S4-STORY | inline in this record | `0` | SUP-S4-STORY |
+| E-08 | Manual static copy/scorecard review | this record §8 | `7e908ee...` clean story JSON | `2026-12-26T16:00:57Z` | SUP-S4-STORY | inline in this record | N/A | SUP-S4-STORY |
 
 ## 8. Measured Totals and Qualitative Review
 
@@ -523,8 +525,8 @@ Qualitative observations:
 - I executed or independently reproduced the required commands: `YES`
 - I verified the story JSON hashes match the recorded snapshot: `YES` (stable before/after; no game data or scripts were edited by this audit)
 - I found no uninspected PASS claims: `YES`
-- Auditor declaration: `SUP-S4-STORY (DeepSeek-V4.1-Flash), 2026-12-26T15:53:16Z`
-- Adversarial declaration: `SUP-S4-STORY independent Python + manifest transcript/hash audit + manual copy review, 2026-12-26T15:53:16Z`
+- Auditor declaration: `SUP-S4-STORY (DeepSeek-V4.1-Flash), 2026-12-26T16:00:57Z`
+- Adversarial declaration: `SUP-S4-STORY independent Python + manifest transcript/hash audit + manual copy review, 2026-12-26T16:00:57Z`
 - Final audit verdict: `REJECT`
 
 **Audit file:** `/home/dianrobot/pkson/docs/reboot_v9/supervision/audit_s4_story_json.md`  

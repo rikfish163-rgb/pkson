@@ -19,15 +19,18 @@ const HOLD_THRESHOLD_SEC: float = 0.24
 const DEFAULT_HESITATION_PAUSE_SEC: float = 3.0
 const WAVEFORM_BAR_COUNT: int = 24
 
-const COLOR_BUBBLE_BG: Color = Color(0.875, 0.902, 0.843, 0.94)
-const COLOR_BUBBLE_ACTIVE_BG: Color = Color(0.922, 0.937, 0.890, 0.97)
-const COLOR_BUBBLE_BORDER: Color = Color(0.718, 0.749, 0.678, 0.85)
-const COLOR_BRASS_RIM: Color = Color(0.855, 0.561, 0.255, 1.0)
-const COLOR_INK_DARK: Color = Color(0.165, 0.157, 0.141, 1.0)
-const COLOR_INK_MUTED: Color = Color(0.388, 0.369, 0.337, 1.0)
-const COLOR_UNREAD_DOT: Color = Color(0.788, 0.420, 0.294, 1.0)
-const COLOR_REPLAY_BG: Color = Color(0.125, 0.153, 0.192, 0.78)
-const COLOR_REPLAY_HOVER: Color = Color(0.961, 0.925, 0.878, 0.94)
+const COLOR_BUBBLE_BG: Color = Color(0.914, 0.933, 0.878, 0.96)
+const COLOR_BUBBLE_ACTIVE_BG: Color = Color(0.945, 0.957, 0.906, 0.98)
+const COLOR_BUBBLE_BORDER: Color = Color(0.675, 0.690, 0.596, 0.82)
+const COLOR_BRASS_RIM: Color = Color(0.745, 0.506, 0.243, 1.0)
+const COLOR_INK_DARK: Color = Color(0.227, 0.180, 0.141, 1.0)
+const COLOR_INK_MUTED: Color = Color(0.435, 0.369, 0.306, 1.0)
+const COLOR_UNREAD_DOT: Color = Color(0.761, 0.400, 0.278, 1.0)
+const COLOR_REPLAY_BG: Color = Color(0.965, 0.945, 0.898, 0.94)
+const COLOR_REPLAY_HOVER: Color = Color(0.992, 0.976, 0.941, 0.99)
+const COLOR_SENDER_AVATAR_BG: Color = Color(0.910, 0.847, 0.749, 0.98)
+const COLOR_SENDER_AVATAR_BORDER: Color = Color(0.706, 0.608, 0.486, 0.78)
+const COLOR_SENDER_PILL_BG: Color = Color(0.965, 0.945, 0.898, 0.88)
 
 var _built: bool = false
 var _font: Font = null
@@ -35,6 +38,8 @@ var _font_scale: float = 1.0
 var _reduced_motion: bool = false
 var _tap_replace_drag: bool = false
 var _cue_id: StringName = &""
+var _sender_name: String = ""
+var _sender_badge_char: String = "声"
 var _transport: NarrativeTypes.VoiceTransport = NarrativeTypes.VoiceTransport.IDLE
 var _position_sec: float = 0.0
 var _duration_sec: float = 12.0
@@ -54,6 +59,9 @@ var _bound_wire_commands: bool = false
 
 var _anchor_margin: MarginContainer = null
 var _card_row: HBoxContainer = null
+var _avatar_frame: PanelContainer = null
+var _avatar_label: Label = null
+var _sender_label: Label = null
 var _tail_node: _BubbleTail = null
 var _bubble_button: Button = null
 var _speaker_glyph: _WeChatSpeakerGlyph = null
@@ -127,6 +135,10 @@ func render_dict(state_dict: Dictionary, reduced_motion: bool = false) -> void:
 	var wf_raw: Variant = state_dict.get("waveform", PackedFloat32Array())
 	var wf: PackedFloat32Array = _coerce_waveform(wf_raw)
 	var cue_name: StringName = StringName(String(state_dict.get("cue_id", "")))
+	if state_dict.has("sender_name"):
+		set_sender_name(String(state_dict.get("sender_name", "")))
+	elif state_dict.has("speaker"):
+		set_sender_name(String(state_dict.get("speaker", "")))
 	update_playback(clamped_transport as NarrativeTypes.VoiceTransport, pos_sec, dur_sec, wf, cue_name)
 	if not visible:
 		_reveal_bar(reduced_motion)
@@ -143,6 +155,7 @@ func update_playback(
 	if cue_id != &"" and cue_id != _cue_id:
 		_cue_id = cue_id
 		_unread = true
+		_infer_sender_from_cue(cue_id)
 	_transport = transport
 	_duration_sec = maxf(1.0, duration_sec)
 	_position_sec = clampf(position_sec, 0.0, _duration_sec)
@@ -156,6 +169,7 @@ func show_bar(duration_sec: float = 12.0, cue_id: StringName = &"", reduced_moti
 	ensure_layout()
 	_reduced_motion = reduced_motion
 	_cue_id = cue_id
+	_infer_sender_from_cue(cue_id)
 	_duration_sec = maxf(1.0, duration_sec)
 	_position_sec = 0.0
 	_transport = NarrativeTypes.VoiceTransport.IDLE
@@ -287,6 +301,47 @@ func focus_voice_bubble() -> void:
 		_bubble_button.grab_focus()
 
 
+func set_sender_name(sender_name: String, badge_char: String = "") -> void:
+	_sender_name = sender_name.strip_edges()
+	if not badge_char.strip_edges().is_empty():
+		_sender_badge_char = badge_char.strip_edges().substr(0, 1)
+	elif not _sender_name.is_empty():
+		_sender_badge_char = _sender_name.substr(0, 1)
+	else:
+		_sender_badge_char = "声"
+	if _built:
+		_sync_visuals()
+
+
+func get_sender_name() -> String:
+	return _sender_name if not _sender_name.is_empty() else "语音留言"
+
+
+func _infer_sender_from_cue(cue_id: StringName) -> void:
+	var key: String = String(cue_id).to_lower()
+	if key.contains("chen"):
+		_sender_name = "阿婆"
+		_sender_badge_char = "陈"
+	elif key.contains("zhen"):
+		_sender_name = "阿珍"
+		_sender_badge_char = "珍"
+	elif key.contains("zhou"):
+		_sender_name = "老周"
+		_sender_badge_char = "周"
+	elif key.contains("qiao"):
+		_sender_name = "乔"
+		_sender_badge_char = "乔"
+	elif key.contains("gu"):
+		_sender_name = "顾"
+		_sender_badge_char = "顾"
+	elif key.contains("self"):
+		_sender_name = "自己"
+		_sender_badge_char = "我"
+	else:
+		_sender_name = "语音留言"
+		_sender_badge_char = "声"
+
+
 func get_duration_text() -> String:
 	if not _built:
 		return ""
@@ -370,19 +425,85 @@ func _build_tree() -> void:
 	_card_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_card_row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_card_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_card_row.add_theme_constant_override("separation", 10)
+	_card_row.add_theme_constant_override("separation", 8)
 	center_wrapper.add_child(_card_row)
+
+	# Minimal warm rounded avatar badge beside sender bubble
+	_avatar_frame = PanelContainer.new()
+	_avatar_frame.name = "SenderAvatarBadge"
+	_avatar_frame.custom_minimum_size = Vector2(40.0, 40.0)
+	_avatar_frame.size_flags_vertical = Control.SIZE_SHRINK_END
+	_avatar_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var avatar_sb: StyleBoxFlat = StyleBoxFlat.new()
+	avatar_sb.bg_color = COLOR_SENDER_AVATAR_BG
+	avatar_sb.border_color = COLOR_SENDER_AVATAR_BORDER
+	avatar_sb.set_border_width_all(1)
+	avatar_sb.set_corner_radius_all(12)
+	avatar_sb.shadow_color = Color(0.160, 0.118, 0.078, 0.14)
+	avatar_sb.shadow_size = 5
+	avatar_sb.shadow_offset = Vector2(0.0, 2.0)
+	_avatar_frame.add_theme_stylebox_override("panel", avatar_sb)
+	_card_row.add_child(_avatar_frame)
+
+	_avatar_label = Label.new()
+	_avatar_label.name = "SenderAvatarInitial"
+	_avatar_label.text = _sender_badge_char
+	_avatar_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_avatar_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_avatar_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_avatar_label.add_theme_color_override("font_color", COLOR_INK_DARK)
+	_avatar_frame.add_child(_avatar_label)
+
+	# Compact vertical column: tiny sender name tag + bubble with left-pointing speech tail
+	var sender_col: VBoxContainer = VBoxContainer.new()
+	sender_col.name = "SenderBubbleColumn"
+	sender_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sender_col.add_theme_constant_override("separation", 3)
+	_card_row.add_child(sender_col)
+
+	var sender_row: HBoxContainer = HBoxContainer.new()
+	sender_row.name = "SenderMetaRow"
+	sender_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sender_row.add_theme_constant_override("separation", 6)
+	sender_col.add_child(sender_row)
+
+	var sender_lead: Control = Control.new()
+	sender_lead.custom_minimum_size = Vector2(9.0, 0.0)
+	sender_lead.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sender_row.add_child(sender_lead)
+
+	var sender_pill: PanelContainer = PanelContainer.new()
+	sender_pill.name = "SenderNameTag"
+	sender_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sp_sb: StyleBoxFlat = StyleBoxFlat.new()
+	sp_sb.bg_color = COLOR_SENDER_PILL_BG
+	sp_sb.border_color = Color(0.675, 0.596, 0.490, 0.42)
+	sp_sb.set_border_width_all(1)
+	sp_sb.set_corner_radius_all(6)
+	sp_sb.content_margin_left = 6.0
+	sp_sb.content_margin_right = 6.0
+	sp_sb.content_margin_top = 1.0
+	sp_sb.content_margin_bottom = 1.0
+	sender_pill.add_theme_stylebox_override("panel", sp_sb)
+	sender_row.add_child(sender_pill)
+
+	_sender_label = Label.new()
+	_sender_label.name = "SenderNameLabel"
+	_sender_label.text = get_sender_name()
+	_sender_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sender_label.add_theme_color_override("font_color", COLOR_INK_MUTED)
+	sender_pill.add_child(_sender_label)
 
 	# Bubble group with authentic left-pointing speech tail
 	var bubble_group: HBoxContainer = HBoxContainer.new()
 	bubble_group.name = "BubbleGroup"
 	bubble_group.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bubble_group.add_theme_constant_override("separation", 0)
-	_card_row.add_child(bubble_group)
+	sender_col.add_child(bubble_group)
 
 	_tail_node = _BubbleTail.new()
 	_tail_node.name = "SpeechTail"
-	_tail_node.custom_minimum_size = Vector2(9.0, 52.0)
+	_tail_node.custom_minimum_size = Vector2(9.0, 48.0)
 	_tail_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bubble_group.add_child(_tail_node)
 
@@ -391,7 +512,7 @@ func _build_tree() -> void:
 	_bubble_button.focus_mode = Control.FOCUS_ALL
 	_bubble_button.mouse_filter = Control.MOUSE_FILTER_STOP
 	_bubble_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_bubble_button.custom_minimum_size = Vector2(288.0, 52.0)
+	_bubble_button.custom_minimum_size = Vector2(180.0, 48.0)
 	_bubble_button.tooltip_text = "按住或轻点收听语音"
 	_bubble_button.add_theme_stylebox_override("normal", _create_bubble_style(false, false))
 	_bubble_button.add_theme_stylebox_override("hover", _create_bubble_style(true, false))
@@ -409,26 +530,26 @@ func _build_tree() -> void:
 	bubble_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bubble_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bubble_margin.add_theme_constant_override("margin_left", 14)
-	bubble_margin.add_theme_constant_override("margin_right", 16)
-	bubble_margin.add_theme_constant_override("margin_top", 8)
-	bubble_margin.add_theme_constant_override("margin_bottom", 8)
+	bubble_margin.add_theme_constant_override("margin_right", 14)
+	bubble_margin.add_theme_constant_override("margin_top", 7)
+	bubble_margin.add_theme_constant_override("margin_bottom", 7)
 	_bubble_button.add_child(bubble_margin)
 
 	var inner_row: HBoxContainer = HBoxContainer.new()
 	inner_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	inner_row.add_theme_constant_override("separation", 12)
+	inner_row.add_theme_constant_override("separation", 10)
 	bubble_margin.add_child(inner_row)
 
 	_speaker_glyph = _WeChatSpeakerGlyph.new()
 	_speaker_glyph.name = "SpeakerGlyph"
-	_speaker_glyph.custom_minimum_size = Vector2(24.0, 24.0)
+	_speaker_glyph.custom_minimum_size = Vector2(22.0, 22.0)
 	_speaker_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner_row.add_child(_speaker_glyph)
 
 	_waveform_canvas = _WaveformCanvas.new()
 	_waveform_canvas.name = "WaveformCanvas"
-	_waveform_canvas.custom_minimum_size = Vector2(144.0, 28.0)
+	_waveform_canvas.custom_minimum_size = Vector2(118.0, 26.0)
 	_waveform_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_waveform_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inner_row.add_child(_waveform_canvas)
@@ -439,15 +560,16 @@ func _build_tree() -> void:
 	_duration_label.clip_text = false
 	_duration_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_duration_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_duration_label.custom_minimum_size = Vector2(104.0, 24.0)
+	_duration_label.custom_minimum_size = Vector2(0.0, 22.0)
+	_duration_label.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_duration_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_duration_label.add_theme_color_override("font_color", COLOR_INK_DARK)
 	inner_row.add_child(_duration_label)
 
 	_unread_dot = _UnreadDot.new()
 	_unread_dot.name = "UnreadDot"
-	_unread_dot.custom_minimum_size = Vector2(18.0, 18.0)
-	_unread_dot.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_unread_dot.custom_minimum_size = Vector2(14.0, 14.0)
+	_unread_dot.size_flags_vertical = Control.SIZE_SHRINK_END
 	_unread_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card_row.add_child(_unread_dot)
 
@@ -457,7 +579,8 @@ func _build_tree() -> void:
 	_replay_button.focus_mode = Control.FOCUS_ALL
 	_replay_button.mouse_filter = Control.MOUSE_FILTER_STOP
 	_replay_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	_replay_button.custom_minimum_size = Vector2(44.0, 44.0)
+	_replay_button.custom_minimum_size = Vector2(40.0, 40.0)
+	_replay_button.size_flags_vertical = Control.SIZE_SHRINK_END
 	_replay_button.tooltip_text = "重听语音"
 	_replay_button.add_theme_stylebox_override("normal", _create_replay_style(false))
 	_replay_button.add_theme_stylebox_override("hover", _create_replay_style(true))
@@ -494,8 +617,8 @@ func _create_bubble_style(highlighted: bool, focused: bool) -> StyleBoxFlat:
 	sb.corner_radius_top_right = 14
 	sb.corner_radius_bottom_right = 14
 	sb.corner_radius_bottom_left = 14
-	sb.shadow_color = Color(0.06, 0.08, 0.11, 0.24)
-	sb.shadow_size = 6
+	sb.shadow_color = Color(0.160, 0.118, 0.078, 0.16)
+	sb.shadow_size = 7
 	sb.shadow_offset = Vector2(0.0, 2.0)
 	return sb
 
@@ -503,9 +626,12 @@ func _create_bubble_style(highlighted: bool, focused: bool) -> StyleBoxFlat:
 func _create_replay_style(highlighted: bool) -> StyleBoxFlat:
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
 	sb.bg_color = COLOR_REPLAY_HOVER if highlighted else COLOR_REPLAY_BG
-	sb.border_color = COLOR_BRASS_RIM if highlighted else Color(0.85, 0.80, 0.72, 0.34)
+	sb.border_color = COLOR_BRASS_RIM if highlighted else Color(0.659, 0.569, 0.459, 0.62)
 	sb.set_border_width_all(2 if highlighted else 1)
-	sb.set_corner_radius_all(22)
+	sb.set_corner_radius_all(20)
+	sb.shadow_color = Color(0.160, 0.118, 0.078, 0.14)
+	sb.shadow_size = 5
+	sb.shadow_offset = Vector2(0.0, 2.0)
 	return sb
 
 
@@ -637,12 +763,26 @@ func _sync_visuals() -> void:
 	_speaker_glyph.set_state(is_playing, is_paused, _reduced_motion)
 	_waveform_canvas.update_data(_waveform, is_playing, is_paused, progress, _reduced_motion, mark_norm, at_hesitation_pause)
 	_duration_label.text = _format_duration_label()
+	if _avatar_label != null:
+		_avatar_label.text = _sender_badge_char
+	if _sender_label != null:
+		_sender_label.text = get_sender_name()
 	_unread_dot.visible = _unread
 	_unread_dot.set_pulse(_unread_pulse_phase, _reduced_motion)
 	_sync_replay_icon_color()
 
-	var bubble_width: float = clampf(296.0 + _duration_sec * 4.5, 316.0, 396.0) * lerpf(1.0, _font_scale, 0.5)
-	_bubble_button.custom_minimum_size = Vector2(bubble_width, roundi(52.0 * lerpf(1.0, _font_scale, 0.35)))
+	var wf_width: float = clampf(104.0 + _duration_sec * 3.2, 114.0, 164.0) * lerpf(1.0, _font_scale, 0.25)
+	_waveform_canvas.custom_minimum_size = Vector2(wf_width, 26.0)
+	var font_size: int = roundi(float(BASE_FONT_SIZE) * _font_scale)
+	var measure_font: Font = _font if _font != null else ThemeDB.fallback_font
+	var dur_text_w: float = 28.0
+	if measure_font != null:
+		dur_text_w = measure_font.get_string_size(_duration_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size).x
+	_duration_label.custom_minimum_size = Vector2(ceilf(dur_text_w) + 6.0, 22.0)
+	var bubble_h: float = roundi(48.0 * lerpf(1.0, _font_scale, 0.35))
+	var tight_bubble_w: float = 14.0 + 22.0 + 10.0 + wf_width + 10.0 + _duration_label.custom_minimum_size.x + 14.0
+	_bubble_button.custom_minimum_size = Vector2(ceilf(tight_bubble_w), bubble_h)
+	_tail_node.custom_minimum_size = Vector2(9.0, bubble_h)
 	set_bottom_clearance_px(_bottom_clearance_px)
 
 
@@ -662,9 +802,19 @@ func _format_mmss(sec: float) -> String:
 
 func _update_typography() -> void:
 	var font_size: int = roundi(float(BASE_FONT_SIZE) * _font_scale)
+	var meta_size: int = roundi(12.5 * lerpf(1.0, _font_scale, 0.55))
+	var avatar_size: int = roundi(17.0 * lerpf(1.0, _font_scale, 0.35))
 	if _font != null:
 		_duration_label.add_theme_font_override("font", _font)
+		if _sender_label != null:
+			_sender_label.add_theme_font_override("font", _font)
+		if _avatar_label != null:
+			_avatar_label.add_theme_font_override("font", _font)
 	_duration_label.add_theme_font_size_override("font_size", font_size)
+	if _sender_label != null:
+		_sender_label.add_theme_font_size_override("font_size", meta_size)
+	if _avatar_label != null:
+		_avatar_label.add_theme_font_size_override("font_size", avatar_size)
 	_sync_visuals()
 
 
@@ -788,7 +938,7 @@ class _BubbleTail:
 			Vector2(1.0, mid_y),
 			Vector2(size.x + 1.0, mid_y + 7.0),
 		])
-		var fill: Color = Color(0.922, 0.937, 0.890, 0.97) if _highlighted else Color(0.875, 0.902, 0.843, 0.94)
+		var fill: Color = Color(0.945, 0.957, 0.906, 0.98) if _highlighted else Color(0.914, 0.933, 0.878, 0.96)
 		draw_colored_polygon(pts, fill)
 
 
@@ -962,7 +1112,7 @@ class _ReplayGlyphIcon:
 
 	func _draw() -> void:
 		var c: Vector2 = size * 0.5
-		var ink: Color = Color(0.141, 0.129, 0.118, 0.96) if _dark_ink else Color(0.973, 0.953, 0.910, 0.92)
+		var ink: Color = Color(0.188, 0.145, 0.110, 0.98) if _dark_ink else Color(0.325, 0.263, 0.208, 0.92)
 		var radius: float = 8.0
 		draw_arc(c, radius, -2.35, 2.55, 20, ink, 1.8, true)
 		var tip: Vector2 = c + Vector2(cos(-2.35), sin(-2.35)) * radius

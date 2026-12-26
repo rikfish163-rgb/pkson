@@ -23,13 +23,18 @@ const DEFAULT_SUBTITLE: String = "Save Some for Tomorrow"
 const DEFAULT_ENTER: String = "进入"
 const DEFAULT_CONTINUE: String = "继续"
 
-const COLOR_WARM_COTTON: Color = Color(0.973, 0.953, 0.910, 1.0)
-const COLOR_WARM_PLASTER: Color = Color(0.902, 0.875, 0.824, 0.90)
-const COLOR_PRACTICAL_AMBER: Color = Color(0.949, 0.714, 0.427, 1.0)
-const COLOR_SLATE_SCRIM: Color = Color(0.086, 0.114, 0.153, 1.0)
-const COLOR_IDLE_INK: Color = Color(0.965, 0.945, 0.906, 0.88)
-const COLOR_CORNER_REST_ALPHA: float = 0.30
-const COLOR_CORNER_ACTIVE_ALPHA: float = 0.90
+const COLOR_WARM_COTTON: Color = Color(0.980, 0.961, 0.918, 1.0)
+const COLOR_WARM_PLASTER: Color = Color(0.941, 0.914, 0.863, 0.94)
+const COLOR_PRACTICAL_AMBER: Color = Color(0.922, 0.706, 0.431, 1.0)
+const COLOR_SLATE_SCRIM: Color = Color(0.145, 0.125, 0.110, 1.0)
+const COLOR_INK_SHADOW: Color = Color(0.220, 0.165, 0.122, 0.46)
+const COLOR_PAPER_PILL: Color = Color(0.969, 0.949, 0.906, 0.88)
+const COLOR_PAPER_PILL_HOVER: Color = Color(0.992, 0.976, 0.941, 0.98)
+const COLOR_PAPER_BORDER: Color = Color(0.659, 0.569, 0.459, 0.68)
+const COLOR_COFFEE_INK: Color = Color(0.235, 0.184, 0.141, 1.0)
+const COLOR_IDLE_INK: Color = Color(0.976, 0.957, 0.914, 0.94)
+const COLOR_CORNER_REST_ALPHA: float = 0.86
+const COLOR_CORNER_ACTIVE_ALPHA: float = 1.0
 
 const BASE_TITLE_SIZE: int = 54
 const BASE_SUBTITLE_SIZE: int = 16
@@ -335,10 +340,10 @@ func _build_tree() -> void:
 	_title_label.text = DEFAULT_TITLE
 	_title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_label.add_theme_color_override("font_color", COLOR_WARM_COTTON)
-	_title_label.add_theme_color_override("font_shadow_color", Color(0.045, 0.065, 0.095, 0.76))
+	_title_label.add_theme_color_override("font_shadow_color", COLOR_INK_SHADOW)
 	_title_label.add_theme_constant_override("shadow_offset_x", 0)
 	_title_label.add_theme_constant_override("shadow_offset_y", 2)
-	_title_label.add_theme_constant_override("shadow_outline_size", 5)
+	_title_label.add_theme_constant_override("shadow_outline_size", 1)
 	title_column.add_child(_title_label)
 
 	_subtitle_label = Label.new()
@@ -346,10 +351,10 @@ func _build_tree() -> void:
 	_subtitle_label.text = DEFAULT_SUBTITLE
 	_subtitle_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_subtitle_label.add_theme_color_override("font_color", COLOR_WARM_PLASTER)
-	_subtitle_label.add_theme_color_override("font_shadow_color", Color(0.045, 0.065, 0.095, 0.68))
+	_subtitle_label.add_theme_color_override("font_shadow_color", Color(0.220, 0.165, 0.122, 0.38))
 	_subtitle_label.add_theme_constant_override("shadow_offset_x", 0)
 	_subtitle_label.add_theme_constant_override("shadow_offset_y", 1)
-	_subtitle_label.add_theme_constant_override("shadow_outline_size", 3)
+	_subtitle_label.add_theme_constant_override("shadow_outline_size", 1)
 	title_column.add_child(_subtitle_label)
 
 	var breath_spacer: Control = Control.new()
@@ -505,14 +510,14 @@ func _create_corner_toggle_button(btn_name: String, tooltip: String, icon_node: 
 
 
 func _create_right_window_scrim_texture() -> GradientTexture2D:
-	# Soft feathered mist anchored purely over the upper-right rain window sky;
-	# zero dimming over the left desk lamp, steaming bowl, paper note, or pothos.
+	# Ultra-soft warm-ink mist anchored purely over the upper-right rain window sky;
+	# keeps the rain window airy while giving warm cotton ink crisp paper-like readability.
 	var grad: Gradient = Gradient.new()
-	grad.offsets = PackedFloat32Array([0.0, 0.46, 0.80, 1.0])
+	grad.offsets = PackedFloat32Array([0.0, 0.45, 0.78, 1.0])
 	grad.colors = PackedColorArray([
-		Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.48),
-		Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.30),
-		Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.08),
+		Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.24),
+		Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.14),
+		Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.04),
 		Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.0),
 	])
 	var tex: GradientTexture2D = GradientTexture2D.new()
@@ -537,11 +542,11 @@ func _create_transparent_style() -> StyleBoxFlat:
 
 func _create_quiet_hover_style() -> StyleBoxFlat:
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.22)
-	sb.corner_radius_top_left = 6
-	sb.corner_radius_top_right = 6
-	sb.corner_radius_bottom_right = 6
-	sb.corner_radius_bottom_left = 6
+	sb.bg_color = Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.16)
+	sb.corner_radius_top_left = 8
+	sb.corner_radius_top_right = 8
+	sb.corner_radius_bottom_right = 8
+	sb.corner_radius_bottom_left = 8
 	sb.content_margin_left = 6.0
 	sb.content_margin_right = 16.0
 	sb.content_margin_top = 4.0
@@ -551,11 +556,21 @@ func _create_quiet_hover_style() -> StyleBoxFlat:
 
 func _create_corner_style(highlighted: bool) -> StyleBoxFlat:
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.62 if highlighted else 0.36)
-	sb.border_color = COLOR_PRACTICAL_AMBER if highlighted else Color(0.85, 0.80, 0.72, 0.26)
-	sb.set_border_width_all(1 if not highlighted else 2)
+	sb.bg_color = COLOR_PAPER_PILL_HOVER if highlighted else COLOR_PAPER_PILL
+	sb.border_color = Color(0.745, 0.506, 0.243, 0.95) if highlighted else COLOR_PAPER_BORDER
+	sb.set_border_width_all(2 if highlighted else 1)
 	sb.set_corner_radius_all(18)
+	sb.shadow_color = Color(0.165, 0.122, 0.082, 0.22 if highlighted else 0.15)
+	sb.shadow_size = 6
+	sb.shadow_offset = Vector2(0.0, 2.0)
 	return sb
+
+
+func _make_spaced_font(base_font: Font, glyph_spacing: int) -> FontVariation:
+	var fv: FontVariation = FontVariation.new()
+	fv.base_font = base_font
+	fv.spacing_glyph = glyph_spacing
+	return fv
 
 
 func _update_typography() -> void:
@@ -567,10 +582,11 @@ func _update_typography() -> void:
 	var subtitle_size: int = roundi(float(BASE_SUBTITLE_SIZE) * lerpf(1.0, _font_scale, 0.60) * width_factor)
 	var btn_size: int = roundi(float(BASE_BUTTON_SIZE) * _font_scale)
 	if _font != null:
-		_title_label.add_theme_font_override("font", _font)
-		_subtitle_label.add_theme_font_override("font", _font)
-		_enter_button.add_theme_font_override("font", _font)
-		_continue_button.add_theme_font_override("font", _font)
+		_title_label.add_theme_font_override("font", _make_spaced_font(_font, 5))
+		_subtitle_label.add_theme_font_override("font", _make_spaced_font(_font, 2))
+		var btn_font: FontVariation = _make_spaced_font(_font, 2)
+		_enter_button.add_theme_font_override("font", btn_font)
+		_continue_button.add_theme_font_override("font", btn_font)
 	_title_label.add_theme_font_size_override("font_size", title_size)
 	_subtitle_label.add_theme_font_size_override("font_size", subtitle_size)
 	_enter_button.add_theme_font_size_override("font_size", btn_size)
@@ -753,7 +769,8 @@ class _CornerGlyphIcon:
 
 	func _draw() -> void:
 		var c: Vector2 = size * 0.5
-		var ink: Color = Color(0.973, 0.953, 0.910, 0.95) if _enabled else Color(0.75, 0.72, 0.68, 0.62)
+		var ink: Color = Color(0.235, 0.184, 0.141, 0.96) if _enabled else Color(0.490, 0.412, 0.341, 0.78)
+		var slash_color: Color = Color(0.667, 0.314, 0.235, 0.96)
 		if _kind == GlyphKind.AUDIO:
 			var speaker: PackedVector2Array = PackedVector2Array([
 				c + Vector2(-7.0, -3.0),
@@ -765,14 +782,14 @@ class _CornerGlyphIcon:
 			])
 			draw_colored_polygon(speaker, ink)
 			if _enabled:
-				draw_arc(c + Vector2(2.0, 0.0), 4.5, -0.78, 0.78, 12, ink, 1.6, true)
+				draw_arc(c + Vector2(2.0, 0.0), 4.5, -0.78, 0.78, 12, ink, 1.7, true)
 				draw_arc(c + Vector2(2.0, 0.0), 7.8, -0.78, 0.78, 14, ink, 1.5, true)
 			else:
-				draw_line(c + Vector2(-6.5, -6.5), c + Vector2(7.5, 6.5), Color(0.88, 0.52, 0.38, 0.95), 1.8, true)
+				draw_line(c + Vector2(-6.5, -6.5), c + Vector2(7.5, 6.5), slash_color, 1.9, true)
 		else:
 			var box: Rect2 = Rect2(c + Vector2(-8.5, -6.0), Vector2(17.0, 12.0))
-			draw_rect(box, ink, false, 1.5)
+			draw_rect(box, ink, false, 1.6)
 			draw_line(c + Vector2(-5.5, 1.5), c + Vector2(5.5, 1.5), ink, 1.7, true)
-			draw_line(c + Vector2(-3.5, -2.0), c + Vector2(3.5, -2.0), ink, 1.4, true)
+			draw_line(c + Vector2(-3.5, -2.0), c + Vector2(3.5, -2.0), ink, 1.5, true)
 			if not _enabled:
-				draw_line(c + Vector2(-7.5, -7.0), c + Vector2(7.5, 7.0), Color(0.88, 0.52, 0.38, 0.95), 1.8, true)
+				draw_line(c + Vector2(-7.5, -7.0), c + Vector2(7.5, 7.0), slash_color, 1.9, true)

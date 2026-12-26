@@ -129,6 +129,7 @@ func _run_matrix() -> void:
 
 	await _test_accessibility_parity_modes()
 	await _test_coordinator_full_matrix()
+	await _test_finale_bottom_card_clearance()
 	await _test_shipped_subtitles_and_integer_typewriter()
 
 	# Clean reset of AppSettings autoload if present
@@ -304,6 +305,15 @@ func _test_wechat_voice_bar_case(case_def: Dictionary) -> void:
 		_verify_focus_neighbor_chain(focused, [SIDE_LEFT, SIDE_RIGHT], "%s WeChatVoiceBar(%.2f)" % [label, fs])
 		_check_controls_enclosed(bar, safe_rect, "%s WeChatVoiceBar(%.2f)" % [label, fs])
 
+	# Compact short-duration layout check (no 104px empty hole for 3")
+	bar.show_bar(3.0, &"VO_ZHEN_SHORT", true)
+	await process_frame
+	var short_dur_lbl: Label = bar.find_child("DurationLabel", true, false) as Label
+	_assert_true(
+		short_dur_lbl != null and short_dur_lbl.text == "3\"" and short_dur_lbl.custom_minimum_size.x < 60.0,
+		"%s WeChatVoiceBar short duration 3\" stays compact (<60px)" % label
+	)
+
 	bar.hide_bar(true)
 	bar.prepare_shutdown()
 	vp.free()
@@ -384,9 +394,28 @@ func _test_quiet_pause_menu_case(case_def: Dictionary) -> void:
 		await process_frame
 
 		_assert_true(menu.is_menu_open(), "%s QuietPauseMenu opens at %.2f" % [label, fs])
+		var fam_hint: Label = menu.find_child("FamilyBoundaryHint", true, false) as Label
+		_assert_true(
+			fam_hint != null and not fam_hint.text.contains("已开启"),
+			"%s QuietPauseMenu unlocked boundary hint must not claim 已开启 at %.2f" % [label, fs]
+		)
+		var mic_toggle: Button = menu.find_child("MicModeToggle", true, false) as Button
+		_assert_true(
+			mic_toggle != null and not mic_toggle.visible and mic_toggle.disabled,
+			"%s QuietPauseMenu hides/disables MicModeToggle (5B zero-mic) at %.2f" % [label, fs]
+		)
 		var focused: Control = vp.gui_get_focus_owner()
 		_assert_true(focused != null, "%s QuietPauseMenu grabs initial focus at %.2f" % [label, fs])
 		_check_controls_enclosed(menu, safe_rect, "%s QuietPauseMenu(%.2f)" % [label, fs])
+
+	# Verify locked boundary hint switches to locked copy and stays accurate
+	menu.set_family_boundary_locked(true)
+	await process_frame
+	var fam_hint_locked: Label = menu.find_child("FamilyBoundaryHint", true, false) as Label
+	_assert_true(
+		fam_hint_locked != null and fam_hint_locked.text.contains("已开启"),
+		"%s QuietPauseMenu locked boundary hint displays 已开启" % label
+	)
 
 	menu.close_menu()
 	_assert_true(not menu.is_menu_open(), "%s QuietPauseMenu closes cleanly in reduced_motion" % label)
@@ -552,8 +581,8 @@ func _test_coordinator_full_matrix() -> void:
 			)
 			var dur_lbl: Label = hud.get_voice_bar().find_child("DurationLabel", true, false) as Label
 			_assert_true(
-				dur_lbl != null and not dur_lbl.clip_text and dur_lbl.custom_minimum_size.x >= 104.0,
-				"%s WeChatVoiceBar DurationLabel unclipped (>=104px) at %.2f" % [String(case_def["name"]), fs]
+				dur_lbl != null and not dur_lbl.clip_text and dur_lbl.size.x >= dur_lbl.get_combined_minimum_size().x - 1.0,
+				"%s WeChatVoiceBar DurationLabel compact & unclipped at %.2f" % [String(case_def["name"]), fs]
 			)
 			var audit_v: Dictionary = hud.audit_layout_invariants()
 			_assert_true(not bool(audit_v["subtitle_voice_overlap"]), "%s Coordinator zero subtitle/voice overlap at %.2f" % [String(case_def["name"]), fs])
@@ -566,6 +595,50 @@ func _test_coordinator_full_matrix() -> void:
 		hud.prepare_shutdown()
 		vp.free()
 		await process_frame
+
+
+func _test_finale_bottom_card_clearance() -> void:
+	var vp: SubViewport = SubViewport.new()
+	vp.size = Vector2i(1280, 720)
+	root.add_child(vp)
+
+	var finale: FinaleMontageView = FinaleMontageView.new()
+	vp.add_child(finale)
+	await process_frame
+
+	var ledger: WarmthLedgerState = WarmthLedgerState.new()
+	var m1: LedgerMoment = LedgerMoment.new()
+	m1.moment_id = &"fin_m1"
+	m1.concrete_detail = "今晚先吃了一口热的。"
+	m1.pillar = NarrativeTypes.EmotionalPillar.SELF_LOVE
+	m1.bound_prop_id = &"prop_hot_mug"
+	ledger.moments.append(m1)
+
+	finale.apply_settings({"font_scale": 1.0, "reduced_motion": true, "captions_enabled": true})
+	finale.start_montage(ledger)
+	finale.skip_to_exits()
+	await process_frame
+	await process_frame
+
+	var ghost_from: TextureRect = finale.find_child("MatchCutPropFrom", true, false) as TextureRect
+	var ghost_to: TextureRect = finale.find_child("MatchCutPropTo", true, false) as TextureRect
+	_assert_true(
+		(ghost_from == null or not ghost_from.visible) and (ghost_to == null or not ghost_to.visible),
+		"FinaleMontageView hides center ghost cup/bowl overlay"
+	)
+
+	var card: PanelContainer = finale.find_child("FinaleJournalCard", true, false) as PanelContainer
+	_assert_true(card != null and card.visible, "FinaleMontageView displays bottom FinaleJournalCard on exits")
+	if card != null:
+		var card_rect: Rect2 = card.get_global_rect()
+		_assert_true(
+			card_rect.position.y >= 720.0 * 0.58,
+			"FinaleJournalCard sits in lower band (top=%.1f >= %.1f) keeping morning window clear" % [card_rect.position.y, 720.0 * 0.58]
+		)
+
+	finale.prepare_shutdown()
+	vp.free()
+	await process_frame
 
 
 func _test_shipped_subtitles_and_integer_typewriter() -> void:

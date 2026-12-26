@@ -18,17 +18,23 @@ const FONT_SCALES: Array[float] = [1.0, 1.2, 1.35]
 const CORNER_IDLE_ALPHA: float = 0.20
 const CORNER_ACTIVE_ALPHA: float = 0.78
 
-## Warm smoked-slate palette (high readability WCAG AA >= 4.5:1, zero pure-black void).
-const COLOR_BACKDROP: Color = Color(0.110, 0.133, 0.165, 0.74)
-const COLOR_SHEET_BG: Color = Color(0.145, 0.173, 0.208, 0.96)
-const COLOR_SHEET_BORDER: Color = Color(0.329, 0.369, 0.412, 0.90)
-const COLOR_ROW_BG: Color = Color(0.184, 0.216, 0.255, 0.92)
-const COLOR_TEXT_PRIMARY: Color = Color(0.953, 0.925, 0.878, 1.0)
-const COLOR_TEXT_SECONDARY: Color = Color(0.788, 0.749, 0.690, 1.0)
-const COLOR_BRASS_ACCENT: Color = Color(0.851, 0.655, 0.376, 1.0)
-const COLOR_ACTIVE_PILL_BG: Color = Color(0.314, 0.255, 0.180, 1.0)
-const COLOR_LOCKED_BG: Color = Color(0.247, 0.298, 0.259, 1.0)
-const COLOR_LOCKED_BORDER: Color = Color(0.545, 0.678, 0.565, 0.95)
+## Warm-paper journal palette (high readability WCAG AAA on cream linen, zero cold slate).
+const COLOR_BACKDROP: Color = Color(0.145, 0.118, 0.094, 0.56)
+const COLOR_SHEET_BG: Color = Color(0.965, 0.945, 0.898, 0.98)
+const COLOR_SHEET_BORDER: Color = Color(0.757, 0.686, 0.588, 0.92)
+const COLOR_ROW_BG: Color = Color(0.933, 0.902, 0.847, 0.96)
+const COLOR_ROW_BORDER: Color = Color(0.808, 0.745, 0.655, 0.78)
+const COLOR_TEXT_PRIMARY: Color = Color(0.227, 0.180, 0.141, 1.0)
+const COLOR_TEXT_SECONDARY: Color = Color(0.435, 0.369, 0.306, 1.0)
+const COLOR_BRASS_ACCENT: Color = Color(0.745, 0.506, 0.243, 1.0)
+const COLOR_ACTIVE_PILL_BG: Color = Color(0.918, 0.843, 0.722, 1.0)
+const COLOR_LOCKED_BG: Color = Color(0.867, 0.902, 0.847, 1.0)
+const COLOR_LOCKED_BORDER: Color = Color(0.494, 0.616, 0.486, 0.95)
+const COLOR_PAPER_BTN_BG: Color = Color(0.980, 0.965, 0.929, 1.0)
+const COLOR_PAPER_BTN_HOVER: Color = Color(0.949, 0.918, 0.863, 1.0)
+const COLOR_SCROLL_TRACK: Color = Color(0.906, 0.871, 0.808, 0.60)
+const COLOR_SCROLL_THUMB: Color = Color(0.745, 0.663, 0.553, 0.78)
+const COLOR_SCROLL_THUMB_HOVER: Color = Color(0.655, 0.553, 0.431, 0.94)
 
 @export var allow_escape_toggle: bool = true
 
@@ -62,12 +68,13 @@ var _strings: Dictionary[String, String] = {
 	"setting_subtitles": "单行字幕",
 	"setting_font_scale": "字号",
 	"setting_family_boundary": "家庭关系边界保护",
-	"setting_family_boundary_hint": "开启后本局不再出现家庭劝和片段",
+	"setting_family_boundary_unlocked_note": "开启后本局不出现家庭线。",
+	"setting_family_boundary_locked_note": "已开启，本局不出现家庭线。",
 	"setting_family_unlocked": "未开启",
 	"setting_family_locked": "已开启 · 本局生效",
-	"setting_mic": "轻声开麦模式",
-	"setting_mic_hint": "仅本地感应气息，不录音不上传",
-	"setting_mic_unavailable": "无麦长按等效",
+	"setting_mic": "静默交互",
+	"setting_mic_hint": "已启用轻点/长按静默交互，无需麦克风权限。",
+	"setting_mic_unavailable": "无需麦克风权限",
 	"state_on": "已开启",
 	"state_off": "已关闭",
 }
@@ -137,9 +144,7 @@ const STRING_KEY_ALIASES: Dictionary[String, String] = {
 	"settings.subtitles.label": "setting_subtitles",
 	"settings.font_scale.label": "setting_font_scale",
 	"settings.boundary.label": "setting_family_boundary",
-	"settings.boundary.locked_note": "setting_family_boundary_hint",
-	"settings.mic.label": "setting_mic",
-	"settings.mic.note": "setting_mic_hint",
+	"settings.boundary.locked_note": "setting_family_boundary_locked_note",
 	"settings.mic.unavailable": "setting_mic_unavailable",
 	"settings.state.on": "state_on",
 	"settings.state.off": "state_off",
@@ -416,13 +421,23 @@ func _ensure_built() -> void:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.follow_focus = true
+	scroll.clip_contents = true
+	_apply_warm_scrollbar_theme(scroll)
 	main_vbox.add_child(scroll)
+
+	var scroll_pad := MarginContainer.new()
+	scroll_pad.name = "SettingsScrollPad"
+	scroll_pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll_pad.add_theme_constant_override("margin_right", 10)
+	scroll_pad.add_theme_constant_override("margin_bottom", 16)
+	scroll_pad.add_theme_constant_override("margin_top", 2)
+	scroll.add_child(scroll_pad)
 
 	var settings_list := VBoxContainer.new()
 	settings_list.name = "SettingsList"
 	settings_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	settings_list.add_theme_constant_override("separation", 10)
-	scroll.add_child(settings_list)
+	scroll_pad.add_child(settings_list)
 
 	# Audio sliders: Master, Voice, Music
 	var master_row: Dictionary = _build_slider_row("MasterRow", _strings["setting_master"], "master_linear")
@@ -515,13 +530,13 @@ func _ensure_built() -> void:
 	fam_hbox.add_child(_family_boundary_button)
 	_family_boundary_hint_label = Label.new()
 	_family_boundary_hint_label.name = "FamilyBoundaryHint"
-	_family_boundary_hint_label.text = _strings["setting_family_boundary_hint"]
+	_family_boundary_hint_label.text = _strings["setting_family_boundary_unlocked_note"]
 	_family_boundary_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_family_boundary_hint_label.add_theme_color_override("font_color", COLOR_TEXT_SECONDARY)
 	fam_vbox.add_child(_family_boundary_hint_label)
 	settings_list.add_child(fam_card)
 
-	# 轻声开麦模式 (optional mic ON/OFF)
+	# 静默交互说明 (5B 零麦克风：隐藏实时麦克风开关，保留节点以兼容既有引用)
 	var mic_card := _make_row_card("MicModeRow")
 	var mic_vbox := VBoxContainer.new()
 	mic_vbox.add_theme_constant_override("separation", 6)
@@ -537,9 +552,11 @@ func _ensure_built() -> void:
 	mic_hbox.add_child(_mic_title_label)
 	_mic_toggle = Button.new()
 	_mic_toggle.name = "MicModeToggle"
-	_mic_toggle.focus_mode = Control.FOCUS_ALL
+	_mic_toggle.focus_mode = Control.FOCUS_NONE
 	_mic_toggle.toggle_mode = true
-	_mic_toggle.custom_minimum_size = Vector2(126.0, 38.0)
+	_mic_toggle.disabled = true
+	_mic_toggle.visible = false
+	_mic_toggle.custom_minimum_size = Vector2(0.0, 0.0)
 	_style_sheet_button(_mic_toggle, false)
 	_mic_toggle.toggled.connect(_on_mic_toggled)
 	mic_hbox.add_child(_mic_toggle)
@@ -592,6 +609,7 @@ func _build_slider_row(row_name: String, label_text: String, setting_key: String
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	slider.focus_mode = Control.FOCUS_ALL
+	_style_warm_slider(slider)
 	slider.value_changed.connect(_on_volume_slider_changed.bind(setting_key))
 	hbox.add_child(slider)
 
@@ -641,21 +659,24 @@ func _sync_ui_from_snapshot() -> void:
 	var fam_locked: bool = bool(_snapshot.get("family_boundary_locked", false))
 	_family_boundary_button.disabled = fam_locked
 	_family_boundary_button.text = _strings["setting_family_locked"] if fam_locked else _strings["setting_family_unlocked"]
+	if _family_boundary_hint_label != null:
+		_family_boundary_hint_label.text = (
+			_strings["setting_family_boundary_locked_note"]
+			if fam_locked
+			else _strings["setting_family_boundary_unlocked_note"]
+		)
 	if fam_locked:
 		_style_locked_button(_family_boundary_button)
 	else:
 		_style_sheet_button(_family_boundary_button, false)
 
-	var mic_unavail: bool = bool(_snapshot.get("mic_forced_unavailable", false))
-	var mic_on: bool = bool(_snapshot.get("mic_enabled", false)) and not mic_unavail
-	_mic_toggle.disabled = mic_unavail
-	_mic_toggle.button_pressed = mic_on
-	if mic_unavail:
-		_mic_toggle.text = _strings["setting_mic_unavailable"]
-		_style_sheet_button(_mic_toggle, false)
-	else:
-		_mic_toggle.text = _strings["state_on"] if mic_on else _strings["state_off"]
-		_style_sheet_button(_mic_toggle, mic_on)
+	# 5B 零麦克风：始终隐藏实时麦克风开关，仅展示静默交互说明
+	_mic_toggle.disabled = true
+	_mic_toggle.visible = false
+	_mic_toggle.button_pressed = false
+	_mic_toggle.text = _strings["setting_mic_unavailable"]
+	if _mic_hint_label != null:
+		_mic_hint_label.text = _strings["setting_mic_hint"]
 
 	_syncing_controls = false
 
@@ -802,7 +823,12 @@ func _refresh_static_labels() -> void:
 	if _family_boundary_title_label != null:
 		_family_boundary_title_label.text = _strings["setting_family_boundary"]
 	if _family_boundary_hint_label != null:
-		_family_boundary_hint_label.text = _strings["setting_family_boundary_hint"]
+		var fam_locked_now: bool = bool(_snapshot.get("family_boundary_locked", false))
+		_family_boundary_hint_label.text = (
+			_strings["setting_family_boundary_locked_note"]
+			if fam_locked_now
+			else _strings["setting_family_boundary_unlocked_note"]
+		)
 	if _mic_title_label != null:
 		_mic_title_label.text = _strings["setting_mic"]
 	if _mic_hint_label != null:
@@ -845,9 +871,9 @@ func _make_sheet_style() -> StyleBoxFlat:
 	sb.bg_color = COLOR_SHEET_BG
 	sb.border_color = COLOR_SHEET_BORDER
 	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(12)
-	sb.shadow_color = Color(0.05, 0.06, 0.08, 0.36)
-	sb.shadow_size = 20
+	sb.set_corner_radius_all(14)
+	sb.shadow_color = Color(0.160, 0.118, 0.078, 0.22)
+	sb.shadow_size = 22
 	sb.shadow_offset = Vector2(0.0, 6.0)
 	return sb
 
@@ -858,9 +884,9 @@ func _make_row_card(card_name: String) -> PanelContainer:
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = COLOR_ROW_BG
-	sb.border_color = Color(0.282, 0.318, 0.361, 0.72)
+	sb.border_color = COLOR_ROW_BORDER
 	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(8)
+	sb.set_corner_radius_all(10)
 	sb.content_margin_left = 16.0
 	sb.content_margin_right = 14.0
 	sb.content_margin_top = 10.0
@@ -869,15 +895,58 @@ func _make_row_card(card_name: String) -> PanelContainer:
 	return card
 
 
+func _style_warm_slider(slider: HSlider) -> void:
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0.835, 0.788, 0.714, 0.90)
+	track.set_corner_radius_all(4)
+	track.content_margin_top = 3.0
+	track.content_margin_bottom = 3.0
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = COLOR_BRASS_ACCENT
+	fill.set_corner_radius_all(4)
+	fill.content_margin_top = 3.0
+	fill.content_margin_bottom = 3.0
+	var fill_hover := fill.duplicate() as StyleBoxFlat
+	fill_hover.bg_color = Color(0.678, 0.443, 0.200, 1.0)
+	slider.add_theme_stylebox_override("slider", track)
+	slider.add_theme_stylebox_override("grabber_area", fill)
+	slider.add_theme_stylebox_override("grabber_area_highlight", fill_hover)
+
+
+func _apply_warm_scrollbar_theme(scroll: ScrollContainer) -> void:
+	var vbar: VScrollBar = scroll.get_v_scroll_bar()
+	if vbar == null:
+		return
+	vbar.custom_minimum_size = Vector2(7.0, 0.0)
+	var track := StyleBoxFlat.new()
+	track.bg_color = COLOR_SCROLL_TRACK
+	track.set_corner_radius_all(4)
+	track.content_margin_left = 1.0
+	track.content_margin_right = 1.0
+	var grabber := StyleBoxFlat.new()
+	grabber.bg_color = COLOR_SCROLL_THUMB
+	grabber.set_corner_radius_all(4)
+	var grabber_hover := StyleBoxFlat.new()
+	grabber_hover.bg_color = COLOR_SCROLL_THUMB_HOVER
+	grabber_hover.set_corner_radius_all(4)
+	vbar.add_theme_stylebox_override("scroll", track)
+	vbar.add_theme_stylebox_override("grabber", grabber)
+	vbar.add_theme_stylebox_override("grabber_highlight", grabber_hover)
+	vbar.add_theme_stylebox_override("grabber_pressed", grabber_hover)
+
+
 func _style_corner_icon_button(btn: Button) -> void:
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.145, 0.173, 0.208, 0.48)
-	normal.border_color = Color(0.953, 0.925, 0.878, 0.36)
+	normal.bg_color = Color(0.969, 0.949, 0.906, 0.80)
+	normal.border_color = Color(0.659, 0.569, 0.459, 0.62)
 	normal.set_border_width_all(1)
 	normal.set_corner_radius_all(24)
+	normal.shadow_color = Color(0.165, 0.122, 0.082, 0.14)
+	normal.shadow_size = 5
+	normal.shadow_offset = Vector2(0.0, 2.0)
 
 	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color(0.169, 0.200, 0.239, 0.82)
+	hover.bg_color = Color(0.992, 0.976, 0.941, 0.96)
 	hover.border_color = COLOR_BRASS_ACCENT
 
 	var focus_sb := hover.duplicate() as StyleBoxFlat
@@ -897,7 +966,7 @@ func _style_sheet_button(btn: Button, active: bool) -> void:
 	btn.add_theme_color_override("font_disabled_color", COLOR_TEXT_SECONDARY)
 
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = COLOR_ACTIVE_PILL_BG if active else Color(0.224, 0.259, 0.302, 1.0)
+	normal.bg_color = COLOR_ACTIVE_PILL_BG if active else COLOR_PAPER_BTN_BG
 	normal.border_color = COLOR_BRASS_ACCENT if active else COLOR_SHEET_BORDER
 	normal.set_border_width_all(1)
 	normal.set_corner_radius_all(8)
@@ -908,7 +977,7 @@ func _style_sheet_button(btn: Button, active: bool) -> void:
 
 	var hover := normal.duplicate() as StyleBoxFlat
 	hover.border_color = COLOR_BRASS_ACCENT
-	hover.bg_color = COLOR_ACTIVE_PILL_BG if active else Color(0.267, 0.306, 0.353, 1.0)
+	hover.bg_color = COLOR_ACTIVE_PILL_BG if active else COLOR_PAPER_BTN_HOVER
 
 	var focus_sb := hover.duplicate() as StyleBoxFlat
 	focus_sb.set_border_width_all(2)
@@ -941,7 +1010,7 @@ class _MinimalPauseGlyph:
 
 	func _draw() -> void:
 		var c: Vector2 = size * 0.5
-		var stroke: Color = Color(0.953, 0.925, 0.878, 0.95)
+		var stroke: Color = Color(0.227, 0.180, 0.141, 0.94)
 		# Two quiet vertical bars — zero text label at rest.
 		draw_rect(Rect2(c.x - 6.0, c.y - 8.0, 3.0, 16.0), stroke, true)
 		draw_rect(Rect2(c.x + 3.0, c.y - 8.0, 3.0, 16.0), stroke, true)

@@ -17,10 +17,10 @@ const BASE_FONT_SIZE: int = 24
 const LARGE_SCALE_THRESHOLD: float = 1.25
 const CLAUSE_BREAK_CHARS: String = "，。？！、；： "
 
-const COLOR_TEXT: Color = Color(0.973, 0.953, 0.910, 1.0)
-const COLOR_SHADOW: Color = Color(0.055, 0.070, 0.095, 0.78)
-const COLOR_SCRIM_BASE: Color = Color(0.094, 0.118, 0.149, 0.82)
-const COLOR_SCRIM_BORDER: Color = Color(0.949, 0.714, 0.427, 0.16)
+const COLOR_TEXT: Color = Color(0.212, 0.169, 0.133, 1.0)
+const COLOR_SHADOW: Color = Color(0.985, 0.970, 0.935, 0.35)
+const COLOR_SCRIM_BASE: Color = Color(0.965, 0.945, 0.898, 0.90)
+const COLOR_SCRIM_BORDER: Color = Color(0.635, 0.545, 0.435, 0.52)
 
 ## Measured bottom-band luminance presets across the 6 calibrated scene plates (scene_00..scene_05).
 const SCENE_BOTTOM_LUMINANCE: Dictionary[StringName, float] = {
@@ -159,12 +159,12 @@ func set_reduced_motion(enabled: bool) -> void:
 func set_scene_luminance(lum_mean: float) -> void:
 	_scene_luminance = clampf(lum_mean, 0.0, 1.0)
 	if _scrim_style != null:
-		# Calibrated against real scene_00..scene_05 PNGs:
-		# alpha=0.80 on night plates (WCAG >= 11.1:1) up to 0.88 on sunlit morning scene_05 (WCAG >= 10.8:1)
+		# Calibrated warm rice-paper card against real scene_00..scene_05 PNGs:
+		# alpha=0.89 on night plates (deep coffee ink WCAG >= 11:1) up to 0.94 on sunlit morning scene_05.
 		var t: float = clampf((_scene_luminance - 0.15) / 0.47, 0.0, 1.0)
-		var alpha: float = lerpf(0.80, 0.88, t)
+		var alpha: float = lerpf(0.89, 0.94, t)
 		_scrim_style.bg_color = Color(COLOR_SCRIM_BASE.r, COLOR_SCRIM_BASE.g, COLOR_SCRIM_BASE.b, alpha)
-		_scrim_style.border_color = Color(COLOR_SCRIM_BORDER.r, COLOR_SCRIM_BORDER.g, COLOR_SCRIM_BORDER.b, lerpf(0.16, 0.26, t))
+		_scrim_style.border_color = Color(COLOR_SCRIM_BORDER.r, COLOR_SCRIM_BORDER.g, COLOR_SCRIM_BORDER.b, lerpf(0.46, 0.64, t))
 
 
 func apply_scene_preset_luminance(stage_id: StringName) -> void:
@@ -289,11 +289,14 @@ func _build_tree() -> void:
 	_scrim_style.bg_color = COLOR_SCRIM_BASE
 	_scrim_style.border_color = COLOR_SCRIM_BORDER
 	_scrim_style.set_border_width_all(1)
-	_scrim_style.set_corner_radius_all(12)
+	_scrim_style.set_corner_radius_all(14)
 	_scrim_style.content_margin_left = 24.0
 	_scrim_style.content_margin_right = 24.0
 	_scrim_style.content_margin_top = 10.0
 	_scrim_style.content_margin_bottom = 10.0
+	_scrim_style.shadow_color = Color(0.160, 0.118, 0.078, 0.16)
+	_scrim_style.shadow_size = 8
+	_scrim_style.shadow_offset = Vector2(0.0, 2.0)
 	_scrim_panel.add_theme_stylebox_override("panel", _scrim_style)
 	_center_row.add_child(_scrim_panel)
 
@@ -310,8 +313,8 @@ func _build_tree() -> void:
 	_subtitle_label.add_theme_color_override("default_color", COLOR_TEXT)
 	_subtitle_label.add_theme_color_override("font_shadow_color", COLOR_SHADOW)
 	_subtitle_label.add_theme_constant_override("shadow_offset_x", 0)
-	_subtitle_label.add_theme_constant_override("shadow_offset_y", 2)
-	_subtitle_label.add_theme_constant_override("shadow_outline_size", 3)
+	_subtitle_label.add_theme_constant_override("shadow_offset_y", 1)
+	_subtitle_label.add_theme_constant_override("shadow_outline_size", 0)
 	if _font != null:
 		_subtitle_label.add_theme_font_override("normal_font", _font)
 	_scrim_panel.add_child(_subtitle_label)

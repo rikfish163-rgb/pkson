@@ -315,13 +315,6 @@ func advance_beat() -> void:
 		return
 	if _phase != HoldPhase.ACTIVE_BEAT:
 		return
-	# Programmatic/headless drivers advance beats as the silent-equivalent path.
-	# The controller blocks this path for real pointer input until the required
-	# tactile actions are completed.
-	if has_uncompleted_required_actions():
-		for req_action: StringName in _current_event.required_action_ids:
-			if not _completed_event_actions.has(req_action):
-				_completed_event_actions.append(req_action)
 	if _current_beat == null:
 		finish_current_event()
 		return

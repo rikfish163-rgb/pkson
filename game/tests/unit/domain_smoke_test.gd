@@ -185,10 +185,10 @@ func _test_audio_stage_idle_process_and_hero_bindings() -> void:
 	root.add_child(stage_node)
 	_assert_true(not stage_node.is_processing(), "AudioStage idles with set_process(false) until bed starts")
 	var audit: Dictionary = stage_node.call("audit_player_buses") as Dictionary
-	_assert_true(int(audit.get("hero_lines_indexed", 0)) >= 26, "AudioStage indexed >= 26 hero lines")
-	_assert_true(int(audit.get("beat_bindings_indexed", 0)) >= 55, "AudioStage indexed >= 55 story beat bindings")
+	_assert_true(bool(audit.get("ambient_beds_only", false)) == true, "AudioStage defaults to ambient_beds_only (5B)")
+	_assert_true(int(audit.get("hero_lines_indexed", -1)) == 0, "AudioStage skips F5-TTS hero lines under 5B")
 	var clerk_ogg: String = String(stage_node.call("resolve_voice_ogg", &"P0_2_03", &"VO_P0_CLERK_HEAT"))
-	_assert_true(clerk_ogg.ends_with(".ogg") and FileAccess.file_exists(clerk_ogg), "resolved P0_2_03 hero OGG exists")
+	_assert_true(clerk_ogg.is_empty(), "AudioStage silences direct hero voice lookup under 5B")
 	stage_node.call("start_scene_voice_bed", &"scene_03_hallway_outage_awning")
 	_assert_true(stage_node.is_processing(), "AudioStage enables _process when diegetic bed scheduler active")
 	stage_node.call("stop_scene_voice_bed")

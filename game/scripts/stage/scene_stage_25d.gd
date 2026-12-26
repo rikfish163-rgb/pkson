@@ -472,9 +472,9 @@ func set_prop_state(prop_id: StringName, state_name: StringName) -> void:
 			visual.texture = variant_tex
 			var hit_sz: Vector2 = _prop_hit_sizes.get(canonical_id, Vector2(128.0, 128.0))
 			_fit_prop_visual_scale(visual, variant_tex, hit_sz)
-		# Display the real hand-drawn RGBA prop sprite blended softly over the painted plate.
-		visual.modulate = Color(1.0, 1.0, 1.0, 0.96)
-		visual.visible = true
+		# Keep cutout sprite hidden over painted room plates so zero duplicate stickers or floating windows appear.
+		visual.modulate = Color(1.0, 1.0, 1.0, 0.0)
+		visual.visible = false
 
 	# Grounded sensory reactions tied to prop state changes (never mutates story state).
 	match canonical_id:

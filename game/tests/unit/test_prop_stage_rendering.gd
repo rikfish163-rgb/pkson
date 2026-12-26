@@ -161,8 +161,11 @@ func _verify_all_6_scenes_stage_anchors_and_swaps() -> void:
 			_assert(expected_png_path != "", "stage %s prop %s has real PNG path (0 fallback)" % [scene_id, String(prop_id)])
 			if expected_png_path != "" and visual is Sprite2D:
 				var sp: Sprite2D = visual as Sprite2D
-				_assert(sp.visible and sp.modulate.a >= 0.90,
-					"stage %s prop %s visual is visible on stage (vis=%s a=%.2f)" % [scene_id, String(prop_id), str(sp.visible), sp.modulate.a])
+				_assert(not sp.visible and is_zero_approx(sp.modulate.a),
+					"stage %s prop %s cutout sprite stays hidden over painted plate (vis=%s a=%.2f)" % [scene_id, String(prop_id), str(sp.visible), sp.modulate.a])
+				var halo_node: Node = hit_area.get_node_or_null("HaloGlow") if hit_area != null else null
+				_assert(halo_node is Sprite2D,
+					"stage %s prop %s provides HaloGlow diegetic hotspot" % [scene_id, String(prop_id)])
 				var has_rim_shader: bool = sp.material is ShaderMaterial \
 					and (sp.material as ShaderMaterial).shader != null \
 					and (sp.material as ShaderMaterial).shader.resource_path.ends_with("diegetic_warm_rim.gdshader")

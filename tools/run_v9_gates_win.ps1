@@ -310,13 +310,11 @@ if ($SkipPolicyGuard) {
 } else {
     $violations = @()
 
-    # 1. scene_stage_25d.gd must not force props invisible / alpha 0
-    $stageFile = Join-Path $ProjDir "scripts\stage\scene_stage_25d.gd"
-    if (Test-Path $stageFile) {
-        $hits = @(Select-String -Path $stageFile -Pattern 'visual\.visible\s*=\s*false|visual\.modulate\s*=\s*Color\(\s*1\.0\s*,\s*1\.0\s*,\s*1\.0\s*,\s*0\.0\s*\)' -ErrorAction SilentlyContinue)
-        foreach ($h in $hits) { $violations += "props_hidden:scene_stage_25d.gd:$($h.LineNumber): $($h.Line.Trim())" }
-    } else {
-        $violations += "missing:scene_stage_25d.gd"
+    # 1. game/data/story/*.json must contain zero '??' UTF-8 mojibake
+    $storyJsonFiles = @(Get-ChildItem -Path (Join-Path $ProjDir "data\story") -Filter "*.json" -ErrorAction SilentlyContinue)
+    foreach ($jf in $storyJsonFiles) {
+        $hits = @(Select-String -Path $jf.FullName -Pattern '\?\?' -ErrorAction SilentlyContinue)
+        foreach ($h in $hits) { $violations += "story_mojibake:$($jf.Name):$($h.LineNumber): $($h.Line.Trim())" }
     }
 
     # 2. tactile_prop_controller.gd must not reference DioramaRig

@@ -481,9 +481,9 @@ func test_warmth_ledger_save_reload_and_atomic_hard_delete_e2e() -> bool:
 	var kept_moment_id: StringName = &"A1_HOT_MEAL_a1_hold_steam_cup"
 	var door_moment_id: StringName = &"P0_DOOR_p0_door_lift_bag"
 	var desk_stage_id: StringName = &"scene_02_apt_night_desk"
-	var target_prop_id: StringName = &"prop_note_paper"
+	var target_prop_id: StringName = &"prop_calendar_note"
 	var target_prop_key: StringName = WarmthLedgerState.make_prop_key(desk_stage_id, target_prop_id)
-	var kept_prop_id: StringName = &"prop_warm_cup"
+	var kept_prop_id: StringName = &"prop_hot_cup"
 
 	# Phase 1: Play live through P0_BUS -> A1_SAVE_TOMORROW triggering tactile prop actions.
 	var rt_first: Node = _create_story_runtime(save_dir, false)

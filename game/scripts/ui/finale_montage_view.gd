@@ -590,7 +590,7 @@ func _ensure_built() -> void:
 
 	var bottom_card := PanelContainer.new()
 	bottom_card.name = "FinaleJournalCard"
-	bottom_card.custom_minimum_size = Vector2(680.0, 0.0)
+	bottom_card.custom_minimum_size = Vector2(760.0, 0.0)
 	bottom_card.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	bottom_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bottom_card.visible = false
@@ -613,6 +613,7 @@ func _ensure_built() -> void:
 
 	_keepsake_vignettes_strip = HBoxContainer.new()
 	_keepsake_vignettes_strip.name = "KeepsakeVignettesStrip"
+	_keepsake_vignettes_strip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_keepsake_vignettes_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_keepsake_vignettes_strip.add_theme_constant_override("separation", 10)
 	_keepsake_vignettes_strip.visible = false
@@ -620,6 +621,7 @@ func _ensure_built() -> void:
 
 	_keepsake_props_strip = HBoxContainer.new()
 	_keepsake_props_strip.name = "KeepsakePropsStrip"
+	_keepsake_props_strip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_keepsake_props_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_keepsake_props_strip.add_theme_constant_override("separation", 8)
 	_keepsake_props_strip.visible = false

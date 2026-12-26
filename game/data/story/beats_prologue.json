@@ -194,7 +194,7 @@
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
           "line_key": "CTX_P0_1_04",
-          "line_text": "????1??????",
+          "line_text": "靠窗还空着半个座，塑料袋滴着水。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 2.0,
@@ -951,7 +951,7 @@
           "delivery_mode": "PROP_NOTE",
           "speaker_display": "",
           "line_key": "CTX_P0_3_02",
-          "line_text": "????2??????",
+          "line_text": "手机亮了一下，是一条未读语音。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 1.5,
@@ -1015,7 +1015,7 @@
                 "phone_face": "down"
               },
               "jump_to_beat_id": "P0_3_06_FLIP",
-              "locks_family_boundary": true,
+              "locks_family_boundary": false,
               "pillar_deltas": {
                 "SELF_LOVE": 0.06
               }
@@ -1278,11 +1278,11 @@
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_P0_3_06_FLIP",
+          "line_text": "屏幕扣下后，只剩下檐滴雨声。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 3.0,
+          "post_hold_sec": 1.6,
           "camera_cue_id": "cam_awning_phone",
           "stage_cue_id": "phone_flipped_rain",
           "route_filter": {
@@ -1298,13 +1298,48 @@
           "blocked_by_boundaries": [],
           "allow_mic_voice_response": false,
           "mic_fallback_label": "",
-          "choices": [],
+          "choices": [
+            {
+              "choice_id": "P0_3_06_LATER",
+              "choice_key": "P0_C09A",
+              "label_text": "先放着，等会看",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "voice_deferred"
+              ],
+              "sets_evidence": {
+                "family_boundary": "open"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": false,
+              "pillar_deltas": {
+                "SELF_LOVE": 0.04
+              }
+            },
+            {
+              "choice_id": "P0_3_06_LOCK",
+              "choice_key": "P0_C09B",
+              "label_text": "先不联系那头",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "family_boundary_chosen"
+              ],
+              "sets_evidence": {
+                "family_boundary": "locked"
+              },
+              "jump_to_beat_id": "",
+              "locks_family_boundary": true,
+              "pillar_deltas": {
+                "SELF_LOVE": 0.08
+              }
+            }
+          ],
           "sfx_ids": [],
           "ambience_ids": [
             "amb_rain_night"
           ],
-          "silence_beat": true,
-          "silence_hold_sec": 3.0,
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "反扣后 >= 3.0s 只留雨声"
@@ -1682,7 +1717,7 @@
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
           "line_key": "CTX_P0_4_07",
-          "line_text": "????3??????",
+          "line_text": "门把上挂着一袋还温热的粥。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 0.85,
@@ -1945,9 +1980,9 @@
     "P0_C10": "拿进屋",
     "P0_C11": "门口站会儿",
     "P0_C12": "先放门外",
-    "CTX_P0_1_04": "????1??????",
-    "CTX_P0_3_02": "????2??????",
-    "CTX_P0_4_07": "????3??????",
+    "CTX_P0_1_04": "靠窗还空着半个座，塑料袋滴着水。",
+    "CTX_P0_3_02": "手机亮了一下，是一条未读语音。",
+    "CTX_P0_4_07": "门把上挂着一袋还温热的粥。",
     "P0_S00": "先坐稳，今晚只顾好自己。"
   }
 }

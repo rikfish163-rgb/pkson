@@ -53,15 +53,15 @@ void fragment() {
 
 	float vp_h = 1.0 / max(SCREEN_PIXEL_SIZE.y, 0.000001);
 	float refr = min(refraction_px * (vp_h / 720.0), 6.0);
-	// Analytic offset only — no extra wipe_mask neighborhood taps.
+	// Analytic offset strictly attenuated by the soft elliptical mask so zero box edge seam ever appears.
 	vec2 dir = vec2(sin(UV.y * 12.0 + UV.x * 2.4), 0.42 + 0.18 * cos(UV.x * 9.0));
-	vec2 offset = dir * fog * refr * SCREEN_PIXEL_SIZE;
-	float lod = mix(0.0, clear_lod, fog);
+	vec2 offset = dir * fog * mask * refr * SCREEN_PIXEL_SIZE;
+	float lod = mix(0.0, clear_lod, fog * mask);
 	vec3 bg = textureLod(screen_tex, SCREEN_UV + offset, lod).rgb;
 
-	// Soft frosted feather: peak at the wipe boundary (fog ≈ 0.5).
-	float edge = fog * (1.0 - fog) * 4.0 * edge_gain;
-	vec3 col = mix(bg, fog_color.rgb, fog * 0.56);
+	// Soft frosted feather: peak at the wipe boundary (fog ≈ 0.5), feathered by glass mask.
+	float edge = fog * (1.0 - fog) * 4.0 * edge_gain * mask;
+	vec3 col = mix(bg, fog_color.rgb, fog * mask * 0.56);
 	col += vec3(edge * 0.85, edge * 0.82, edge * 0.76);
 
 	if (rain_amount > 0.0) {
@@ -69,7 +69,7 @@ void fragment() {
 		float drops = max(
 			rain_layer(UV, rain_t, vec2(7.0, 11.0)),
 			rain_layer(UV + vec2(0.37, 0.19), rain_t * 1.18, vec2(13.0, 18.0)) * 0.62
-		) * rain_amount;
+		) * rain_amount * mask;
 		col = mix(col, vec3(0.90, 0.93, 0.96), drops * 0.28);
 	}
 

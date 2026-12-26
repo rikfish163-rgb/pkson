@@ -438,8 +438,8 @@ def cmd_run_codex(args: argparse.Namespace) -> int:
 
 def parse_ab_key(ab_key: dict[str, Any]) -> dict[str, str]:
     """Normalize ab_key.json into {'LEFT': 'candidate'|'baseline', 'RIGHT': 'baseline'|'candidate'}."""
-    left = str(ab_key.get("left", ab_key.get("LEFT", ""))).strip().lower()
-    right = str(ab_key.get("right", ab_key.get("RIGHT", ""))).strip().lower()
+    left = str(ab_key.get("left", ab_key.get("LEFT", ab_key.get("left_is", "")))).strip().lower()
+    right = str(ab_key.get("right", ab_key.get("RIGHT", ab_key.get("right_is", "")))).strip().lower()
     if left in ("candidate", "baseline") and right in ("candidate", "baseline") and left != right:
         return {"LEFT": left, "RIGHT": right}
     side_map = ab_key.get("side_map")

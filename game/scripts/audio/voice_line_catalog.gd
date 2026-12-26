@@ -11,6 +11,8 @@ extends RefCounted
 const DEFAULT_VOICE_MANIFEST_PATH: String = "res://data/audio/voice_manifest.json"
 const DEFAULT_HERO_LINES_PATH: String = "res://data/audio/hero_lines_manifest.json"
 const DEFAULT_STORY_BINDINGS_PATH: String = "res://data/audio/story_voice_bindings.json"
+const AMBIENT_BEDS_ONLY: bool = true
+const F5_TTS_PATH_SEGMENT: String = "voices/lines/"
 
 ## Canonical scene_id -> Voice_Diegetic bed zones (01_CANONICAL_RECONCILIATION_LOCK.md §7.1).
 const SCENE_TO_BED_ZONES: Dictionary[String, Array] = {
@@ -90,7 +92,7 @@ func load_all(
 ) -> bool:
 	clear()
 	var ok_voice: bool = load_voice_manifest(voice_manifest_path)
-	var ok_hero: bool = load_hero_lines_manifest(hero_lines_path)
+	var ok_hero: bool = false if AMBIENT_BEDS_ONLY else load_hero_lines_manifest(hero_lines_path)
 	var ok_bindings: bool = load_story_voice_bindings(story_bindings_path)
 	_loaded = ok_voice or ok_hero or ok_bindings
 	return _loaded
@@ -158,6 +160,8 @@ func load_voice_manifest(path: String = DEFAULT_VOICE_MANIFEST_PATH) -> bool:
 
 
 func load_hero_lines_manifest(path: String = DEFAULT_HERO_LINES_PATH) -> bool:
+	if AMBIENT_BEDS_ONLY:
+		return false
 	var root: Dictionary = _read_json_dict(path)
 	if root.is_empty():
 		return false
@@ -276,6 +280,19 @@ func resolve_voice_entry(
 	dialect: NarrativeTypes.DialectAffinity = NarrativeTypes.DialectAffinity.MANDARIN,
 	cast_seed: int = 104729
 ) -> Dictionary:
+	if AMBIENT_BEDS_ONLY:
+		return {
+			"res_path": "",
+			"bus_name": AudioBusNames.VOICE_DIEGETIC,
+			"duration_sec": 0.0,
+			"cue_id": beat_id if beat_id != &"" else voice_key,
+			"speaker_branch_id": "",
+			"age_group": "",
+			"region": "",
+			"family_boundary_excluded": false,
+			"source_tier": "ambient_beds_only",
+			"metadata": {},
+		}
 	var bid: String = String(beat_id)
 	var vkey: String = String(voice_key)
 	var entry: Dictionary = {}
@@ -358,6 +375,9 @@ func resolve_voice_entry(
 		entry = _resolve_from_pool(vkey if vkey != "" else bid, dialect, cast_seed)
 		source_tier = "pool_fallback"
 
+	var raw_res_path: String = String(entry.get("res_path", ""))
+	if raw_res_path.to_lower().replace("\\", "/").contains(F5_TTS_PATH_SEGMENT):
+		entry = {}
 	var res_path: String = String(entry.get("res_path", ""))
 	if res_path != "" and not _path_exists(res_path):
 		var safe_fb: Dictionary = _pick_safe_warmth_fallback(dialect, cast_seed)

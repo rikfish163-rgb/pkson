@@ -193,6 +193,14 @@ func _test_app_settings_integrity() -> void:
 	snap = node.call("snapshot") as Dictionary
 	_assert(is_equal_approx(float(snap.get("font_scale", 0.0)), 1.35), "font_scale over-max clamps to 1.35")
 	_assert(not bool(node.call("is_read_only")), "AppSettings read-only defaults false")
+	# v9 zero-mic policy: mic_enabled stays false and mic_forced_unavailable stays true even if patched.
+	node.call("apply_patch", {"mic_enabled": true, "mic_forced_unavailable": false})
+	snap = node.call("snapshot") as Dictionary
+	_assert(not bool(snap.get("mic_enabled", true)), "AppSettings forces mic_enabled=false")
+	_assert(bool(snap.get("mic_forced_unavailable", false)), "AppSettings forces mic_forced_unavailable=true")
+	_assert(not bool(node.call("is_mic_effectively_enabled")), "is_mic_effectively_enabled() returns false")
+	node.call("set_force_mic_unavailable", false)
+	_assert(bool(node.call("get_bool", "mic_forced_unavailable", false)), "set_force_mic_unavailable cannot enable mic")
 	# Legacy shims (bgm_linear, subtitles_enabled, elder_font_scale) must be rejected/ignored.
 	node.call("apply_patch", {"music_linear": 0.65, "captions_enabled": true, "font_scale": 1.2})
 	node.call("apply_patch", {"bgm_linear": 0.1, "subtitles_enabled": false, "elder_font_scale": 1.0})
@@ -207,6 +215,18 @@ func _test_app_settings_integrity() -> void:
 
 
 func _test_audio_stage_64_beats_and_26_hero_lines() -> void:
+	# Verify project & export config remove audio input and recording permissions.
+	var proj_cfg: String = FileAccess.get_file_as_string("res://project.godot")
+	_assert(proj_cfg.contains("driver/enable_input=false"), "project.godot sets driver/enable_input=false")
+	_assert(not proj_cfg.contains("driver/enable_input=true"), "project.godot has no driver/enable_input=true")
+	var export_cfg: String = FileAccess.get_file_as_string("res://export_presets.cfg")
+	_assert(not export_cfg.contains("record_audio=true"), "export_presets.cfg has ZERO record_audio=true")
+
+	# Verify exact 9 AUD-4 audio buses remain intact.
+	_assert(AudioServer.bus_count == 9, "AudioServer keeps exact 9 AUD-4 buses")
+	for bus_name: StringName in AudioBusNames.ALL_BUSES:
+		_assert(AudioServer.get_bus_index(bus_name) >= 0, "AUD-4 bus intact: " + String(bus_name))
+
 	var audio_script: GDScript = load("res://scripts/audio/audio_stage.gd") as GDScript
 	_assert(audio_script != null, "audio_stage.gd loads")
 	if audio_script == null:
@@ -218,46 +238,49 @@ func _test_audio_stage_64_beats_and_26_hero_lines() -> void:
 	var audit: Dictionary = audio.call("audit_player_buses") as Dictionary
 	_assert(int(audit.get("master_player_count", -1)) == 0, "AudioStage has 0 players on Master")
 	_assert(bool(audit.get("mic_bus_muted", false)), "MicCapture bus stays muted")
-	_assert(int(audit.get("hero_lines_indexed", 0)) >= 26, "AudioStage indexed >= 26 hero lines")
-	_assert(int(audit.get("beat_bindings_indexed", 0)) >= 64, "AudioStage indexed >= 64 spoken beat bindings")
+	_assert(bool(audit.get("ambient_beds_only", false)), "AudioStage defaults to ambient_beds_only=true")
+	_assert(not bool(audit.get("mic_enabled", true)), "AudioStage enforces mic_enabled=false")
+	_assert(bool(audit.get("mic_forced_unavailable", false)), "AudioStage enforces mic_forced_unavailable=true")
+	_assert(not bool(audit.get("mic_hardware_active", true)), "AudioStage never activates hardware mic")
+	_assert(int(audit.get("hero_lines_indexed", -1)) == 0, "AudioStage indexes 0 F5-TTS hero lines")
+	_assert(int(audit.get("beds_total_indexed", 0)) == 35, "AudioStage keeps all 35 ambient beds indexed")
+	_assert(int(audit.get("ambient_assets_indexed", 0)) == 3, "AudioStage keeps all 3 ambient loops indexed")
 
-	# Verify all 26 hero lines resolve to existing OGGs on disk.
-	var hero_data: Variant = _read_json("res://data/audio/hero_lines_manifest.json")
-	_assert(hero_data is Dictionary, "hero_lines_manifest.json parses")
-	if hero_data is Dictionary:
-		var hero_voices: Variant = (hero_data as Dictionary).get("voices", [])
-		_assert(hero_voices is Array and (hero_voices as Array).size() == 26, "hero_lines_manifest has 26 lines")
-		var hero_ok: int = 0
-		if hero_voices is Array:
-			for item: Variant in (hero_voices as Array):
-				if item is Dictionary:
-					var cid: StringName = StringName(str((item as Dictionary).get("cue_id", "")))
-					var resolved: String = String(audio.call("resolve_voice_ogg", &"", cid))
-					if resolved.ends_with(".ogg") and (ResourceLoader.exists(resolved) or FileAccess.file_exists(resolved)):
-						hero_ok += 1
-		_assert(hero_ok == 26, "all 26/26 hero lines resolve to existing OGGs (got=%d)" % hero_ok)
+	# Verify ambient bed playback trigger stays functional.
+	var bed_id: StringName = audio.call("trigger_diegetic_bed_now", &"hallway") as StringName
+	_assert(bed_id != &"", "AudioStage ambient bed triggers cleanly on Voice_Diegetic")
 
-	# Verify all 64 story beat bindings resolve to existing OGGs on disk.
+	# Verify story_voice_bindings.json has zero F5-TTS references and valid remaining bindings.
+	var bind_raw: String = FileAccess.get_file_as_string("res://data/audio/story_voice_bindings.json")
+	_assert(not bind_raw.contains("voices/lines/"), "story_voice_bindings.json has ZERO voices/lines/ references")
 	var bind_data: Variant = _read_json("res://data/audio/story_voice_bindings.json")
 	_assert(bind_data is Dictionary, "story_voice_bindings.json parses")
 	if bind_data is Dictionary:
 		var by_beat: Variant = (bind_data as Dictionary).get("by_beat_id", {})
-		_assert(by_beat is Dictionary and (by_beat as Dictionary).size() == 64, "story_voice_bindings has 64 beats")
-		var beats_ok: int = 0
-		if by_beat is Dictionary:
+		var bindings_arr: Variant = (bind_data as Dictionary).get("bindings", [])
+		_assert(by_beat is Dictionary and bindings_arr is Array, "story_voice_bindings schema intact")
+		if by_beat is Dictionary and bindings_arr is Array:
+			_assert((by_beat as Dictionary).size() == (bindings_arr as Array).size(), "by_beat_id matches bindings length")
+			var beats_ok: int = 0
 			for bid_v: Variant in (by_beat as Dictionary).keys():
-				var bid: StringName = StringName(str(bid_v))
 				var entry: Dictionary = (by_beat as Dictionary)[bid_v] as Dictionary
-				var cid: StringName = StringName(str(entry.get("cue_id", "")))
-				var resolved: String = String(audio.call("resolve_voice_ogg", bid, cid))
-				if resolved.ends_with(".ogg") and (ResourceLoader.exists(resolved) or FileAccess.file_exists(resolved)):
+				var rp: String = String(entry.get("res_path", ""))
+				if rp.ends_with(".ogg") and (ResourceLoader.exists(rp) or FileAccess.file_exists(rp)):
 					beats_ok += 1
-		_assert(beats_ok == 64, "all 64/64 spoken story beats resolve to existing OGGs (got=%d)" % beats_ok)
+			_assert(beats_ok == (by_beat as Dictionary).size(), "all remaining non-F5-TTS bindings point to existing OGGs")
+
+	# Verify F5-TTS / main-line voice resolution is silenced under ambient_beds_only.
+	_assert(String(audio.call("resolve_voice_ogg", &"P0_2_03", &"VO_P0_CLERK_HEAT")).is_empty(), "resolve_voice_ogg silences F5-TTS cue")
+	_assert(not bool(audio.call("play_voice_for_beat", &"P0_2_03")), "play_voice_for_beat refuses F5-TTS beat")
 
 	# Verify family_boundary_locked excludes VO_P0_VOICE_HOME cleanly.
 	audio.call("set_family_boundary_locked", true)
 	var locked_home: String = String(audio.call("resolve_voice_ogg", &"P0_3_04", &"VO_P0_VOICE_HOME"))
 	_assert(locked_home.is_empty(), "VO_P0_VOICE_HOME blocked by resolve_voice_ogg when family_boundary_locked=true")
+
+	# Verify OGG assets on disk are preserved (not deleted).
+	_assert(FileAccess.file_exists("res://assets/audio/ambient/rain_night_loop.ogg"), "ambient OGG preserved")
+	_assert(FileAccess.file_exists("res://assets/audio/voices/anchors/chen_apo.ogg"), "anchor OGG preserved")
 
 	audio.call("prepare_shutdown")
 	audio.free()

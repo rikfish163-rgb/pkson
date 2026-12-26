@@ -70,6 +70,12 @@ const DEFAULT_STRINGS: Dictionary = {
 	"title.subtitle": "有些话，要划掉几个字才说得出口。",
 }
 
+const DESK_WHISPERS: Array[String] = [
+	"今晚先不用急着把话说完美。",
+	"划掉一个词，也会轻松一点。",
+	"字不听话没关系，慢慢挪。",
+]
+
 const FALLBACK_CHAPTERS: Array = [
 	{"act": 0, "chapter_id": "ACT_0", "title": "序幕 · 深夜退稿", "subtitle": "雨夜里第一次停笔", "day_start": 1, "day_end": 2, "node_ids": ["LVL_01", "INT_01"]},
 	{"act": 1, "chapter_id": "ACT_1", "title": "第一幕 · 自己爱自己", "subtitle": "先把苛责从字句里拿开", "day_start": 2, "day_end": 8, "node_ids": ["LVL_02", "LVL_03", "LVL_04", "LVL_05", "LVL_06", "INT_02"]},
@@ -216,6 +222,61 @@ class _TitleAmbientOverlay extends Control:
 			draw_circle(pos, r, Color(1.0, 0.94, 0.80, a))
 
 
+class _TitleRedCursor extends Control:
+	## 温暖朱砂红竖直书签式光标条（含柔和呼吸微光；减动效模式下静止）。
+	var cursor_color: Color = Color("C23B2B")
+	var bar_size: Vector2 = Vector2(4.0, 24.0)
+	var _time: float = 0.0
+	var _reduced_motion: bool = false
+	var _blink_mode: bool = false
+
+	func _init(is_compact: bool = false) -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_blink_mode = is_compact
+		bar_size = Vector2(2.5, 16.0) if is_compact else Vector2(4.0, 24.0)
+		custom_minimum_size = Vector2(8.0, 18.0) if is_compact else Vector2(18.0, 36.0)
+		size = custom_minimum_size
+
+	func _ready() -> void: set_process(not _reduced_motion)
+
+	func set_reduced_motion(enabled: bool) -> void:
+		_reduced_motion = enabled
+		set_process(not _reduced_motion)
+		queue_redraw()
+
+	func _process(delta: float) -> void:
+		if not is_visible_in_tree(): return
+		_time += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		var cx: float = size.x * 0.5
+		var cy: float = size.y * 0.5
+		var pulse: float = 1.0
+		var glow_a: float = 0.20
+		if not _reduced_motion:
+			if _blink_mode:
+				var w: float = 0.5 + 0.5 * sin(_time * 4.2)
+				pulse = 0.12 if w < 0.36 else (0.55 + 0.45 * w)
+				glow_a = 0.16 * pulse
+			else:
+				var b: float = 0.5 + 0.5 * sin(_time * 2.1)
+				pulse = 0.72 + 0.28 * b
+				glow_a = 0.12 + 0.16 * b
+		var hw: float = bar_size.x * 0.5
+		var hh: float = bar_size.y * 0.5
+		var col := Color(cursor_color.r, cursor_color.g, cursor_color.b, pulse)
+		draw_circle(Vector2(cx, cy), maxf(bar_size.x, bar_size.y) * 0.46, Color(cursor_color.r, cursor_color.g, cursor_color.b, glow_a))
+		if _blink_mode:
+			draw_rect(Rect2(cx - hw, cy - hh, bar_size.x, bar_size.y), col)
+		else:
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(cx - hw, cy - hh), Vector2(cx + hw, cy - hh),
+				Vector2(cx + hw, cy + hh), Vector2(cx, cy + hh - 3.2), Vector2(cx - hw, cy + hh),
+			]), col)
+			draw_line(Vector2(cx, cy - hh + 2.0), Vector2(cx, cy + hh - 5.0), Color(1.0, 0.80, 0.68, 0.32 * pulse), 1.0, true)
+
+
 var _loc_strings: Dictionary = {}
 var _chapters: Array = []
 var _levels: Array = []
@@ -235,6 +296,11 @@ var _slots_cache: Dictionary = {}
 var _codex_runs_completed: int = 0
 
 var _drawer_tween: Tween = null
+var _whisper_tween: Tween = null
+var _whisper_index: int = 0
+var _cursor_target_btn: Button = null
+var _cursor_target_pos: Vector2 = Vector2.ZERO
+var _cursor_has_pos: bool = false
 
 # UI 节点引用
 var _bg_base: ColorRect = null
@@ -243,6 +309,13 @@ var _ambient_overlay: _TitleAmbientOverlay = null
 var _left_scrim_rect: TextureRect = null
 var _bottom_scrim_rect: TextureRect = null
 var _editorial_backdrop_panel: PanelContainer = null
+var _cursor_layer: Control = null
+var _red_cursor: _TitleRedCursor = null
+var _desk_whisper_host: Control = null
+var _desk_whisper_btn: Button = null
+var _desk_whisper_label: Label = null
+var _desk_cursor: _TitleRedCursor = null
+var _menu_scroll: ScrollContainer = null
 
 var _title_label: Label = null
 var _brush_rule: _CinnabarBrushRule = null
@@ -295,10 +368,24 @@ func _ready() -> void:
 	refresh_from_ledger()
 	if _active_drawer != "":
 		_set_drawer_mode(_active_drawer)
+	resized.connect(_on_title_layout_changed)
+	set_process(true)
+	call_deferred("_sync_red_cursor_to_default", true)
+
+
+func _process(delta: float) -> void:
+	if _red_cursor == null or not _cursor_has_pos or not _red_cursor.visible or not is_visible_in_tree():
+		return
+	if _cursor_target_btn != null and is_instance_valid(_cursor_target_btn) and _cursor_target_btn.is_visible_in_tree():
+		_cursor_target_pos = _compute_cursor_pos_for_button(_cursor_target_btn)
+	_red_cursor.position = _cursor_target_pos if _reduced_motion else _red_cursor.position.lerp(_cursor_target_pos, 1.0 - exp(-15.0 * delta))
 
 
 func _exit_tree() -> void:
 	_kill_drawer_tween()
+	if _whisper_tween != null and _whisper_tween.is_valid():
+		_whisper_tween.kill()
+	_whisper_tween = null
 	_disconnect_event_bus()
 
 
@@ -339,11 +426,16 @@ func apply_settings(settings: Dictionary) -> void:
 		return
 	if _ambient_overlay != null:
 		_ambient_overlay.set_reduced_motion(_reduced_motion)
+	if _red_cursor != null:
+		_red_cursor.set_reduced_motion(_reduced_motion)
+	if _desk_cursor != null:
+		_desk_cursor.set_reduced_motion(_reduced_motion)
 	_apply_editorial_theme_and_styles(settings)
 	_update_main_entry_buttons()
 	_rebuild_slots_list()
 	_rebuild_replay_slot_bar()
 	_rebuild_replay_list()
+	call_deferred("_sync_red_cursor_to_default", _reduced_motion)
 
 
 func open_slots_drawer() -> void:
@@ -707,6 +799,8 @@ func _build_ui() -> void:
 
 	_build_left_editorial_column(main_hbox)
 	_build_right_cotton_drawer(main_hbox)
+	_build_red_cursor_layer()
+	_build_desk_whisper_overlay()
 
 	_ui_built = true
 
@@ -763,27 +857,29 @@ func _build_left_editorial_column(parent: HBoxContainer) -> void:
 	col_vbox.add_child(title_menu_gap)
 
 	# 极简无框纵向独立游戏菜单（1.35x 放大时自动温和滚动不裁切）
-	var menu_scroll := ScrollContainer.new()
-	menu_scroll.name = "EntriesScroll"
-	menu_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	menu_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	menu_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	menu_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	menu_scroll.size_flags_stretch_ratio = 3.2
-	menu_scroll.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	col_vbox.add_child(menu_scroll)
+	_menu_scroll = ScrollContainer.new()
+	_menu_scroll.name = "EntriesScroll"
+	_menu_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_menu_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	_menu_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_menu_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_menu_scroll.size_flags_stretch_ratio = 3.2
+	_menu_scroll.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_menu_scroll.get_v_scroll_bar().value_changed.connect(func(_v: float) -> void: _sync_red_cursor_to_default(true))
+	col_vbox.add_child(_menu_scroll)
 
 	var entries_vbox := VBoxContainer.new()
 	entries_vbox.name = "EntriesVBox"
 	entries_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	entries_vbox.add_theme_constant_override("separation", 12)
-	menu_scroll.add_child(entries_vbox)
+	entries_vbox.add_theme_constant_override("separation", 14)
+	_menu_scroll.add_child(entries_vbox)
 
 	# 主线入口：继续这一晚（无进度时彻底隐藏）
 	_btn_continue = _make_interactive_button("ContinueStoryButton")
 	_btn_continue.text = "继续这一晚"
 	_btn_continue.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_btn_continue.pressed.connect(_on_continue_story_pressed)
+	_bind_red_cursor_button(_btn_continue)
 	entries_vbox.add_child(_btn_continue)
 
 	# 主线入口：开始故事
@@ -791,26 +887,28 @@ func _build_left_editorial_column(parent: HBoxContainer) -> void:
 	_btn_full_story.text = "开始故事"
 	_btn_full_story.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_btn_full_story.pressed.connect(_on_start_full_story_pressed)
+	_bind_red_cursor_button(_btn_full_story)
 	entries_vbox.add_child(_btn_full_story)
 
-	# 短篇入口：三笔短笺
+	# 保留节点与信号以兼容旧链路，但首屏默认隐藏，避免选择瘫痪
 	_btn_short_letter = _make_interactive_button("ShortLetterButton")
 	_btn_short_letter.text = "三笔短笺"
 	_btn_short_letter.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_btn_short_letter.visible = false
 	_btn_short_letter.pressed.connect(_on_short_letter_pressed)
 	entries_vbox.add_child(_btn_short_letter)
 
-	# 精选入口：六关旧稿
 	_btn_six_chapter = _make_interactive_button("SixChapterButton")
 	_btn_six_chapter.text = "六关旧稿"
 	_btn_six_chapter.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_btn_six_chapter.visible = false
 	_btn_six_chapter.pressed.connect(_on_six_chapter_pressed)
 	entries_vbox.add_child(_btn_six_chapter)
 
 	# 细黄铜微光分隔线
 	var div_margin := MarginContainer.new()
-	div_margin.add_theme_constant_override("margin_top", 6)
-	div_margin.add_theme_constant_override("margin_bottom", 6)
+	div_margin.add_theme_constant_override("margin_top", 8)
+	div_margin.add_theme_constant_override("margin_bottom", 8)
 	div_margin.add_theme_constant_override("margin_left", 14)
 	div_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	entries_vbox.add_child(div_margin)
@@ -826,17 +924,19 @@ func _build_left_editorial_column(parent: HBoxContainer) -> void:
 	_menu_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	div_row.add_child(_menu_divider)
 
-	# 次级诗意入口：手账与回忆 / 纪念物架 / 设置
+	# 次级诗意入口：手账与存档 / 纪念物架 / 设置
 	_btn_nav_slots = _make_interactive_button("NavSlotsButton")
-	_btn_nav_slots.text = "手账与回忆"
+	_btn_nav_slots.text = "手账与存档"
 	_btn_nav_slots.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_btn_nav_slots.pressed.connect(_on_toggle_slots_drawer_pressed)
+	_bind_red_cursor_button(_btn_nav_slots)
 	entries_vbox.add_child(_btn_nav_slots)
 
 	_btn_codex = _make_interactive_button("NavCodexButton")
 	_btn_codex.text = "纪念物架"
 	_btn_codex.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_btn_codex.pressed.connect(_on_codex_pressed)
+	_bind_red_cursor_button(_btn_codex)
 	_btn_nav_codex = _btn_codex
 	entries_vbox.add_child(_btn_codex)
 
@@ -844,6 +944,7 @@ func _build_left_editorial_column(parent: HBoxContainer) -> void:
 	_btn_settings.text = "设置"
 	_btn_settings.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_btn_settings.pressed.connect(_on_settings_pressed)
+	_bind_red_cursor_button(_btn_settings)
 	_btn_nav_settings = _btn_settings
 	entries_vbox.add_child(_btn_settings)
 
@@ -1024,6 +1125,127 @@ func _make_interactive_button(node_name: String) -> Button:
 	return btn
 
 
+func _build_red_cursor_layer() -> void:
+	_cursor_layer = Control.new()
+	_cursor_layer.name = "TitleCursorLayer"
+	_cursor_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_cursor_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_cursor_layer)
+
+	_red_cursor = _TitleRedCursor.new(false)
+	_red_cursor.name = "TitleRedCursor"
+	_red_cursor.cursor_color = COLOR_CINNABAR
+	_cursor_layer.add_child(_red_cursor)
+
+
+func _build_desk_whisper_overlay() -> void:
+	# 叠加于右侧插画空白棉纸中部（避开绿台灯、热面碗、茶杯与红键帽）
+	_desk_whisper_host = Control.new()
+	_desk_whisper_host.name = "TitleDeskWhisperHost"
+	_desk_whisper_host.anchor_left = 0.445
+	_desk_whisper_host.anchor_right = 0.655
+	_desk_whisper_host.anchor_top = 0.635
+	_desk_whisper_host.anchor_bottom = 0.775
+	_desk_whisper_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_desk_whisper_host)
+
+	_desk_whisper_btn = Button.new()
+	_desk_whisper_btn.name = "TitleDeskWhisperButton"
+	_desk_whisper_btn.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_desk_whisper_btn.flat = true
+	_desk_whisper_btn.focus_mode = Control.FOCUS_ALL
+	_desk_whisper_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_desk_whisper_btn.rotation_degrees = -15.5
+	_desk_whisper_btn.pressed.connect(_on_desk_whisper_pressed)
+	_desk_whisper_btn.mouse_entered.connect(func() -> void: _update_desk_whisper_style(true))
+	_desk_whisper_btn.mouse_exited.connect(func() -> void: _update_desk_whisper_style(false))
+	_desk_whisper_btn.resized.connect(func() -> void: _desk_whisper_btn.pivot_offset = _desk_whisper_btn.size * 0.5)
+	_desk_whisper_host.add_child(_desk_whisper_btn)
+
+	var whisper_row := HBoxContainer.new()
+	whisper_row.name = "WhisperRow"
+	whisper_row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	whisper_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	whisper_row.add_theme_constant_override("separation", 3)
+	whisper_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_desk_whisper_btn.add_child(whisper_row)
+
+	_desk_whisper_label = Label.new()
+	_desk_whisper_label.name = "TitleDeskWhisperLabel"
+	_desk_whisper_label.text = DESK_WHISPERS[0]
+	_desk_whisper_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_desk_whisper_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_desk_whisper_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	whisper_row.add_child(_desk_whisper_label)
+
+	_desk_cursor = _TitleRedCursor.new(true)
+	_desk_cursor.name = "TitleDeskCursor"
+	_desk_cursor.cursor_color = COLOR_CINNABAR
+	_desk_cursor.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	whisper_row.add_child(_desk_cursor)
+
+
+func _bind_red_cursor_button(btn: Button) -> void:
+	if btn == null: return
+	btn.mouse_entered.connect(_on_menu_button_pointed.bind(btn))
+	btn.focus_entered.connect(_on_menu_button_pointed.bind(btn))
+
+func _on_menu_button_pointed(btn: Button) -> void:
+	if btn == null or not btn.is_visible_in_tree(): return
+	_cursor_target_btn = btn
+	_cursor_target_pos = _compute_cursor_pos_for_button(btn)
+	if not _cursor_has_pos or _reduced_motion: _red_cursor.position = _cursor_target_pos
+	_cursor_has_pos = true
+
+func _compute_cursor_pos_for_button(btn: Button) -> Vector2:
+	var lp: Vector2 = btn.global_position - global_position
+	return Vector2(lp.x - _red_cursor.size.x - 2.0, lp.y + (btn.size.y - _red_cursor.size.y) * 0.5)
+
+func _sync_red_cursor_to_default(snap: bool = false) -> void:
+	if _red_cursor == null or not is_inside_tree(): return
+	var target: Button = _cursor_target_btn
+	if target == null or not is_instance_valid(target) or not target.is_visible_in_tree():
+		target = _btn_continue if (_btn_continue != null and _btn_continue.visible) else _btn_full_story
+	if target == null or not target.is_visible_in_tree(): return
+	_cursor_target_btn = target
+	_cursor_target_pos = _compute_cursor_pos_for_button(target)
+	if snap or not _cursor_has_pos or _reduced_motion: _red_cursor.position = _cursor_target_pos
+	_cursor_has_pos = true
+
+func _on_title_layout_changed() -> void: call_deferred("_sync_red_cursor_to_default", true)
+
+func _on_desk_whisper_pressed() -> void:
+	_play_ui_sound("UI_BUTTON_WOOD_CLICK")
+	_whisper_index = (_whisper_index + 1) % DESK_WHISPERS.size()
+	var next_line: String = DESK_WHISPERS[_whisper_index]
+	if _desk_whisper_label == null: return
+	if _whisper_tween != null and _whisper_tween.is_valid(): _whisper_tween.kill()
+	if _reduced_motion or not is_inside_tree():
+		_desk_whisper_label.text = next_line
+		_desk_whisper_label.modulate.a = 1.0
+		return
+	_whisper_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_whisper_tween.tween_property(_desk_whisper_label, "modulate:a", 0.0, 0.12)
+	_whisper_tween.tween_callback(func() -> void: _desk_whisper_label.text = next_line)
+	_whisper_tween.tween_property(_desk_whisper_label, "modulate:a", 1.0, 0.22)
+
+func _update_desk_whisper_style(hovered: bool) -> void:
+	if _desk_whisper_btn == null or _desk_whisper_label == null: return
+	var empty := StyleBoxEmpty.new()
+	var focus_st := StyleBoxFlat.new()
+	focus_st.bg_color = Color(0.0, 0.0, 0.0, 0.0)
+	focus_st.border_color = Color(COLOR_CINNABAR.r, COLOR_CINNABAR.g, COLOR_CINNABAR.b, 0.48)
+	focus_st.border_width_bottom = 1
+	for state_name: String in ["normal", "hover", "pressed"]:
+		_desk_whisper_btn.add_theme_stylebox_override(state_name, empty)
+	_desk_whisper_btn.add_theme_stylebox_override("focus", focus_st)
+	var ink: Color = COLOR_INK_HC if _high_contrast else Color(0.24, 0.18, 0.14, 0.96 if hovered else 0.78)
+	_style_label(_desk_whisper_label, 15 if _font_scale < 1.15 else 16, ink)
+	if _desk_cursor != null:
+		_desk_cursor.cursor_color = Color("E04836") if _high_contrast else COLOR_CINNABAR
+		_desk_cursor.queue_redraw()
+
+
 # ==============================================================================
 # 主题、无框诗意排版与 WCAG AAA 对比度实时同步
 # ==============================================================================
@@ -1067,6 +1289,10 @@ func _apply_editorial_theme_and_styles(settings: Dictionary) -> void:
 	if _brush_rule != null:
 		_brush_rule.stroke_color = Color("E04836") if _high_contrast else COLOR_CINNABAR
 		_brush_rule.queue_redraw()
+	if _red_cursor != null:
+		_red_cursor.cursor_color = Color("E04836") if _high_contrast else COLOR_CINNABAR
+		_red_cursor.queue_redraw()
+	_update_desk_whisper_style(false)
 	var sub_px: int = 20 if _font_scale <= 1.05 else (22 if _font_scale <= 1.25 else 24)
 	_style_hero_label(_subtitle_label, sub_px, subtitle_fg, 2)
 
@@ -1185,32 +1411,21 @@ func _apply_borderless_menu_button_style(btn: Button, px: int, is_primary: bool,
 		return
 	_apply_button_font(btn, px)
 
-	# 常态完全无框透明；主入口或展开抽屉时带一缕柔和朱砂左侧竖标
+	# 常态完全无框透明；主入口带温润朱砂底晕，与左侧移动朱砂光标呼应而不相撞
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.98, 0.94, 0.86, 0.08) if is_active else Color(0.0, 0.0, 0.0, 0.0)
-	normal.border_width_left = 3 if (is_primary or is_active) else 0
-	normal.border_width_top = 0
-	normal.border_width_right = 0
-	normal.border_width_bottom = 0
-	normal.border_color = Color(COLOR_CINNABAR.r, COLOR_CINNABAR.g, COLOR_CINNABAR.b, 0.92 if is_primary else 0.78)
+	normal.bg_color = Color(COLOR_CINNABAR.r, COLOR_CINNABAR.g, COLOR_CINNABAR.b, 0.34 if _high_contrast else 0.24) if is_primary else (Color(0.98, 0.94, 0.86, 0.08) if is_active else Color(0.0, 0.0, 0.0, 0.0))
+	normal.border_width_bottom = 1 if is_primary else 0
+	normal.border_color = Color(COLOR_CINNABAR_HOVER.r, COLOR_CINNABAR_HOVER.g, COLOR_CINNABAR_HOVER.b, 0.82 if _high_contrast else 0.62)
 	normal.set_corner_radius_all(4)
 	normal.content_margin_left = 14.0
 	normal.content_margin_right = 18.0
 	normal.content_margin_top = 6.0
 	normal.content_margin_bottom = 6.0
 
-	var hover := StyleBoxFlat.new()
-	hover.bg_color = Color(0.98, 0.95, 0.88, 0.13 if not _high_contrast else 0.22)
-	hover.border_width_left = 3
-	hover.border_width_top = 0
-	hover.border_width_right = 0
-	hover.border_width_bottom = 0
+	var hover: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(COLOR_CINNABAR.r, COLOR_CINNABAR.g, COLOR_CINNABAR.b, (0.50 if is_primary else 0.24) if _high_contrast else (0.42 if is_primary else 0.14))
 	hover.border_color = COLOR_CINNABAR_HOVER
-	hover.set_corner_radius_all(4)
 	hover.content_margin_left = 16.0
-	hover.content_margin_right = 18.0
-	hover.content_margin_top = 6.0
-	hover.content_margin_bottom = 6.0
 
 	var pressed_st: StyleBoxFlat = hover.duplicate() as StyleBoxFlat
 	pressed_st.bg_color = Color(0.98, 0.95, 0.88, 0.18)
@@ -1385,6 +1600,12 @@ func _node_display_title(node_id: String) -> String:
 
 
 func _update_main_entry_buttons() -> void:
+	# 每次刷新均保持侧支旧入口隐藏，维持首屏单线聚焦
+	if _btn_short_letter != null:
+		_btn_short_letter.visible = false
+	if _btn_six_chapter != null:
+		_btn_six_chapter.visible = false
+
 	var active_info: Dictionary = _slots_cache.get(_active_slot_id, _make_empty_slot_summary(_active_slot_id)) as Dictionary
 	var has_prog: bool = bool(active_info.get("has_progress", false))
 	var day: int = int(active_info.get("calendar_day", 1))
@@ -1399,10 +1620,11 @@ func _update_main_entry_buttons() -> void:
 		_apply_borderless_menu_button_style(_btn_continue, primary_px, true, false)
 		_apply_borderless_menu_button_style(_btn_full_story, secondary_px, false, false)
 	else:
-		# 无进度时彻底隐藏「继续这一晚」，绝不展示灰置禁用按钮
+		# 无进度时彻底隐藏「继续这一晚」，让「开始故事」成为唯一暖朱砂主入口
 		_btn_continue.visible = false
 		_btn_continue.disabled = true
 		_apply_borderless_menu_button_style(_btn_full_story, primary_px, true, false)
+	call_deferred("_sync_red_cursor_to_default", true)
 
 
 func _rebuild_slots_list() -> void:
@@ -1676,6 +1898,8 @@ func _set_drawer_mode(mode: String) -> void:
 	_apply_paper_tab_button_style(_drawer_tab_codex_btn, false)
 
 	_kill_drawer_tween()
+	if _desk_whisper_host != null:
+		_desk_whisper_host.visible = (_active_drawer == "")
 	if _active_drawer == "":
 		_drawer_panel.visible = false
 		_drawer_host.mouse_filter = Control.MOUSE_FILTER_IGNORE

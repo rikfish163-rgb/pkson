@@ -31,7 +31,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate cozy stylized 3D prop GLB via Blender 5.3.1")
     parser.add_argument(
         "--prop",
-        choices=("warm_mug", "tangerine", "thermos"),
+        choices=("warm_mug", "tangerine", "thermos", "desk_lamp", "buzz_phone", "tomorrow_box"),
         default="warm_mug",
         help="Procedural prop preset",
     )
@@ -239,6 +239,153 @@ def build_thermos() -> list[bpy.types.Object]:
     return objs
 
 
+def build_desk_lamp() -> list[bpy.types.Object]:
+    objs: list[bpy.types.Object] = []
+    wood_mat = make_cozy_material("Mat_LampWood", (0.48, 0.30, 0.16, 1.0), roughness=0.58, coat_weight=0.12)
+    brass_mat = make_cozy_material("Mat_LampBrass", (0.82, 0.62, 0.28, 1.0), roughness=0.28, metallic=0.85, coat_weight=0.25)
+    shade_mat = make_cozy_material(
+        "Mat_LampShadeCream",
+        (0.96, 0.84, 0.60, 1.0),
+        roughness=0.52,
+        subsurface_weight=0.35,
+        emission_color=(1.0, 0.78, 0.42, 1.0),
+        emission_strength=0.45,
+    )
+    bulb_mat = make_cozy_material(
+        "Mat_LampBulbGlow",
+        (1.0, 0.90, 0.65, 1.0),
+        roughness=0.15,
+        emission_color=(1.0, 0.82, 0.45, 1.0),
+        emission_strength=2.2,
+    )
+
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=0.26, depth=0.07, location=(0.0, 0.0, 0.035))
+    base = bpy.context.active_object
+    base.name = "DeskLamp_Base"
+    base.data.materials.append(wood_mat)
+    shade_smooth(base)
+    objs.append(base)
+
+    bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=0.028, depth=0.62, location=(-0.05, 0.0, 0.36))
+    stem = bpy.context.active_object
+    stem.name = "DeskLamp_Stem"
+    stem.rotation_euler = (0.0, 0.18, 0.0)
+    stem.data.materials.append(brass_mat)
+    shade_smooth(stem)
+    objs.append(stem)
+
+    bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=0.024, depth=0.42, location=(0.14, 0.0, 0.72))
+    arm = bpy.context.active_object
+    arm.name = "DeskLamp_Arm"
+    arm.rotation_euler = (0.0, 1.18, 0.0)
+    arm.data.materials.append(brass_mat)
+    shade_smooth(arm)
+    objs.append(arm)
+
+    bpy.ops.mesh.primitive_cone_add(vertices=28, radius1=0.25, radius2=0.11, depth=0.26, location=(0.28, 0.0, 0.70))
+    shade = bpy.context.active_object
+    shade.name = "DeskLamp_Shade"
+    shade.rotation_euler = (0.0, 0.25, 0.0)
+    shade.data.materials.append(shade_mat)
+    shade_smooth(shade)
+    objs.append(shade)
+
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=12, radius=0.075, location=(0.26, 0.0, 0.62))
+    bulb = bpy.context.active_object
+    bulb.name = "DeskLamp_Bulb"
+    bulb.data.materials.append(bulb_mat)
+    shade_smooth(bulb)
+    objs.append(bulb)
+    return objs
+
+
+def build_buzz_phone() -> list[bpy.types.Object]:
+    objs: list[bpy.types.Object] = []
+    body_mat = make_cozy_material("Mat_PhoneSlate", (0.16, 0.18, 0.22, 1.0), roughness=0.32, metallic=0.35, coat_weight=0.55)
+    screen_mat = make_cozy_material(
+        "Mat_PhoneScreen",
+        (0.28, 0.36, 0.48, 1.0),
+        roughness=0.12,
+        coat_weight=0.80,
+        emission_color=(0.35, 0.52, 0.78, 1.0),
+        emission_strength=0.45,
+    )
+    dot_mat = make_cozy_material(
+        "Mat_PhoneAlertDot",
+        (0.92, 0.20, 0.16, 1.0),
+        roughness=0.22,
+        emission_color=(1.0, 0.24, 0.18, 1.0),
+        emission_strength=2.4,
+    )
+
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.025))
+    body = bpy.context.active_object
+    body.name = "BuzzPhone_Body"
+    body.scale = (0.30, 0.56, 0.045)
+    body.data.materials.append(body_mat)
+    objs.append(body)
+
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.049))
+    screen = bpy.context.active_object
+    screen.name = "BuzzPhone_Screen"
+    screen.scale = (0.26, 0.50, 0.008)
+    screen.data.materials.append(screen_mat)
+    objs.append(screen)
+
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=0.042, location=(0.11, 0.22, 0.068))
+    dot = bpy.context.active_object
+    dot.name = "BuzzPhone_AlertDot"
+    dot.data.materials.append(dot_mat)
+    shade_smooth(dot)
+    objs.append(dot)
+    return objs
+
+
+def build_tomorrow_box() -> list[bpy.types.Object]:
+    objs: list[bpy.types.Object] = []
+    base_mat = make_cozy_material("Mat_BoxTerracotta", (0.78, 0.44, 0.30, 1.0), roughness=0.38, coat_weight=0.22)
+    lid_mat = make_cozy_material("Mat_BoxCreamLid", (0.94, 0.88, 0.76, 1.0), roughness=0.34, coat_weight=0.28)
+    clasp_mat = make_cozy_material(
+        "Mat_BoxGoldClasp",
+        (0.92, 0.70, 0.30, 1.0),
+        roughness=0.22,
+        metallic=0.88,
+        emission_color=(0.98, 0.76, 0.34, 1.0),
+        emission_strength=0.25,
+    )
+    inner_mat = make_cozy_material("Mat_BoxWarmInterior", (0.96, 0.82, 0.62, 1.0), roughness=0.58)
+
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.12))
+    box_base = bpy.context.active_object
+    box_base.name = "TomorrowBox_Base"
+    box_base.scale = (0.68, 0.50, 0.24)
+    box_base.data.materials.append(base_mat)
+    objs.append(box_base)
+
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.23))
+    interior = bpy.context.active_object
+    interior.name = "TomorrowBox_Interior"
+    interior.scale = (0.60, 0.42, 0.03)
+    interior.data.materials.append(inner_mat)
+    objs.append(interior)
+
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.275))
+    lid = bpy.context.active_object
+    lid.name = "TomorrowBox_Lid"
+    lid.scale = (0.71, 0.53, 0.07)
+    lid.data.materials.append(lid_mat)
+    objs.append(lid)
+
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.065, depth=0.04, location=(0.0, -0.27, 0.24))
+    clasp = bpy.context.active_object
+    clasp.name = "TomorrowBox_Clasp"
+    clasp.rotation_euler = (math.pi / 2.0, 0.0, 0.0)
+    clasp.data.materials.append(clasp_mat)
+    shade_smooth(clasp)
+    objs.append(clasp)
+    return objs
+
+
 def inspect_glb_chunk(glb_path: Path) -> dict:
     raw = glb_path.read_bytes()
     if len(raw) < 20:
@@ -270,6 +417,12 @@ def main() -> None:
         objs = build_warm_mug()
     elif args.prop == "tangerine":
         objs = build_tangerine()
+    elif args.prop == "desk_lamp":
+        objs = build_desk_lamp()
+    elif args.prop == "buzz_phone":
+        objs = build_buzz_phone()
+    elif args.prop == "tomorrow_box":
+        objs = build_tomorrow_box()
     else:
         objs = build_thermos()
 

@@ -147,7 +147,7 @@ $routeScript = Join-Path $RepoRoot "tools\reboot_v9\qa\simulate_all_6_routes.py"
 $storyDir = Join-Path $ProjDir "data\story"
 
 $g1Sub = Invoke-BoundedProcess -FilePath $PythonBin -Arguments @($subScript, $storyDir, "--json", $g1SubOut) -TimeoutMs 60000 -LogFile $g1SubLog -WorkingDirectory $RepoRoot
-$g1Route = Invoke-BoundedProcess -FilePath $PythonBin -Arguments @($routeScript, $storyDir, "--json", $g1RouteOut) -TimeoutMs 60000 -LogFile $g1RouteLog -WorkingDirectory $RepoRoot
+$g1Route = Invoke-BoundedProcess -FilePath $PythonBin -Arguments @($routeScript, "--story-dir", $storyDir, "--json", $g1RouteOut) -TimeoutMs 60000 -LogFile $g1RouteLog -WorkingDirectory $RepoRoot
 $g1Ok = ($g1Sub.exit_code -eq 0) -and ($g1Route.exit_code -eq 0)
 $g1Status = if ($g1Ok) { "PASS" } else { "REJECT" }
 $gates["G1_STORY_CONTRACTS"] = @{

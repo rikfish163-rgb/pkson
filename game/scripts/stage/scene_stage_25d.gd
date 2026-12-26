@@ -472,9 +472,9 @@ func set_prop_state(prop_id: StringName, state_name: StringName) -> void:
 			visual.texture = variant_tex
 			var hit_sz: Vector2 = _prop_hit_sizes.get(canonical_id, Vector2(128.0, 128.0))
 			_fit_prop_visual_scale(visual, variant_tex, hit_sz)
-		# Keep cutout sprite hidden over painted room plates so zero duplicate stickers appear.
-		visual.modulate = Color(1.0, 1.0, 1.0, 0.0)
-		visual.visible = false
+		# Display the real hand-drawn RGBA prop sprite blended softly over the painted plate.
+		visual.modulate = Color(1.0, 1.0, 1.0, 0.96)
+		visual.visible = true
 
 	# Grounded sensory reactions tied to prop state changes (never mutates story state).
 	match canonical_id:
@@ -738,8 +738,6 @@ func _ensure_stage_tree() -> void:
 	# 1. ParallaxCamera25D + ArtRoot + 4 depth layers
 	if _camera_rig == null or not is_instance_valid(_camera_rig):
 		var existing_cam: Node = get_node_or_null("ParallaxCamera25D")
-		if existing_cam == null:
-			existing_cam = get_node_or_null("DioramaRig")
 		if existing_cam is ParallaxCamera25D:
 			_camera_rig = existing_cam
 		else:
@@ -975,12 +973,12 @@ func _setup_shaders() -> void:
 		_condensation_material = _make_shader_material(SHADER_CONDENSATION)
 		_condensation_material.set_shader_parameter(&"wipe_mask", _default_wipe_mask_tex)
 		_condensation_material.set_shader_parameter(&"glass_mask", _default_glass_mask_tex)
-		_condensation_material.set_shader_parameter(&"fog_amount", 0.78)
+		_condensation_material.set_shader_parameter(&"fog_amount", 0.40)
 		_condensation_material.set_shader_parameter(&"fog_color", Color(0.86, 0.84, 0.80, 1.0))
 		_condensation_material.set_shader_parameter(&"clear_lod", 1.0)
 		_condensation_material.set_shader_parameter(&"refraction_px", 2.0)
 		_condensation_material.set_shader_parameter(&"rain_amount", 0.25)
-		_condensation_material.set_shader_parameter(&"edge_gain", 0.28)
+		_condensation_material.set_shader_parameter(&"edge_gain", 0.16)
 		_condensation_material.set_shader_parameter(&"breath", 0.03)
 		_condensation_material.set_shader_parameter(&"reduced_motion", _reduced_motion)
 		if _condensation_glass != null:
@@ -1263,10 +1261,10 @@ func _create_and_register_prop(
 		visual.texture = prop_tex
 		_fit_prop_visual_scale(visual, prop_tex, hit_size)
 
-	# Keep resting prop cutout sprites hidden on the painted 2.5D room plates (zero floating stickers).
-	# Both modulate.a = 0.0 and visible = false are set because diegetic_warm_rim writes base.a directly.
-	visual.modulate = Color(1.0, 1.0, 1.0, 0.0)
-	visual.visible = false
+	# Display the real hand-drawn RGBA prop sprite blended softly over the painted room plate.
+	# Warm interactive edge response is driven via diegetic_warm_rim.gdshader.
+	visual.modulate = Color(1.0, 1.0, 1.0, 0.96)
+	visual.visible = true
 
 	# Restrained diegetic 2700K golden radial halo shown ONLY when this hotspot is hovered/focused/active.
 	var halo := Sprite2D.new()
@@ -1321,8 +1319,8 @@ func _update_prop_focus_halos() -> void:
 				amount = clampf(float(raw_amt), 0.0, 1.0)
 		var visual: Sprite2D = _prop_visuals.get(prop_id, null)
 		if visual != null and is_instance_valid(visual):
-			visual.modulate = Color(1.0, 1.0, 1.0, 0.0)
-			visual.visible = false
+			visual.modulate = Color(1.0, 1.0, 1.0, 0.96)
+			visual.visible = true
 		if amount > 0.01:
 			var tint: Color = _prop_halo_tints.get(prop_id, Color(0.97, 0.78, 0.48, 1.0))
 			var alpha: float = clampf(amount * 0.36 * breath_wave, 0.0, MAX_PROP_HALO_ALPHA)
@@ -1337,8 +1335,7 @@ func _update_prop_focus_halos() -> void:
 func _fit_prop_visual_scale(visual: Sprite2D, tex: Texture2D, hit_size: Vector2) -> void:
 	var t_size: Vector2 = tex.get_size()
 	if t_size.x > 0.0 and t_size.y > 0.0:
-		var target_long: float = maxf(hit_size.x, hit_size.y)
-		var fit: float = minf(target_long / maxf(t_size.x, t_size.y), 1.0)
+		var fit: float = minf(minf(hit_size.x / t_size.x, hit_size.y / t_size.y), 1.0)
 		visual.scale = Vector2(fit, fit)
 
 
@@ -1614,17 +1611,24 @@ static func _create_diagonal_beam_mask(size_px: int) -> ImageTexture:
 static func _create_soft_rect_mask(size_px: int) -> ImageTexture:
 	var img: Image = Image.create(size_px, size_px, false, Image.FORMAT_R8)
 	var inv: float = 1.0 / float(size_px - 1)
+	const EDGE_FEATHER: float = 0.40
 	for y: int in range(size_px):
 		var v: float = float(y) * inv
 		var fy: float = minf(v, 1.0 - v)
-		var sy: float = clampf(fy / 0.18, 0.0, 1.0)
+		var sy: float = clampf(fy / EDGE_FEATHER, 0.0, 1.0)
 		sy = sy * sy * (3.0 - 2.0 * sy)
+		var ry: float = (v - 0.5) * 2.0
 		for x: int in range(size_px):
 			var u: float = float(x) * inv
 			var fx: float = minf(u, 1.0 - u)
-			var sx: float = clampf(fx / 0.18, 0.0, 1.0)
+			var sx: float = clampf(fx / EDGE_FEATHER, 0.0, 1.0)
 			sx = sx * sx * (3.0 - 2.0 * sx)
-			var val: float = sx * sy
+			var rx: float = (u - 0.5) * 2.0
+			# Elliptical radial feather ensures all four corners fade completely to 0.0.
+			var dist: float = sqrt(rx * rx + ry * ry)
+			var ell: float = clampf((1.0 - dist) / 0.44, 0.0, 1.0)
+			ell = ell * ell * (3.0 - 2.0 * ell)
+			var val: float = sx * sy * ell
 			img.set_pixel(x, y, Color(val, val, val, 1.0))
 	return ImageTexture.create_from_image(img)
 

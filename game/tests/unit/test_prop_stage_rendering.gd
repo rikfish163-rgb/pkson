@@ -30,6 +30,7 @@ func _run_all() -> void:
 	_verify_all_21_landed_pngs()
 	_verify_all_6_scenes_stage_anchors_and_swaps()
 	_verify_tactile_prop_live_swaps()
+	_verify_soft_mask_and_presets()
 	PropVisualStates.clear_fallback_cache()
 	TactileProp.clear_shared_caches()
 	print("PROP_STAGE_RENDERING_TEST passed=%d failed=%d" % [_passed, _failed])
@@ -160,6 +161,13 @@ func _verify_all_6_scenes_stage_anchors_and_swaps() -> void:
 			_assert(expected_png_path != "", "stage %s prop %s has real PNG path (0 fallback)" % [scene_id, String(prop_id)])
 			if expected_png_path != "" and visual is Sprite2D:
 				var sp: Sprite2D = visual as Sprite2D
+				_assert(sp.visible and sp.modulate.a >= 0.90,
+					"stage %s prop %s visual is visible on stage (vis=%s a=%.2f)" % [scene_id, String(prop_id), str(sp.visible), sp.modulate.a])
+				var has_rim_shader: bool = sp.material is ShaderMaterial \
+					and (sp.material as ShaderMaterial).shader != null \
+					and (sp.material as ShaderMaterial).shader.resource_path.ends_with("diegetic_warm_rim.gdshader")
+				_assert(has_rim_shader,
+					"stage %s prop %s uses diegetic_warm_rim.gdshader" % [scene_id, String(prop_id)])
 				_assert(sp.texture != null and sp.texture.resource_path == expected_png_path,
 					"stage %s prop %s renders real PNG %s (got %s)" % [
 						scene_id,
@@ -196,7 +204,7 @@ func _verify_all_6_scenes_stage_anchors_and_swaps() -> void:
 			_assert(tang_whole_tex != tang_peeled_tex and _textures_differ(tang_whole_tex, tang_peeled_tex),
 				"stage prop_tangerine whole vs peeled textures differ cleanly")
 
-			# Bind and tap prop_phone live through TactilePropController against SceneStage25D Area2D!
+			# Verify alias normalization through TactilePropController against ParallaxCamera25D stage.
 			var phone_area: Area2D = stage.get_prop_node(&"prop_phone")
 			if phone_area != null:
 				controller.register_prop_binding(&"prop_phone", phone_area, phone_vis)
@@ -218,6 +226,19 @@ func _verify_all_6_scenes_stage_anchors_and_swaps() -> void:
 				_assert(controller.handle_pointer_event(tap_down), "controller hits SceneStage25D prop_phone Area2D")
 				_assert(controller.handle_pointer_event(tap_up), "controller releases SceneStage25D prop_phone Area2D")
 				_assert(controller.is_action_completed(&"act_stage_phone_flip"), "controller completes SceneStage25D prop_phone flip")
+
+			var bowl_vis: Sprite2D = stage.get_prop_visual(&"prop_noodle_bowl") as Sprite2D
+			var bowl_area: Area2D = stage.get_prop_node(&"prop_noodle_bowl")
+			if bowl_area != null:
+				controller.register_prop_binding(&"prop_hot_bowl", bowl_area, bowl_vis)
+				var bowl_action := TactilePropAction.new()
+				bowl_action.action_id = &"act_stage_bowl_alias"
+				bowl_action.prop_node_id = &"prop_steaming_bowl"
+				bowl_action.gesture_kind = NarrativeTypes.GestureKind.TAP_TOUCH
+				var bowl_actions: Array[TactilePropAction] = [bowl_action]
+				controller.configure_actions(bowl_actions)
+				controller.submit_tap(&"act_stage_bowl_alias")
+				_assert(controller.is_action_completed(&"act_stage_bowl_alias"), "controller normalizes prop alias via canonical_prop_id")
 
 	_assert(subtitle_overlaps == 0, "0 subtitle safe-zone overlaps across all 6 scenes (got %d)" % subtitle_overlaps)
 	_assert(corner_overlaps == 0, "0 top-right utility corner overlaps across all 6 scenes (got %d)" % corner_overlaps)
@@ -268,6 +289,42 @@ func _verify_tactile_prop_live_swaps() -> void:
 	phone.prepare_shutdown()
 	tang.prepare_shutdown()
 	host.free()
+
+
+func _verify_soft_mask_and_presets() -> void:
+	var mask_tex: ImageTexture = SceneStage25D._create_soft_rect_mask(128)
+	var mask_img: Image = mask_tex.get_image()
+	_assert(mask_img != null and not mask_img.is_empty(), "soft rect mask image generated")
+	if mask_img != null and not mask_img.is_empty():
+		var c_tl: float = mask_img.get_pixel(0, 0).r
+		var c_tr: float = mask_img.get_pixel(127, 0).r
+		var c_bl: float = mask_img.get_pixel(0, 127).r
+		var c_br: float = mask_img.get_pixel(127, 127).r
+		var center: float = mask_img.get_pixel(64, 64).r
+		var corner_mid: float = mask_img.get_pixel(18, 18).r
+		_assert(c_tl <= 0.005 and c_tr <= 0.005 and c_bl <= 0.005 and c_br <= 0.005,
+			"soft rect mask four corners are completely transparent (tl=%.3f tr=%.3f bl=%.3f br=%.3f)" % [c_tl, c_tr, c_bl, c_br])
+		_assert(corner_mid <= 0.05 and center >= 0.95,
+			"soft rect mask feathers elliptically (near_corner=%.3f center=%.3f)" % [corner_mid, center])
+
+	var s01: Dictionary[String, Variant] = SceneAtmospherePresets.get_preset(SceneAtmospherePresets.STAGE_COMMUTE_STORE)
+	var s01_rect: Rect2 = s01.get("condensation_rect", Rect2()) as Rect2
+	_assert(s01_rect.position.x >= 640.0 and s01_rect.end.x <= 1040.0 and float(s01.get("fog_amount", 1.0)) <= 0.45,
+		"scene_01 condensation_rect tightened to glass panes with light fog (rect=%s fog=%.2f)" % [str(s01_rect), float(s01.get("fog_amount", 1.0))])
+
+	var s02: Dictionary[String, Variant] = SceneAtmospherePresets.get_preset(SceneAtmospherePresets.STAGE_NIGHT_DESK)
+	var s02_rect: Rect2 = s02.get("condensation_rect", Rect2()) as Rect2
+	_assert(s02_rect.position.x >= 40.0 and s02_rect.end.x <= 480.0 and float(s02.get("fog_amount", 1.0)) <= 0.35,
+		"scene_02 condensation_rect tightened to window pane with light fog (rect=%s fog=%.2f)" % [str(s02_rect), float(s02.get("fog_amount", 1.0))])
+
+	var s04: Dictionary[String, Variant] = SceneAtmospherePresets.get_preset(SceneAtmospherePresets.STAGE_DUSK_KITCHEN)
+	var s04_props: Array = s04.get("props", []) as Array
+	var has_s04_phone: bool = false
+	for item: Variant in s04_props:
+		if item is Dictionary and String((item as Dictionary).get("prop_id", "")) == "prop_phone":
+			has_s04_phone = true
+			break
+	_assert(has_s04_phone, "scene_04 preset includes prop_phone")
 
 
 static func _textures_differ(a: Texture2D, b: Texture2D) -> bool:

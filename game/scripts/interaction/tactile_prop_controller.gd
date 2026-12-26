@@ -35,7 +35,7 @@ const ENTRY_TEACH_DELAY_SEC: float = 0.25
 
 var _stage: Node2D = null
 var _art_root: Node2D = null
-var _diorama_rig: Node = null
+var _camera_rig: Node = null
 
 var _enabled: bool = true
 var _tap_replace_drag: bool = false
@@ -124,13 +124,22 @@ func bind_stage(stage: Node2D) -> void:
 	if _stage == null:
 		return
 
-	_diorama_rig = _stage.get_node_or_null("DioramaRig")
-	if _diorama_rig != null and _diorama_rig.has_method(&"art_root"):
-		var ar: Variant = _diorama_rig.call(&"art_root")
+	if _stage.has_method(&"get_parallax_camera"):
+		var cam_var: Variant = _stage.call(&"get_parallax_camera")
+		if cam_var is Node:
+			_camera_rig = cam_var as Node
+	if _camera_rig == null:
+		_camera_rig = _stage.get_node_or_null("ParallaxCamera25D")
+	if _stage.has_method(&"get_art_root"):
+		var stage_ar: Variant = _stage.call(&"get_art_root")
+		if stage_ar is Node2D:
+			_art_root = stage_ar as Node2D
+	if _art_root == null and _camera_rig != null and _camera_rig.has_method(&"art_root"):
+		var ar: Variant = _camera_rig.call(&"art_root")
 		if ar is Node2D:
 			_art_root = ar as Node2D
 	if _art_root == null:
-		_art_root = _stage.get_node_or_null("DioramaRig/ArtRoot") as Node2D
+		_art_root = _stage.get_node_or_null("ParallaxCamera25D/ArtRoot") as Node2D
 	if _art_root == null:
 		_art_root = _stage
 
@@ -162,7 +171,8 @@ func configure_actions(actions: Array[TactilePropAction]) -> void:
 		_actions.append(action)
 		_actions_by_id[action.action_id] = action
 		if action.prop_node_id != &"":
-			_action_by_prop_id[action.prop_node_id] = action
+			var canonical_pid: StringName = SceneAtmospherePresets.canonical_prop_id(action.prop_node_id)
+			_action_by_prop_id[canonical_pid] = action
 		_saved_progress[action.action_id] = 0.0
 
 	_reset_idle_scheduler(true)
@@ -200,7 +210,7 @@ func submit_hold(action_id: StringName, delta_sec: float, held: bool) -> void:
 	if _is_completed(action_id):
 		return
 	var action: TactilePropAction = _actions_by_id[action_id]
-	var prop_id: StringName = action.prop_node_id
+	var prop_id: StringName = SceneAtmospherePresets.canonical_prop_id(action.prop_node_id)
 	_reset_idle_clock()
 
 	if not held:
@@ -244,9 +254,10 @@ func submit_mic(level_db: float, active_sec: float) -> void:
 		var sustain_sec: float = maxf(action.mic_sustain_sec, 0.15)
 		var mic_progress: float = clampf(active_sec / sustain_sec, 0.0, 1.0)
 		var merged: float = maxf(float(_saved_progress.get(action.action_id, 0.0)), mic_progress)
+		var mic_prop_id: StringName = SceneAtmospherePresets.canonical_prop_id(action.prop_node_id)
 		_saved_progress[action.action_id] = merged
-		_set_single_rim_focus(action.prop_node_id, lerpf(TactileProp.RIM_AMOUNT_HOVER, TactileProp.RIM_AMOUNT_PRESSED, merged))
-		_apply_prop_progress(action.prop_node_id, merged, Vector2.ZERO, _resolve_verb(action))
+		_set_single_rim_focus(mic_prop_id, lerpf(TactileProp.RIM_AMOUNT_HOVER, TactileProp.RIM_AMOUNT_PRESSED, merged))
+		_apply_prop_progress(mic_prop_id, merged, Vector2.ZERO, _resolve_verb(action))
 		action_progressed.emit(action.action_id, merged)
 		if merged >= 1.0:
 			_complete_action(action)
@@ -260,8 +271,9 @@ func submit_tap(action_id: StringName) -> void:
 	var action: TactilePropAction = _actions_by_id[action_id]
 	_reset_idle_clock()
 	if action.gesture_kind == NarrativeTypes.GestureKind.DRAG_WIPE:
-		if _painters.has(action.prop_node_id):
-			var painter: CondensationPainter = _painters[action.prop_node_id]
+		var wipe_prop_id: StringName = SceneAtmospherePresets.canonical_prop_id(action.prop_node_id)
+		if _painters.has(wipe_prop_id):
+			var painter: CondensationPainter = _painters[wipe_prop_id]
 			if is_instance_valid(painter):
 				painter.apply_tap_clear_arc()
 		_complete_action(action)
@@ -322,35 +334,37 @@ func prepare_shutdown() -> void:
 func register_prop(prop_id: StringName, prop: TactileProp) -> void:
 	if prop_id == &"" or prop == null:
 		return
+	var canonical_id: StringName = SceneAtmospherePresets.canonical_prop_id(prop_id)
 	if prop.prop_node_id == &"":
-		prop.prop_node_id = prop_id
+		prop.prop_node_id = canonical_id
 	prop.set_reduced_motion(_reduced_motion)
-	_props[prop_id] = prop
-	_plain_areas.erase(prop_id)
-	_plain_visuals.erase(prop_id)
-	if not _prop_order.has(prop_id):
-		_prop_order.append(prop_id)
+	_props[canonical_id] = prop
+	_plain_areas.erase(canonical_id)
+	_plain_visuals.erase(canonical_id)
+	if not _prop_order.has(canonical_id):
+		_prop_order.append(canonical_id)
 	var painter: CondensationPainter = prop.get_condensation_painter()
 	if painter != null:
-		register_condensation_painter(prop_id, painter, prop.get_interaction_rect_local())
+		register_condensation_painter(canonical_id, painter, prop.get_interaction_rect_local())
 
 
 ## Registers a stage-supplied `Area2D` + `CanvasItem` (matching `SceneStage25D.prop_ready`).
 func register_prop_binding(prop_id: StringName, hit_area: Area2D, visual: CanvasItem) -> void:
 	if prop_id == &"" or hit_area == null:
 		return
+	var canonical_id: StringName = SceneAtmospherePresets.canonical_prop_id(prop_id)
 	if hit_area is TactileProp:
 		var tp: TactileProp = hit_area as TactileProp
-		tp.prop_node_id = prop_id
+		tp.prop_node_id = canonical_id
 		if visual != null:
 			tp.setup_bindings(visual)
-		register_prop(prop_id, tp)
+		register_prop(canonical_id, tp)
 		return
-	_plain_areas[prop_id] = hit_area
+	_plain_areas[canonical_id] = hit_area
 	if visual != null:
-		_plain_visuals[prop_id] = visual
-	if not _prop_order.has(prop_id):
-		_prop_order.append(prop_id)
+		_plain_visuals[canonical_id] = visual
+	if not _prop_order.has(canonical_id):
+		_prop_order.append(canonical_id)
 
 
 func register_condensation_painter(
@@ -360,11 +374,12 @@ func register_condensation_painter(
 ) -> void:
 	if prop_id == &"" or painter == null:
 		return
+	var canonical_id: StringName = SceneAtmospherePresets.canonical_prop_id(prop_id)
 	painter.set_reduced_motion(_reduced_motion)
-	_painters[prop_id] = painter
+	_painters[canonical_id] = painter
 	if surface_rect.size.x > 1.0 and surface_rect.size.y > 1.0:
-		_painter_rects[prop_id] = surface_rect
-	var cb := Callable(self, "_on_painter_wipe_progress").bind(prop_id)
+		_painter_rects[canonical_id] = surface_rect
+	var cb := Callable(self, "_on_painter_wipe_progress").bind(canonical_id)
 	if not painter.wipe_progress_changed.is_connected(cb):
 		painter.wipe_progress_changed.connect(cb)
 
@@ -409,11 +424,12 @@ func step_idle(delta_sec: float) -> void:
 	if primary == null:
 		return
 
+	var primary_prop_id: StringName = SceneAtmospherePresets.canonical_prop_id(primary.prop_node_id)
 	if _entry_teach_pending:
 		_entry_teach_elapsed_sec += delta_sec
 		if _entry_teach_elapsed_sec >= ENTRY_TEACH_DELAY_SEC:
 			_entry_teach_pending = false
-			_play_prop_self_teach(primary.prop_node_id)
+			_play_prop_self_teach(primary_prop_id)
 		return
 
 	if _idle_hint_count >= MAX_IDLE_HINTS_PER_EVENT:
@@ -424,7 +440,7 @@ func step_idle(delta_sec: float) -> void:
 		_idle_hint_count += 1
 		_idle_sec = 0.0
 		_next_idle_hint_sec = SECOND_IDLE_HINT_GAP_SEC
-		_play_prop_self_teach(primary.prop_node_id)
+		_play_prop_self_teach(primary_prop_id)
 		hint_requested.emit(primary)
 		_sync_process_state()
 
@@ -642,7 +658,7 @@ func _complete_action(action: TactilePropAction) -> void:
 	_saved_progress[action.action_id] = 1.0
 	_keyboard_hold_active = false
 	var verb: NarrativeTypes.GestureVerb = _resolve_verb(action)
-	_play_prop_complete(action.prop_node_id, verb)
+	_play_prop_complete(SceneAtmospherePresets.canonical_prop_id(action.prop_node_id), verb)
 	action_progressed.emit(action.action_id, 1.0)
 	action_completed.emit(action.action_id)
 	_reset_idle_scheduler(false)
@@ -721,11 +737,12 @@ func _handle_keyboard_accessibility_event(event: InputEvent) -> bool:
 		var target: TactilePropAction = _focused_or_primary_action()
 		if target == null:
 			return false
-		_set_single_rim_focus(target.prop_node_id, TactileProp.RIM_AMOUNT_PRESSED)
+		var target_prop_id: StringName = SceneAtmospherePresets.canonical_prop_id(target.prop_node_id)
+		_set_single_rim_focus(target_prop_id, TactileProp.RIM_AMOUNT_PRESSED)
 		if target.gesture_kind == NarrativeTypes.GestureKind.HOLD_WARMTH \
 				or target.gesture_kind == NarrativeTypes.GestureKind.VOICE_OR_HOLD:
 			_keyboard_hold_active = true
-			_play_prop_press_sink(target.prop_node_id)
+			_play_prop_press_sink(target_prop_id)
 			_sync_process_state()
 			return true
 		submit_tap(target.action_id)
@@ -749,7 +766,7 @@ func _cycle_keyboard_focus(step: int) -> bool:
 	_keyboard_focus_index = posmod(_keyboard_focus_index + step, candidates.size())
 	var chosen: TactilePropAction = candidates[_keyboard_focus_index]
 	_reset_idle_clock()
-	_set_single_rim_focus(chosen.prop_node_id, TactileProp.RIM_AMOUNT_HOVER)
+	_set_single_rim_focus(SceneAtmospherePresets.canonical_prop_id(chosen.prop_node_id), TactileProp.RIM_AMOUNT_HOVER)
 	return true
 
 
@@ -760,7 +777,7 @@ func _focused_or_primary_action() -> TactilePropAction:
 			return focused
 	var primary: TactilePropAction = _first_uncompleted_action()
 	if primary != null:
-		_focused_prop_id = primary.prop_node_id
+		_focused_prop_id = SceneAtmospherePresets.canonical_prop_id(primary.prop_node_id)
 	return primary
 
 
@@ -1019,8 +1036,10 @@ func _sync_process_state() -> void:
 
 
 func _set_stage_parallax_frozen(frozen: bool) -> void:
-	if _diorama_rig != null and is_instance_valid(_diorama_rig) and _diorama_rig.has_method(&"freeze_for_gesture"):
-		_diorama_rig.call(&"freeze_for_gesture", frozen)
+	if _camera_rig != null and is_instance_valid(_camera_rig) and _camera_rig.has_method(&"freeze_for_gesture"):
+		_camera_rig.call(&"freeze_for_gesture", frozen)
+	elif _stage != null and is_instance_valid(_stage) and _stage.has_method(&"freeze_parallax_for_gesture"):
+		_stage.call(&"freeze_parallax_for_gesture", frozen)
 	elif _stage != null and is_instance_valid(_stage) and _stage.has_method(&"freeze_for_gesture"):
 		_stage.call(&"freeze_for_gesture", frozen)
 
@@ -1029,23 +1048,23 @@ func _discover_stage_props(root: Node) -> void:
 	for child: Node in root.get_children():
 		if child is TactileProp:
 			var tp: TactileProp = child as TactileProp
-			var pid: StringName = tp.prop_node_id if tp.prop_node_id != &"" else StringName(tp.name)
+			var pid: StringName = SceneAtmospherePresets.canonical_prop_id(tp.prop_node_id if tp.prop_node_id != &"" else StringName(tp.name))
 			register_prop(pid, tp)
 		elif child is CondensationPainter:
 			var cp: CondensationPainter = child as CondensationPainter
 			var parent_prop: TactileProp = child.get_parent() as TactileProp
 			if parent_prop != null:
-				var pid: StringName = parent_prop.prop_node_id if parent_prop.prop_node_id != &"" else StringName(parent_prop.name)
+				var pid: StringName = SceneAtmospherePresets.canonical_prop_id(parent_prop.prop_node_id if parent_prop.prop_node_id != &"" else StringName(parent_prop.name))
 				register_condensation_painter(pid, cp, parent_prop.get_interaction_rect_local())
 		_discover_stage_props(child)
 
 
 func _on_stage_prop_ready(prop_id: StringName, hit_area: Area2D, visual: CanvasItem) -> void:
-	register_prop_binding(prop_id, hit_area, visual)
+	register_prop_binding(SceneAtmospherePresets.canonical_prop_id(prop_id), hit_area, visual)
 
 
 func _on_painter_wipe_progress(cleared_ratio: float, _normalized_progress: float, prop_id: StringName) -> void:
-	wipe_progress_changed.emit(prop_id, cleared_ratio)
+	wipe_progress_changed.emit(SceneAtmospherePresets.canonical_prop_id(prop_id), cleared_ratio)
 
 
 func _disconnect_stage() -> void:
@@ -1055,7 +1074,7 @@ func _disconnect_stage() -> void:
 			_stage.disconnect(&"prop_ready", cb)
 	_stage = null
 	_art_root = null
-	_diorama_rig = null
+	_camera_rig = null
 
 
 func _clear_stage_bindings() -> void:

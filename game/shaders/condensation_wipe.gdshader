@@ -7,12 +7,12 @@ render_mode unshaded, blend_mix;
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D wipe_mask : filter_linear, repeat_disable;
 uniform sampler2D glass_mask : filter_linear, repeat_disable;
-uniform float fog_amount : hint_range(0.0, 1.0) = 0.82;
+uniform float fog_amount : hint_range(0.0, 1.0) = 0.48;
 uniform vec4 fog_color : source_color = vec4(0.86, 0.84, 0.80, 1.0);
 uniform float clear_lod : hint_range(0.0, 2.0) = 1.0;
 uniform float refraction_px : hint_range(0.0, 4.0) = 2.0;
 uniform float rain_amount : hint_range(0.0, 1.0) = 0.0;
-uniform float edge_gain : hint_range(0.0, 1.0) = 0.28;
+uniform float edge_gain : hint_range(0.0, 1.0) = 0.16;
 uniform float breath : hint_range(0.0, 0.08) = 0.03;
 uniform bool reduced_motion = false;
 
@@ -61,7 +61,7 @@ void fragment() {
 
 	// Soft frosted feather: peak at the wipe boundary (fog ≈ 0.5).
 	float edge = fog * (1.0 - fog) * 4.0 * edge_gain;
-	vec3 col = mix(bg, fog_color.rgb, fog * 0.72);
+	vec3 col = mix(bg, fog_color.rgb, fog * 0.56);
 	col += vec3(edge * 0.85, edge * 0.82, edge * 0.76);
 
 	if (rain_amount > 0.0) {

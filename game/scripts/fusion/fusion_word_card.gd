@@ -184,7 +184,7 @@ func _sync_labels() -> void:
 	var warm_scale_col: Color = Color(0.28, 0.21, 0.17, 1.0).lerp(COLOR_INK_WARM, ease_t)
 	_warm_label.add_theme_color_override("font_color", warm_scale_col)
 	_warm_label.add_theme_font_size_override("font_size", int(round(lerpf(25.0, 30.0, ease_t))))
-	if _completed:
+	if _completed and _reveal_t >= 0.99:
 		_warm_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_warm_label.position.x = 12.0
 		_warm_label.size.x = CARD_SIZE.x - 24.0
@@ -232,10 +232,14 @@ func _gui_input(event: InputEvent) -> void:
 					_complete_now()
 					accept_event()
 					return
+				var total_w: float = _prefix_width + _warm_width
+				var px0: float = (size.x - total_w) * 0.5
+				var px1: float = px0 + _prefix_width
+				var start_cx: float = clampf(mb.position.x, px0, px1)
 				_dragging = true
 				_stroke_points.clear()
-				_drag_min_x = mb.position.x
-				_drag_max_x = mb.position.x
+				_drag_min_x = start_cx
+				_drag_max_x = start_cx
 				_drag_coverage = 0.0
 				_last_stamp_pos = Vector2(-999.0, -999.0)
 				_append_stroke_point(mb.position)
@@ -253,8 +257,12 @@ func _gui_input(event: InputEvent) -> void:
 				accept_event()
 	elif event is InputEventMouseMotion and _dragging:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
-		_drag_min_x = minf(_drag_min_x, mm.position.x)
-		_drag_max_x = maxf(_drag_max_x, mm.position.x)
+		var total_w: float = _prefix_width + _warm_width
+		var px0: float = (size.x - total_w) * 0.5
+		var px1: float = px0 + _prefix_width
+		var cx: float = clampf(mm.position.x, px0, px1)
+		_drag_min_x = minf(_drag_min_x, cx)
+		_drag_max_x = maxf(_drag_max_x, cx)
 		var span: float = maxf(0.0, _drag_max_x - _drag_min_x)
 		_drag_coverage = clampf(span / maxf(76.0, _prefix_width - 12.0), 0.0, 1.0)
 		_append_stroke_point(mm.position)
@@ -329,7 +337,7 @@ func _draw() -> void:
 		var gy: float = size.y * 0.41
 		var guide_a: float = 0.62 if is_primary_focus else 0.30
 		draw_line(Vector2(gx0, gy), Vector2(gx1, gy), Color(COLOR_GUIDE_ROSE.r, COLOR_GUIDE_ROSE.g, COLOR_GUIDE_ROSE.b, guide_a), 2.0, true)
-		if is_primary_focus:
+		if is_primary_focus and not reduced_motion:
 			var phase: float = fmod(_time * 0.65, 1.0)
 			draw_circle(Vector2(lerpf(gx0, gx1, phase), gy), 4.5, Color(0.86, 0.24, 0.22, 0.82))
 

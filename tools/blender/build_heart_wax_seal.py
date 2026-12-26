@@ -7,7 +7,6 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector
 
 
 def get_output_glb() -> Path:
@@ -72,7 +71,7 @@ def build_scalloped_wax_disc(radius: float = 0.56, height: float = 0.14, segment
     return obj
 
 
-def build_embossed_heart(scale: float = 0.022, y_base: float = 0.088, thickness: float = 0.062, steps: int = 48):
+def build_embossed_heart(scale: float = 0.022, y_base: float = 0.084, thickness: float = 0.060, steps: int = 48):
     bm = bmesh.new()
     bot_verts = []
     top_verts = []
@@ -107,8 +106,8 @@ def main() -> None:
     out_glb.parent.mkdir(parents=True, exist_ok=True)
     clear_scene()
 
-    wax_mat = make_material("WarmCinnabarWax", (0.68, 0.17, 0.14, 1.0), roughness=0.38, metallic=0.04)
-    gold_mat = make_material("MutedGoldHeart", (0.88, 0.67, 0.42, 1.0), roughness=0.32, metallic=0.35)
+    wax_mat = make_material("WarmCinnabarWax", (0.64, 0.21, 0.17, 1.0), roughness=0.76, metallic=0.0)
+    gold_mat = make_material("MutedGoldHeart", (0.86, 0.70, 0.46, 1.0), roughness=0.52, metallic=0.18)
 
     disc = build_scalloped_wax_disc()
     disc.data.materials.append(wax_mat)

@@ -7,7 +7,7 @@ extends CanvasLayer
 
 const HEART_CURSOR_SCRIPT_PATH: String = "res://scripts/prototype_d/heart_resource_cursor.gd"
 const WAX_SEAL_GLB_PATH: String = "res://assets/fusion/models/heart_wax_seal.glb"
-const POINTER_TRAIL_OFFSET: Vector2 = Vector2(36.0, 28.0)
+const POINTER_TRAIL_OFFSET: Vector2 = Vector2(78.0, 56.0)
 
 var _svc: SubViewportContainer = null
 var _vp: SubViewport = null
@@ -23,6 +23,7 @@ var _last_screen_pos: Vector2 = Vector2(960.0, 520.0)
 var _active_hearts_target: int = 20
 var _parked_mode: bool = false
 var _initialized: bool = false
+var _shutting_down: bool = false
 
 
 func _ready() -> void:
@@ -36,7 +37,7 @@ func _exit_tree() -> void:
 
 
 func ensure_built() -> void:
-	if _initialized:
+	if _initialized or _shutting_down:
 		return
 	_initialized = true
 
@@ -146,9 +147,12 @@ func screen_to_world(screen_pos: Vector2) -> Vector3:
 func set_cursor_visible(show_cursor: bool) -> void:
 	ensure_built()
 	if _cursor != null:
-		_cursor.visible = show_cursor
+		_cursor.visible = show_cursor and (not _parked_mode or _seal_medallion == null or not _seal_medallion.visible)
 	if not show_cursor and _seal_medallion != null:
 		_seal_medallion.visible = false
+	if _vp != null:
+		var any_vis: bool = show_cursor or (_seal_medallion != null and _seal_medallion.visible)
+		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if any_vis else SubViewport.UPDATE_DISABLED
 
 
 func set_parked(parked: bool, park_screen_pos: Vector2 = Vector2(822.0, 468.0), show_seal_medallion: bool = false) -> void:
@@ -171,6 +175,8 @@ func set_parked(parked: bool, park_screen_pos: Vector2 = Vector2(822.0, 468.0), 
 			_cursor.visible = true
 		if _seal_medallion != null:
 			_seal_medallion.visible = false
+	if _vp != null:
+		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 
 
 func set_pointer_screen(screen_pos: Vector2, snap: bool = false) -> void:
@@ -244,8 +250,17 @@ func get_cursor_node() -> Node3D:
 
 
 func prepare_shutdown() -> void:
+	_shutting_down = true
+	if _vp != null and is_instance_valid(_vp):
+		_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	if _cursor != null and is_instance_valid(_cursor) and _cursor.has_method("cleanup"):
 		_cursor.call("cleanup")
+	if _svc != null and is_instance_valid(_svc):
+		_svc.queue_free()
+	_svc = null
+	_vp = null
+	_world = null
+	_cam = null
 	_cursor = null
 	_seal_medallion = null
 	_initialized = false

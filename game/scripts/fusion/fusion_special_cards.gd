@@ -91,7 +91,7 @@ class WedgeCard extends BaseSpecialCard:
 	var _open_vel: float = 0.0
 
 	func _ready() -> void:
-		size = Vector2(460.0, 128.0)
+		size = Vector2(460.0, 152.0)
 		custom_minimum_size = size
 		pivot_offset = size * 0.5
 
@@ -189,13 +189,13 @@ class WedgeCard extends BaseSpecialCard:
 		_draw_text_centered("明天", right_rect.get_center(), 26, Color(0.24, 0.18, 0.15, 1.0))
 
 		if not _completed:
-			var pulse: float = 0.5 + 0.5 * sin(_time * 3.0)
+			var pulse: float = 0.5 + 0.5 * sin(_time * 3.0) if not reduced_motion else 0.5
 			var seam_x: float = size.x * 0.5
 			draw_line(Vector2(seam_x, 12.0), Vector2(seam_x, 86.0), Color(0.82, 0.28, 0.22, 0.65 + pulse * 0.25), 4.0, true)
-			var arrow_y: float = 104.0 + (sin(_time * 3.4) * 3.0 if not reduced_motion else 0.0)
+			var arrow_y: float = 124.0 + (sin(_time * 3.4) * 3.0 if not reduced_motion else 0.0)
 			_draw_hint_pill("按住红缝往下撑开", Vector2(seam_x, arrow_y), 16)
 		else:
-			_draw_hint_pill("已留给明早 ♥", Vector2(size.x * 0.5, 108.0), 16)
+			_draw_hint_pill("已留给明早 ♥", Vector2(size.x * 0.5, 126.0), 16)
 
 
 class ReorderCard extends BaseSpecialCard:
@@ -249,6 +249,8 @@ class ReorderCard extends BaseSpecialCard:
 					if center.distance_to(_slot_rect.get_center()) <= 78.0:
 						_snap_home()
 					else:
+						if reduced_motion:
+							_tile_pos = _tile_home
 						stroke_cancelled.emit(card_id, stamp_tag)
 					queue_redraw()
 					accept_event()
@@ -364,6 +366,7 @@ class HoldCutCard extends BaseSpecialCard:
 			if _regen_timer <= 0.0:
 				_symptom_fade = 0.0
 				_shake_t = 1.0
+				_regrew_once = true
 				_hint_msg = "根没断，它又长回来了 → 划断「你总是」"
 				sub_feedback.emit("symptom_regrew")
 			queue_redraw()
@@ -378,7 +381,6 @@ class HoldCutCard extends BaseSpecialCard:
 					if _sym_rect.has_point(mb.position):
 						_symptom_fade = 1.0
 						_regen_timer = 1.4
-						_regrew_once = true
 						_hint_msg = "好像剪了表层……"
 						queue_redraw()
 						accept_event()

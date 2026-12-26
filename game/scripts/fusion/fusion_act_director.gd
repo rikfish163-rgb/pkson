@@ -36,6 +36,7 @@ var _hearts_current: int = 20
 var _growth_current: float = 0.72
 var _family_boundary_locked: bool = false
 var _boundary_choice_id: String = ""
+var _boundary_submitted: bool = false
 var _reduced_motion: bool = false
 var _tap_replace_drag: bool = false
 var _advance_token: int = 0
@@ -133,7 +134,7 @@ func apply_settings(settings: Dictionary) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _cursor_overlay == null:
+	if not _active or _cursor_overlay == null:
 		return
 	if event is InputEventMouseMotion:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
@@ -152,6 +153,7 @@ func begin_act_1() -> void:
 	_hearts_start = 20
 	_family_boundary_locked = false
 	_boundary_choice_id = ""
+	_boundary_submitted = false
 	_day1_stroke_points.clear()
 	_acts_visited.clear()
 	_plates_rendered.clear()
@@ -329,8 +331,13 @@ func _on_card_completed(card_id: String, verb: int, screen_center: Vector2, tag:
 	var sfx: String = String(cdef.get("sfx", "sfx_paper_rustle"))
 	var mood_after: int = int(cdef.get("mood_after", NarrativeTypes.LightingMood.WARM_LAMP))
 
-	_hearts_current = maxi(_hearts_current, next_hearts)
-	_growth_current = maxf(_growth_current, next_growth)
+	var delta_h: int = 4
+	if verb == FusionTypes.VerbKind.WAX_SEAL:
+		delta_h = 4
+	elif verb == FusionTypes.VerbKind.HOLD_CUT:
+		delta_h = 6
+	_hearts_current = clampi(maxi(_hearts_current + delta_h, next_hearts), 20, 54)
+	_growth_current = clampf(maxf(_growth_current, next_growth), 0.72, 1.32)
 	_play_sfx(sfx)
 
 	if _cursor_overlay != null:
@@ -380,6 +387,9 @@ func _on_card_completed(card_id: String, verb: int, screen_center: Vector2, tag:
 
 
 func _on_boundary_chosen(choice_id: String, locked: bool) -> void:
+	if _boundary_submitted:
+		return
+	_boundary_submitted = true
 	_family_boundary_locked = locked
 	_boundary_choice_id = choice_id
 	_boundary_box.visible = false
@@ -413,8 +423,10 @@ func _schedule_show_keepsake_postcard() -> void:
 		_clear_cards()
 		_keepsake_panel.visible = true
 		if _cursor_overlay != null:
-			# Park the Blender 3D wax seal cleanly in the bottom-right stamp corner (0% text overlap!)
-			_cursor_overlay.set_parked(true, Vector2(820.0, 466.0), _cursor_overlay.has_seal_medallion())
+			var pr: Rect2 = _keepsake_panel.get_global_rect()
+			var park_pt := Vector2(pr.end.x - 36.0, pr.end.y - 54.0) if pr.size.x > 100.0 else Vector2(820.0, 466.0)
+			# Park the matte Blender 3D wax seal cleanly in the bottom-right stamp corner (0% text overlap!)
+			_cursor_overlay.set_parked(true, park_pt, _cursor_overlay.has_seal_medallion())
 		fusion_finished.emit()
 	)
 
@@ -623,6 +635,10 @@ func _sync_diegetic_hearts_badge() -> void:
 func _clear_cards() -> void:
 	for node: Control in _active_nodes:
 		if is_instance_valid(node):
+			node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			node.visible = false
+			if node.get_parent() != null:
+				node.get_parent().remove_child(node)
 			node.queue_free()
 	_active_nodes.clear()
 

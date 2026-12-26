@@ -25,7 +25,7 @@ const FLIGHT_OUT_COLOR_WARM: Color = Color("#E56A56")
 const FLIGHT_IN_COLOR_CORE: Color = Color("#F07F68")
 const FLIGHT_IN_COLOR_GOLD: Color = Color("#F4C48E")
 
-const STAMP_EXIT_DURATION: float = 0.44
+const STAMP_EXIT_DURATION: float = 0.08
 const STAMP_Y_OFFSET: float = 0.009
 
 var _initialized: bool = false

@@ -15,8 +15,8 @@ signal return_to_title_requested()
 
 const FONT_PATH: String = "res://assets/fonts/lxgw_wenkai.ttf"
 const FONT_SCALES: Array[float] = [1.0, 1.2, 1.35]
-const CORNER_IDLE_ALPHA: float = 0.20
-const CORNER_ACTIVE_ALPHA: float = 0.78
+const CORNER_IDLE_ALPHA: float = 0.72
+const CORNER_ACTIVE_ALPHA: float = 0.96
 
 ## Warm-paper journal palette (high readability WCAG AAA on cream linen, zero cold slate).
 const COLOR_BACKDROP: Color = Color(0.145, 0.118, 0.094, 0.56)

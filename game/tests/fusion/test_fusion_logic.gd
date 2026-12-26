@@ -74,12 +74,14 @@ func _run() -> void:
 	_check(rc.is_completed(), "Dragging shy tile into warm slot must complete")
 	rc.queue_free()
 
-	# 4. HOLD_CUT test (symptom regrows, root cut finishes)
+	# 4. HOLD_CUT test (symptom regrows AFTER real 1.4s timer, root cut finishes)
 	var hc := FusionSpecialCards.HoldCutCard.new()
 	root.add_child(hc)
 	await process_frame
 	_send_click(hc, Vector2(280.0, 50.0))
-	_check(hc.has_regrown_once() and not hc.is_completed(), "Clicking symptom must trigger regen, not complete")
+	_check(not hc.has_regrown_once() and not hc.is_completed(), "Symptom click must start regen timer before marking regrown")
+	hc._process(1.5)
+	_check(hc.has_regrown_once() and not hc.is_completed(), "After 1.5s, symptom must have genuinely regrown")
 	_send_drag(hc, Vector2(34.0, 50.0), Vector2(168.0, 50.0))
 	_check(hc.is_completed(), "Cutting root qualifier must complete HoldCutCard")
 	hc.queue_free()

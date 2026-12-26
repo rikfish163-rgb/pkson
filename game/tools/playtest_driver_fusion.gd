@@ -110,21 +110,38 @@ func _run() -> void:
 	await _wait_for_act("act3", 180)
 	await _record_wait(14)
 
-	# === ACT 3: Outage Hallway (Shy-Fleeing REORDER) ===
-	var reorder_card: FusionSpecialCards.ReorderCard = _director.get_active_cards()[0] as FusionSpecialCards.ReorderCard
-	if not await _perform_reorder_strip(reorder_card, "reorder_kindness"):
-		printerr("PLAYTEST_FAIL: act3_reorder_kindness failed")
-		quit(2)
-		return
+	# === ACT 3: Outage Hallway (Warm Light STRIKE + Shy-Fleeing REORDER) ===
+	var act3_cards: Array[Control] = _director.get_active_cards()
+	if act3_cards.size() >= 2:
+		if not await _perform_strike_strip(act3_cards[0] as FusionWordCard, ""):
+			printerr("PLAYTEST_FAIL: act3_strike_warm_light failed")
+			quit(2)
+			return
+		await _record_wait(8)
+		var reorder_card: FusionSpecialCards.ReorderCard = act3_cards[1] as FusionSpecialCards.ReorderCard
+		if not await _perform_reorder_strip(reorder_card, "reorder_kindness"):
+			printerr("PLAYTEST_FAIL: act3_reorder_kindness failed")
+			quit(2)
+			return
+	else:
+		var reorder_card_fb: FusionSpecialCards.ReorderCard = act3_cards[0] as FusionSpecialCards.ReorderCard
+		if not await _perform_reorder_strip(reorder_card_fb, "reorder_kindness"):
+			printerr("PLAYTEST_FAIL: act3_reorder_kindness failed")
+			quit(2)
+			return
 	_save_shot("04_act3_hallway_reorder.png")
 	await _wait_for_act("act4", 180)
 	await _record_wait(14)
 
 	# === ACT 4: Dusk Doorway (Symptom Regen Probe + Root HOLD_CUT + Boundary Pill) ===
 	var hold_card: FusionSpecialCards.HoldCutCard = _director.get_active_cards()[0] as FusionSpecialCards.HoldCutCard
-	# First click the symptom to prove it triggers regeneration instead of winning!
+	# First click the symptom and wait for genuine 1.4s regeneration!
 	await _click_at(hold_card.get_symptom_center_screen())
-	await _record_wait(12)
+	var regen_guard: int = 0
+	while not hold_card.has_regrown_once() and regen_guard < 160:
+		await process_frame
+		_sample_audio_and_maybe_record(regen_guard)
+		regen_guard += 1
 	_persona_results["symptom_regen_observed"] = hold_card.has_regrown_once() and not hold_card.is_completed()
 	if not await _perform_hold_cut(hold_card):
 		printerr("PLAYTEST_FAIL: act4_hold_cut failed")
@@ -353,20 +370,21 @@ func _perform_wax_seal_strip(card: FusionSpecialCards.WaxSealCard, strip_name: S
 	_director.fusion_completed_card.connect(cb)
 	var c: Vector2 = card.get_seal_center_screen()
 	await _move_mouse_smooth(c, 8)
-	await _record_wait(10)
+	await _record_wait(6)
 	_save_shot("motion_%s_t0.png" % strip_name)
 	_send_mouse_button(c, true)
-	await _record_wait(12)
+	# True mid-hold capture timing (~30% and ~68% of 0.85s hold)
+	await _record_wait(10)
 	_save_shot("motion_%s_t1.png" % strip_name)
-	await _record_wait(16)
+	await _record_wait(12)
 	_save_shot("motion_%s_t2.png" % strip_name)
 	var guard: int = 0
-	while not seen[0] and guard < 120:
+	while not seen[0] and guard < 180:
 		await process_frame
 		_sample_audio_and_maybe_record(guard)
 		guard += 1
 	_send_mouse_button(c, false)
-	await _record_wait(12)
+	await _record_wait(10)
 	_save_shot("motion_%s_t3.png" % strip_name)
 	if _director.fusion_completed_card.is_connected(cb):
 		_director.fusion_completed_card.disconnect(cb)

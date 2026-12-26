@@ -1,11 +1,13 @@
 class_name FusionCursorOverlay
 extends CanvasLayer
 
-## Transparent 3D overlay hosting HeartResourceCursor3D cleanly over SceneStage25D.
-## Strictly mouse_filter = MOUSE_FILTER_IGNORE so 2D UI & paper cards receive real inputs.
-## Maps 2D viewport coordinates onto the XZ plane (y = 0) via Camera3D ray intersection.
+## Transparent 3D overlay hosting a harmonized watercolor-cinnabar HeartResourceCursor3D
+## plus the Blender 5.3.1 beveled 3D Heart Wax Seal Medallion for Act 5's morning postcard.
+## Trails subtly to the lower-right of the pointer so characters stay 100% readable!
 
 const HEART_CURSOR_SCRIPT_PATH: String = "res://scripts/prototype_d/heart_resource_cursor.gd"
+const WAX_SEAL_GLB_PATH: String = "res://assets/fusion/models/heart_wax_seal.glb"
+const POINTER_TRAIL_OFFSET: Vector2 = Vector2(36.0, 28.0)
 
 var _svc: SubViewportContainer = null
 var _vp: SubViewport = null
@@ -15,9 +17,11 @@ var _env: WorldEnvironment = null
 var _key_light: DirectionalLight3D = null
 var _fill_light: DirectionalLight3D = null
 var _cursor: Node3D = null
+var _seal_medallion: Node3D = null
 var _plane: Plane = Plane(Vector3.UP, 0.0)
-var _last_screen_pos: Vector2 = Vector2(960.0, 220.0)
+var _last_screen_pos: Vector2 = Vector2(960.0, 520.0)
 var _active_hearts_target: int = 20
+var _parked_mode: bool = false
 var _initialized: bool = false
 
 
@@ -58,38 +62,39 @@ func ensure_built() -> void:
 	_world.name = "HeartCursorWorld"
 	_vp.add_child(_world)
 
-	var env_res: Environment = Environment.new()
+	var env_res := Environment.new()
 	env_res.background_mode = Environment.BG_CLEAR_COLOR
 	env_res.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env_res.ambient_light_color = Color(1.0, 0.90, 0.80, 1.0)
-	env_res.ambient_light_energy = 0.72
+	env_res.ambient_light_color = Color(0.98, 0.89, 0.80, 1.0)
+	env_res.ambient_light_energy = 0.62
 	env_res.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	_env = WorldEnvironment.new()
 	_env.name = "HeartCursorEnv"
 	_env.environment = env_res
 	_world.add_child(_env)
 
+	# Elevated softer camera so the 20 -> 54 heart cluster reads refined and painterly
 	_cam = Camera3D.new()
 	_cam.name = "HeartCursorCamera"
-	_cam.fov = 38.0
+	_cam.fov = 36.0
 	_cam.near = 0.1
-	_cam.far = 40.0
-	_cam.position = Vector3(0.0, 9.6, 4.6)
+	_cam.far = 45.0
+	_cam.position = Vector3(0.0, 12.6, 5.4)
 	_world.add_child(_cam)
 	_cam.look_at(Vector3(0.0, 0.0, 0.25), Vector3.UP)
 	_cam.make_current()
 
 	_key_light = DirectionalLight3D.new()
 	_key_light.name = "WarmKeyLight"
-	_key_light.light_color = Color(1.0, 0.92, 0.80, 1.0)
-	_key_light.light_energy = 1.65
-	_key_light.rotation_degrees = Vector3(-52.0, 32.0, 0.0)
+	_key_light.light_color = Color(1.0, 0.90, 0.78, 1.0)
+	_key_light.light_energy = 1.25
+	_key_light.rotation_degrees = Vector3(-54.0, 34.0, 0.0)
 	_world.add_child(_key_light)
 
 	_fill_light = DirectionalLight3D.new()
 	_fill_light.name = "SoftFillLight"
-	_fill_light.light_color = Color(0.95, 0.84, 0.82, 1.0)
-	_fill_light.light_energy = 0.65
+	_fill_light.light_color = Color(0.92, 0.82, 0.78, 1.0)
+	_fill_light.light_energy = 0.50
 	_fill_light.rotation_degrees = Vector3(-28.0, -140.0, 0.0)
 	_world.add_child(_fill_light)
 
@@ -105,7 +110,18 @@ func ensure_built() -> void:
 			if _cursor.has_method("set_active_hearts"):
 				_cursor.call("set_active_hearts", _active_hearts_target)
 			if _cursor.has_method("snap_to_world_pos"):
-				_cursor.call("snap_to_world_pos", screen_to_world(_last_screen_pos))
+				_cursor.call("snap_to_world_pos", screen_to_world(_last_screen_pos + POINTER_TRAIL_OFFSET))
+
+	# Load Blender 5.3.1 procedural 3D wax seal medallion (shown in Act 5 postcard corner)
+	if ResourceLoader.exists(WAX_SEAL_GLB_PATH):
+		var seal_scene: PackedScene = load(WAX_SEAL_GLB_PATH) as PackedScene
+		if seal_scene != null:
+			_seal_medallion = seal_scene.instantiate() as Node3D
+			if _seal_medallion != null:
+				_seal_medallion.name = "HeartWaxSealMedallion3D"
+				_seal_medallion.scale = Vector3.ONE * 1.15
+				_seal_medallion.visible = false
+				_world.add_child(_seal_medallion)
 
 
 func screen_to_world(screen_pos: Vector2) -> Vector3:
@@ -117,22 +133,53 @@ func screen_to_world(screen_pos: Vector2) -> Vector3:
 	var win_size: Vector2 = get_viewport().get_visible_rect().size if get_viewport() != null else vp_size
 	if win_size.x <= 1.0 or win_size.y <= 1.0:
 		win_size = vp_size
-	var mapped: Vector2 = Vector2(screen_pos.x * vp_size.x / win_size.x, screen_pos.y * vp_size.y / win_size.y)
+	var mapped := Vector2(screen_pos.x * vp_size.x / win_size.x, screen_pos.y * vp_size.y / win_size.y)
 	var origin: Vector3 = _cam.project_ray_origin(mapped)
 	var normal: Vector3 = _cam.project_ray_normal(mapped)
 	var hit: Variant = _plane.intersects_ray(origin, normal)
 	if hit is Vector3:
 		var p: Vector3 = hit as Vector3
-		return Vector3(clampf(p.x, -7.0, 7.0), 0.16, clampf(p.z, -4.2, 4.2))
+		return Vector3(clampf(p.x, -8.5, 8.5), 0.14, clampf(p.z, -5.0, 5.0))
 	return Vector3.ZERO
+
+
+func set_cursor_visible(show_cursor: bool) -> void:
+	ensure_built()
+	if _cursor != null:
+		_cursor.visible = show_cursor
+	if not show_cursor and _seal_medallion != null:
+		_seal_medallion.visible = false
+
+
+func set_parked(parked: bool, park_screen_pos: Vector2 = Vector2(822.0, 468.0), show_seal_medallion: bool = false) -> void:
+	ensure_built()
+	_parked_mode = parked
+	if parked:
+		var wp: Vector3 = screen_to_world(park_screen_pos)
+		if _cursor != null and _cursor.has_method("set_target_world_pos"):
+			_cursor.call("set_target_world_pos", wp)
+		if _cursor != null:
+			_cursor.visible = not show_seal_medallion
+		if _seal_medallion != null:
+			_seal_medallion.visible = show_seal_medallion
+			if show_seal_medallion:
+				_seal_medallion.position = Vector3(wp.x, 0.14, wp.z)
+				# GLB face normal lies along -Z after export_yup=True; rotate +90° around X so gold heart faces +Y toward camera
+				_seal_medallion.rotation_degrees = Vector3(90.0, -10.0, 0.0)
+	else:
+		if _cursor != null:
+			_cursor.visible = true
+		if _seal_medallion != null:
+			_seal_medallion.visible = false
 
 
 func set_pointer_screen(screen_pos: Vector2, snap: bool = false) -> void:
 	ensure_built()
 	_last_screen_pos = screen_pos
-	if _cursor == null:
+	if _parked_mode or _cursor == null:
 		return
-	var wp: Vector3 = screen_to_world(screen_pos)
+	var offset: Vector2 = Vector2.ZERO if snap else POINTER_TRAIL_OFFSET
+	var wp: Vector3 = screen_to_world(screen_pos + offset)
 	if snap and _cursor.has_method("snap_to_world_pos"):
 		_cursor.call("snap_to_world_pos", wp)
 	elif _cursor.has_method("set_target_world_pos"):
@@ -176,11 +223,6 @@ func absorb_love_from_screen(screen_pos: Vector2, count: int = 8) -> void:
 		_cursor.call("absorb_love_from", screen_to_world(screen_pos), count)
 
 
-func launch_hearts_between_screens(from_screen: Vector2, to_screen: Vector2, count: int = 6) -> void:
-	if _cursor != null and _cursor.has_method("launch_hearts_to"):
-		_cursor.call("launch_hearts_to", screen_to_world(from_screen), screen_to_world(to_screen), count)
-
-
 func get_heart_count() -> int:
 	if _cursor != null and _cursor.has_method("get_visible_heart_count"):
 		return int(_cursor.call("get_visible_heart_count"))
@@ -193,16 +235,8 @@ func get_love_growth() -> float:
 	return 0.72
 
 
-func get_active_stamp_count() -> int:
-	if _cursor != null and _cursor.has_method("get_active_stamp_count"):
-		return int(_cursor.call("get_active_stamp_count"))
-	return 0
-
-
-func get_active_flight_count() -> int:
-	if _cursor != null and _cursor.has_method("get_active_flight_count"):
-		return int(_cursor.call("get_active_flight_count"))
-	return 0
+func has_seal_medallion() -> bool:
+	return _seal_medallion != null
 
 
 func get_cursor_node() -> Node3D:
@@ -213,4 +247,5 @@ func prepare_shutdown() -> void:
 	if _cursor != null and is_instance_valid(_cursor) and _cursor.has_method("cleanup"):
 		_cursor.call("cleanup")
 	_cursor = null
+	_seal_medallion = null
 	_initialized = false

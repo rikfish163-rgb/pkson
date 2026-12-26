@@ -116,7 +116,8 @@ func bind_dependencies(stage: SceneStage25D, cursor_overlay: FusionCursorOverlay
 	if _cursor_overlay != null:
 		_cursor_overlay.set_morph_state(0)
 		_cursor_overlay.set_love_progress(0, 0.72, 20)
-		_cursor_overlay.set_pointer_screen(Vector2(900.0, 315.0), true)
+		_cursor_overlay.set_parked(false)
+		_cursor_overlay.set_cursor_visible(false) # Keep serene Title window 100% pure
 
 
 func apply_settings(settings: Dictionary) -> void:
@@ -160,6 +161,8 @@ func begin_act_1() -> void:
 	_keepsake_panel.visible = false
 	(_second_pen_ribbon as SecondPenRibbon).stop_replay()
 	if _cursor_overlay != null:
+		_cursor_overlay.set_parked(false)
+		_cursor_overlay.set_cursor_visible(true)
 		_cursor_overlay.set_morph_state(0)
 		_cursor_overlay.set_love_progress(0, 0.72, 20)
 	_enter_act_by_id("act1")
@@ -370,7 +373,7 @@ func _on_card_completed(card_id: String, verb: int, screen_center: Vector2, tag:
 	if idx >= 0 and idx + 1 < ACT_ORDER.size():
 		var next_act_id: String = ACT_ORDER[idx + 1]
 		var tok: int = _advance_token
-		get_tree().create_timer(1.15).timeout.connect(func() -> void:
+		get_tree().create_timer(1.85).timeout.connect(func() -> void:
 			if _active and tok == _advance_token:
 				_enter_act_by_id(next_act_id)
 		)
@@ -394,7 +397,7 @@ func _on_boundary_chosen(choice_id: String, locked: bool) -> void:
 
 func _schedule_show_keepsake_postcard() -> void:
 	var tok: int = _advance_token
-	get_tree().create_timer(1.05).timeout.connect(func() -> void:
+	get_tree().create_timer(1.65).timeout.connect(func() -> void:
 		if not _active or tok != _advance_token:
 			return
 		for child: Node in _keepsake_list.get_children():
@@ -409,6 +412,9 @@ func _schedule_show_keepsake_postcard() -> void:
 			_keepsake_list.add_child(l)
 		_clear_cards()
 		_keepsake_panel.visible = true
+		if _cursor_overlay != null:
+			# Park the Blender 3D wax seal cleanly in the bottom-right stamp corner (0% text overlap!)
+			_cursor_overlay.set_parked(true, Vector2(820.0, 466.0), _cursor_overlay.has_seal_medallion())
 		fusion_finished.emit()
 	)
 
@@ -426,36 +432,53 @@ func _build_ui() -> void:
 	_card_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_card_layer)
 
+	var cap_pill := PanelContainer.new()
+	cap_pill.name = "ActCaptionPill"
+	cap_pill.position = Vector2(36.0, 22.0)
+	cap_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var cpsb := StyleBoxFlat.new()
+	cpsb.bg_color = Color(0.15, 0.11, 0.08, 0.72)
+	cpsb.border_color = Color(0.95, 0.85, 0.70, 0.34)
+	cpsb.set_border_width_all(1)
+	cpsb.set_corner_radius_all(16)
+	cpsb.content_margin_left = 16.0
+	cpsb.content_margin_right = 16.0
+	cpsb.content_margin_top = 6.0
+	cpsb.content_margin_bottom = 6.0
+	cap_pill.add_theme_stylebox_override("panel", cpsb)
+	add_child(cap_pill)
+
 	_act_caption_label = Label.new()
 	_act_caption_label.name = "ActCaption"
-	_act_caption_label.position = Vector2(44.0, 28.0)
-	_act_caption_label.size = Vector2(360.0, 32.0)
 	_act_caption_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_act_caption_label.add_theme_color_override("font_color", Color(0.98, 0.95, 0.89, 0.94))
-	_act_caption_label.add_theme_color_override("font_shadow_color", Color(0.10, 0.08, 0.06, 0.68))
-	_act_caption_label.add_theme_constant_override("shadow_offset_y", 2)
-	_act_caption_label.add_theme_font_size_override("font_size", 20)
+	_act_caption_label.add_theme_color_override("font_color", Color(0.99, 0.96, 0.90, 0.98))
+	_act_caption_label.add_theme_font_size_override("font_size", 19)
 	if _font != null:
 		_act_caption_label.add_theme_font_override("font", _font)
-	add_child(_act_caption_label)
+	cap_pill.add_child(_act_caption_label)
+
+	var hearts_pill := PanelContainer.new()
+	hearts_pill.name = "HeartsWarmthPill"
+	hearts_pill.anchor_left = 1.0
+	hearts_pill.anchor_right = 1.0
+	hearts_pill.offset_left = -224.0
+	hearts_pill.offset_right = -78.0
+	hearts_pill.offset_top = 22.0
+	hearts_pill.offset_bottom = 58.0
+	hearts_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hearts_pill.add_theme_stylebox_override("panel", cpsb)
+	add_child(hearts_pill)
 
 	_hearts_badge = Label.new()
 	_hearts_badge.name = "DiegeticHeartSignifier"
-	_hearts_badge.anchor_left = 1.0
-	_hearts_badge.anchor_right = 1.0
-	_hearts_badge.offset_left = -280.0
-	_hearts_badge.offset_right = -78.0
-	_hearts_badge.offset_top = 28.0
-	_hearts_badge.offset_bottom = 60.0
-	_hearts_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hearts_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hearts_badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_hearts_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_hearts_badge.add_theme_color_override("font_color", Color(1.0, 0.84, 0.78, 0.96))
-	_hearts_badge.add_theme_color_override("font_shadow_color", Color(0.10, 0.06, 0.05, 0.68))
-	_hearts_badge.add_theme_constant_override("shadow_offset_y", 2)
-	_hearts_badge.add_theme_font_size_override("font_size", 18)
+	_hearts_badge.add_theme_color_override("font_color", Color(1.0, 0.80, 0.74, 0.98))
+	_hearts_badge.add_theme_font_size_override("font_size", 17)
 	if _font != null:
 		_hearts_badge.add_theme_font_override("font", _font)
-	add_child(_hearts_badge)
+	hearts_pill.add_child(_hearts_badge)
 
 	_subtitle_panel = PanelContainer.new()
 	_subtitle_panel.name = "FusionSubtitleBar"

@@ -107,7 +107,7 @@ func _run() -> void:
 		quit(2)
 		return
 	_save_shot("03_act2_night_desk_wedge.png")
-	await _wait_for_act("act3", 140)
+	await _wait_for_act("act3", 180)
 	await _record_wait(14)
 
 	# === ACT 3: Outage Hallway (Shy-Fleeing REORDER) ===
@@ -117,7 +117,7 @@ func _run() -> void:
 		quit(2)
 		return
 	_save_shot("04_act3_hallway_reorder.png")
-	await _wait_for_act("act4", 140)
+	await _wait_for_act("act4", 180)
 	await _record_wait(14)
 
 	# === ACT 4: Dusk Doorway (Symptom Regen Probe + Root HOLD_CUT + Boundary Pill) ===
@@ -146,7 +146,12 @@ func _run() -> void:
 		printerr("PLAYTEST_FAIL: act5_wax_seal failed")
 		quit(2)
 		return
-	await _record_wait(85)
+	var guard_pk: int = 0
+	while not _director.is_keepsake_visible() and guard_pk < 180:
+		await process_frame
+		_sample_audio_and_maybe_record(guard_pk)
+		guard_pk += 1
+	await _record_wait(16)
 	_save_shot("05_act5_morning_keepsake.png")
 
 	var snap_a: Dictionary = _director.get_telemetry_snapshot()
@@ -312,7 +317,7 @@ func _perform_reorder_strip(card: FusionSpecialCards.ReorderCard, strip_name: St
 	_save_shot("motion_%s_t2.png" % strip_name)
 	await _move_mouse_smooth(p1, 5)
 	_send_mouse_button(p1, false)
-	await _record_wait(14)
+	await _record_wait(8)
 	_save_shot("motion_%s_t3.png" % strip_name)
 	if _director.fusion_completed_card.is_connected(cb):
 		_director.fusion_completed_card.disconnect(cb)
@@ -348,11 +353,12 @@ func _perform_wax_seal_strip(card: FusionSpecialCards.WaxSealCard, strip_name: S
 	_director.fusion_completed_card.connect(cb)
 	var c: Vector2 = card.get_seal_center_screen()
 	await _move_mouse_smooth(c, 8)
+	await _record_wait(10)
 	_save_shot("motion_%s_t0.png" % strip_name)
 	_send_mouse_button(c, true)
-	await _record_wait(28)
+	await _record_wait(12)
 	_save_shot("motion_%s_t1.png" % strip_name)
-	await _record_wait(32)
+	await _record_wait(16)
 	_save_shot("motion_%s_t2.png" % strip_name)
 	var guard: int = 0
 	while not seen[0] and guard < 120:
@@ -360,7 +366,7 @@ func _perform_wax_seal_strip(card: FusionSpecialCards.WaxSealCard, strip_name: S
 		_sample_audio_and_maybe_record(guard)
 		guard += 1
 	_send_mouse_button(c, false)
-	await _record_wait(16)
+	await _record_wait(12)
 	_save_shot("motion_%s_t3.png" % strip_name)
 	if _director.fusion_completed_card.is_connected(cb):
 		_director.fusion_completed_card.disconnect(cb)

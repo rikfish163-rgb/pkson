@@ -67,6 +67,19 @@ class BaseSpecialCard extends Control:
 		var asc: float = _font.get_ascent(fsize)
 		draw_string(_font, Vector2(center.x - sz.x * 0.5, center.y + asc * 0.34), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, col)
 
+	func _draw_hint_pill(txt: String, center: Vector2, fsize: int = 16) -> void:
+		if _font == null or txt.is_empty():
+			return
+		var sz: Vector2 = _font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize)
+		var rect := Rect2(Vector2(center.x - sz.x * 0.5 - 16.0, center.y - 15.0), Vector2(sz.x + 32.0, 30.0))
+		var psb := StyleBoxFlat.new()
+		psb.bg_color = Color(0.15, 0.11, 0.08, 0.78)
+		psb.border_color = Color(0.95, 0.85, 0.70, 0.36)
+		psb.set_border_width_all(1)
+		psb.set_corner_radius_all(15)
+		draw_style_box(psb, rect)
+		_draw_text_centered(txt, center, fsize, Color(0.99, 0.96, 0.90, 0.98))
+
 
 class WedgeCard extends BaseSpecialCard:
 	## Elastic seam "今晚 | 明天": press & drag downward/outward >= 58% to pry open;
@@ -178,11 +191,11 @@ class WedgeCard extends BaseSpecialCard:
 		if not _completed:
 			var pulse: float = 0.5 + 0.5 * sin(_time * 3.0)
 			var seam_x: float = size.x * 0.5
-			draw_line(Vector2(seam_x, 12.0), Vector2(seam_x, 86.0), Color(0.86, 0.22, 0.18, 0.65 + pulse * 0.25), 4.0, true)
-			var arrow_y: float = 98.0 + (sin(_time * 3.6) * 4.0 if not reduced_motion else 0.0)
-			_draw_text_centered("按住往下撑开", Vector2(seam_x, arrow_y + 10.0), 16, Color(0.98, 0.94, 0.86, 0.94))
+			draw_line(Vector2(seam_x, 12.0), Vector2(seam_x, 86.0), Color(0.82, 0.28, 0.22, 0.65 + pulse * 0.25), 4.0, true)
+			var arrow_y: float = 104.0 + (sin(_time * 3.4) * 3.0 if not reduced_motion else 0.0)
+			_draw_hint_pill("按住红缝往下撑开", Vector2(seam_x, arrow_y), 16)
 		else:
-			_draw_text_centered("已留给明早 ♥", Vector2(size.x * 0.5, 108.0), 16, Color(1.0, 0.86, 0.78, 0.96))
+			_draw_hint_pill("已留给明早 ♥", Vector2(size.x * 0.5, 108.0), 16)
 
 
 class ReorderCard extends BaseSpecialCard:
@@ -302,7 +315,7 @@ class ReorderCard extends BaseSpecialCard:
 		_draw_text_centered("谢谢你", tr.get_center(), 25, Color(0.58, 0.18, 0.13, 1.0))
 
 		var cap: String = "轻轻拖进空位，接住这份好意" if not _completed else "接住了这份暖 ♥"
-		_draw_text_centered(cap, Vector2(180.0, 128.0), 16, Color(0.98, 0.94, 0.86, 0.94))
+		_draw_hint_pill(cap, Vector2(210.0, 128.0), 16)
 
 
 class HoldCutCard extends BaseSpecialCard:
@@ -447,7 +460,7 @@ class HoldCutCard extends BaseSpecialCard:
 			_draw_paper_box(done_rect, false)
 			_draw_text_centered("我有自己的步调", done_rect.get_center(), 29, Color(0.58, 0.18, 0.13, 1.0))
 
-		_draw_text_centered(_hint_msg, Vector2(size.x * 0.5, 112.0), 16, Color(0.98, 0.94, 0.86, 0.95))
+		_draw_hint_pill(_hint_msg, Vector2(size.x * 0.5, 114.0), 16)
 
 
 class WaxSealCard extends BaseSpecialCard:
@@ -507,23 +520,23 @@ class WaxSealCard extends BaseSpecialCard:
 
 	func _draw() -> void:
 		var c := Vector2(size.x * 0.5, 92.0)
-		var base_r: float = 58.0 + (sin(_time * 2.4) * 3.0 if (not _completed and not reduced_motion) else 0.0)
-		# Soft warm glow ring
-		draw_circle(c, base_r + 16.0, Color(0.99, 0.78, 0.52, 0.22 + _hold_t * 0.28))
-		# Cream wax disc base
-		draw_circle(c, base_r, Color(0.976, 0.946, 0.888, 0.92))
-		# Progress ring while pressing
+		var base_r: float = 62.0 + (sin(_time * 2.4) * 2.5 if (not _completed and not reduced_motion) else 0.0)
+		# Warm dark shadow ring so the seal pops crisply against bright sunlit windows
+		draw_circle(c + Vector2(0.0, 6.0), base_r + 6.0, Color(0.18, 0.11, 0.08, 0.30))
+		draw_circle(c, base_r + 12.0, Color(0.98, 0.76, 0.50, 0.24 + _hold_t * 0.26))
+		# Cream wax disc base with bold terracotta rim
+		draw_circle(c, base_r, Color(0.976, 0.942, 0.880, 0.98))
 		if _hold_t > 0.01 and not _completed:
-			draw_arc(c, base_r + 4.0, -PI * 0.5, -PI * 0.5 + TAU * _hold_t, 48, Color(0.84, 0.18, 0.16, 0.95), 7.0, true)
+			draw_arc(c, base_r + 4.0, -PI * 0.5, -PI * 0.5 + TAU * _hold_t, 48, Color(0.76, 0.20, 0.16, 0.96), 8.0, true)
 		else:
-			draw_arc(c, base_r, 0.0, TAU, 48, Color(0.82, 0.34, 0.26, 0.62), 3.0, true)
+			draw_arc(c, base_r, 0.0, TAU, 48, Color(0.74, 0.24, 0.18, 0.88), 4.0, true)
 
 		if _completed:
-			draw_circle(c, base_r - 4.0, Color(0.82, 0.20, 0.17, 0.96))
-			draw_arc(c, base_r - 12.0, 0.0, TAU, 48, Color(1.0, 0.84, 0.64, 0.78), 2.0, true)
+			draw_circle(c, base_r - 4.0, Color(0.74, 0.20, 0.16, 0.98))
+			draw_arc(c, base_r - 13.0, 0.0, TAU, 48, Color(0.98, 0.82, 0.58, 0.84), 2.5, true)
 			_draw_text_centered("早安", c, 30, Color(1.0, 0.95, 0.88, 1.0))
-			_draw_text_centered("已盖章封存 ♥", Vector2(c.x, 182.0), 17, Color(1.0, 0.94, 0.86, 0.96))
+			_draw_hint_pill("已盖章封存 ♥", Vector2(c.x, 184.0), 16)
 		else:
-			_draw_text_centered("♥", c - Vector2(0.0, 10.0), 36, Color(0.82, 0.18, 0.16, 0.92))
-			_draw_text_centered("封存早安", c + Vector2(0.0, 22.0), 16, Color(0.46, 0.22, 0.18, 0.92))
-			_draw_text_centered("长按盖下火漆印", Vector2(c.x, 182.0), 17, Color(0.98, 0.94, 0.86, 0.95))
+			_draw_text_centered("♥", c - Vector2(0.0, 12.0), 36, Color(0.74, 0.19, 0.16, 0.96))
+			_draw_text_centered("封存早安", c + Vector2(0.0, 22.0), 17, Color(0.30, 0.15, 0.12, 0.98))
+			_draw_hint_pill("长按盖下火漆印", Vector2(c.x, 184.0), 16)

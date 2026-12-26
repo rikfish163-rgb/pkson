@@ -1,0 +1,5 @@
+build/save_some_for_tomorrow/*.apk filter=lfs diff=lfs merge=lfs -text
+build/save_some_for_tomorrow/*.exe filter=lfs diff=lfs merge=lfs -text
+build/save_some_for_tomorrow/*.x86_64 filter=lfs diff=lfs merge=lfs -text
+build/save_some_for_tomorrow/*.mp4 filter=lfs diff=lfs merge=lfs -text
+build/save_some_for_tomorrow/*.idsig filter=lfs diff=lfs merge=lfs -text

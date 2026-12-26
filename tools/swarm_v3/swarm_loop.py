@@ -100,12 +100,25 @@ def _gates_all_passed(gate_report: dict[str, Any]) -> tuple[bool, list[str]]:
 
     gates = gate_report.get("gates")
     if isinstance(gates, dict):
-        failed = [k for k, v in gates.items() if (isinstance(v, dict) and str(v.get("status", "")).upper() != "PASS" and not v.get("passed")) or (isinstance(v, bool) and not v)]
+        if not gates:
+            return False, ["gate_report.gates is empty"]
+        failed = [
+            k for k, v in gates.items()
+            if (isinstance(v, dict) and str(v.get("status", "")).upper() != "PASS" and not v.get("passed"))
+            or (isinstance(v, bool) and not v)
+            or (not isinstance(v, (dict, bool)))
+        ]
         if failed:
             return False, [f"failed gates: {', '.join(failed)}"]
         return True, []
     if isinstance(gates, list):
-        failed = [str(g.get("name", g.get("id", "unknown"))) for g in gates if isinstance(g, dict) and str(g.get("status", "")).upper() != "PASS" and not g.get("passed")]
+        if not gates:
+            return False, ["gate_report.gates is empty"]
+        failed = [
+            str(g.get("name", g.get("id", "unknown")))
+            for g in gates
+            if isinstance(g, dict) and str(g.get("status", "")).upper() != "PASS" and not g.get("passed")
+        ]
         if failed:
             return False, [f"failed gates: {', '.join(failed)}"]
         return True, []
@@ -283,7 +296,7 @@ def cmd_evaluate_promotion(args: argparse.Namespace) -> int:
         },
     }
     print(json.dumps(result, indent=2, ensure_ascii=False))
-    return 0
+    return 0 if decision == "KEEP" else 1
 
 
 def cmd_promote(args: argparse.Namespace) -> int:
@@ -292,9 +305,28 @@ def cmd_promote(args: argparse.Namespace) -> int:
     p = _paths(repo_root, config)
     summary = _load_json(args.summary_json)
 
+    # P0 fail-closed verification: require explicit PASS/KEEP and enforced change budget!
+    gates_status = str(summary.get("gates_status", "")).upper()
+    if gates_status != "PASS":
+        raise SystemExit(f"PROMOTE_REFUSED: explicit gates_status=='PASS' required, got {gates_status!r}")
+    decision = str(summary.get("decision", "KEEP" if summary.get("verified_keep") else "")).upper()
+    if decision != "KEEP":
+        raise SystemExit(f"PROMOTE_REFUSED: explicit decision=='KEEP' required, got {decision!r}")
+
     ledger = load_ledger(p["ledger"]) if p["ledger"].is_file() else create_initial_ledger(config)
     prev_entry = ledger["score_history"][-1] if ledger.get("score_history") else None
     prev_tag = ledger.get("current_tag") or ledger.get("baseline_tag")
+
+    budget_cfg = config.get("change_budget_bootstrap" if not prev_entry else "change_budget_iter", {})
+    budget_res = check_change_budget(
+        repo_root,
+        prev_tag or "HEAD",
+        args.candidate,
+        max_files=int(budget_cfg.get("max_files", 10)),
+        max_net_loc=int(budget_cfg.get("max_net_loc", 650)),
+    )
+    if not budget_res.get("ok"):
+        raise SystemExit(f"PROMOTE_REFUSED: change budget exceeded: {budget_res.get('violations')}")
 
     mainline = config.get("mainline_branch", "swarm/ultimate-fusion")
     promo = atomic_promote_squash(
@@ -308,7 +340,8 @@ def cmd_promote(args: argparse.Namespace) -> int:
             "overall_avg": summary.get("overall_avg"),
             "blind_avg": summary.get("blind_avg"),
             "ab_avg": summary.get("ab_avg"),
-            "gates_status": summary.get("gates_status", "PASS"),
+            "gates_status": gates_status,
+            "decision": decision,
             "timestamp": utc_now_iso(),
         },
     )
@@ -317,7 +350,7 @@ def cmd_promote(args: argparse.Namespace) -> int:
         "tag": args.tag,
         "commit": promo["commit"],
         "timestamp": utc_now_iso(),
-        "gates_status": summary.get("gates_status", "PASS"),
+        "gates_status": gates_status,
         "blind_avg": summary.get("blind_avg"),
         "ab_avg": summary.get("ab_avg"),
         "overall_avg": summary.get("overall_avg"),

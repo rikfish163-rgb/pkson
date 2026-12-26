@@ -131,10 +131,11 @@ func screen_to_world(screen_pos: Vector2) -> Vector3:
 	var vp_size: Vector2 = Vector2(_vp.size)
 	if vp_size.x <= 1.0 or vp_size.y <= 1.0:
 		vp_size = Vector2(1280.0, 720.0)
-	var win_size: Vector2 = get_viewport().get_visible_rect().size if get_viewport() != null else vp_size
-	if win_size.x <= 1.0 or win_size.y <= 1.0:
-		win_size = vp_size
-	var mapped := Vector2(screen_pos.x * vp_size.x / win_size.x, screen_pos.y * vp_size.y / win_size.y)
+	var host_rect: Rect2 = _svc.get_global_rect() if _svc != null else Rect2(Vector2.ZERO, vp_size)
+	if host_rect.size.x <= 1.0 or host_rect.size.y <= 1.0:
+		host_rect = Rect2(Vector2.ZERO, vp_size)
+	var local_pos: Vector2 = screen_pos - host_rect.position
+	var mapped := Vector2(local_pos.x * vp_size.x / host_rect.size.x, local_pos.y * vp_size.y / host_rect.size.y)
 	var origin: Vector3 = _cam.project_ray_origin(mapped)
 	var normal: Vector3 = _cam.project_ray_normal(mapped)
 	var hit: Variant = _plane.intersects_ray(origin, normal)
@@ -209,6 +210,7 @@ func set_love_progress(level: int, growth: float, active_hearts: int = -1) -> vo
 
 
 func set_reduced_motion(enabled: bool) -> void:
+	ensure_built()
 	if _cursor != null and _cursor.has_method("set_reduced_motion"):
 		_cursor.call("set_reduced_motion", enabled)
 

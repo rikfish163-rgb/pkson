@@ -75,7 +75,9 @@ func _run() -> void:
 		quit(2)
 		return
 	await _click_at(enter_btn.get_global_rect().get_center())
-	await _wait_for_act("act1", 60)
+	if not await _wait_for_act("act1", 60):
+		quit(2)
+		return
 	await _record_wait(16)
 
 	# === ACT 1: Rain Commute / Store (Logical Subtraction STRIKE x2) ===
@@ -148,6 +150,7 @@ func _run() -> void:
 		quit(2)
 		return
 	await _record_wait(10)
+	_save_shot("04b_act4_dusk_hold_cut.png")
 	var b_btn: Button = _director.get_boundary_lock_button()
 	if b_btn == null or not b_btn.visible:
 		printerr("PLAYTEST_FAIL: act4 boundary pill missing")
@@ -242,6 +245,7 @@ func _run() -> void:
 
 	var all_ok: bool = (
 		not title_vbar_vis
+		and int(telemetry["watercolor_plates_rendered"]) >= 6
 		and bool(_persona_results["thoughtful"])
 		and bool(_persona_results["random_clicker_did_not_win"])
 		and bool(_persona_results["early_release_cancelled"])
@@ -391,12 +395,14 @@ func _perform_wax_seal_strip(card: FusionSpecialCards.WaxSealCard, strip_name: S
 	return seen[0] or (is_instance_valid(card) and card.is_completed())
 
 
-func _wait_for_act(target_act: String, max_frames: int) -> void:
+func _wait_for_act(target_act: String, max_frames: int) -> bool:
 	for i: int in range(max_frames):
 		if String(_director.get_telemetry_snapshot().get("current_act_id", "")) == target_act:
-			return
+			return true
 		await process_frame
 		_sample_audio_and_maybe_record(i)
+	printerr("PLAYTEST_FAIL: timed out waiting for act '%s'" % target_act)
+	return false
 
 
 func _move_mouse_smooth(target: Vector2, steps: int) -> void:

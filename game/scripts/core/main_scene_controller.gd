@@ -572,6 +572,8 @@ func _enter_title_screen() -> void:
 
 	if _voice_whisper_prompt != null and _voice_whisper_prompt.has_method("dismiss"):
 		_voice_whisper_prompt.call("dismiss", true)
+	if _fusion_director != null:
+		_fusion_director.deactivate_fusion()
 	if _fusion_enabled and _voice_bar != null:
 		_voice_bar.hide_bar(true)
 		_voice_bar.visible = false
@@ -622,8 +624,6 @@ func _enter_title_screen() -> void:
 func _apply_settings_to_all(settings: Dictionary) -> void:
 	if _transition_bridge != null and _transition_bridge.has_method("sync_settings"):
 		_transition_bridge.call("sync_settings", settings)
-		_apply_stage3_settings(settings)
-		return
 
 	var audio: Node = _audio_stage()
 	if audio != null and audio.has_method("apply_settings"):
@@ -791,6 +791,9 @@ func _setup_fusion_layers() -> void:
 		_fusion_director = FusionActDirector.new()
 		_cinema_hud.add_child(_fusion_director)
 		_fusion_director.bind_dependencies(_stage, _fusion_cursor_overlay, _audio_stage())
+		_fusion_director.set_modal_blocker(func() -> bool:
+			return _in_title or _transitioning or (_pause_menu != null and _pause_menu.is_menu_open()) or (_journal != null and _journal.is_journal_open())
+		)
 
 
 func get_fusion_director() -> FusionActDirector:
@@ -807,6 +810,8 @@ func set_fusion_enabled(enabled: bool) -> void:
 
 func _on_title_continue_requested() -> void:
 	_play_ui_sfx(&"sfx_paper_rustle")
+	if _fusion_director != null:
+		_fusion_director.deactivate_fusion()
 	_leave_title_for_story()
 	var sr: Node = _story_runtime()
 	if sr != null:

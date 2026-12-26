@@ -53,19 +53,28 @@ def _record(checks: list[dict[str, Any]], check_id: str, ok: bool, detail: str) 
     checks.append({"id": check_id, "status": "PASS" if ok else "REJECT", "detail": detail})
 
 
+EXACT_SCENE_PLATES = (
+    "scene_00_title_warm_window.png",
+    "scene_01_rain_commute_store.png",
+    "scene_02_apt_night_desk.png",
+    "scene_03_hallway_outage_awning.png",
+    "scene_04_dusk_doorway_kitchen.png",
+    "scene_05_morning_open_window.png",
+)
+
+
 def _check_watercolor_plates(project_dir: Path, checks: list[dict[str, Any]]) -> None:
     scenes_dir = project_dir / "assets" / "scenes"
     if not scenes_dir.is_dir():
         _record(checks, "plates_dir_exists", False, f"Missing directory: {scenes_dir.as_posix()}")
         return
 
-    all_pngs = sorted(p for p in scenes_dir.iterdir() if p.is_file() and p.suffix.lower() == ".png")
-    for prefix in SCENE_PREFIXES:
-        matches = [p for p in all_pngs if p.name.startswith(prefix)]
-        if not matches:
-            _record(checks, f"plate_{prefix}", False, f"No PNG matching {prefix}*.png in {scenes_dir.as_posix()}")
+    for idx, fname in enumerate(EXACT_SCENE_PLATES):
+        prefix = f"scene_{idx:02d}"
+        p = scenes_dir / fname
+        if not p.is_file():
+            _record(checks, f"plate_{prefix}", False, f"Missing exact canonical plate {fname} in {scenes_dir.as_posix()}")
             continue
-        p = matches[0]
         size = p.stat().st_size
         if size <= MIN_PLATE_BYTES:
             _record(checks, f"plate_{prefix}", False, f"{p.name} too small ({size} bytes <= {MIN_PLATE_BYTES})")

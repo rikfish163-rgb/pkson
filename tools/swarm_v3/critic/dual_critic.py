@@ -630,6 +630,19 @@ def cmd_finalize(args: argparse.Namespace) -> int:
     if not gates_ok:
         reasons.append(f"HARD_GATE_FAIL: {', '.join(gate_failures)}")
 
+    # P0 Dual-Critic hardening: require BOTH independent judges unless explicitly waived for debug
+    if not args.allow_single_judge and len(ab_judges) < 2:
+        reasons.append(f"MISSING_SECOND_JUDGE: got {len(ab_judges)} AB judge(s), production requires 2")
+
+    # P0 Verdict enforcement: never silently KEEP when a judge returned REJECT unless explicit iterative override
+    rejected_judges = [
+        f"{name}:{str(j.get('verdict', '')).upper()}"
+        for name, j in (blind_judges + ab_judges)
+        if str(j.get("verdict", "")).upper() != "PASS"
+    ]
+    if rejected_judges and not args.allow_iterative_ab_keep:
+        reasons.append(f"JUDGE_VERDICT_REJECT: {', '.join(rejected_judges)}")
+
     for d, delta in dim_deltas.items():
         if delta < -abs(args.max_dim_drop):
             reasons.append(f"PARETO_DIM_DROP: {d} dropped {delta:+.3f} (limit -{abs(args.max_dim_drop):.2f})")
@@ -747,6 +760,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--min-avg-gain", type=float, default=0.20)
     p.add_argument("--bootstrap", action="store_true", help="Disable min_avg_gain check for initial baseline")
     p.add_argument("--p0-fixed", action="store_true", help="Declare that a previous P0 blocker was resolved")
+    p.add_argument("--allow-single-judge", action="store_true", help="Debug only: allow <2 AB judges")
+    p.add_argument("--allow-iterative-ab-keep", action="store_true", help="Allow iterative A/B promotion even if absolute target verdict is still REJECT")
     return p
 
 

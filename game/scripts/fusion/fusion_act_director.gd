@@ -40,6 +40,7 @@ var _boundary_submitted: bool = false
 var _reduced_motion: bool = false
 var _tap_replace_drag: bool = false
 var _advance_token: int = 0
+var _modal_blocker: Callable = Callable()
 
 var _act_caption_label: Label = null
 var _hearts_badge: Label = null
@@ -133,8 +134,33 @@ func apply_settings(settings: Dictionary) -> void:
 			node.set("tap_replace_drag", _tap_replace_drag)
 
 
+func set_modal_blocker(cb: Callable) -> void:
+	_modal_blocker = cb
+
+
+func deactivate_fusion() -> void:
+	_advance_token += 1
+	_active = false
+	_current_act_id = "act0"
+	_clear_cards()
+	if _second_pen_ribbon is SecondPenRibbon:
+		(_second_pen_ribbon as SecondPenRibbon).stop_replay()
+	if _boundary_box != null:
+		_boundary_box.visible = false
+	if _keepsake_panel != null:
+		_keepsake_panel.visible = false
+	if _subtitle_panel != null:
+		_subtitle_panel.visible = false
+	visible = false
+	if _cursor_overlay != null:
+		_cursor_overlay.set_parked(false)
+		_cursor_overlay.set_cursor_visible(false)
+
+
 func _input(event: InputEvent) -> void:
 	if not _active or _cursor_overlay == null:
+		return
+	if _modal_blocker.is_valid() and bool(_modal_blocker.call()):
 		return
 	if event is InputEventMouseMotion:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion

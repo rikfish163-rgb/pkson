@@ -91,8 +91,12 @@ if ($DryRun) {
     exit 0
 }
 
-# 3. Create safety tag on current HEAD.
+# 3. Create safety tag (plus stash backup if dirty under -Force so work is never silently destroyed!).
 Invoke-GitChecked @("tag", "-a", $safetyTag, "-m", "Safety tag before rollback to $ToTag", $currentCommit) | Out-Null
+if (-not [string]::IsNullOrWhiteSpace($porcelain)) {
+    Write-Warning "Dirty tree detected under -Force; saving recoverable stash before hard reset."
+    Invoke-GitChecked @("stash", "push", "-u", "-m", "pre-rollback-$stamp") | Out-Null
+}
 
 # 4. Checkout mainline and hard-reset to target tag.
 Invoke-GitChecked @("checkout", $MainlineBranch) | Out-Null
@@ -124,20 +128,16 @@ if (Test-Path $releaseDir) {
     }
 }
 
-# 6. Regenerate active.md if ledger and ledger.py exist.
+# 6. Regenerate active.md safely via env vars (zero string interpolation injection; fail closed on non-zero!).
 $ledgerPy = Join-Path $RepoRoot "tools\swarm_v3\ledger.py"
 if ((Test-Path $ledgerDest) -and (Test-Path $ledgerPy)) {
-    $pyCode = @"
-import sys
-sys.path.insert(0, r'$RepoRoot')
-from tools.swarm_v3.ledger import load_ledger, write_active_md
-ledger = load_ledger(r'$ledgerDest')
-out = write_active_md(ledger, r'$buildDir')
-print(out)
-"@
-    & python -c $pyCode
+    $env:SWARM_REPO_ROOT = $RepoRoot
+    $env:SWARM_LEDGER_DEST = $ledgerDest
+    $env:SWARM_BUILD_DIR = $buildDir
+    & python -c "import os, sys; sys.path.insert(0, os.environ['SWARM_REPO_ROOT']); from tools.swarm_v3.ledger import load_ledger, write_active_md; print(write_active_md(load_ledger(os.environ['SWARM_LEDGER_DEST']), os.environ['SWARM_BUILD_DIR']))"
     if ($LASTEXITCODE -ne 0) {
-        Write-Warning "Failed to regenerate active.md via Python (exit $LASTEXITCODE)."
+        Write-Error "Failed to regenerate active.md via Python (exit $LASTEXITCODE). Rollback incomplete."
+        exit 1
     }
 } elseif (Test-Path $ledgerDest) {
     Write-Host "Note: tools\swarm_v3\ledger.py not present at $ToTag; skipping active.md regeneration."

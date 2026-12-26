@@ -3,122 +3,569 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Swarm Mission Control — unruly_words</title>
+<title>Swarm Mission Control v3</title>
 <style>
   :root {
-    --bg: #0f1217; --card: #171c24; --line: #283140; --text: #e6ebf2; --muted: #8b98ac;
-    --pass: #22c55e; --reject: #ef4444; --notrun: #94a3b8; --warn: #f59e0b; --accent: #38bdf8;
+    --bg: #13110f;
+    --bg-elev: #1a1714;
+    --card: #211d19;
+    --card-soft: #181512;
+    --line: #342d26;
+    --line-strong: #4a3f34;
+    --text: #f3e8da;
+    --muted: #a69888;
+    --accent: #e8a85c;
+    --accent-soft: rgba(232, 168, 92, 0.16);
+    --pass: #6cc28a;
+    --reject: #e06d5b;
+    --warn: #e5b557;
+    --notrun: #9a9186;
+    --blind: #7cb9e8;
+    --ab: #c89ce8;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #12161d; }
-  header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(circle at 20% 0%, #221c16 0%, var(--bg) 52%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 22px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(20, 17, 14, 0.92);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    display: inline-block;
+  }
   .meta { font-size: 12px; color: var(--muted); }
-  main { max-width: 1380px; margin: 0 auto; padding: 16px 20px 40px; display: grid; gap: 16px; }
-  .signals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  .sig { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 22px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-elev);
+  }
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--line); background: var(--card-soft); }
+  .tab-btn.active {
+    color: var(--text);
+    background: var(--accent-soft);
+    border-color: rgba(232, 168, 92, 0.45);
+  }
+  main { max-width: 1440px; margin: 0 auto; padding: 16px 22px 48px; display: grid; gap: 16px; }
+  .tab-pane { display: none; gap: 16px; }
+  .tab-pane.active { display: grid; }
+  .signals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .sig {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
   .sig.click { cursor: pointer; }
   .sig.click:hover { border-color: var(--accent); }
   .sig.bad { border-color: var(--reject); }
-  .sig-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  .sig-val { margin-top: 6px; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-  .sig-sub { margin-top: 4px; font-size: 11px; color: var(--muted); }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-  .b-pass { background: rgba(34,197,94,.16); color: var(--pass); }
-  .b-reject { background: rgba(239,68,68,.18); color: var(--reject); }
-  .b-notrun { background: rgba(148,163,184,.16); color: var(--notrun); }
-  .b-warn { background: rgba(245,158,11,.2); color: var(--warn); }
-  .b-gpt { background: rgba(56,189,248,.16); color: #7dd3fc; }
-  .b-gem { background: rgba(167,139,250,.18); color: #c4b5fd; }
-  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .col { background: #131820; border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-height: 150px; }
-  .col h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
-  .lane { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
+  .sig-label { font-size: 11px; color: var(--muted); letter-spacing: 0.03em; }
+  .sig-val { margin-top: 7px; font-size: 15px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .sig-sub { margin-top: 5px; font-size: 11px; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .b-pass { background: rgba(108, 194, 138, 0.16); color: var(--pass); }
+  .b-reject { background: rgba(224, 109, 91, 0.18); color: var(--reject); }
+  .b-notrun { background: rgba(154, 145, 134, 0.18); color: var(--notrun); }
+  .b-warn { background: rgba(229, 181, 87, 0.2); color: var(--warn); }
+  .b-gpt { background: rgba(124, 185, 232, 0.18); color: #9ed0f5; }
+  .b-gem { background: rgba(200, 156, 232, 0.18); color: #dcbeff; }
+  .b-done { background: rgba(232, 168, 92, 0.16); color: var(--accent); }
+  .board-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .col {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    min-height: 160px;
+  }
+  .col h2 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .lane {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
   .lane.conflict { border-color: var(--reject); }
   .lane-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 600; }
-  .lane-row { margin-top: 6px; color: var(--muted); line-height: 1.4; word-break: break-all; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-  .panel h2 { margin: 0 0 10px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
-  .gates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-  .gate-item { background: #12161d; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; cursor: pointer; }
+  .lane-row { margin-top: 6px; color: var(--muted); line-height: 1.45; word-break: break-word; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .panel h2 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .gates-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .gate-item {
+    background: var(--card-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 12px;
+    cursor: pointer;
+  }
   .gate-item:hover { border-color: var(--accent); }
-  pre { background: #0b0e13; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 11px; max-height: 240px; overflow: auto; white-space: pre-wrap; color: #cbd5e1; margin: 0; }
-  .compare-wrap { position: relative; width: 100%; max-width: 960px; aspect-ratio: 16/9; background: #0b0e13; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre {
+    background: #0f0d0b;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px;
+    font-size: 12px;
+    max-height: 280px;
+    overflow: auto;
+    white-space: pre-wrap;
+    color: #e2d6c5;
+    margin: 0;
+  }
+  code {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 11.5px;
+  }
+  select, input[type="range"], input[type="text"], button {
+    background: var(--card-soft);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  button { cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-accent {
+    background: var(--accent-soft);
+    border-color: rgba(232, 168, 92, 0.5);
+    color: var(--text);
+  }
+  .compare-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    aspect-ratio: 16/9;
+    background: #0e0c0a;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
   .compare-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
   .compare-after { position: absolute; inset: 0; overflow: hidden; }
-  .compare-grid { display: grid; grid-template-columns: 1fr 300px; gap: 14px; align-items: start; }
-  select, input[type="range"], input[type="text"], button { background: #12161d; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 12px; }
-  button { cursor: pointer; }
-  button:disabled { opacity: .4; cursor: not-allowed; }
-  .note { background: #12161d; border-left: 3px solid var(--warn); padding: 8px; border-radius: 6px; margin-bottom: 6px; font-size: 12px; }
+  .compare-grid { display: grid; grid-template-columns: 1fr 320px; gap: 14px; align-items: start; }
+  .note {
+    background: var(--card-soft);
+    border-left: 3px solid var(--warn);
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
   .note.p0 { border-left-color: var(--reject); }
+  .note.info { border-left-color: var(--accent); }
+  .trend-svg { width: 100%; height: 220px; display: block; background: #161310; border: 1px solid var(--line); border-radius: 10px; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); align-items: center; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
+  .iter-layout { display: grid; grid-template-columns: 360px 1fr; gap: 14px; align-items: start; }
+  .iter-list { display: grid; gap: 8px; max-height: 520px; overflow: auto; }
+  .iter-card {
+    background: var(--card-soft);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .iter-card:hover { border-color: var(--line-strong); }
+  .iter-card.active { border-color: var(--accent); background: rgba(232, 168, 92, 0.08); }
+  .dims-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .dim-box {
+    background: var(--card-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .dim-box .val { font-size: 17px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+  .rollback-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: #14110e;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 10px;
+  }
+  .rollback-bar code { flex: 1; min-width: 240px; padding: 5px 8px; }
+  video.playtest-video {
+    width: 100%;
+    max-width: 1080px;
+    max-height: 620px;
+    background: #0c0a09;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: block;
+  }
+  .strips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .strip-card {
+    background: var(--card-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .strip-card img {
+    width: 100%;
+    border-radius: 6px;
+    display: block;
+    cursor: zoom-in;
+    border: 1px solid var(--line);
+  }
+  .strip-cap { margin-top: 7px; font-size: 12px; color: var(--muted); }
+  .md-view {
+    background: #161310;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 20px;
+    line-height: 1.65;
+    font-size: 13.5px;
+    max-height: 680px;
+    overflow: auto;
+  }
+  .md-view h1, .md-view h2, .md-view h3 { color: var(--accent); margin: 14px 0 8px; }
+  .md-view h1 { font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .md-view h2 { font-size: 15px; }
+  .md-view h3 { font-size: 13.5px; }
+  .md-view ul { padding-left: 20px; margin: 6px 0; }
+  .md-view hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 8, 7, 0.9);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 8px; border: 1px solid var(--line-strong); }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 22px;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 120;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 1100px) {
+    .signals { grid-template-columns: repeat(2, 1fr); }
+    .board-4 { grid-template-columns: repeat(2, 1fr); }
+    .iter-layout, .compare-grid { grid-template-columns: 1fr; }
+    .dims-grid { grid-template-columns: repeat(2, 1fr); }
+    .strips-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Swarm Mission Control · <code>unruly_words</code>（零语音模式）</h1>
-  <div class="meta" id="meta">轮询中…</div>
+  <h1><span class="brand-dot"></span>Swarm Mission Control v3 · <code id="projectBadge">swarm_v3</code></h1>
+  <div class="meta" id="meta">连接中…</div>
 </header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">总览 / 工位看板</button>
+  <button class="tab-btn" data-tab="iterations" onclick="switchTab('iterations')">迭代趋势 &amp; 评分</button>
+  <button class="tab-btn" data-tab="video" onclick="switchTab('video')">实机录像 (MP4)</button>
+  <button class="tab-btn" data-tab="strips" onclick="switchTab('strips')">动作条带 (2×2)</button>
+  <button class="tab-btn" data-tab="compare" onclick="switchTab('compare')">Before / After 对比</button>
+  <button class="tab-btn" data-tab="changelog" onclick="switchTab('changelog')">变更日志</button>
+</nav>
+
 <main>
-  <section class="signals">
-    <div class="sig" id="sig-head"><div class="sig-label">1. HEAD & 工作区</div><div class="sig-val">—</div><div class="sig-sub">—</div></div>
-    <div class="sig" id="sig-lock"><div class="sig-label">2. 目录锁冲突</div><div class="sig-val">—</div><div class="sig-sub">—</div></div>
-    <div class="sig click" id="sig-gate" onclick="toggleGates()"><div class="sig-label">3. 唯一总门禁结论</div><div class="sig-val">—</div><div class="sig-sub">点击展开明细日志</div></div>
-    <div class="sig" id="sig-gpu"><div class="sig-label">4. GPU 截图证据</div><div class="sig-val">—</div><div class="sig-sub">—</div></div>
-    <div class="sig" id="sig-human">
-      <div class="sig-label">5. 人类试玩签收锁</div>
-      <div class="sig-val"><label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;"><input type="checkbox" id="humanCheck" onchange="toggleHumanLock(this.checked)"> 已10分钟盲测</label></div>
-      <div class="sig-sub"><button id="stage2Btn" disabled>放行下一阶段（需签收）</button></div>
-    </div>
+  <!-- TAB 1: Overview -->
+  <section class="tab-pane active" id="tab-overview">
+    <section class="signals">
+      <div class="sig" id="sig-head"><div class="sig-label">1. HEAD &amp; 工作区</div><div class="sig-val">—</div><div class="sig-sub">—</div></div>
+      <div class="sig" id="sig-lock"><div class="sig-label">2. 目录锁冲突</div><div class="sig-val">—</div><div class="sig-sub">—</div></div>
+      <div class="sig click" id="sig-gate" onclick="toggleGates()"><div class="sig-label">3. 总门禁结论</div><div class="sig-val">—</div><div class="sig-sub">点击展开明细日志</div></div>
+      <div class="sig" id="sig-gpu"><div class="sig-label">4. GPU 截图证据</div><div class="sig-val">—</div><div class="sig-sub">—</div></div>
+      <div class="sig" id="sig-human">
+        <div class="sig-label">5. 人类试玩签收锁</div>
+        <div class="sig-val"><label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;"><input type="checkbox" id="humanCheck" onchange="toggleHumanLock(this.checked)"> 已完成人工盲测</label></div>
+        <div class="sig-sub"><button id="stage2Btn" disabled>放行下一阶段（需签收）</button></div>
+      </div>
+    </section>
+
+    <section class="panel" id="gateDrawer" style="display:none;">
+      <h2>门禁明细与日志（仅认 PASS / REJECT / NOT_RUN）</h2>
+      <div class="gates-grid" id="gatesGrid"></div>
+      <pre id="logView">点击任意门禁卡片查看日志尾行…</pre>
+    </section>
+
+    <section class="board-4">
+      <div class="col"><h2><span>待办 (todo)</span><span id="c-todo">0</span></h2><div id="col-todo"></div></div>
+      <div class="col"><h2><span>执行中 (doing)</span><span id="c-doing">0</span></h2><div id="col-doing"></div></div>
+      <div class="col"><h2><span>阻塞 (blocked)</span><span id="c-blocked">0</span></h2><div id="col-blocked"></div></div>
+      <div class="col"><h2><span>已完成 (done)</span><span id="c-done">0</span></h2><div id="col-done"></div></div>
+    </section>
+
+    <section class="panel">
+      <h2>视觉找茬批注 (visual_notes)</h2>
+      <div id="notesBoxOverview"></div>
+    </section>
   </section>
 
-  <section class="panel" id="gateDrawer" style="display:none;">
-    <h2>门禁明细与日志（仅认 PASS / REJECT / NOT_RUN）</h2>
-    <div class="gates-grid" id="gatesGrid"></div>
-    <pre id="logView">点击任意门禁卡片查看日志尾行…</pre>
+  <!-- TAB 2: Iterations & Trend -->
+  <section class="tab-pane" id="tab-iterations">
+    <section class="panel">
+      <h2>
+        <span>Iteration Score Trend（iter-v0.0 → latest）</span>
+        <span class="legend">
+          <span><span class="legend-dot" style="background:var(--accent)"></span>overall_avg</span>
+          <span><span class="legend-dot" style="background:var(--blind)"></span>blind_avg</span>
+          <span><span class="legend-dot" style="background:var(--ab)"></span>ab_avg</span>
+          <button onclick="loadIterations()">刷新数据</button>
+        </span>
+      </h2>
+      <svg class="trend-svg" id="trendSvg" viewBox="0 0 960 220" preserveAspectRatio="none"></svg>
+      <div class="meta" id="trendCaption" style="margin-top:8px;">等待 DESIGN_LEDGER.json / releases 评判报告…</div>
+    </section>
+
+    <section class="iter-layout">
+      <div class="panel">
+        <h2><span>迭代版本列表</span><span class="meta" id="iterCount">0 项</span></h2>
+        <div class="iter-list" id="iterList"></div>
+      </div>
+      <div class="panel" id="iterDetail">
+        <h2>选择左侧任意迭代查看详情</h2>
+        <div class="meta">尚无迭代数据。</div>
+      </div>
+    </section>
   </section>
 
-  <section class="board">
-    <div class="col"><h2><span>待办 (todo)</span><span id="c-todo">0</span></h2><div id="col-todo"></div></div>
-    <div class="col"><h2><span>执行中 (doing)</span><span id="c-doing">0</span></h2><div id="col-doing"></div></div>
-    <div class="col"><h2><span>阻塞 (blocked)</span><span id="c-blocked">0</span></h2><div id="col-blocked"></div></div>
+  <!-- TAB 3: Playtest Video -->
+  <section class="tab-pane" id="tab-video">
+    <section class="panel">
+      <h2>
+        <span>实机试玩录像 (HTTP Range Seek)</span>
+        <span>
+          <select id="videoIterSel" onchange="renderVideo()"></select>
+        </span>
+      </h2>
+      <div id="videoContainer">
+        <div class="meta">暂无归档 playtest.mp4。</div>
+      </div>
+    </section>
   </section>
 
-  <section class="panel">
-    <h2>
-      <span>Before / After 实机截图回归</span>
-      <span>
-        <select id="shotSel" onchange="renderCompare()"></select>
-        <label class="meta" style="margin-left:8px;">对比滑杆 <input type="range" id="slider" min="0" max="100" value="50" oninput="applySlider()"></label>
-      </span>
-    </h2>
-    <div class="compare-grid">
-      <div>
-        <div class="compare-wrap">
-          <img id="imgBase" alt="baseline">
-          <div class="compare-after" id="afterClip"><img id="imgLatest" alt="latest"></div>
+  <!-- TAB 4: Motion Strips -->
+  <section class="tab-pane" id="tab-strips">
+    <section class="panel">
+      <h2>
+        <span>2×2 动作连续条带画廊 (strip_*.png)</span>
+        <span>
+          <select id="stripsIterSel" onchange="renderStrips()"></select>
+        </span>
+      </h2>
+      <div class="strips-grid" id="stripsGrid">
+        <div class="meta">暂无 strip_*.png 动作条带。</div>
+      </div>
+    </section>
+  </section>
+
+  <!-- TAB 5: Before / After Compare -->
+  <section class="tab-pane" id="tab-compare">
+    <section class="panel">
+      <h2>
+        <span>Before / After 实机截图回归</span>
+        <span>
+          <select id="compareModeSel" onchange="toggleCompareMode()">
+            <option value="gallery">Gallery: Baseline vs Latest</option>
+            <option value="ab_sheet">Release: A/B Compare Sheet</option>
+          </select>
+          <select id="shotSel" onchange="renderCompare()"></select>
+          <select id="abIterSel" onchange="renderAbSheet()" style="display:none;"></select>
+          <label class="meta" id="sliderWrap" style="margin-left:8px;">对比滑杆 <input type="range" id="slider" min="0" max="100" value="50" oninput="applySlider()"></label>
+        </span>
+      </h2>
+      <div id="galleryComparePane" class="compare-grid">
+        <div>
+          <div class="compare-wrap">
+            <img id="imgBase" alt="baseline">
+            <div class="compare-after" id="afterClip"><img id="imgLatest" alt="latest"></div>
+          </div>
+          <div class="meta" id="shotMeta" style="margin-top:6px;">左：baseline / 右：latest</div>
         </div>
-        <div class="meta" id="shotMeta" style="margin-top:6px;">左：baseline / 右：latest</div>
+        <div>
+          <div class="sig-label" style="margin-bottom:6px;">视觉找茬批注 (visual_notes)</div>
+          <div id="notesBox"></div>
+        </div>
       </div>
-      <div>
-        <div class="sig-label" style="margin-bottom:6px;">视觉找茬批注 (visual_notes)</div>
-        <div id="notesBox"></div>
+      <div id="abSheetPane" style="display:none;">
+        <div id="abSheetContainer" class="meta">暂无 ab_sheet.png。</div>
       </div>
-    </div>
+    </section>
+  </section>
+
+  <!-- TAB 6: Changelog -->
+  <section class="tab-pane" id="tab-changelog">
+    <section class="panel">
+      <h2>
+        <span>ITERATION_CHANGELOG.md</span>
+        <span>
+          <button onclick="toggleRawChangelog()">切换 Markdown / 原文</button>
+          <button onclick="copyChangelog()">复制原文</button>
+          <button onclick="loadChangelog()">刷新</button>
+        </span>
+      </h2>
+      <div class="meta" id="changelogPath" style="margin-bottom:8px;">—</div>
+      <div class="md-view" id="changelogRendered">暂无变更日志。</div>
+      <pre id="changelogRaw" style="display:none;max-height:680px;"></pre>
+    </section>
   </section>
 </main>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" alt="zoom"></div>
+<div class="toast" id="toast">已复制</div>
+
 <script>
 let lastState = null;
-function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+let iterPayload = { iterations: [], trend: [] };
+let selectedIterTag = '';
+let changelogText = '';
+let showRawChangelog = false;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1800);
+}
+function copyText(text, label) {
+  if (!navigator.clipboard) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast(label || '已复制');
+    return;
+  }
+  navigator.clipboard.writeText(text).then(() => showToast(label || '已复制到剪贴板')).catch(() => showToast('复制失败'));
+}
 function badge(st) {
-  if (st === 'PASS') return `<span class="badge b-pass">PASS</span>`;
-  if (st === 'REJECT') return `<span class="badge b-reject">REJECT</span>`;
-  if (st === 'STALE') return `<span class="badge b-warn">STALE</span>`;
-  return `<span class="badge b-notrun">${esc(st || 'NOT_RUN')}</span>`;
+  const u = String(st || 'NOT_RUN').toUpperCase();
+  if (u === 'PASS' || u === 'KEEP') return `<span class="badge b-pass">${esc(u)}</span>`;
+  if (u === 'REJECT' || u === 'PREFER_BASELINE') return `<span class="badge b-reject">${esc(u)}</span>`;
+  if (u === 'STALE' || u === 'SPLIT' || u === 'PATCH_REQUIRED') return `<span class="badge b-warn">${esc(u)}</span>`;
+  if (u === 'PREFER_CANDIDATE') return `<span class="badge b-pass">${esc(u)}</span>`;
+  return `<span class="badge b-notrun">${esc(u)}</span>`;
+}
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  if (name === 'iterations' || name === 'video' || name === 'strips') {
+    loadIterations();
+  } else if (name === 'changelog') {
+    loadChangelog();
+  }
 }
 function toggleGates() {
   const el = document.getElementById('gateDrawer');
   el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
 }
 async function openLog(name) {
   if (!name) return;
@@ -137,6 +584,18 @@ function applySlider() {
   const v = document.getElementById('slider').value;
   document.getElementById('afterClip').style.clipPath = `inset(0 0 0 ${v}%)`;
 }
+function toggleCompareMode() {
+  const mode = document.getElementById('compareModeSel').value;
+  const isGal = mode === 'gallery';
+  document.getElementById('galleryComparePane').style.display = isGal ? 'grid' : 'none';
+  document.getElementById('shotSel').style.display = isGal ? '' : 'none';
+  document.getElementById('sliderWrap').style.display = isGal ? '' : 'none';
+  document.getElementById('abSheetPane').style.display = isGal ? 'none' : 'block';
+  document.getElementById('abIterSel').style.display = isGal ? 'none' : '';
+  if (!isGal) {
+    loadIterations().then(renderAbSheet);
+  }
+}
 function renderCompare() {
   const sel = document.getElementById('shotSel');
   const fn = sel.value;
@@ -150,12 +609,29 @@ function renderCompare() {
     `左 Baseline: ${b ? b.width+'x'+b.height+' sha:'+b.sha256 : '缺失'}  |  右 Latest: ${l ? l.width+'x'+l.height+' sha:'+l.sha256 : '缺失'}`;
   applySlider();
 }
+function renderNotesHtml(notes) {
+  if (!Array.isArray(notes) || !notes.length) return '<div class="meta">暂无视觉批注</div>';
+  return notes.map(n => {
+    if (typeof n === 'string') {
+      const p0 = n.toUpperCase().startsWith('P0');
+      return `<div class="note ${p0 ? 'p0' : 'info'}"><div>${esc(n)}</div></div>`;
+    }
+    const sev = String(n.sev || 'NOTE').toUpperCase();
+    const cls = sev === 'P0' ? 'p0' : (sev === 'NOTE' ? 'info' : '');
+    return `<div class="note ${cls}"><strong>[${esc(sev)}] ${esc(n.shot || 'general')}</strong><div>${esc(n.msg || '')}</div></div>`;
+  }).join('');
+}
+
 async function refresh() {
   try {
     const r = await fetch('/api/state', { cache: 'no-store' });
     const s = await r.json();
     lastState = s;
-    document.getElementById('meta').textContent = `更新 ${s.ts} · 3s 轮询 · ${s.worktrees.length} worktree · ${s.diff_stat}`;
+
+    document.getElementById('projectBadge').textContent = s.project || s.build_subdir || 'swarm_v3';
+    document.title = `Swarm Mission Control v3 · ${s.project || s.build_subdir || 'swarm_v3'}`;
+    document.getElementById('meta').textContent =
+      `更新 ${s.ts} · 3s 轮询 · ${s.worktrees.length} worktree · subdir=${s.build_subdir} · ${s.diff_stat}`;
 
     // 1. HEAD
     const hEl = document.getElementById('sig-head');
@@ -167,8 +643,12 @@ async function refresh() {
     const lkEl = document.getElementById('sig-lock');
     const hasConf = s.lock_conflicts.length > 0;
     lkEl.className = 'sig' + (hasConf ? ' bad' : '');
-    lkEl.querySelector('.sig-val').innerHTML = hasConf ? `<span class="badge b-reject">LOCK_CONFLICT (${s.lock_conflicts.length})</span>` : `<span class="badge b-pass">OK · 零重叠</span>`;
-    lkEl.querySelector('.sig-sub').textContent = hasConf ? s.lock_conflicts.map(c => `${c.a}/${c.b}`).join(', ') : '3 工位锁路径互斥';
+    lkEl.querySelector('.sig-val').innerHTML = hasConf
+      ? `<span class="badge b-reject">LOCK_CONFLICT (${s.lock_conflicts.length})</span>`
+      : `<span class="badge b-pass">OK · 零重叠</span>`;
+    lkEl.querySelector('.sig-sub').textContent = hasConf
+      ? s.lock_conflicts.map(c => `${c.a}/${c.b}`).join(', ')
+      : '活跃工位锁路径互斥';
 
     // 3. Gate verdict
     const gEl = document.getElementById('sig-gate');
@@ -177,13 +657,18 @@ async function refresh() {
     gEl.querySelector('.sig-val').innerHTML = badge(st) + (s.gate.stale ? ' ' + badge('STALE') : '');
     gEl.querySelector('.sig-sub').textContent = `raw=${s.gate.raw_status} · sha=${s.gate.sha || '无'} · 点击看日志`;
 
-    // 4. GPU evidence
+    // 4. GPU evidence (dynamic shot count)
     const gpuEl = document.getElementById('sig-gpu');
     const lm = s.gallery.latest;
-    const gv = lm.sha_ok && lm.count === 14;
+    const exp = lm.expected_count || s.expected_shots || lm.count || 0;
+    const gv = Boolean(lm.sha_ok && lm.count > 0 && (!exp || lm.count === exp));
     gpuEl.className = 'sig' + (gv ? '' : ' bad');
-    gpuEl.querySelector('.sig-val').innerHTML = gv ? `<span class="badge b-pass">${lm.count}/14 SHA256</span>` : `<span class="badge b-notrun">UNVERIFIED_GPU</span>`;
-    gpuEl.querySelector('.sig-sub').textContent = lm.exists ? `manifest sha=${lm.git_head_sha} (${lm.head_match ? '匹配HEAD' : '不匹配HEAD'})` : '缺少 gallery_manifest.json';
+    gpuEl.querySelector('.sig-val').innerHTML = gv
+      ? `<span class="badge b-pass">${lm.count}/${exp} SHA256</span>`
+      : `<span class="badge b-notrun">${lm.exists ? `${lm.count}/${exp || '?'} UNVERIFIED` : 'UNVERIFIED_GPU'}</span>`;
+    gpuEl.querySelector('.sig-sub').textContent = lm.exists
+      ? `manifest sha=${lm.git_head_sha} (${lm.head_match ? '匹配HEAD' : '不匹配HEAD'})`
+      : '缺少 gallery_manifest.json';
 
     // 5. Human lock
     document.getElementById('humanCheck').checked = s.human_lock.signed;
@@ -195,47 +680,322 @@ async function refresh() {
       `<div class="gate-item" onclick="openLog('${esc(v.log || '')}')"><strong>${esc(k)}</strong> ${badge(v.status)}<div class="lane-row">${esc(v.summary || '')}</div></div>`
     ).join('') || '<div class="meta">尚无门禁报告</div>';
 
-    // 3-col board
+    // 4-col board (todo / doing / blocked / done)
     const conflictIds = new Set(s.lock_conflicts.flatMap(c => [c.a, c.b]));
-    const cols = { todo: [], doing: [], blocked: [] };
+    const cols = { todo: [], doing: [], blocked: [], done: [] };
     for (const ln of (s.lanes || [])) {
-      const c = cols[ln.col] ? ln.col : 'todo';
-      cols[c].push(ln);
+      const k = String(ln.col || 'todo').toLowerCase();
+      const target = Object.prototype.hasOwnProperty.call(cols, k) ? k : 'todo';
+      cols[target].push(ln);
     }
-    for (const key of ['todo', 'doing', 'blocked']) {
+    for (const key of ['todo', 'doing', 'blocked', 'done']) {
       document.getElementById('c-' + key).textContent = cols[key].length;
       document.getElementById('col-' + key).innerHTML = cols[key].map(ln => {
-        const mb = ln.model === 'gpt' ? '<span class="badge b-gpt">GPT</span>' : '<span class="badge b-gem">Gemini</span>';
-        const escB = (ln.strikes || 0) >= 2 ? ' <span class="badge b-reject">ESCALATE_MODEL</span>' : '';
+        const mb = ln.model === 'gpt'
+          ? '<span class="badge b-gpt">GPT</span>'
+          : (ln.model === 'gemini' ? '<span class="badge b-gem">Gemini</span>' : `<span class="badge b-done">${esc(ln.model || 'agent')}</span>`);
+        const escB = (ln.strikes || 0) >= 2 ? ' <span class="badge b-reject">RETHINK</span>' : '';
         return `<div class="lane ${conflictIds.has(ln.id) ? 'conflict' : ''}">
           <div class="lane-top"><span>${esc(ln.id)}</span><span>${mb}${escB}</span></div>
           <div class="lane-row">${esc(ln.goal || '')}</div>
-          <div class="lane-row">wt: <code>${esc(ln.wt)}</code> · strikes: ${ln.strikes || 0} · diff: ${esc(ln.diff || '+0/-0')}</div>
+          <div class="lane-row">wt: <code>${esc(ln.wt || '-')}</code> · strikes: ${ln.strikes || 0} · diff: ${esc(ln.diff || '+0/-0')}</div>
           <div class="lane-row">locks: ${(ln.locks || []).map(x => `<code>${esc(x)}</code>`).join(' ')}</div>
           ${ln.blocker ? `<div class="lane-row" style="color:var(--reject);">阻塞: ${esc(ln.blocker)}</div>` : ''}
         </div>`;
       }).join('') || '<div class="meta" style="padding:8px;">空</div>';
     }
 
+    // Notes in both Overview and Compare tabs
+    const notesHtml = renderNotesHtml(s.visual_notes || []);
+    document.getElementById('notesBoxOverview').innerHTML = notesHtml;
+    document.getElementById('notesBox').innerHTML = notesHtml;
+
     // Shots selector
     const sel = document.getElementById('shotSel');
     const prev = sel.value;
     const names = s.gallery.shot_names || [];
-    if (names.length && sel.options.length !== names.length) {
+    const curOpts = Array.from(sel.options).map(o => o.value).join('|');
+    if (names.length && curOpts !== names.join('|')) {
       sel.innerHTML = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
       if (names.includes(prev)) sel.value = prev;
       renderCompare();
     }
-
-    // Notes
-    document.getElementById('notesBox').innerHTML = (s.visual_notes || []).map(n =>
-      `<div class="note ${n.sev === 'P0' ? 'p0' : ''}"><strong>[${esc(n.sev)}] ${esc(n.shot)}</strong><div>${esc(n.msg)}</div></div>`
-    ).join('') || '<div class="meta">暂无视觉批注</div>';
   } catch (e) {
     document.getElementById('meta').textContent = '连接中断: ' + e;
   }
 }
+
+function renderTrendSvg(trend) {
+  const svg = document.getElementById('trendSvg');
+  const cap = document.getElementById('trendCaption');
+  if (!trend || !trend.length) {
+    svg.innerHTML = `<text x="480" y="114" text-anchor="middle" fill="#a69888" font-size="13">暂无可绘制的评分趋势数据（需 critic_report.json 或 DESIGN_LEDGER.json）</text>`;
+    cap.textContent = '等待首个迭代完成评判。';
+    return;
+  }
+  const W = 960, H = 220, padL = 46, padR = 32, padT = 22, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const xFor = i => trend.length === 1 ? padL + plotW / 2 : padL + (i / (trend.length - 1)) * plotW;
+  const yFor = v => padT + (1 - Math.max(0, Math.min(10, Number(v))) / 10) * plotH;
+
+  let parts = [];
+  for (const g of [0, 2, 4, 6, 8, 10]) {
+    const y = yFor(g);
+    parts.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#2a241f" stroke-dasharray="${g === 6 ? '4 4' : ''}" />`);
+    parts.push(`<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#8d8070" font-size="10">${g}</text>`);
+  }
+  const series = [
+    { key: 'blind_avg', color: '#7cb9e8', label: 'blind' },
+    { key: 'ab_avg', color: '#c89ce8', label: 'ab' },
+    { key: 'overall_avg', color: '#e8a85c', label: 'overall' },
+  ];
+  for (const s of series) {
+    const pts = [];
+    for (let i = 0; i < trend.length; i++) {
+      const val = trend[i][s.key];
+      if (typeof val === 'number') pts.push({ x: xFor(i), y: yFor(val), v: val, tag: trend[i].tag });
+    }
+    if (pts.length > 1) {
+      parts.push(`<polyline fill="none" stroke="${s.color}" stroke-width="${s.key === 'overall_avg' ? 2.8 : 1.8}" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}" />`);
+    }
+    for (const p of pts) {
+      parts.push(`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${s.key === 'overall_avg' ? 4.5 : 3.2}" fill="${s.color}"><title>${esc(p.tag)} · ${s.label}=${p.v.toFixed(2)}</title></circle>`);
+    }
+  }
+  trend.forEach((t, i) => {
+    const x = xFor(i);
+    parts.push(`<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#a69888" font-size="10">${esc(t.tag)}</text>`);
+  });
+  svg.innerHTML = parts.join('');
+  const latest = trend[trend.length - 1];
+  cap.textContent = `共 ${trend.length} 个评分节点 · 最新 ${latest.tag}: overall=${latest.overall_avg ?? '—'} · blind=${latest.blind_avg ?? '—'} · ab=${latest.ab_avg ?? '—'} (${latest.decision})`;
+}
+
+function selectIter(tag) {
+  selectedIterTag = tag;
+  renderIterList();
+  renderIterDetail();
+  for (const id of ['videoIterSel', 'stripsIterSel', 'abIterSel']) {
+    const sel = document.getElementById(id);
+    if (sel && Array.from(sel.options).some(o => o.value === tag)) sel.value = tag;
+  }
+}
+
+function renderIterList() {
+  const list = iterPayload.iterations || [];
+  document.getElementById('iterCount').textContent = `${list.length} 项`;
+  document.getElementById('iterList').innerHTML = list.map(it => {
+    const act = it.tag === selectedIterTag ? 'active' : '';
+    const dlt = typeof it.delta_overall === 'number'
+      ? ` (${it.delta_overall >= 0 ? '+' : ''}${it.delta_overall.toFixed(2)})`
+      : '';
+    return `<div class="iter-card ${act}" data-tag="${esc(it.tag)}" onclick="selectIter(this.dataset.tag)">
+      <div class="lane-top"><code>${esc(it.tag)}</code><span>${badge(it.decision)}</span></div>
+      <div class="lane-row">overall: <strong>${it.overall_avg ?? '—'}</strong>${esc(dlt)} · blind: ${it.blind_avg ?? '—'} · ab: ${it.ab_avg ?? '—'}</div>
+      ${it.summary_zh ? `<div class="lane-row">${esc(it.summary_zh)}</div>` : ''}
+    </div>`;
+  }).join('') || '<div class="meta">尚无迭代记录。</div>';
+}
+
+function renderIterDetail() {
+  const box = document.getElementById('iterDetail');
+  const it = (iterPayload.iterations || []).find(x => x.tag === selectedIterTag);
+  if (!it) {
+    box.innerHTML = '<h2>选择左侧任意迭代查看详情</h2><div class="meta">尚无迭代数据。</div>';
+    return;
+  }
+  const dimsEntries = Object.entries(it.dims || {});
+  const dimsHtml = dimsEntries.length
+    ? `<div class="dims-grid">${dimsEntries.map(([k, v]) => `<div class="dim-box"><div class="sig-label">${esc(k)}</div><div class="val">${typeof v === 'number' ? v.toFixed(2) : esc(v)}</div></div>`).join('')}</div>`
+    : '<div class="meta">暂无分项评分</div>';
+  const dv = it.dual_votes || {};
+  const voteHtml = dv.consensus
+    ? `<div class="lane-row">共识投票：${badge(dv.consensus)} ${dv.codex_ab ? `· Codex=${esc(dv.codex_ab.unmasked_preference)} (${esc(dv.codex_ab.strength)})` : ''} ${dv.gemini_ab ? `· Gemini=${esc(dv.gemini_ab.unmasked_preference)} (${esc(dv.gemini_ab.strength)})` : ''}</div>`
+    : '';
+  const p0Html = (it.p0_blockers || []).length
+    ? `<div style="margin-top:10px;"><div class="sig-label" style="color:var(--reject);">P0 Blockers</div>${it.p0_blockers.map(x => `<div class="note p0">${esc(x)}</div>`).join('')}</div>`
+    : '';
+  const artHtml = (it.art_defects || []).length
+    ? `<div style="margin-top:10px;"><div class="sig-label">Art Defects</div>${it.art_defects.map(x => `<div class="note">${esc(x)}</div>`).join('')}</div>`
+    : '';
+  const reasonsHtml = (it.reasons || []).length
+    ? `<div style="margin-top:10px;"><div class="sig-label">Decision Reasons</div><pre>${esc(it.reasons.join('\n'))}</pre></div>`
+    : '';
+  const verbatimHtml = it.verbatim_zh && Object.keys(it.verbatim_zh).length
+    ? `<div style="margin-top:10px;"><div class="sig-label">Critic Verbatim (ZH)</div><pre>${esc(JSON.stringify(it.verbatim_zh, null, 2))}</pre></div>`
+    : '';
+
+  box.innerHTML = `
+    <h2><span><code>${esc(it.tag)}</code> ${badge(it.decision)} ${badge(it.gate_status)}</span><span class="meta">${esc(it.ts || '')} ${it.git_sha ? '· ' + esc(it.git_sha) : ''}</span></h2>
+    ${it.summary_zh ? `<div class="lane-row" style="font-size:13px;color:var(--text);margin-bottom:10px;">${esc(it.summary_zh)}</div>` : ''}
+    ${dimsHtml}
+    ${voteHtml}
+    ${it.next_highest_leverage_fix ? `<div class="note info" style="margin-top:10px;"><strong>下一轮高杠杆修复：</strong>${esc(it.next_highest_leverage_fix)}</div>` : ''}
+    <div class="rollback-bar">
+      <span class="sig-label">回滚命令</span>
+      <code id="rbCmd">${esc(it.rollback_cmd)}</code>
+      <button class="btn-accent" data-cmd="${esc(it.rollback_cmd)}" onclick="copyText(this.dataset.cmd, '回滚命令已复制')">一键复制回滚</button>
+    </div>
+    ${p0Html}
+    ${artHtml}
+    ${reasonsHtml}
+    ${verbatimHtml}
+  `;
+}
+
+function populateIterSelect(id, filterFn) {
+  const sel = document.getElementById(id);
+  const items = (iterPayload.iterations || []).filter(filterFn);
+  const prev = sel.value || selectedIterTag;
+  if (!items.length) {
+    sel.innerHTML = '<option value="">（无可用版本）</option>';
+    return '';
+  }
+  sel.innerHTML = items.map(it => `<option value="${esc(it.tag)}">${esc(it.tag)} (${esc(it.decision)})</option>`).join('');
+  if (items.some(it => it.tag === prev)) {
+    sel.value = prev;
+  } else {
+    sel.value = items[items.length - 1].tag;
+  }
+  return sel.value;
+}
+
+function renderVideo() {
+  const tag = document.getElementById('videoIterSel').value;
+  const it = (iterPayload.iterations || []).find(x => x.tag === tag);
+  const box = document.getElementById('videoContainer');
+  if (!it || !it.mp4_url) {
+    box.innerHTML = '<div class="meta">当前选定版本未归档 playtest.mp4。</div>';
+    return;
+  }
+  box.innerHTML = `
+    <video class="playtest-video" controls preload="metadata" src="${esc(it.mp4_url)}"></video>
+    <div class="meta" style="margin-top:8px;">来源：<code>${esc(it.mp4_url)}</code> · 支持 HTTP 206 Range 拖拽进度条</div>
+  `;
+}
+
+function renderStrips() {
+  const tag = document.getElementById('stripsIterSel').value;
+  const it = (iterPayload.iterations || []).find(x => x.tag === tag);
+  const box = document.getElementById('stripsGrid');
+  if (!it || !(it.motion_strips || []).length) {
+    box.innerHTML = '<div class="meta">当前选定版本未归档 strip_*.png 动作条带。</div>';
+    return;
+  }
+  box.innerHTML = it.motion_strips.map(url => {
+    const fn = url.split('/').pop();
+    return `<div class="strip-card">
+      <img src="${esc(url)}" alt="${esc(fn)}" data-src="${esc(url)}" onclick="openLightbox(this.dataset.src)">
+      <div class="strip-cap"><code>${esc(fn)}</code> · 点击放大</div>
+    </div>`;
+  }).join('');
+}
+
+function renderAbSheet() {
+  const tag = document.getElementById('abIterSel').value;
+  const it = (iterPayload.iterations || []).find(x => x.tag === tag);
+  const box = document.getElementById('abSheetContainer');
+  if (!it || !it.compare_sheet_url) {
+    box.innerHTML = '<div class="meta">当前选定版本未归档 ab_sheet.png。</div>';
+    return;
+  }
+  box.innerHTML = `<img src="${esc(it.compare_sheet_url)}" alt="ab_sheet" style="max-width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;" data-src="${esc(it.compare_sheet_url)}" onclick="openLightbox(this.dataset.src)">`;
+}
+
+async function loadIterations() {
+  try {
+    const r = await fetch('/api/iterations', { cache: 'no-store' });
+    iterPayload = await r.json();
+    const list = iterPayload.iterations || [];
+    if (!selectedIterTag || !list.some(x => x.tag === selectedIterTag)) {
+      selectedIterTag = list.length ? list[list.length - 1].tag : '';
+    }
+    renderTrendSvg(iterPayload.trend || []);
+    renderIterList();
+    renderIterDetail();
+    populateIterSelect('videoIterSel', it => Boolean(it.mp4_url));
+    populateIterSelect('stripsIterSel', it => (it.motion_strips || []).length > 0);
+    populateIterSelect('abIterSel', it => Boolean(it.compare_sheet_url));
+    renderVideo();
+    renderStrips();
+    renderAbSheet();
+  } catch (e) {
+    document.getElementById('trendCaption').textContent = '加载迭代数据失败: ' + e;
+  }
+}
+
+function renderSimpleMarkdown(md) {
+  const lines = String(md || '').split(/\r?\n/);
+  let html = [];
+  let inList = false;
+  let inCode = false;
+  let codeBuf = [];
+  const inlineFmt = s => esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+  for (const raw of lines) {
+    if (raw.trim().startsWith('```')) {
+      if (!inCode) {
+        if (inList) { html.push('</ul>'); inList = false; }
+        inCode = true; codeBuf = [];
+      } else {
+        html.push(`<pre>${esc(codeBuf.join('\n'))}</pre>`);
+        inCode = false;
+      }
+      continue;
+    }
+    if (inCode) { codeBuf.push(raw); continue; }
+    if (/^---+$/.test(raw.trim())) {
+      if (inList) { html.push('</ul>'); inList = false; }
+      html.push('<hr>');
+      continue;
+    }
+    const hm = raw.match(/^(#{1,3})\s+(.*)$/);
+    if (hm) {
+      if (inList) { html.push('</ul>'); inList = false; }
+      const lvl = hm[1].length;
+      html.push(`<h${lvl}>${inlineFmt(hm[2])}</h${lvl}>`);
+      continue;
+    }
+    const lm = raw.match(/^\s*[-*]\s+(.*)$/);
+    if (lm) {
+      if (!inList) { html.push('<ul>'); inList = true; }
+      html.push(`<li>${inlineFmt(lm[1])}</li>`);
+      continue;
+    }
+    if (inList) { html.push('</ul>'); inList = false; }
+    if (!raw.trim()) continue;
+    html.push(`<p style="margin:6px 0;">${inlineFmt(raw)}</p>`);
+  }
+  if (inList) html.push('</ul>');
+  if (inCode) html.push(`<pre>${esc(codeBuf.join('\n'))}</pre>`);
+  return html.join('\n') || '<div class="meta">暂无变更日志。</div>';
+}
+
+async function loadChangelog() {
+  try {
+    const r = await fetch('/api/changelog', { cache: 'no-store' });
+    const d = await r.json();
+    changelogText = d.content || '';
+    document.getElementById('changelogPath').textContent = d.exists ? `文件：${d.path}` : '未找到 ITERATION_CHANGELOG.md';
+    document.getElementById('changelogRaw').textContent = changelogText || '（空）';
+    document.getElementById('changelogRendered').innerHTML = d.exists ? renderSimpleMarkdown(changelogText) : '<div class="meta">尚未生成 ITERATION_CHANGELOG.md。</div>';
+  } catch (e) {
+    document.getElementById('changelogPath').textContent = '读取失败: ' + e;
+  }
+}
+function toggleRawChangelog() {
+  showRawChangelog = !showRawChangelog;
+  document.getElementById('changelogRendered').style.display = showRawChangelog ? 'none' : 'block';
+  document.getElementById('changelogRaw').style.display = showRawChangelog ? 'block' : 'none';
+}
+function copyChangelog() {
+  copyText(changelogText || '', '变更日志已复制');
+}
+
 refresh();
+loadIterations();
 setInterval(refresh, 3000);
 </script>
 </body>

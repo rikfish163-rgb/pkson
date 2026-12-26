@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ComparativeABCriticReport",
+  "description": "Lens 2: Blind comparative feel & art integrity critic shared identically by Codex and Gemini judges.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "game_feel_responsiveness",
+    "visual_art_integrity",
+    "pacing_clarity",
+    "emotional_warmth",
+    "ab_avg_score",
+    "preference",
+    "preference_strength",
+    "preference_reason_zh",
+    "art_defects",
+    "p0_blockers",
+    "next_highest_leverage_fix",
+    "verdict"
+  ],
+  "properties": {
+    "game_feel_responsiveness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "0-10: Action anticipation, response readability, and motion continuity across strips."
+    },
+    "visual_art_integrity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "0-10: Lighting cohesion, watercolor-to-3D fusion, absence of clipping/floating/tofu/z-fighting/HUD overlap/graybox regression."
+    },
+    "pacing_clarity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "0-10: Clear rhythm, objective progression, and legible state transitions without stalled beats."
+    },
+    "emotional_warmth": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "0-10: Cozy, tactile, warm emotional tone free of sterile spreadsheet UI or cold debug aesthetics."
+    },
+    "ab_avg_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Arithmetic mean of the 4 comparative critic dimension scores."
+    },
+    "preference": {
+      "type": "string",
+      "enum": [
+        "PREFER_LEFT",
+        "PREFER_RIGHT",
+        "TIE"
+      ],
+      "description": "Blind side preference on the A/B comparison sheet."
+    },
+    "preference_strength": {
+      "type": "string",
+      "enum": [
+        "STRONG",
+        "MODERATE",
+        "SLIGHT",
+        "NONE"
+      ],
+      "description": "Confidence/magnitude of the blind side preference."
+    },
+    "preference_reason_zh": {
+      "type": "string",
+      "description": "Concrete side-by-side reasoning in Chinese referencing visible evidence."
+    },
+    "art_defects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Explicitly lists clipping, floating props, tofu glyphs, z-fighting, HUD overlap, graybox regression, or lighting seams."
+    },
+    "p0_blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ship-blocking defects (broken affordance, unreadable text/tofu, severe clipping, dead interaction, graybox regression)."
+    },
+    "next_highest_leverage_fix": {
+      "type": "string",
+      "description": "Single highest-impact concrete fix recommended for the next iteration."
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "REJECT"
+      ],
+      "description": "Binary critic verdict."
+    }
+  }
+}

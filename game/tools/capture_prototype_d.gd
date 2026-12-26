@@ -138,9 +138,9 @@ func _run_capture() -> void:
 	root.add_child(main)
 	await _wait_frames(SETTLE_FRAMES)
 
-	# 01: 雨夜 3D 书桌开局 + 小而瘦的红光标（20♥ / 0.72）+ 抖动假词 + 冷灰明早盒
+	# 01: 雨夜 3D 书桌开局 + 纤细红笔悬停在发光箭头起点 + 冷灰明早盒
 	main.call("reset_run")
-	main.call("set_cursor_visual_mode", MORPH_CYLINDER, Vector3(-0.95, 0.22, 0.22))
+	main.call("set_cursor_visual_mode", 1, Vector3(-2.35, 0.24, -0.58))
 	await _capture_shot("01_opening_rain_desk.png", main, 10)
 
 	# 02: 光标变形为红笔，正在划掉 strike_food「随便应付」留下红爱心印记
@@ -151,6 +151,7 @@ func _run_capture() -> void:
 	main.call("force_complete_strike", &"strike_food")
 	main.call("force_complete_strike", &"strike_lamp")
 	main.call("preview_wedge_progress", 0.62)
+	main.call("set_cursor_visual_mode", 2, Vector3(-0.72, 0.28, 1.06))
 	await _capture_shot("03_warmed_lamp_mug_wedge.png", main, 14)
 
 	# 04: 已展开「留一份」，光标变形为火漆印封存剩余 16 余力进右侧发金光的明日保温盒
@@ -160,8 +161,8 @@ func _run_capture() -> void:
 
 	# 05: 跨夜大翻转晴朗晨光 + 昨晚真话纸条压在保温盒/热茶旁 + 最饱满发光长大的红光标（54♥ / 1.32）+ 简洁结局卡
 	main.call("force_seal_tomorrow")
-	main.call("set_cursor_visual_mode", MORPH_SEAL, Vector3(0.42, 0.42, 0.08))
-	await _capture_shot("05_morning_payoff.png", main, 20)
+	main.call("set_cursor_visual_mode", MORPH_CYLINDER, Vector3(1.66, 0.56, -0.45))
+	await _capture_shot("05_morning_payoff.png", main, 22)
 
 	main.call("prepare_shutdown")
 	main.queue_free()

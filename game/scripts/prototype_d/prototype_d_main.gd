@@ -331,8 +331,8 @@ func _build_hud() -> void:
 	_top_capsule.add_theme_stylebox_override("panel", _make_paper_style(COLOR_PAPER_BG, COLOR_PAPER_BORDER, 20, 1))
 	_top_capsule.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_top_capsule.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_top_capsule.offset_top = 18.0
-	_top_capsule.offset_bottom = 58.0
+	_top_capsule.offset_top = 12.0
+	_top_capsule.offset_bottom = 50.0
 	root_ctrl.add_child(_top_capsule)
 
 	_top_label = Label.new()
@@ -370,10 +370,10 @@ func _build_hud() -> void:
 	_ending_card.add_theme_stylebox_override("panel", _make_paper_style(Color(0.98, 0.955, 0.905, 0.94), COLOR_PAPER_BORDER, 18, 2))
 	_ending_card.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_ending_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_ending_card.offset_left = -330.0
-	_ending_card.offset_right = 330.0
-	_ending_card.offset_bottom = -18.0
-	_ending_card.offset_top = -170.0
+	_ending_card.offset_left = -360.0
+	_ending_card.offset_right = 360.0
+	_ending_card.offset_bottom = -14.0
+	_ending_card.offset_top = -140.0
 	root_ctrl.add_child(_ending_card)
 
 	var card_row: HBoxContainer = HBoxContainer.new()
@@ -468,7 +468,7 @@ func reset_run() -> void:
 	if _hint_capsule != null:
 		_hint_capsule.visible = true
 
-	_set_hint("移到抖动的假词上按住横划（留 ≥14 余力给明早保温盒）")
+	_set_hint("按住左键，用红笔横划掉发光的假话「随便应付」")
 	_refresh_hud()
 	state_changed.emit(get_state_summary())
 
@@ -697,10 +697,10 @@ func _compose_morning_note(is_radiant: bool) -> String:
 			kept.append(t)
 	if kept.is_empty():
 		return "给明早留了一颗温热。"
-	var joined: String = "、".join(kept)
+	var joined: String = "\n".join(kept)
 	if is_radiant:
-		return "昨晚记得：%s；余温 %d 封进晴晨。" % [joined, _saved_energy]
-	return "昨晚留住了：%s；余温 %d。" % [joined, _saved_energy]
+		return "%s\n余温 ♥%d" % [joined, _saved_energy]
+	return "%s\n余温 ♥%d" % [joined, _saved_energy]
 
 
 func force_complete_strike(id: StringName) -> Dictionary:
@@ -770,7 +770,7 @@ func preview_wedge_progress(delta_progress: float) -> Dictionary:
 func preview_seal_pose(progress: float) -> void:
 	_seal_progress = clampf(progress, 0.0, 1.0)
 	var box_pos: Vector3 = _get_tomorrow_box_pos()
-	set_cursor_visual_mode(MORPH_SEAL, box_pos + Vector3(0.0, 0.28, 0.05))
+	set_cursor_visual_mode(MORPH_SEAL, box_pos + Vector3(-0.42, 0.42, -0.32))
 	_spawn_stamp(box_pos + Vector3(-0.08, 0.12, 0.05), SEAL_TAG)
 	_spawn_stamp(box_pos + Vector3(0.08, 0.12, -0.02), SEAL_TAG)
 	if _cursor != null and _cursor.has_method("launch_hearts_to"):
@@ -963,18 +963,19 @@ func _refresh_hud() -> void:
 	elif phase == PHASE_MORNING_BURNOUT:
 		time_prefix = "周六 07:30 · 阴冷清晨"
 
-	var energy_part: String = "今夜余力 ♥ %d / %d（需留 ≥%d 给明早）" % [
+	var energy_part: String = "今夜余力 %d/%d（留≥%d给明早）" % [
 		night_energy,
 		INITIAL_ENERGY,
 		MIN_SAVE_ENERGY,
 	]
 	if night_energy < MIN_SAVE_ENERGY and ending == ENDING_NONE:
-		energy_part = "今夜余力 ♥ %d / %d（不足 %d！）" % [night_energy, INITIAL_ENERGY, MIN_SAVE_ENERGY]
+		energy_part = "今夜余力 %d/%d（不足%d）" % [night_energy, INITIAL_ENERGY, MIN_SAVE_ENERGY]
 		_top_label.add_theme_color_override("font_color", COLOR_ALERT_AMBER)
 	else:
 		_top_label.add_theme_color_override("font_color", COLOR_INK)
 
-	_top_label.text = "%s  |  %s  |  光标爱意 Lv.%d" % [time_prefix, energy_part, love_level]
+	var hearts_now: int = _get_heart_count_for_state()
+	_top_label.text = "%s  |  %s  |  红心光标 %d颗" % [time_prefix, energy_part, hearts_now]
 
 
 func get_state_summary() -> Dictionary:

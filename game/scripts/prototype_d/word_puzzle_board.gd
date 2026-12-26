@@ -183,19 +183,19 @@ func _build_strike_cards() -> void:
 		var fake_lbl: Label3D = _make_flat_label(
 			fake_node,
 			label_text,
-			Vector3(-0.04, card_size.y * 0.5 + 0.016, 0.03),
-			62 if label_text.length() <= 5 else 52,
-			0.0038,
+			Vector3(-0.04, card_size.y * 0.5 + 0.016, 0.01),
+			66 if label_text.length() <= 5 else 54,
+			0.0040,
 			Color("#352218")
 		)
 
 		var badge_lbl: Label3D = _make_flat_label(
 			fake_node,
-			"划 -%d" % cost,
-			Vector3(card_size.x * 0.5 - 0.34, card_size.y * 0.5 + 0.018, -card_size.z * 0.5 + 0.13),
-			36,
-			0.0032,
-			Color("#C7382D")
+			"-%d" % cost,
+			Vector3(card_size.x * 0.5 - 0.24, card_size.y * 0.5 + 0.018, -card_size.z * 0.5 + 0.14),
+			34,
+			0.0030,
+			Color(0.72, 0.22, 0.18, 0.78)
 		)
 
 		# Live red ink strike-through bar growing left->right with progress
@@ -296,11 +296,35 @@ func _build_wedge_group() -> void:
 	_wedge_hint_label = _make_flat_label(
 		_wedge_root,
 		"↔ 撑开 -%d" % WEDGE_COST,
-		Vector3(0.0, 0.024, 0.45),
+		Vector3(0.0, 0.028, 0.44),
 		40,
 		0.0034,
-		Color("#C7382D")
+		Color("#B82D24")
 	)
+
+	# Geometric 3D outward wedge arrows (shown when ready to open the seam)
+	var arrow_mat: StandardMaterial3D = StandardMaterial3D.new()
+	arrow_mat.albedo_color = Color("#FF6A52")
+	arrow_mat.emission_enabled = true
+	arrow_mat.emission = Color("#FF5238")
+	arrow_mat.emission_energy_multiplier = 1.45
+	arrow_mat.roughness = 0.28
+	arrow_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+	var wedge_arrows: Node3D = Node3D.new()
+	wedge_arrows.name = "WedgeOutArrows3D"
+	wedge_arrows.position = Vector3(0.0, 0.14, 0.0)
+	wedge_arrows.visible = false
+	_wedge_root.add_child(wedge_arrows)
+	_build_3d_arrow(wedge_arrows, "OutLeftArrow", Vector3(-0.32, 0.0, 0.0), 180.0, 0.32, arrow_mat)
+	_build_3d_arrow(wedge_arrows, "OutRightArrow", Vector3(0.32, 0.0, 0.0), 0.0, 0.32, arrow_mat)
+
+	# Single glowing 3D horizontal swipe arrow spotlighting the active fake card
+	var swipe_arrow: Node3D = Node3D.new()
+	swipe_arrow.name = "ActiveSwipeArrow3D"
+	swipe_arrow.position = Vector3(0.0, 0.19, 0.18)
+	add_child(swipe_arrow)
+	_build_3d_arrow(swipe_arrow, "SwipeShaft", Vector3(0.0, 0.0, 0.0), 0.0, 1.05, arrow_mat)
 
 
 func _build_wedge_half(node_name: String, text_val: String, pos: Vector3) -> Node3D:
@@ -323,6 +347,26 @@ func _build_wedge_half(node_name: String, text_val: String, pos: Vector3) -> Nod
 		Color("#301E14")
 	)
 	return half
+
+
+func _build_3d_arrow(parent: Node3D, node_name: String, pos: Vector3, yaw_deg: float, shaft_len: float, mat: Material) -> Node3D:
+	var g: Node3D = Node3D.new()
+	g.name = node_name
+	g.position = pos
+	g.rotation_degrees = Vector3(0.0, yaw_deg, 0.0)
+	parent.add_child(g)
+	_make_box_child(g, "Shaft", Vector3(shaft_len, 0.026, 0.048), Vector3(0.0, 0.0, 0.0), mat, false)
+	var head: MeshInstance3D = MeshInstance3D.new()
+	head.name = "Head"
+	var prism: PrismMesh = PrismMesh.new()
+	prism.size = Vector3(0.18, 0.18, 0.028)
+	head.mesh = prism
+	head.material_override = mat
+	head.position = Vector3(shaft_len * 0.5 + 0.06, 0.0, 0.0)
+	head.rotation_degrees = Vector3(-90.0, 0.0, -90.0)
+	head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	g.add_child(head)
+	return g
 
 
 func _make_box_child(parent: Node3D, node_name: String, size: Vector3, pos: Vector3, mat: Material, casts_shadow: bool) -> MeshInstance3D:
@@ -650,3 +694,43 @@ func step_board(delta: float) -> void:
 	# Pulsing elastic glow on uncompleted wedge seam
 	if not _wedge_completed and _wedge_gap_mat != null:
 		_wedge_gap_mat.emission_energy_multiplier = 0.95 + sin(_time * 4.4) * 0.42
+
+	# Spotlight guide: 1 clear pulsing 3D swipe arrow at a time (no cluttered table!)
+	var cared_done: int = 0
+	var active_strike_id: StringName = &""
+	for id: StringName in _strike_order:
+		var e: Dictionary = _strikes[id] as Dictionary
+		if bool(e["completed"]):
+			cared_done += 1
+		elif active_strike_id == &"" and id != &"strike_trap":
+			active_strike_id = id
+
+	var swipe_arrow: Node3D = get_node_or_null("ActiveSwipeArrow3D") as Node3D
+	var wedge_arrows: Node3D = _wedge_root.get_node_or_null("WedgeOutArrows3D") as Node3D if _wedge_root != null else null
+	if cared_done < 2 and active_strike_id != &"":
+		var ae: Dictionary = _strikes[active_strike_id] as Dictionary
+		var abp: Vector3 = ae["base_pos"] as Vector3
+		var aprog: float = float(ae["progress"])
+		if swipe_arrow != null:
+			swipe_arrow.visible = aprog < 0.95
+			var bob: float = sin(_time * 3.8) * 0.08
+			swipe_arrow.position = Vector3(abp.x + bob, abp.y + 0.16, abp.z + 0.21)
+		if wedge_arrows != null:
+			wedge_arrows.visible = false
+	elif not _wedge_completed:
+		if swipe_arrow != null:
+			swipe_arrow.visible = false
+		if wedge_arrows != null:
+			wedge_arrows.visible = true
+			var spread_pulse: float = sin(_time * 3.8) * 0.04
+			var ol: Node3D = wedge_arrows.get_node_or_null("OutLeftArrow") as Node3D
+			var orr: Node3D = wedge_arrows.get_node_or_null("OutRightArrow") as Node3D
+			if ol != null:
+				ol.position.x = -0.34 - spread_pulse
+			if orr != null:
+				orr.position.x = 0.34 + spread_pulse
+	else:
+		if swipe_arrow != null:
+			swipe_arrow.visible = false
+		if wedge_arrows != null:
+			wedge_arrows.visible = false

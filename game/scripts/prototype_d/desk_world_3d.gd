@@ -240,19 +240,7 @@ func _build_desk_surface() -> void:
 			false
 		)
 
-	var header: Label3D = Label3D.new()
-	header.name = "PaperHeaderLabel"
-	header.text = "把苛待划掉 · 留一颗暖意到明早"
-	header.position = Vector3(PAPER_CENTER.x, PAPER_SIZE.y + 0.010, -1.12)
-	header.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
-	header.font_size = 42
-	header.pixel_size = 0.0036
-	header.modulate = Color(0.45, 0.31, 0.21, 0.72)
-	header.outline_size = 0
-	header.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-	if _font != null:
-		header.font = _font
-	add_child(header)
+	# Clean desk paper surface (minimalist zero-clutter layout; 3D swipe arrow provides direct affordance)
 
 	# Glowing warm paper time crease dividing Night & Morning
 	var crease_base_mat: StandardMaterial3D = StandardMaterial3D.new()
@@ -598,8 +586,12 @@ func _build_box_decorations() -> void:
 	_box_note_label.text = "留一份"
 	_box_note_label.position = Vector3(-0.02, 0.020, -0.01)
 	_box_note_label.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
-	_box_note_label.font_size = 38
-	_box_note_label.pixel_size = 0.0032
+	_box_note_label.font_size = 30
+	_box_note_label.pixel_size = 0.0024
+	_box_note_label.width = 190.0
+	_box_note_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_box_note_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_box_note_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_box_note_label.modulate = Color("#4B2816")
 	_box_note_label.outline_size = 0
 	_box_note_label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
@@ -638,6 +630,20 @@ func _build_desk_labels() -> void:
 	if _font != null:
 		_morning_label.font = _font
 	add_child(_morning_label)
+
+	var box_cap: Label3D = Label3D.new()
+	box_cap.name = "TomorrowBoxMatLabel"
+	box_cap.text = "明日保温盒（留≥14）"
+	box_cap.position = Vector3(MORNING_MAT_CENTER.x, MORNING_MAT_SIZE.y + 0.014, 1.15)
+	box_cap.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	box_cap.font_size = 38
+	box_cap.pixel_size = 0.0033
+	box_cap.modulate = Color("#4A3422")
+	box_cap.outline_size = 0
+	box_cap.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	if _font != null:
+		box_cap.font = _font
+	add_child(box_cap)
 
 
 func _add_box_mesh(node_name: String, size: Vector3, pos: Vector3, mat: Material, casts_shadow: bool) -> MeshInstance3D:
@@ -782,6 +788,9 @@ func set_tomorrow_box_unlocked(unlocked: bool) -> void:
 		_box_clasp_mat.emission = Color("#FFD166")
 		_box_clasp_mat.emission_energy_multiplier = 0.85 if unlocked else 0.12
 	_morning_box_light.light_energy = 1.15 if unlocked else 0.12
+	var mat_cap_u: Label3D = get_node_or_null("TomorrowBoxMatLabel") as Label3D
+	if mat_cap_u != null:
+		mat_cap_u.text = "按住封存 → 晴晨" if unlocked else "明日保温盒（留≥14）"
 
 
 func set_tomorrow_box_sealed(hearts_saved: int, note_text: String) -> void:
@@ -794,6 +803,9 @@ func set_tomorrow_box_sealed(hearts_saved: int, note_text: String) -> void:
 	_box_lid_angle = 0.0
 	if _box_lid_pivot != null:
 		_box_lid_pivot.rotation_degrees = Vector3.ZERO
+	var mat_cap_s: Label3D = get_node_or_null("TomorrowBoxMatLabel") as Label3D
+	if mat_cap_s != null:
+		mat_cap_s.text = "已留给明早"
 	if _box_halo != null:
 		_box_halo.visible = hearts_saved > 0
 	if _box_halo_mat != null:
@@ -846,47 +858,47 @@ func set_day_phase(phase: StringName) -> void:
 		_night_label.modulate = Color("#C8DAEE")
 		_morning_label.modulate = Color("#FFE2A8")
 	elif is_warm:
-		_env.background_color = Color("#E6C69C")
-		_env.background_energy_multiplier = 0.92
-		_env.ambient_light_color = Color("#FFF0D6")
-		_env.ambient_light_energy = 0.52
-		_env.tonemap_exposure = 0.92
+		_env.background_color = Color("#DFB989")
+		_env.background_energy_multiplier = 0.80
+		_env.ambient_light_color = Color("#F5DFBC")
+		_env.ambient_light_energy = 0.34
+		_env.tonemap_exposure = 0.80
 		_key_light.rotation_degrees = Vector3(-40.0, 38.0, 0.0)
-		_key_light.light_color = Color("#FFE1B0")
-		_key_light.light_energy = 1.05
-		_fill_light.light_color = Color("#F5D7A8")
-		_fill_light.light_energy = 0.32
-		_desk_mat.albedo_color = Color("#785239")
-		_paper_mat.albedo_color = Color("#F4E8D4")
-		_morning_mat.albedo_color = Color("#F7E8CC")
-		_crease_glow_mat.emission = Color("#FFE094")
-		_crease_glow_mat.emission_energy_multiplier = 1.10
-		_window_pane_mat.albedo_color = Color(1.0, 0.92, 0.72, 0.45)
-		_window_pane_mat.emission = Color("#FFD98E")
-		_window_pane_mat.emission_energy_multiplier = 0.95
-		_night_label.modulate = Color("#7C6858")
-		_morning_label.modulate = Color("#6D431F")
+		_key_light.light_color = Color("#FFD499")
+		_key_light.light_energy = 0.72
+		_fill_light.light_color = Color("#E8C492")
+		_fill_light.light_energy = 0.20
+		_desk_mat.albedo_color = Color("#6B462F")
+		_paper_mat.albedo_color = Color("#EFE0C6")
+		_morning_mat.albedo_color = Color("#F0DFBE")
+		_crease_glow_mat.emission = Color("#FFCA74")
+		_crease_glow_mat.emission_energy_multiplier = 0.90
+		_window_pane_mat.albedo_color = Color(1.0, 0.89, 0.66, 0.42)
+		_window_pane_mat.emission = Color("#F5C878")
+		_window_pane_mat.emission_energy_multiplier = 0.70
+		_night_label.modulate = Color("#6A5545")
+		_morning_label.modulate = Color("#5C3515")
 	elif is_radiant:
-		_env.background_color = Color("#F5D39E")
-		_env.background_energy_multiplier = 0.98
-		_env.ambient_light_color = Color("#FFF5DE")
-		_env.ambient_light_energy = 0.58
-		_env.tonemap_exposure = 0.94
+		_env.background_color = Color("#E8C18B")
+		_env.background_energy_multiplier = 0.84
+		_env.ambient_light_color = Color("#F7E3C0")
+		_env.ambient_light_energy = 0.36
+		_env.tonemap_exposure = 0.78
 		_key_light.rotation_degrees = Vector3(-36.0, 42.0, 0.0)
-		_key_light.light_color = Color("#FFE6B4")
-		_key_light.light_energy = 1.18
-		_fill_light.light_color = Color("#FFE4B8")
-		_fill_light.light_energy = 0.38
-		_desk_mat.albedo_color = Color("#855A3E")
-		_paper_mat.albedo_color = Color("#F8EFE0")
-		_morning_mat.albedo_color = Color("#FCEFD4")
-		_crease_glow_mat.emission = Color("#FFE59B")
-		_crease_glow_mat.emission_energy_multiplier = 1.45
-		_window_pane_mat.albedo_color = Color(1.0, 0.94, 0.76, 0.52)
-		_window_pane_mat.emission = Color("#FFE09A")
-		_window_pane_mat.emission_energy_multiplier = 1.25
-		_night_label.modulate = Color("#7D634E")
-		_morning_label.modulate = Color("#6B3B14")
+		_key_light.light_color = Color("#FFD79A")
+		_key_light.light_energy = 0.78
+		_fill_light.light_color = Color("#F0CB94")
+		_fill_light.light_energy = 0.22
+		_desk_mat.albedo_color = Color("#724930")
+		_paper_mat.albedo_color = Color("#F2E4CC")
+		_morning_mat.albedo_color = Color("#F4E3C2")
+		_crease_glow_mat.emission = Color("#FFD47D")
+		_crease_glow_mat.emission_energy_multiplier = 1.05
+		_window_pane_mat.albedo_color = Color(1.0, 0.90, 0.68, 0.46)
+		_window_pane_mat.emission = Color("#F7CE7E")
+		_window_pane_mat.emission_energy_multiplier = 0.85
+		_night_label.modulate = Color("#6B503B")
+		_morning_label.modulate = Color("#5A3010")
 	elif is_burnout:
 		_env.background_color = Color("#6D7480")
 		_env.background_energy_multiplier = 0.78
@@ -921,7 +933,7 @@ func set_day_phase(phase: StringName) -> void:
 	var show_sun: bool = is_warm or is_radiant
 	for i: int in range(_sunbeams.size()):
 		_sunbeams[i].visible = show_sun
-		_sunbeam_mats[i].albedo_color = Color(1.0, 0.90, 0.62, 0.16 if is_radiant else 0.09)
+		_sunbeam_mats[i].albedo_color = Color(1.0, 0.88, 0.58, 0.11 if is_radiant else 0.07)
 	for entry: Dictionary in _dust_motes:
 		var mote: MeshInstance3D = entry["node"] as MeshInstance3D
 		mote.visible = show_sun

@@ -12,10 +12,10 @@ const BASE_GROWTH_LOW: float = 0.72
 const BASE_GROWTH_HIGH: float = 1.32
 
 const LEVEL_HEART_COUNTS: Array[int] = [20, 28, 36, 44, 54]
-const COLOR_COOL_RED: Color = Color("#C93A36")
-const COLOR_WARM_RED: Color = Color("#FF4B3E")
-const EMISSION_COOL: Color = Color("#8C221E")
-const EMISSION_WARM: Color = Color("#FF6A48")
+const COLOR_COOL_RED: Color = Color("#B52D29")
+const COLOR_WARM_RED: Color = Color("#E02B24")
+const EMISSION_COOL: Color = Color("#7A1A16")
+const EMISSION_WARM: Color = Color("#D63026")
 const LIGHT_COOL: Color = Color("#E07468")
 const LIGHT_WARM: Color = Color("#FFA06E")
 const STAMP_COLOR: Color = Color("#C8362E")
@@ -616,8 +616,8 @@ func _sync_material_and_light(dt: float) -> void:
 	if _heart_material != null:
 		_heart_material.albedo_color = COLOR_COOL_RED.lerp(COLOR_WARM_RED, warm_t)
 		_heart_material.emission = EMISSION_COOL.lerp(EMISSION_WARM, warm_t)
-		var base_em: float = lerpf(0.14, 0.44, warm_t)
-		_heart_material.emission_energy_multiplier = base_em + _pulse_light_boost * 0.28
+		var base_em: float = lerpf(0.14, 0.30, warm_t)
+		_heart_material.emission_energy_multiplier = base_em + _pulse_light_boost * 0.18
 		_heart_material.roughness = lerpf(0.36, 0.22, warm_t)
 
 	if _flight_material != null:

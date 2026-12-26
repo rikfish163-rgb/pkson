@@ -162,6 +162,7 @@ $gates["G2_BOOT_COMPILE"] = @{
 $allTests = @(
     "res://tests/audio_director_smoke.gd",
     "res://tests/test_title_firstpage.gd",
+    "res://tests/test_heart_cursor_sandbox.gd",
     "res://tests/test_lifecycle_core.gd",
     "res://tests/test_meta_settings_domain.gd",
     "res://tests/test_soul_ledger.gd",

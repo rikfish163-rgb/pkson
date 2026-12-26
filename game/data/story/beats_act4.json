@@ -2697,7 +2697,7 @@
   "tactile_actions": [
     {
       "action_id": "a4_touch_keepsake",
-      "prop_node_id": "keepsake_slot_any",
+      "prop_node_id": "prop_fold_seal",
       "gesture_kind": "TAP_TOUCH",
       "gesture_verb": "HOLD",
       "prompt_icon_id": "warm_ring",
@@ -2711,7 +2711,7 @@
     },
     {
       "action_id": "a4_knock_chen_door",
-      "prop_node_id": "chen_wood_door",
+      "prop_node_id": "prop_calendar_note",
       "required_routes": [
         "chen"
       ],
@@ -2725,11 +2725,11 @@
         "gesture_borrow_garlic"
       ],
       "scene_id": "scene_05_morning_open_window",
-      "canonical_prop_id": "prop_warm_bag"
+      "canonical_prop_id": "prop_calendar_note"
     },
     {
       "action_id": "a4_wrap_windchime",
-      "prop_node_id": "awning_windchime",
+      "prop_node_id": "prop_rain_window",
       "required_routes": [
         "zhen"
       ],
@@ -2747,7 +2747,7 @@
     },
     {
       "action_id": "a4_wedge_flowerpot",
-      "prop_node_id": "balcony_flowerpot",
+      "prop_node_id": "prop_rain_window",
       "required_routes": [
         "zhou"
       ],
@@ -2765,7 +2765,7 @@
     },
     {
       "action_id": "a4_place_qiao_meal",
-      "prop_node_id": "qiao_door_mealbox",
+      "prop_node_id": "prop_calendar_note",
       "required_routes": [
         "qiao"
       ],
@@ -2779,11 +2779,11 @@
         "gesture_walk_boundary_meal"
       ],
       "scene_id": "scene_05_morning_open_window",
-      "canonical_prop_id": "prop_noodle_bowl"
+      "canonical_prop_id": "prop_calendar_note"
     },
     {
       "action_id": "a4_capture_sunset",
-      "prop_node_id": "phone_shutter",
+      "prop_node_id": "prop_calendar_note",
       "required_routes": [
         "gu"
       ],
@@ -2797,11 +2797,11 @@
         "gesture_sunset_photo"
       ],
       "scene_id": "scene_05_morning_open_window",
-      "canonical_prop_id": "prop_phone"
+      "canonical_prop_id": "prop_calendar_note"
     },
     {
       "action_id": "a4_pour_warm_water",
-      "prop_node_id": "desk_kettle_cup",
+      "prop_node_id": "prop_hot_cup",
       "required_routes": [
         "self"
       ],
@@ -2820,7 +2820,7 @@
     },
     {
       "action_id": "a4_voice_or_fold",
-      "prop_node_id": "desk_paper_and_phone",
+      "prop_node_id": "prop_fold_seal",
       "gesture_kind": "VOICE_OR_HOLD",
       "gesture_verb": "HOLD",
       "prompt_icon_id": "warm_ring",
@@ -2835,7 +2835,7 @@
     },
     {
       "action_id": "a4_open_morning_window",
-      "prop_node_id": "morning_window_latch",
+      "prop_node_id": "prop_rain_window",
       "gesture_kind": "SLIDE_OPEN",
       "gesture_verb": "WIPE",
       "prompt_icon_id": "warm_ring",

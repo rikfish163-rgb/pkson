@@ -126,12 +126,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		var sr: Node = _story_runtime()
 		var advance_pressed: bool = (InputMap.has_action(&"interact") and event.is_action_pressed(&"interact", false)) or event.is_action_pressed(&"ui_accept")
 		if sr != null and advance_pressed:
-			sr.call("advance_beat")
+			if _can_advance_story_from_input(sr):
+				sr.call("advance_beat")
 			get_viewport().set_input_as_handled()
 		elif sr != null and event is InputEventMouseButton:
 			var mb: InputEventMouseButton = event as InputEventMouseButton
 			if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
-				sr.call("advance_beat")
+				if _can_advance_story_from_input(sr):
+					sr.call("advance_beat")
+				get_viewport().set_input_as_handled()
+
+
+func _can_advance_story_from_input(sr: Node) -> bool:
+	if sr == null:
+		return false
+	var beat_raw: Variant = sr.call("current_beat") if sr.has_method("current_beat") else null
+	if beat_raw is DialogueBeat:
+		var beat: DialogueBeat = beat_raw as DialogueBeat
+		if not beat.choices.is_empty():
+			return false
+	if sr.has_method("has_uncompleted_required_actions") and bool(sr.call("has_uncompleted_required_actions")):
+		return false
+	return true
 
 
 func bootstrap() -> void:
@@ -435,15 +451,8 @@ func _connect_stage3_observer_hooks() -> void:
 	# - Play FoleyAndAmbienceDirector music crossfade on events & foley on tactile actions
 	var sr: Node = _story_runtime()
 	if sr != null:
-		_connect_if_present(sr, &"event_entered", _on_stage3_event_entered)
-		_connect_if_present(sr, &"beat_started", _on_stage3_beat_started)
 		_connect_if_present(sr, &"beat_silence_started", _on_stage3_silence_started)
 		_connect_if_present(sr, &"tactile_resolved", _on_stage3_tactile_resolved)
-	if _stage != null:
-		_connect_if_present(_stage, &"stage_loaded", _on_stage3_stage_loaded)
-	var settings: Node = _app_settings()
-	if settings != null:
-		_connect_if_present(settings, &"settings_updated", _on_stage3_settings_updated)
 
 
 func _wire_direct_stage2_bindings() -> void:
@@ -709,9 +718,11 @@ func _on_stage3_tactile_resolved(action: TactilePropAction) -> void:
 	if _implicit_tracker != null and _implicit_tracker is Object:
 		var tracker_obj: Object = _implicit_tracker as Object
 		if tracker_obj.has_method("record_signal"):
-			var state: WarmthLedgerState = _get_ledger_snapshot()
-			if state != null and state.profile != null:
-				tracker_obj.call("record_signal", state.profile, action.action_id)
+			var sr: Node = _story_runtime()
+			if sr != null and sr.has_method("mutable_profile"):
+				var profile: Variant = sr.call("mutable_profile")
+				if profile is ImplicitProfile:
+					tracker_obj.call("record_signal", profile, action.action_id)
 
 
 func _on_bridge_transition_completed(stage_id: StringName) -> void:

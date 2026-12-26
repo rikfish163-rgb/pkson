@@ -78,7 +78,7 @@
       "is_family_reconcile_prompt": false,
       "required_flags": [],
       "blocked_by_boundaries": [],
-      "establish_hold_sec": 2.8,
+      "establish_hold_sec": 0.8,
       "aftertaste_hold_sec": 2.0,
       "beats": [
         {
@@ -86,11 +86,11 @@
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "P0_S00",
+          "line_text": "先坐稳，今晚只顾好自己。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.8,
+          "post_hold_sec": 0.6,
           "camera_cue_id": "cam_bus_window_rear",
           "stage_cue_id": "bus_fade_in_rain",
           "route_filter": {
@@ -107,8 +107,8 @@
           "ambience_ids": [
             "amb_rain_night"
           ],
-          "silence_beat": true,
-          "silence_hold_sec": 2.8,
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "黑场淡入车厢，雨打窗，湿座位反光"
@@ -122,7 +122,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.2,
+          "post_hold_sec": 0.6,
           "camera_cue_id": "cam_bus_seat_veg",
           "stage_cue_id": "veg_bag_sway",
           "route_filter": {
@@ -140,7 +140,7 @@
           ],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 2.2,
+          "silence_hold_sec": 0.6,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "镜头落到湿座与青菜袋，观察 2.2s"
@@ -193,8 +193,8 @@
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_P0_1_04",
+          "line_text": "????1??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 2.0,
@@ -330,7 +330,7 @@
         },
         {
           "action_id": "p0_bus_stand_door",
-          "prop_node_id": "prop_door_rail",
+          "prop_node_id": "prop_fog_glass",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "扶手",
@@ -352,7 +352,7 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_rain_window"
+          "canonical_prop_id": "prop_fog_glass"
         },
         {
           "action_id": "p0_bus_move_greens",
@@ -380,7 +380,9 @@
           "canonical_prop_id": "prop_veg_bag"
         }
       ],
-      "required_action_ids": [],
+      "required_action_ids": [
+        "p0_bus_tissue_sit"
+      ],
       "branch_rules": [
         {
           "next_event_id": "P0_STORE",
@@ -423,7 +425,7 @@
       "is_family_reconcile_prompt": false,
       "required_flags": [],
       "blocked_by_boundaries": [],
-      "establish_hold_sec": 2.4,
+      "establish_hold_sec": 1.2,
       "aftertaste_hold_sec": 2.0,
       "beats": [
         {
@@ -435,7 +437,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.4,
+          "post_hold_sec": 1.2,
           "camera_cue_id": "cam_store_front_left",
           "stage_cue_id": "store_warm_spill",
           "route_filter": {
@@ -453,7 +455,7 @@
             "amb_rain_night"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 2.4,
+          "silence_hold_sec": 1.2,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "下车，伞沿滴水，便利店暖光从巷口溢出"
@@ -467,7 +469,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.6,
+          "post_hold_sec": 1.2,
           "camera_cue_id": "cam_store_fog_glass",
           "stage_cue_id": "store_wipe_window",
           "route_filter": {
@@ -483,7 +485,7 @@
           "sfx_ids": [],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 2.6,
+          "silence_hold_sec": 1.2,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "推近雾玻璃，热柜两只饭团，可先擦雾"
@@ -814,7 +816,7 @@
         },
         {
           "action_id": "p0_store_cold_go",
-          "prop_node_id": "prop_riceball_cold",
+          "prop_node_id": "prop_riceball",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "冷柜",
@@ -839,7 +841,7 @@
         },
         {
           "action_id": "p0_store_extra_drink",
-          "prop_node_id": "prop_hot_drink",
+          "prop_node_id": "prop_hot_cup",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "热饮",
@@ -863,7 +865,9 @@
           "canonical_prop_id": "prop_hot_cup"
         }
       ],
-      "required_action_ids": [],
+      "required_action_ids": [
+        "p0_store_wipe_glass"
+      ],
       "branch_rules": [
         {
           "next_event_id": "P0_VOICE",
@@ -946,8 +950,8 @@
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "PROP_NOTE",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_P0_3_02",
+          "line_text": "????2??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 1.5,
@@ -1011,7 +1015,7 @@
                 "phone_face": "down"
               },
               "jump_to_beat_id": "P0_3_06_FLIP",
-              "locks_family_boundary": false,
+              "locks_family_boundary": true,
               "pillar_deltas": {
                 "SELF_LOVE": 0.06
               }
@@ -1341,7 +1345,7 @@
       "tactile_actions": [
         {
           "action_id": "p0_voice_hold_listen",
-          "prop_node_id": "prop_voice_bar",
+          "prop_node_id": "prop_phone",
           "gesture_kind": "HOLD_WARMTH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "语音",
@@ -1366,7 +1370,7 @@
         },
         {
           "action_id": "p0_voice_preview_only",
-          "prop_node_id": "prop_preview_line",
+          "prop_node_id": "prop_phone",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "预览",
@@ -1416,7 +1420,7 @@
         },
         {
           "action_id": "p0_voice_pause_at_3",
-          "prop_node_id": "prop_voice_bar",
+          "prop_node_id": "prop_phone",
           "gesture_kind": "HOLD_WARMTH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "停顿",
@@ -1677,8 +1681,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_P0_4_07",
+          "line_text": "????3??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 0.85,
@@ -1838,7 +1842,7 @@
         },
         {
           "action_id": "p0_door_read_note",
-          "prop_node_id": "prop_calendar_note",
+          "prop_node_id": "prop_phone",
           "gesture_kind": "SLIDE_OPEN",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "纸条",
@@ -1859,11 +1863,11 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_calendar_note"
+          "canonical_prop_id": "prop_phone"
         },
         {
           "action_id": "p0_door_wait_steps",
-          "prop_node_id": "prop_stair_well",
+          "prop_node_id": "prop_voice_lamp",
           "gesture_kind": "HOLD_WARMTH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "楼梯",
@@ -1940,6 +1944,10 @@
     "P0_S14": "桶不用急着还。",
     "P0_C10": "拿进屋",
     "P0_C11": "门口站会儿",
-    "P0_C12": "先放门外"
+    "P0_C12": "先放门外",
+    "CTX_P0_1_04": "????1??????",
+    "CTX_P0_3_02": "????2??????",
+    "CTX_P0_4_07": "????3??????",
+    "P0_S00": "先坐稳，今晚只顾好自己。"
   }
 }

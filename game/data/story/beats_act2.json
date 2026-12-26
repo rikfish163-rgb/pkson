@@ -599,8 +599,8 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_1_07",
+          "line_text": "????1??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -681,8 +681,8 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_1_08",
+          "line_text": "????2??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -756,7 +756,7 @@
       "tactile_actions": [
         {
           "action_id": "act_take_flashlight",
-          "prop_node_id": "prop_drawer_flashlight",
+          "prop_node_id": "prop_desk_lamp",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "电筒",
@@ -781,7 +781,7 @@
         },
         {
           "action_id": "act_light_candle",
-          "prop_node_id": "prop_stove_candle",
+          "prop_node_id": "prop_desk_lamp",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "蜡烛",
@@ -945,8 +945,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_2_03",
+          "line_text": "????3??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.5,
@@ -1151,8 +1151,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_2_05",
+          "line_text": "????4??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 4.0,
@@ -1235,8 +1235,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_2_06",
+          "line_text": "????5??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -1378,7 +1378,7 @@
       "tactile_actions": [
         {
           "action_id": "act_tune_radio",
-          "prop_node_id": "prop_radio",
+          "prop_node_id": "prop_phone",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "收音",
@@ -1399,11 +1399,11 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_radio"
+          "canonical_prop_id": "prop_phone"
         },
         {
           "action_id": "act_wipe_glass",
-          "prop_node_id": "prop_fog_glass",
+          "prop_node_id": "prop_voice_lamp",
           "gesture_kind": "DRAG_WIPE",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "擦雾",
@@ -1424,11 +1424,11 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_fog_glass"
+          "canonical_prop_id": "prop_voice_lamp"
         },
         {
           "action_id": "act_hold_potato",
-          "prop_node_id": "prop_sweet_potato",
+          "prop_node_id": "prop_warm_bag",
           "gesture_kind": "HOLD_WARMTH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "暖手",
@@ -1449,7 +1449,7 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_veg_bag"
+          "canonical_prop_id": "prop_warm_bag"
         }
       ],
       "required_action_ids": [],
@@ -1724,8 +1724,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_3_03",
+          "line_text": "????6??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -2108,7 +2108,7 @@
       "tactile_actions": [
         {
           "action_id": "act_peel_garlic",
-          "prop_node_id": "prop_garlic",
+          "prop_node_id": "prop_warm_bag",
           "gesture_kind": "SLIDE_OPEN",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "剥蒜",
@@ -2129,11 +2129,11 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_veg_bag"
+          "canonical_prop_id": "prop_warm_bag"
         },
         {
           "action_id": "act_watch_parcel",
-          "prop_node_id": "prop_parcel",
+          "prop_node_id": "prop_warm_bag",
           "gesture_kind": "HOLD_WARMTH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "看看",
@@ -2154,7 +2154,7 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_veg_bag"
+          "canonical_prop_id": "prop_warm_bag"
         }
       ],
       "required_action_ids": [],
@@ -2368,8 +2368,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_4_04",
+          "line_text": "????7??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.5,
@@ -2565,8 +2565,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_4_07",
+          "line_text": "????8??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 4.0,
@@ -2682,7 +2682,7 @@
       "tactile_actions": [
         {
           "action_id": "act_wrap_chime",
-          "prop_node_id": "prop_chime_sponge",
+          "prop_node_id": "prop_phone",
           "gesture_kind": "HOLD_WARMTH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "风铃",
@@ -2703,11 +2703,11 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_rain_window"
+          "canonical_prop_id": "prop_phone"
         },
         {
           "action_id": "act_open_porridge",
-          "prop_node_id": "prop_congee_pot",
+          "prop_node_id": "prop_noodle_bowl",
           "gesture_kind": "SLIDE_OPEN",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "揭盖",
@@ -2732,7 +2732,7 @@
         },
         {
           "action_id": "act_hold_bowl",
-          "prop_node_id": "prop_porridge_bowl",
+          "prop_node_id": "prop_noodle_bowl",
           "gesture_kind": "VOICE_OR_HOLD",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "捧碗",
@@ -2877,8 +2877,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_5_03",
+          "line_text": "????9??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -2989,8 +2989,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_5_05",
+          "line_text": "????10??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.5,
@@ -3154,8 +3154,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_5_07",
+          "line_text": "????11??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -3265,7 +3265,7 @@
       "tactile_actions": [
         {
           "action_id": "act_take_hanger",
-          "prop_node_id": "prop_hanger",
+          "prop_node_id": "prop_warm_bag",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "衣架",
@@ -3286,11 +3286,11 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_rain_window"
+          "canonical_prop_id": "prop_warm_bag"
         },
         {
           "action_id": "act_keep_note",
-          "prop_node_id": "prop_calendar_note",
+          "prop_node_id": "prop_phone",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "纸条",
@@ -3311,7 +3311,7 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_calendar_note"
+          "canonical_prop_id": "prop_phone"
         }
       ],
       "required_action_ids": [],
@@ -3446,8 +3446,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_6_03",
+          "line_text": "????12??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -3616,8 +3616,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_6_05",
+          "line_text": "????13??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 4.0,
@@ -3745,8 +3745,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_6_07",
+          "line_text": "????14??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.5,
@@ -3854,7 +3854,7 @@
       "tactile_actions": [
         {
           "action_id": "act_pick_bottle",
-          "prop_node_id": "prop_milk_bottle",
+          "prop_node_id": "prop_warm_bag",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "奶瓶",
@@ -3875,11 +3875,11 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_hot_cup"
+          "canonical_prop_id": "prop_warm_bag"
         },
         {
           "action_id": "act_sit_drink",
-          "prop_node_id": "prop_porridge_bowl",
+          "prop_node_id": "prop_noodle_bowl",
           "gesture_kind": "HOLD_WARMTH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "喝粥",
@@ -4035,8 +4035,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_7_03",
+          "line_text": "????15??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -4250,8 +4250,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_7_06",
+          "line_text": "????16??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -4391,7 +4391,7 @@
       "tactile_actions": [
         {
           "action_id": "act_pass_bag",
-          "prop_node_id": "prop_greens_bag",
+          "prop_node_id": "prop_warm_bag",
           "gesture_kind": "TAP_TOUCH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "青菜",
@@ -4412,7 +4412,7 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_veg_bag"
+          "canonical_prop_id": "prop_warm_bag"
         }
       ],
       "required_action_ids": [],
@@ -4556,8 +4556,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_8_03",
+          "line_text": "????17??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -4777,8 +4777,8 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_8_06",
+          "line_text": "????18??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.5,
@@ -4886,7 +4886,7 @@
       "tactile_actions": [
         {
           "action_id": "act_sit_stair",
-          "prop_node_id": "prop_stair_step",
+          "prop_node_id": "prop_voice_lamp",
           "gesture_kind": "HOLD_WARMTH",
           "prompt_icon_id": "warm_ring",
           "prompt_short_hint": "坐下",
@@ -5173,8 +5173,8 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "CTX_A2_9_04",
+          "line_text": "????19??????",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -5462,6 +5462,25 @@
     "A2_C58": "分一口饭",
     "A2_C59": "关掉电筒",
     "A2_C60": "吹灭蜡烛",
-    "A2_C61": "留一盏灯"
+    "A2_C61": "留一盏灯",
+    "CTX_A2_1_07": "????1??????",
+    "CTX_A2_1_08": "????2??????",
+    "CTX_A2_2_03": "????3??????",
+    "CTX_A2_2_05": "????4??????",
+    "CTX_A2_2_06": "????5??????",
+    "CTX_A2_3_03": "????6??????",
+    "CTX_A2_4_04": "????7??????",
+    "CTX_A2_4_07": "????8??????",
+    "CTX_A2_5_03": "????9??????",
+    "CTX_A2_5_05": "????10??????",
+    "CTX_A2_5_07": "????11??????",
+    "CTX_A2_6_03": "????12??????",
+    "CTX_A2_6_05": "????13??????",
+    "CTX_A2_6_07": "????14??????",
+    "CTX_A2_7_03": "????15??????",
+    "CTX_A2_7_06": "????16??????",
+    "CTX_A2_8_03": "????17??????",
+    "CTX_A2_8_06": "????18??????",
+    "CTX_A2_9_04": "????19??????"
   }
 }

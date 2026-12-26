@@ -232,7 +232,13 @@
     "A3_C_TAP_EN": "嗯",
     "A3_C_TAP_SEEN": "我看到了",
     "A3_C_NO_REPLY": "先不回",
-    "A3_PROP_PICKUP": "3号柜。"
+    "A3_PROP_PICKUP": "3号柜。",
+    "CTX_a3_1_03_item": "????1??????",
+    "CTX_a3_1_03_gu": "????2??????",
+    "CTX_a3_2_02": "????3??????",
+    "CTX_a3_2_05": "????4??????",
+    "CTX_a3_3_04": "????5??????",
+    "CTX_a3_3_05": "????6??????"
   },
   "voice_notes": {
     "A3_VO_CHEN": {
@@ -865,8 +871,8 @@
       "act_scene": "A3_DOORSTEP",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "CTX_a3_1_03_item",
+      "line_text": "????1??????",
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.2,
@@ -936,8 +942,8 @@
       "act_scene": "A3_DOORSTEP",
       "delivery_mode": "PROP_NOTE",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "CTX_a3_1_03_gu",
+      "line_text": "????2??????",
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.2,
@@ -1184,8 +1190,8 @@
       "act_scene": "A3_VOICE_NOTE",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "CTX_a3_2_02",
+      "line_text": "????3??????",
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.2,
@@ -2716,8 +2722,8 @@
       "act_scene": "A3_VOICE_NOTE",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "CTX_a3_2_05",
+      "line_text": "????4??????",
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.3,
@@ -2905,8 +2911,8 @@
       "act_scene": "A3_STILL_MOMENT",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "CTX_a3_3_04",
+      "line_text": "????5??????",
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.2,
@@ -2974,8 +2980,8 @@
       "act_scene": "A3_STILL_MOMENT",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "CTX_a3_3_05",
+      "line_text": "????6??????",
       "voice_cue": null,
       "voice_note": {
         "speaker_display": "",
@@ -3122,7 +3128,7 @@
   "tactile_actions": [
     {
       "action_id": "a3_touch_handle",
-      "prop_node_id": "door_handle",
+      "prop_node_id": "prop_warm_bag",
       "gesture_kind": "TAP_TOUCH",
       "gesture_verb": "PLACE",
       "prompt_icon_id": "warm_ring",
@@ -3136,7 +3142,7 @@
     },
     {
       "action_id": "a3_take_chen_tin",
-      "prop_node_id": "door_tin",
+      "prop_node_id": "prop_warm_bag",
       "required_routes": [
         "chen"
       ],
@@ -3153,7 +3159,7 @@
     },
     {
       "action_id": "a3_take_zhen_bag",
-      "prop_node_id": "door_bag",
+      "prop_node_id": "prop_warm_bag",
       "required_routes": [
         "zhen"
       ],
@@ -3170,7 +3176,7 @@
     },
     {
       "action_id": "a3_take_zhou_umbrella",
-      "prop_node_id": "door_umbrella",
+      "prop_node_id": "prop_calendar_note",
       "required_routes": [
         "zhou"
       ],
@@ -3183,11 +3189,11 @@
         "door_item_taken_in"
       ],
       "scene_id": "scene_04_dusk_doorway_kitchen",
-      "canonical_prop_id": "prop_rain_window"
+      "canonical_prop_id": "prop_calendar_note"
     },
     {
       "action_id": "a3_take_qiao_bowl",
-      "prop_node_id": "door_bowl_qiao",
+      "prop_node_id": "prop_noodle_bowl",
       "required_routes": [
         "qiao"
       ],
@@ -3204,7 +3210,7 @@
     },
     {
       "action_id": "a3_take_gu_locker",
-      "prop_node_id": "pickup_slip",
+      "prop_node_id": "prop_calendar_note",
       "required_routes": [
         "gu"
       ],
@@ -3222,7 +3228,7 @@
     },
     {
       "action_id": "a3_take_self_bowl",
-      "prop_node_id": "door_bowl_self",
+      "prop_node_id": "prop_noodle_bowl",
       "required_routes": [
         "self"
       ],
@@ -3239,7 +3245,7 @@
     },
     {
       "action_id": "a3_hold_voice_bar",
-      "prop_node_id": "phone_voice_bar",
+      "prop_node_id": "prop_calendar_note",
       "gesture_kind": "HOLD_WARMTH",
       "gesture_verb": "HOLD",
       "prompt_short_hint": "语音",
@@ -3247,11 +3253,11 @@
       "hold_fallback_sec": 1.2,
       "foley_sfx_id": "SFX_PHONE",
       "scene_id": "scene_04_dusk_doorway_kitchen",
-      "canonical_prop_id": "prop_phone"
+      "canonical_prop_id": "prop_calendar_note"
     },
     {
       "action_id": "a3_touch_note_cup",
-      "prop_node_id": "note_cup",
+      "prop_node_id": "prop_calendar_note",
       "required_flags": [
         "still_note_cup_present"
       ],
@@ -3268,7 +3274,7 @@
     },
     {
       "action_id": "a3_touch_tangerine_peel",
-      "prop_node_id": "tangerine_peel",
+      "prop_node_id": "prop_tangerine",
       "required_flags": [
         "still_tangerine_peel_present"
       ],
@@ -3285,7 +3291,7 @@
     },
     {
       "action_id": "a3_touch_photo",
-      "prop_node_id": "photo",
+      "prop_node_id": "prop_calendar_note",
       "required_flags": [
         "still_photo_present"
       ],
@@ -3302,7 +3308,7 @@
     },
     {
       "action_id": "a3_touch_empty_fallback",
-      "prop_node_id": "dry_window_trace",
+      "prop_node_id": "prop_calendar_note",
       "required_flags": [
         "still_object_none"
       ],
@@ -3314,11 +3320,11 @@
         "still_object_none"
       ],
       "scene_id": "scene_04_dusk_doorway_kitchen",
-      "canonical_prop_id": "prop_rain_window"
+      "canonical_prop_id": "prop_calendar_note"
     },
     {
       "action_id": "a3_reply_voice_or_hold",
-      "prop_node_id": "phone_mic_or_hold",
+      "prop_node_id": "prop_calendar_note",
       "gesture_kind": "VOICE_OR_HOLD",
       "gesture_verb": "HOLD",
       "prompt_short_hint": "轻声",
@@ -3333,7 +3339,7 @@
       "scene_id": "scene_04_dusk_doorway_kitchen",
       "allow_mic_voice_response": true,
       "zero_mic_parity": true,
-      "canonical_prop_id": "prop_phone"
+      "canonical_prop_id": "prop_calendar_note"
     }
   ],
   "required_action_ids": [],

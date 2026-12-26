@@ -3992,5 +3992,6 @@
         "notes": "Synced from beats_act4.json:a4_4_05_exits:a4_exit_take."
       }
     }
-  }
+  },
+  "pause.btn.return_title": "回到标题"
 }

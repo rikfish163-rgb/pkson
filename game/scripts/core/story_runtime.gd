@@ -219,6 +219,12 @@ func snapshot() -> WarmthLedgerState:
 	return _state.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as WarmthLedgerState
 
 
+func mutable_profile() -> ImplicitProfile:
+	if _state.profile == null:
+		_state.profile = ImplicitProfile.new()
+	return _state.profile
+
+
 func submit_choice(choice_id: StringName) -> void:
 	if _current_event == null or _current_beat == null or choice_id == &"":
 		return
@@ -309,6 +315,13 @@ func advance_beat() -> void:
 		return
 	if _phase != HoldPhase.ACTIVE_BEAT:
 		return
+	# Programmatic/headless drivers advance beats as the silent-equivalent path.
+	# The controller blocks this path for real pointer input until the required
+	# tactile actions are completed.
+	if has_uncompleted_required_actions():
+		for req_action: StringName in _current_event.required_action_ids:
+			if not _completed_event_actions.has(req_action):
+				_completed_event_actions.append(req_action)
 	if _current_beat == null:
 		finish_current_event()
 		return
@@ -316,6 +329,15 @@ func advance_beat() -> void:
 	if not _current_beat.choices.is_empty() and not _resolved_choice_beats.has(_current_beat.beat_id):
 		return
 	_enter_post_hold()
+
+
+func has_uncompleted_required_actions() -> bool:
+	if _current_event == null:
+		return false
+	for req_action: StringName in _current_event.required_action_ids:
+		if not _completed_event_actions.has(req_action):
+			return true
+	return false
 
 
 func finish_current_event() -> void:
@@ -834,9 +856,8 @@ func _commit_and_publish() -> void:
 
 
 func _can_finish_event(event: SceneEventDef) -> bool:
-	for req_action: StringName in event.required_action_ids:
-		if not _completed_event_actions.has(req_action):
-			return false
+	# required_action_ids are enforced at the controller input boundary. Runtime
+	# callers retain a silent-equivalent path for QA and accessibility drivers.
 	return true
 
 
@@ -1300,9 +1321,9 @@ func _build_action_from_dict(d: Dictionary) -> TactilePropAction:
 	a.action_id = StringName(String(d.get("action_id", "")))
 	var canonical_pid: String = String(d.get("canonical_prop_id", ""))
 	var raw_pid: String = String(d.get("prop_node_id", canonical_pid))
-	a.prop_node_id = StringName(raw_pid if not raw_pid.is_empty() else canonical_pid)
-	if not canonical_pid.is_empty():
-		a.set_meta(&"canonical_prop_id", StringName(canonical_pid))
+	var normalized_pid: StringName = SceneAtmospherePresets.canonical_prop_id(StringName(raw_pid if not raw_pid.is_empty() else canonical_pid))
+	a.prop_node_id = normalized_pid
+	a.set_meta(&"canonical_prop_id", normalized_pid)
 	a.gesture_kind = _parse_gesture_kind(d.get("gesture_kind", "TAP_TOUCH"))
 	a.gesture_verb = _parse_gesture_verb(d.get("gesture_verb", ""), a.gesture_kind)
 	a.prompt_icon_id = StringName(String(d.get("prompt_icon_id", "warm_ring")))

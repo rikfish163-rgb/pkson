@@ -52,6 +52,22 @@ const PHASE_NAMES_ZH: Dictionary = {
 	"morning": "晨光青金",
 }
 
+const POETIC_PHASE_MOODS: Dictionary = {
+	"night": "深夜",
+	"lamp": "灯下",
+	"overcast": "阴窗",
+	"dusk": "黄昏",
+	"morning": "晨光",
+}
+const POETIC_ENDING_MOODS: Dictionary = {
+	"END_SELF_CARE_ANCHOR": "留给明早的自己",
+	"END_UNSPOKEN_WARMTH": "留在纸边的暖意",
+	"END_CANDID_GIFT": "终于说出口的话",
+	"END_FIRM_BOUNDARY": "安稳守住的边界",
+	"END_FOLDED_DRAWER": "轻轻折好收起",
+	"END_QUIET_PRESENCE": "安静陪在身旁",
+}
+
 const FALLBACK_LOCALE: Dictionary = {
 	"finale.title_v1": "《二十五天，留下来的三样东西》",
 	"finale.title_p0": "《这几晚，留下来的三样东西》",
@@ -445,7 +461,7 @@ func generate_desk_code(payload: Dictionary = {}) -> String:
 		src[k] = payload[k]
 	_current_desk_code = _encode_desk_code(src)
 	if _desk_code_badge_lbl != null:
-		_desk_code_badge_lbl.text = "书桌口令  %s" % _current_desk_code
+		_desk_code_badge_lbl.text = "桌灯暗号  %s" % _current_desk_code
 	return _current_desk_code
 
 
@@ -454,7 +470,7 @@ func copy_desk_code() -> String:
 		_recompute_desk_code()
 	DisplayServer.clipboard_set(_current_desk_code)
 	_play_ui_sfx("UI_BUTTON_WOOD_CLICK")
-	_show_toast("书桌口令 %s 已复制。" % _current_desk_code, false)
+	_show_toast("桌灯暗号 %s 已复制。" % _current_desk_code, false)
 	return _current_desk_code
 
 
@@ -462,7 +478,7 @@ func import_desk_code(code_raw: String) -> Dictionary:
 	var decoded: Dictionary = _decode_desk_code(code_raw)
 	if not bool(decoded.get("ok", false)):
 		var err_reason: String = str(decoded.get("error", "invalid_format"))
-		var msg: String = "口令校验未通过（CRC-8 不匹配），请检查是否输错字符。" if err_reason == "crc_mismatch" else "请输入形如 DESK-XXXX 的 4 位书桌口令。"
+		var msg: String = "这个灯号似乎有一位没对上，请再核对一下。" if err_reason == "crc_mismatch" else "请输入朋友留下的灯号（如 DESK-XXXX）。"
 		if _decoded_info_lbl != null:
 			_decoded_info_lbl.text = msg
 		_show_toast(msg, true)
@@ -491,11 +507,13 @@ func import_desk_code(code_raw: String) -> Dictionary:
 	_phase_id = ph_id
 	_ending_id = e_id
 	if _decoded_info_lbl != null:
-		_decoded_info_lbl.text = "已还原书桌微景：%s · %s" % [enriched["light_phase_zh"], enriched["ending_title_zh"]]
+		var mood_ph: String = str(POETIC_PHASE_MOODS.get(ph_id, "晨光"))
+		var mood_end: String = str(POETIC_ENDING_MOODS.get(e_id, "留在纸边的暖意"))
+		_decoded_info_lbl.text = "已点亮这盏桌灯：%s · %s" % [mood_ph, mood_end]
 	_play_ui_sfx("FOLEY_PAGE_TURN_JOURNAL")
 	_apply_visual_theme()
 	_render_postcard_viewport()
-	_show_toast("已按口令还原桌面微景预览。", false)
+	_show_toast("已按灯号点亮桌面微景。", false)
 	desk_code_imported.emit(enriched)
 	return enriched
 
@@ -567,7 +585,7 @@ func update_wax_swipe(dx_ratio: float) -> void:
 		_envelope_art.swipe_ratio = _seal_swipe_progress
 		_envelope_art.queue_redraw()
 	if _swipe_hint_lbl != null:
-		_swipe_hint_lbl.text = "向右横划拆开朱砂火漆封（%d%%）" % int(round(_seal_swipe_progress * 100.0))
+		_swipe_hint_lbl.text = "向右轻划拆开火漆（%d%%）" % int(round(_seal_swipe_progress * 100.0))
 	if _seal_swipe_progress >= 0.98:
 		unseal_wax_envelope()
 
@@ -665,7 +683,7 @@ func _build_left_preview_column(parent: Control) -> void:
 	_preview_frame.add_child(_preview_tex_rect)
 
 	_preview_caption_lbl = Label.new()
-	_preview_caption_lbl.text = "1024 × 1360 手工棉纸明信片 · 零水印纯净导出"
+	_preview_caption_lbl.text = "可保存为干净的纸面明信片"
 	_preview_caption_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	left_col.add_child(_preview_caption_lbl)
 
@@ -690,7 +708,7 @@ func _build_right_folio_column(parent: Control) -> void:
 	outer_vbox.add_child(header_box)
 
 	_eyebrow_lbl = Label.new()
-	_eyebrow_lbl.text = "终幕回响 · 含蓄留白"
+	_eyebrow_lbl.text = "晨光 · 留给明早的自己"
 	header_box.add_child(_eyebrow_lbl)
 
 	_title_lbl = Label.new()
@@ -806,11 +824,11 @@ func _build_right_folio_column(parent: Control) -> void:
 	code_vbox.add_child(code_top_row)
 
 	_desk_code_badge_lbl = Label.new()
-	_desk_code_badge_lbl.text = "书桌口令  DESK-0000"
+	_desk_code_badge_lbl.text = "桌灯暗号  DESK-0000"
 	_desk_code_badge_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	code_top_row.add_child(_desk_code_badge_lbl)
 
-	_btn_copy_code = _make_button("复制口令", func() -> void: copy_desk_code())
+	_btn_copy_code = _make_button("复制暗号", func() -> void: copy_desk_code())
 	code_top_row.add_child(_btn_copy_code)
 
 	_btn_pass_phone = _make_button("递给 TA 拆封", func() -> void: enter_pass_phone_mode())
@@ -821,18 +839,18 @@ func _build_right_folio_column(parent: Control) -> void:
 	code_vbox.add_child(code_import_row)
 
 	_import_code_edit = LineEdit.new()
-	_import_code_edit.placeholder_text = "输入他人 DESK-XXXX 口令还原桌面微景"
+	_import_code_edit.placeholder_text = "输入朋友留下的灯号（如 DESK-XXXX）"
 	_import_code_edit.max_length = 16
 	_import_code_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_import_code_edit.focus_mode = Control.FOCUS_ALL
 	_import_code_edit.text_submitted.connect(func(txt: String) -> void: import_desk_code(txt))
 	code_import_row.add_child(_import_code_edit)
 
-	_btn_import_code = _make_button("还原预览", func() -> void: import_desk_code(_import_code_edit.text))
+	_btn_import_code = _make_button("点亮看看", func() -> void: import_desk_code(_import_code_edit.text))
 	code_import_row.add_child(_btn_import_code)
 
 	_decoded_info_lbl = Label.new()
-	_decoded_info_lbl.text = "20-bit 离线口令：仅含光影与终幕微景，不含任何私人手账文本。"
+	_decoded_info_lbl.text = "把这盏桌灯留给朋友，不会带走你的手账内容。"
 	_decoded_info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	code_vbox.add_child(_decoded_info_lbl)
 
@@ -888,7 +906,7 @@ func _build_pass_phone_overlay(parent: Control) -> void:
 	_sealed_stage_box.add_child(_envelope_art)
 
 	_swipe_hint_lbl = Label.new()
-	_swipe_hint_lbl.text = "向右横划拆开朱砂火漆封"
+	_swipe_hint_lbl.text = "向右轻划拆开火漆，或轻点下方拆封"
 	_swipe_hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_sealed_stage_box.add_child(_swipe_hint_lbl)
 
@@ -1649,15 +1667,15 @@ func _recompute_desk_code() -> void:
 
 func _refresh_all_views() -> void:
 	if _eyebrow_lbl != null:
-		var e_title: String = str(ENDING_TITLES_ZH.get(_ending_id, "含蓄留白"))
-		var ph_title: String = str(PHASE_NAMES_ZH.get(_phase_id, "晨光青金"))
-		_eyebrow_lbl.text = "终幕回响 · %s · %s" % [e_title, ph_title]
+		var ph_mood: String = str(POETIC_PHASE_MOODS.get(_phase_id, "晨光"))
+		var end_mood: String = str(POETIC_ENDING_MOODS.get(_ending_id, "留给明早的自己"))
+		_eyebrow_lbl.text = "%s · %s" % [ph_mood, end_mood]
 	if _title_lbl != null:
 		_title_lbl.text = _tr("finale.title_p0", "《这几晚，留下来的三样东西》") if _is_p0_mode else _tr("finale.title_v1", "《二十五天，留下来的三样东西》")
 	if _btn_pass_phone != null:
 		_btn_pass_phone.text = "递给 %s 拆封" % _pronoun
 	if _desk_code_badge_lbl != null:
-		_desk_code_badge_lbl.text = "书桌口令  %s" % _current_desk_code
+		_desk_code_badge_lbl.text = "桌灯暗号  %s" % _current_desk_code
 	_refresh_track_buttons()
 	_refresh_live_quote_and_postcard()
 	_refresh_pass_phone_view()
@@ -1699,9 +1717,9 @@ func _refresh_pass_phone_view() -> void:
 		_envelope_art.queue_redraw()
 	if _swipe_hint_lbl != null:
 		if _tap_replace_drag:
-			_swipe_hint_lbl.text = "单手点击模式已开启：可直接点击下方按钮拆开火漆封"
+			_swipe_hint_lbl.text = "轻点下方即可拆开火漆"
 		else:
-			_swipe_hint_lbl.text = "向右横划撕开朱砂火漆封，或点击下方无障碍按钮"
+			_swipe_hint_lbl.text = "向右轻划拆开火漆，或轻点下方拆封"
 
 
 func _on_envelope_seal_gui_input(event: InputEvent) -> void:

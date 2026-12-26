@@ -18,6 +18,21 @@ const QUADRANTS: Array[String] = [
 	"QUAD_SHELF",
 ]
 
+const QUADRANT_DISPLAY_NAMES: Dictionary = {
+	"QUAD_DESK": "书桌",
+	"QUAD_WINDOW": "窗边",
+	"QUAD_KITCHEN_CORNER": "餐角",
+	"QUAD_SHELF": "书架",
+}
+
+const PHASE_MOOD_ZH: Dictionary = {
+	"night": "夜雨",
+	"lamp": "台灯下",
+	"overcast": "阴窗",
+	"dusk": "黄昏",
+	"morning": "晨光",
+}
+
 const QUADRANT_LOC_KEYS: Dictionary = {
 	"QUAD_DESK": "hud.quad_desk",
 	"QUAD_WINDOW": "hud.quad_window",
@@ -65,16 +80,16 @@ const MAX_VISIBLE_CAPTIONS := 2
 const MAX_QUEUED_CAPTIONS := 6
 
 const DEFAULT_STRINGS: Dictionary = {
-	"hud.day_badge": "Day %d",
+	"hud.day_badge": "第 %d 天",
 	"hud.journal": "手账",
-	"hud.hint": "轻提示",
+	"hud.hint": "提示",
 	"hud.sound_on": "声音",
 	"hud.sound_off": "静音",
 	"hud.quad_desk": "书桌",
-	"hud.quad_window": "雨窗",
+	"hud.quad_window": "窗边",
 	"hud.quad_kitchen": "餐角",
-	"hud.quad_shelf": "陈列架",
-	"hud.replay_badge": "只读回顾",
+	"hud.quad_shelf": "书架",
+	"hud.replay_badge": "重温中",
 	"settings.title": "设置",
 	"captions.rain_forecast": "更晚可能会有更大的雨势",
 	"captions.rain_forecast_tagged": "[天气预报] 更晚可能会有更大的雨势",
@@ -366,11 +381,15 @@ func set_day(day: int, title: String = "") -> void:
 	_current_day = clampi(day, 1, 25)
 	_current_title = title.strip_edges()
 	if _day_label != null:
-		var fmt: String = _tr("hud.day_badge", "Day %d")
-		_day_label.text = (fmt % _current_day) if fmt.contains("%d") else ("Day %d" % _current_day)
+		_day_label.text = "第 %d 天" % _current_day
 	if _subtitle_label != null:
-		_subtitle_label.text = _current_title
-		_subtitle_label.visible = not _current_title.is_empty()
+		var mood: String = String(PHASE_MOOD_ZH.get(_current_phase, "台灯下"))
+		if _current_title.is_empty():
+			_subtitle_label.text = mood
+			_subtitle_label.visible = true
+		else:
+			_subtitle_label.text = "%s · %s" % [mood, _current_title]
+			_subtitle_label.visible = true
 	_layout_responsive_elements()
 
 
@@ -714,9 +733,9 @@ func _build_top_left_day_badge() -> void:
 	_day_badge_panel.add_child(hbox)
 
 	_day_seal_bar = ColorRect.new()
-	_day_seal_bar.custom_minimum_size = Vector2(3.0, 22.0)
+	_day_seal_bar.custom_minimum_size = Vector2(2.0, 20.0)
 	_day_seal_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_day_seal_bar.color = COL_WARM_GOLD
+	_day_seal_bar.color = Color(COL_BRASS_LINE.r, COL_BRASS_LINE.g, COL_BRASS_LINE.b, 0.72)
 	_day_seal_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hbox.add_child(_day_seal_bar)
 
@@ -725,10 +744,11 @@ func _build_top_left_day_badge() -> void:
 		_day_postmark_icon.texture = _postmark_tex
 		_day_postmark_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_day_postmark_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		_day_postmark_icon.custom_minimum_size = Vector2(15.0, 15.0)
+		_day_postmark_icon.custom_minimum_size = Vector2(14.0, 14.0)
 		_day_postmark_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		_day_postmark_icon.modulate = Color(0.97, 0.94, 0.89, 0.72)
+		_day_postmark_icon.modulate = Color(0.97, 0.94, 0.89, 0.55)
 		_day_postmark_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_day_postmark_icon.visible = false
 		hbox.add_child(_day_postmark_icon)
 
 	var vbox := VBoxContainer.new()
@@ -745,7 +765,7 @@ func _build_top_left_day_badge() -> void:
 
 	_day_label = Label.new()
 	_day_label.name = "DayLabel"
-	_day_label.text = "Day 1"
+	_day_label.text = "第 1 天"
 	_day_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_day_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top_row.add_child(_day_label)
@@ -759,7 +779,7 @@ func _build_top_left_day_badge() -> void:
 
 	_replay_label = Label.new()
 	_replay_label.name = "ReplayLabel"
-	_replay_label.text = _tr("hud.replay_badge", "只读回顾")
+	_replay_label.text = "重温中"
 	_replay_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_replay_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_replay_badge.add_child(_replay_label)
@@ -786,10 +806,13 @@ func _build_top_right_toolbar() -> void:
 	hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_toolbar_panel.add_child(hbox)
 
-	_journal_btn = _create_hud_button("JournalButton", "▤ 手账 (J)", _on_journal_pressed)
-	_hint_btn = _create_hud_button("HintButton", "◇ 轻提示", _on_hint_pressed)
-	_mute_btn = _create_hud_button("MuteButton", "♪ 静音", _on_mute_pressed)
-	_settings_btn = _create_hud_button("SettingsButton", "≡ 设置 (Esc)", _on_settings_pressed)
+	_journal_btn = _create_hud_button("JournalButton", "手账", _on_journal_pressed)
+	_journal_btn.tooltip_text = "手账 (J)"
+	_hint_btn = _create_hud_button("HintButton", "提示", _on_hint_pressed)
+	_hint_btn.tooltip_text = "轻提示"
+	_mute_btn = _create_hud_button("MuteButton", "静音", _on_mute_pressed)
+	_settings_btn = _create_hud_button("SettingsButton", "设置", _on_settings_pressed)
+	_settings_btn.tooltip_text = "设置 (Esc)"
 
 	hbox.add_child(_journal_btn)
 	hbox.add_child(_hint_btn)
@@ -848,7 +871,7 @@ func _build_top_center_hint_strip() -> void:
 func _build_bottom_caption_stack() -> void:
 	_caption_anchor = VBoxContainer.new()
 	_caption_anchor.name = "VisualAudioCaptionStack"
-	_caption_anchor.alignment = BoxContainer.ALIGNMENT_END
+	_caption_anchor.alignment = BoxContainer.ALIGNMENT_BEGIN
 	_caption_anchor.add_theme_constant_override("separation", 5)
 	_caption_anchor.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame.add_child(_caption_anchor)
@@ -869,24 +892,32 @@ func _build_bottom_quadrant_bar() -> void:
 	_quadrant_buttons.clear()
 	_quadrant_underlines.clear()
 
-	for quad_id: String in QUADRANTS:
+	for idx: int in range(QUADRANTS.size()):
+		var quad_id: String = QUADRANTS[idx]
+		if idx > 0:
+			var sep_dot := Label.new()
+			sep_dot.text = "·"
+			sep_dot.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			sep_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			sep_dot.add_theme_color_override("font_color", Color(COL_BRASS_LINE.r, COL_BRASS_LINE.g, COL_BRASS_LINE.b, 0.55))
+			hbox.add_child(sep_dot)
+
 		var slot := VBoxContainer.new()
-		slot.add_theme_constant_override("separation", 1)
+		slot.add_theme_constant_override("separation", 2)
 		slot.alignment = BoxContainer.ALIGNMENT_CENTER
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hbox.add_child(slot)
 
-		var loc_key: String = String(QUADRANT_LOC_KEYS.get(quad_id, "hud.quad_desk"))
-		var default_text: String = String(DEFAULT_STRINGS.get(loc_key, quad_id))
-		var btn: Button = _create_hud_button("Quad_" + quad_id, _tr(loc_key, default_text), func() -> void:
+		var display_name: String = String(QUADRANT_DISPLAY_NAMES.get(quad_id, quad_id))
+		var btn: Button = _create_hud_button("Quad_" + quad_id, display_name, func() -> void:
 			_on_quadrant_button_pressed(quad_id)
 		)
 		slot.add_child(btn)
 
 		var underline := ColorRect.new()
 		underline.name = "CinnabarUnderline"
-		underline.custom_minimum_size = Vector2(20.0, 2.0)
-		underline.color = COL_CURSOR_RED
+		underline.custom_minimum_size = Vector2(22.0, 2.0)
+		underline.color = Color("C23B2B")
 		underline.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		underline.visible = (quad_id == _active_quadrant)
 		slot.add_child(underline)
@@ -967,30 +998,23 @@ func _update_safe_area_margins() -> void:
 	_safe_margin.add_theme_constant_override("margin_bottom", bottom_m)
 
 
-func _make_dark_pill_style(pad_h: int, pad_v: int, radius: int = 14) -> StyleBoxFlat:
-	var sb: StyleBoxFlat = null
-	if _editorial_theme_script != null and _editorial_theme_script.has_method("make_dark_hud_pill_style"):
-		var candidate: Variant = _editorial_theme_script.call("make_dark_hud_pill_style", _high_contrast)
-		if candidate is StyleBoxFlat:
-			sb = (candidate as StyleBoxFlat).duplicate() as StyleBoxFlat
-	if sb == null:
-		sb = StyleBoxFlat.new()
-	# 强制保持 #141D28 深墨底衬以确保 #F7F1E5 暖棉纸字对比度 ≥ 15:1（实测 15.10:1）
-	sb.bg_color = Color(COL_HUD_INK_BG.r, COL_HUD_INK_BG.g, COL_HUD_INK_BG.b, 0.98 if _high_contrast else 0.92)
-	var border_col: Color = COL_WARM_GOLD if _high_contrast else Color(COL_BRASS_LINE.r, COL_BRASS_LINE.g, COL_BRASS_LINE.b, 0.58)
-	var bw: int = 2 if _high_contrast else 1
-	sb.border_width_left = bw
-	sb.border_width_top = bw
-	sb.border_width_right = bw
-	sb.border_width_bottom = bw
+func _make_dark_pill_style(pad_h: int, pad_v: int, radius: int = 8) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	# 极简半透暖炭墨薄纱（alpha=0.52）+ 细微黄铜底边，去除厚重网页药丸边框
+	sb.bg_color = Color(COL_HUD_INK_BG.r, COL_HUD_INK_BG.g, COL_HUD_INK_BG.b, 0.92 if _high_contrast else 0.52)
+	var border_col: Color = COL_WARM_GOLD if _high_contrast else Color(COL_BRASS_LINE.r, COL_BRASS_LINE.g, COL_BRASS_LINE.b, 0.28)
+	sb.border_width_left = 1 if _high_contrast else 0
+	sb.border_width_top = 1 if _high_contrast else 0
+	sb.border_width_right = 1 if _high_contrast else 0
+	sb.border_width_bottom = 2 if _high_contrast else 1
 	sb.border_color = border_col
 	sb.set_corner_radius_all(radius)
 	sb.content_margin_left = float(pad_h)
 	sb.content_margin_right = float(pad_h)
 	sb.content_margin_top = float(pad_v)
 	sb.content_margin_bottom = float(pad_v)
-	sb.shadow_color = Color(0.03, 0.04, 0.06, 0.24)
-	sb.shadow_size = 0 if _high_contrast else 3
+	sb.shadow_color = Color(0.03, 0.04, 0.06, 0.14)
+	sb.shadow_size = 0 if _high_contrast else 4
 	sb.shadow_offset = Vector2(0.0, 1.0)
 	return sb
 
@@ -1026,7 +1050,7 @@ func _make_paper_strip_style(accent_col: Color, pad_h: int = 12, pad_v: int = 6)
 
 func _make_toolbar_button_style(state: String, active_highlight: bool = false) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
-	sb.set_corner_radius_all(10)
+	sb.set_corner_radius_all(5)
 	sb.content_margin_left = 8.0
 	sb.content_margin_right = 8.0
 	sb.content_margin_top = 3.0
@@ -1034,26 +1058,22 @@ func _make_toolbar_button_style(state: String, active_highlight: bool = false) -
 
 	match state:
 		"hover":
-			sb.bg_color = Color(0.16, 0.22, 0.30, 0.95)
-			sb.set_border_width_all(1)
-			sb.border_color = Color(COL_WARM_GOLD.r, COL_WARM_GOLD.g, COL_WARM_GOLD.b, 0.78)
+			sb.bg_color = Color(0.97, 0.94, 0.89, 0.14)
+			sb.set_border_width_all(0)
 		"pressed":
-			sb.bg_color = Color(COL_CINNABAR.r, COL_CINNABAR.g, COL_CINNABAR.b, 0.88)
-			sb.set_border_width_all(1)
-			sb.border_color = COL_WARM_GOLD
+			sb.bg_color = Color(COL_CINNABAR.r, COL_CINNABAR.g, COL_CINNABAR.b, 0.42)
+			sb.set_border_width_all(0)
 		"focus":
-			sb.bg_color = Color(0.14, 0.20, 0.27, 0.85)
-			sb.set_border_width_all(2)
+			sb.bg_color = Color(0.97, 0.94, 0.89, 0.12)
+			sb.border_width_bottom = 2
 			sb.border_color = COL_WARM_GOLD
 		_:
 			if active_highlight:
-				sb.bg_color = Color(0.15, 0.21, 0.29, 0.94)
-				sb.set_border_width_all(1)
-				sb.border_color = Color(COL_WARM_GOLD.r, COL_WARM_GOLD.g, COL_WARM_GOLD.b, 0.88)
+				sb.bg_color = Color(0.97, 0.94, 0.89, 0.09)
+				sb.set_border_width_all(0)
 			else:
-				sb.bg_color = Color(0.08, 0.11, 0.16, 0.0)
-				sb.set_border_width_all(1)
-				sb.border_color = Color(COL_BRASS_LINE.r, COL_BRASS_LINE.g, COL_BRASS_LINE.b, 0.0)
+				sb.bg_color = Color(0.0, 0.0, 0.0, 0.0)
+				sb.set_border_width_all(0)
 	return sb
 
 
@@ -1072,11 +1092,14 @@ func _apply_button_theme(btn: Button, base_px: int, active_highlight: bool = fal
 	if _paper_font != null:
 		btn.add_theme_font_override("font", _paper_font)
 	btn.add_theme_font_size_override("font_size", _scaled_px(base_px))
-	var text_col: Color = COL_WARM_GOLD if (active_highlight and _high_contrast) else COL_COTTON_PAPER
+	var text_col: Color = COL_WARM_GOLD if (active_highlight and _high_contrast) else (COL_COTTON_PAPER if active_highlight else Color("EAE1D1"))
 	btn.add_theme_color_override("font_color", text_col)
 	btn.add_theme_color_override("font_hover_color", COL_COTTON_PAPER)
 	btn.add_theme_color_override("font_pressed_color", COL_COTTON_PAPER)
 	btn.add_theme_color_override("font_focus_color", COL_WARM_GOLD)
+	btn.add_theme_color_override("font_shadow_color", Color(0.03, 0.03, 0.03, 0.65))
+	btn.add_theme_constant_override("shadow_offset_x", 0)
+	btn.add_theme_constant_override("shadow_offset_y", 1)
 	btn.add_theme_stylebox_override("normal", _make_toolbar_button_style("normal", active_highlight))
 	btn.add_theme_stylebox_override("hover", _make_toolbar_button_style("hover", active_highlight))
 	btn.add_theme_stylebox_override("pressed", _make_toolbar_button_style("pressed", active_highlight))
@@ -1086,63 +1109,60 @@ func _apply_button_theme(btn: Button, base_px: int, active_highlight: bool = fal
 func _refresh_day_badge_styles() -> void:
 	if _day_badge_panel == null:
 		return
-	_day_badge_panel.add_theme_stylebox_override("panel", _make_dark_pill_style(11, 5, 13))
-	# Day 主标题与副标题统一使用暖棉纸 #F7F1E5 + 深墨 #141D28（对比度 15.10:1 ≥ 15:1）
+	_day_badge_panel.add_theme_stylebox_override("panel", _make_dark_pill_style(12, 5, 6))
 	_apply_label_font(_day_label, 14, COL_COTTON_PAPER)
-	_apply_label_font(_subtitle_label, 11, COL_COTTON_PAPER)
+	_apply_label_font(_subtitle_label, 11, Color("DDD3C2") if not _high_contrast else COL_COTTON_PAPER)
+	for lbl: Label in [_day_label, _subtitle_label]:
+		if lbl != null:
+			lbl.add_theme_color_override("font_shadow_color", Color(0.03, 0.03, 0.03, 0.68))
+			lbl.add_theme_constant_override("shadow_offset_x", 0)
+			lbl.add_theme_constant_override("shadow_offset_y", 1)
 
 	if _replay_badge != null:
 		var r_sb := StyleBoxFlat.new()
-		r_sb.bg_color = COL_HUD_INK_BG if _high_contrast else COL_REPLAY_BG
-		r_sb.set_border_width_all(1)
-		r_sb.border_color = Color(COL_WARM_GOLD.r, COL_WARM_GOLD.g, COL_WARM_GOLD.b, 0.85)
-		r_sb.set_corner_radius_all(8)
+		r_sb.bg_color = Color(COL_HUD_INK_BG.r, COL_HUD_INK_BG.g, COL_HUD_INK_BG.b, 0.82 if _high_contrast else 0.45)
+		r_sb.set_border_width_all(0)
+		r_sb.border_width_bottom = 1
+		r_sb.border_color = Color(COL_WARM_GOLD.r, COL_WARM_GOLD.g, COL_WARM_GOLD.b, 0.68)
+		r_sb.set_corner_radius_all(4)
 		r_sb.content_margin_left = 6.0
 		r_sb.content_margin_right = 6.0
 		r_sb.content_margin_top = 1.0
 		r_sb.content_margin_bottom = 1.0
 		_replay_badge.add_theme_stylebox_override("panel", r_sb)
 		_apply_label_font(_replay_label, 10, COL_WARM_GOLD)
-		_replay_label.text = _tr("hud.replay_badge", "只读回顾")
+		_replay_label.text = "重温中"
 
 
 func _refresh_toolbar_texts_and_styles() -> void:
 	if _toolbar_panel == null:
 		return
-	_toolbar_panel.add_theme_stylebox_override("panel", _make_dark_pill_style(6, 3, 13))
-
-	var j_txt: String = _tr("hud.journal", "手账")
-	var h_txt: String = _tr("hud.hint", "轻提示")
-	var m_txt: String = _tr("hud.sound_off", "静音")
-	var s_txt: String = _tr("settings.title", "设置")
-	if s_txt.ends_with("中心"):
-		s_txt = s_txt.substr(0, s_txt.length() - 2)
+	_toolbar_panel.add_theme_stylebox_override("panel", _make_dark_pill_style(8, 4, 6))
 
 	if _journal_btn != null:
-		_journal_btn.text = "▤ %s (J)" % j_txt
-		_apply_button_theme(_journal_btn, 12, false)
+		_journal_btn.text = "手账"
+		_apply_button_theme(_journal_btn, 13, false)
 	if _hint_btn != null:
-		_hint_btn.text = "◇ %s" % h_txt
-		_apply_button_theme(_hint_btn, 12, false)
+		_hint_btn.text = "提示"
+		_apply_button_theme(_hint_btn, 13, false)
 	if _mute_btn != null:
-		_mute_btn.text = ("× 已%s" % m_txt) if _muted else ("♪ %s" % m_txt)
-		_apply_button_theme(_mute_btn, 12, _muted)
+		_mute_btn.text = "已静音" if _muted else "静音"
+		_apply_button_theme(_mute_btn, 13, _muted)
 	if _settings_btn != null:
-		_settings_btn.text = "≡ %s (Esc)" % s_txt
-		_apply_button_theme(_settings_btn, 12, false)
+		_settings_btn.text = "设置"
+		_apply_button_theme(_settings_btn, 13, false)
 
 
 func _refresh_quadrant_bar_styles() -> void:
 	if _quadrant_bar_panel == null:
 		return
-	_quadrant_bar_panel.add_theme_stylebox_override("panel", _make_dark_pill_style(8, 3, 14))
+	_quadrant_bar_panel.add_theme_stylebox_override("panel", _make_dark_pill_style(10, 4, 6))
 
 	for quad_id: String in QUADRANTS:
 		var btn_var: Variant = _quadrant_buttons.get(quad_id, null)
 		var ul_var: Variant = _quadrant_underlines.get(quad_id, null)
 		var is_active: bool = (quad_id == _active_quadrant)
-		var loc_key: String = String(QUADRANT_LOC_KEYS.get(quad_id, "hud.quad_desk"))
-		var base_name: String = _tr(loc_key, String(DEFAULT_STRINGS.get(loc_key, quad_id)))
+		var base_name: String = String(QUADRANT_DISPLAY_NAMES.get(quad_id, quad_id))
 
 		if btn_var is Button:
 			var btn: Button = btn_var as Button
@@ -1150,12 +1170,12 @@ func _refresh_quadrant_bar_styles() -> void:
 				btn.text = ("◆ " + base_name) if is_active else ("· " + base_name)
 			else:
 				btn.text = base_name
-			_apply_button_theme(btn, 12, is_active)
+			_apply_button_theme(btn, 13, is_active)
 
 		if ul_var is ColorRect:
 			var ul: ColorRect = ul_var as ColorRect
 			ul.visible = is_active
-			ul.color = COL_CURSOR_RED
+			ul.color = Color("C23B2B")
 
 
 func _apply_hint_strip_style(accent_col: Color) -> void:
@@ -1254,15 +1274,15 @@ func _layout_responsive_elements() -> void:
 		_quadrant_bar_panel.size = quad_size
 		_quadrant_bar_panel.position = Vector2((avail_w - quad_size.x) * 0.5, avail_h - quad_size.y)
 
-	# 底侧静音视觉字幕栈（悬浮于四象限条正上方 8px，不遮挡中央书桌）
+	# 右上工具栏下方静音视觉字幕栈（与底部交互纸签与中央书桌完全零重叠）
 	if _caption_anchor != null:
-		var cap_w: float = clampf(380.0 * _font_scale, 300.0, minf(520.0, avail_w - 32.0))
+		var cap_w: float = clampf(300.0 * _font_scale, 220.0, minf(380.0, avail_w * 0.34))
 		_caption_anchor.custom_minimum_size = Vector2(cap_w, 0.0)
 		_caption_anchor.reset_size()
 		var cap_size: Vector2 = _caption_anchor.get_combined_minimum_size()
 		var cap_h: float = maxf(cap_size.y, 1.0)
 		_caption_anchor.size = Vector2(cap_w, cap_h)
-		_caption_anchor.position = Vector2((avail_w - cap_w) * 0.5, avail_h - quad_size.y - cap_h - 8.0)
+		_caption_anchor.position = Vector2(avail_w - cap_w, right_size.y + 8.0)
 
 
 func _on_viewport_size_changed() -> void:
@@ -1331,7 +1351,7 @@ func _spawn_caption_bubble(payload: Dictionary) -> void:
 	var dir_glyph: String = String(QUADRANT_DIRECTION_GLYPHS.get(quad_id, "·"))
 
 	var bubble := PanelContainer.new()
-	bubble.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bubble.size_flags_horizontal = Control.SIZE_SHRINK_END
 	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bubble.add_theme_stylebox_override("panel", _make_paper_strip_style(COL_BRASS_LINE, 10, 4))
 
@@ -1570,6 +1590,7 @@ func _on_bus_light_phase_changed(phase: String, _duration: float) -> void:
 		_current_phase = phase
 	else:
 		_current_phase = "night"
+	set_day(_current_day, _current_title)
 	_refresh_all_visuals()
 
 

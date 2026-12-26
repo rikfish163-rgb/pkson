@@ -121,12 +121,12 @@ const PROP_STATE_LABELS_ZH: Dictionary = {
 const FALLBACK_STRINGS: Dictionary = {
 	"hud.close": "合上",
 	"hud.quad_desk": "书桌",
-	"hud.quad_window": "雨窗",
+	"hud.quad_window": "窗边",
 	"hud.quad_kitchen": "餐角",
-	"hud.quad_shelf": "陈列架",
+	"hud.quad_shelf": "书架",
 	"journal.tab_entries": "活页记录",
-	"journal.tab_whitebox": "soul.md 白盒",
-	"journal.tab_boundaries": "边界与陈列",
+	"journal.tab_whitebox": "纸页原文",
+	"journal.tab_boundaries": "边界与物件",
 	"journal.col_self": "没有把自己丢下",
 	"journal.col_other": "有人为我留过位置",
 	"journal.col_mutual": "我也想留一点位置",
@@ -134,11 +134,11 @@ const FALLBACK_STRINGS: Dictionary = {
 	"journal.copy_path": "复制路径",
 	"journal.whitebox_notice": "未记录你的犹豫时长、反向拖回次数或任何心理评估标签。",
 	"journal.delete_confirm_title": "确认抹去这一页？",
-	"journal.delete_confirm_body": "将从 soul_state.json、soul.md、桌面 3D 物件及本地未发送回执中彻底移除，不留副本。",
+	"journal.delete_confirm_body": "抹去后，这一页的字句和桌面物件痕迹都会一起清空，不留副本。",
 	"journal.delete_confirm_yes": "确认抹去",
 	"journal.delete_confirm_no": "取消",
 	"journal.save_error": "本地保存未成功，已保留原记录未作改动。",
-	"settings.do_not_prompt_reconcile": "不提示原生家庭和解（do_not_prompt_reconcile）",
+	"settings.do_not_prompt_reconcile": "不提示原生家庭和解",
 	"settings.do_not_prompt_reconcile_desc": "开启后，本局与后续节点不再出现原生家庭和解提示。",
 }
 
@@ -345,13 +345,16 @@ func open_drawer() -> void:
 	_layout_drawer(false)
 
 	_kill_tween(_slide_tween)
-	var target_left: float = -_compute_drawer_width()
+	var w: float = _compute_drawer_width()
+	var target_left: float = -w
 	if _reduced_motion:
 		_drawer_sheet.offset_left = target_left
 		_drawer_sheet.offset_right = 0.0
 		_scrim.modulate.a = 1.0
 	else:
 		if not was_open:
+			_drawer_sheet.offset_left = 24.0
+			_drawer_sheet.offset_right = w + 24.0
 			_scrim.modulate.a = 0.0
 		_slide_tween = create_tween()
 		_slide_tween.set_parallel(true)
@@ -497,9 +500,9 @@ func refresh_entries() -> void:
 	var read_only: bool = _is_read_only_mode()
 	var day_num: int = clampi(int(slot_data.get("calendar_day", 1)), 1, 25)
 
-	_slot_badge_label.text = "%s · Day %d" % [_format_slot_label(slot_id), day_num]
+	_slot_badge_label.text = "%s · 第 %d 天" % [_format_slot_label(slot_id), day_num]
 	_readonly_badge.visible = read_only
-	_readonly_label.text = "只读回看"
+	_readonly_label.text = "重温中"
 
 	_rebuild_entries_tab(slot_data, read_only)
 	_rebuild_whitebox_tab(slot_id, slot_data)
@@ -949,7 +952,7 @@ func _build_header(parent_vbox: VBoxContainer) -> void:
 	title_col.add_child(title_line)
 
 	_title_label = Label.new()
-	_title_label.text = "soul.md · 活页手账"
+	_title_label.text = "活页手账"
 	title_line.add_child(_title_label)
 
 	_readonly_badge = PanelContainer.new()
@@ -957,11 +960,11 @@ func _build_header(parent_vbox: VBoxContainer) -> void:
 	title_line.add_child(_readonly_badge)
 
 	_readonly_label = Label.new()
-	_readonly_label.text = "只读回看"
+	_readonly_label.text = "重温中"
 	_readonly_badge.add_child(_readonly_label)
 
 	_slot_badge_label = Label.new()
-	_slot_badge_label.text = "档案一 · Day 1"
+	_slot_badge_label.text = "手账一 · 第 1 天"
 	title_col.add_child(_slot_badge_label)
 
 	_close_btn = Button.new()
@@ -990,9 +993,9 @@ func _build_tab_bar(parent_vbox: VBoxContainer) -> void:
 
 	_tab_buttons.clear()
 	var tab_specs: Array = [
-		[TAB_ENTRIES, _tr_key("journal.tab_entries", "活页记录")],
-		[TAB_WHITEBOX, _tr_key("journal.tab_whitebox", "soul.md 白盒")],
-		[TAB_BOUNDARIES, _tr_key("journal.tab_boundaries", "边界与陈列")],
+		[TAB_ENTRIES, "活页记录"],
+		[TAB_WHITEBOX, "纸页原文"],
+		[TAB_BOUNDARIES, "边界与物件"],
 	]
 	for spec: Variant in tab_specs:
 		var pair: Array = spec as Array
@@ -1136,12 +1139,12 @@ func _build_boundaries_page() -> Control:
 	safety_card.add_child(safety_inner)
 
 	var safety_heading: Label = Label.new()
-	safety_heading.text = "安全边界（safety_boundaries）"
+	safety_heading.text = "安心约定"
 	safety_heading.set_meta("section_heading", true)
 	safety_inner.add_child(safety_heading)
 
 	_reconcile_check = CheckButton.new()
-	_reconcile_check.text = _tr_key("settings.do_not_prompt_reconcile")
+	_reconcile_check.text = "不提示原生家庭和解"
 	_reconcile_check.focus_mode = Control.FOCUS_ALL
 	_reconcile_check.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_reconcile_check.toggled.connect(_on_reconcile_toggled)
@@ -1167,7 +1170,7 @@ func _build_boundaries_page() -> Control:
 	closed_card.add_child(closed_inner)
 
 	var closed_heading: Label = Label.new()
-	closed_heading.text = "已合上的门（closed_boundaries）"
+	closed_heading.text = "已合上的门"
 	closed_heading.set_meta("section_heading", true)
 	closed_inner.add_child(closed_heading)
 
@@ -1185,7 +1188,7 @@ func _build_boundaries_page() -> Control:
 	props_card.add_child(props_inner)
 
 	var props_heading: Label = Label.new()
-	props_heading.text = "屋里的陈列（room_props）"
+	props_heading.text = "屋里的物件"
 	props_heading.set_meta("section_heading", true)
 	props_inner.add_child(props_heading)
 
@@ -1229,7 +1232,7 @@ func _build_delete_confirm_overlay() -> void:
 	card_vbox.add_child(_confirm_entry_tag_label)
 
 	_confirm_body_label = Label.new()
-	_confirm_body_label.text = _tr_key("journal.delete_confirm_body")
+	_confirm_body_label.text = "抹去后，这一页的字句和桌面物件痕迹都会一起清空，不留副本。"
 	_confirm_body_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	card_vbox.add_child(_confirm_body_label)
 
@@ -1379,8 +1382,8 @@ func _rebuild_entries_tab(slot_data: Dictionary, read_only: bool) -> void:
 			_apply_label_font(empty_lbl, _scaled_px(14), _ink_secondary_color())
 			sec_vbox.add_child(empty_lbl)
 		else:
-			for item_v: Variant in col_items:
-				var entry_dict: Dictionary = _as_dict(item_v)
+			for rev_i: int in range(col_items.size() - 1, -1, -1):
+				var entry_dict: Dictionary = _as_dict(col_items[rev_i])
 				sec_vbox.add_child(_build_single_entry_card(entry_dict, rprops, read_only))
 
 
@@ -1399,30 +1402,25 @@ func _build_single_entry_card(entry: Dictionary, room_props: Dictionary, read_on
 	var quad_zh: String = _quadrant_label_zh(quadrant)
 	var prop_zh: String = _prop_name_zh(prop_id)
 
-	# Row 1: clickable #entry_id + Day + Quadrant / Bound Prop label
+	# Row 1: clickable Day + Quadrant badge (never expose raw internal entry_id) + Bound Prop label
 	var meta_flow: HFlowContainer = HFlowContainer.new()
 	meta_flow.add_theme_constant_override("h_separation", 8)
 	meta_flow.add_theme_constant_override("v_separation", 4)
 	vbox.add_child(meta_flow)
 
 	var id_btn: Button = Button.new()
-	id_btn.text = "#%s" % entry_id
+	id_btn.text = "第 %d 天 · %s" % [day_num, quad_zh]
 	id_btn.focus_mode = Control.FOCUS_ALL
-	id_btn.tooltip_text = "点击切镜回看桌面关联纪念物"
+	id_btn.tooltip_text = "点击看看桌边相关物件"
 	_style_id_badge_button(id_btn)
 	id_btn.pressed.connect(func() -> void:
 		_trigger_inspect_prop(prop_id, quadrant, entry_id)
 	)
 	meta_flow.add_child(id_btn)
 
-	var day_lbl: Label = Label.new()
-	day_lbl.text = "Day %d · %s" % [day_num, quad_zh]
-	_apply_label_font(day_lbl, _scaled_px(13), _ink_secondary_color())
-	meta_flow.add_child(day_lbl)
-
 	if not prop_zh.is_empty():
 		var prop_lbl: Label = Label.new()
-		prop_lbl.text = "关联：%s" % prop_zh
+		prop_lbl.text = "物件：%s" % prop_zh
 		_apply_label_font(prop_lbl, _scaled_px(13), _ink_cinnabar_text_color())
 		meta_flow.add_child(prop_lbl)
 
@@ -1480,9 +1478,9 @@ func _build_single_entry_card(entry: Dictionary, room_props: Dictionary, read_on
 	if read_only:
 		erase_btn.tooltip_text = "只读回看模式下不可抹去记录"
 	_style_erase_outline_button(erase_btn)
-	var summary_preview: String = "#%s · Day %d  %s" % [
-		entry_id,
+	var summary_preview: String = "第 %d 天 · %s  %s" % [
 		day_num,
+		quad_zh,
 		kept_text if not kept_text.is_empty() else struck_text,
 	]
 	erase_btn.pressed.connect(func() -> void:
@@ -1548,7 +1546,7 @@ func _rebuild_boundaries_tab(slot_data: Dictionary, read_only: bool) -> void:
 			var src_eid: String = str(cb.get("source_entry_id", ""))
 			var cb_day: int = int(cb.get("day", 1))
 			var perm_txt: String = "长期边界" if bool(cb.get("permanent", false)) else "阶段边界"
-			var cb_txt: String = "• 对「%s」关上了门 · Day %d · %s（#%s）" % [target_name, cb_day, perm_txt, src_eid]
+			var cb_txt: String = "• 对「%s」关上了门 · 第 %d 天 · %s" % [target_name, cb_day, perm_txt]
 			_closed_list_vbox.add_child(_make_body_note_label(cb_txt, _ink_primary_color()))
 
 	_clear_children(_props_list_vbox)
@@ -1582,7 +1580,7 @@ func _rebuild_boundaries_tab(slot_data: Dictionary, read_only: bool) -> void:
 			row_flow.add_child(desc_lbl)
 
 			var focus_btn: Button = Button.new()
-			focus_btn.text = ("#%s · 回看" % bound_eid) if not bound_eid.is_empty() else "切镜查看"
+			focus_btn.text = "看看它"
 			focus_btn.focus_mode = Control.FOCUS_ALL
 			focus_btn.custom_minimum_size = Vector2(0.0, 28.0)
 			_style_secondary_outline_button(focus_btn)
@@ -1615,7 +1613,7 @@ func _prompt_delete_entry(entry_id: String, summary_preview: String) -> void:
 	_pending_delete_entry_id = entry_id
 	_confirm_title_label.text = _tr_key("journal.delete_confirm_title", "确认抹去这一页？")
 	_confirm_entry_tag_label.text = summary_preview
-	_confirm_body_label.text = _tr_key("journal.delete_confirm_body")
+	_confirm_body_label.text = "抹去后，这一页的字句和桌面物件痕迹都会一起清空，不留副本。"
 	_confirm_error_label.visible = false
 	_confirm_overlay.visible = true
 	if _confirm_cancel_btn != null and is_inside_tree():
@@ -2103,8 +2101,8 @@ func _style_small_pill_button(btn: Button, active: bool) -> void:
 
 
 func _style_id_badge_button(btn: Button) -> void:
-	if _mono_font != null:
-		btn.add_theme_font_override("font", _mono_font)
+	if _paper_font != null:
+		btn.add_theme_font_override("font", _paper_font)
 	btn.add_theme_font_size_override("font_size", _scaled_px(12))
 
 	var st: StyleBoxFlat = StyleBoxFlat.new()
@@ -2271,13 +2269,13 @@ func _prop_quadrant(prop_id: String) -> String:
 func _quadrant_label_zh(quadrant: String) -> String:
 	match quadrant:
 		"QUAD_DESK":
-			return _tr_key("hud.quad_desk", "书桌")
+			return "书桌"
 		"QUAD_WINDOW":
-			return _tr_key("hud.quad_window", "雨窗")
+			return "窗边"
 		"QUAD_KITCHEN_CORNER":
-			return _tr_key("hud.quad_kitchen", "餐角")
+			return "餐角"
 		"QUAD_SHELF":
-			return _tr_key("hud.quad_shelf", "陈列架")
+			return "书架"
 		_:
 			return str(QUAD_LABEL_FALLBACK.get(quadrant, "书桌"))
 
@@ -2285,11 +2283,11 @@ func _quadrant_label_zh(quadrant: String) -> String:
 func _format_slot_label(slot_id: String) -> String:
 	match slot_id:
 		"slot_1":
-			return "档案一"
+			return "手账一"
 		"slot_2":
-			return "档案二"
+			return "手账二"
 		"slot_3":
-			return "档案三"
+			return "手账三"
 		"p0_showcase":
 			return "三笔短笺"
 		_:

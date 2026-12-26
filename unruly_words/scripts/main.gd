@@ -5,6 +5,7 @@ const ModelSlots := preload("res://scripts/model_slots.gd")
 const LevelData := preload("res://scripts/level_data.gd")
 
 const Letter := preload("res://scripts/letter.gd")
+signal returned_home
 enum Phase { TITLE, PLAY, ENTER_READY, END, LETTER }
 var letter: Letter
 
@@ -340,6 +341,9 @@ func _show_quote(t: String, dur: float = 3.6) -> void:
 
 func _go_home() -> void:
 	AudioDirector.play("paper_rustle",-7.)
+	if has_meta("v8_embedded_track"):
+		returned_home.emit()
+		return
 	_goto_phase(Phase.TITLE)
 
 func _start_letter() -> void:

@@ -353,7 +353,7 @@ func _play_resolved_cue(cue_id: String, world_pos: Vector3, vol_offset: float, j
 	var quad_id := str(meta.get("quad", _current_quadrant))
 	_emit_visual_cue(cue_id, caption, quad_id, world_pos)
 
-	if not has_output:
+	if not has_output or _pool.is_empty():
 		return
 
 	var bus_name := str(meta.get("bus", "UI" if cue_id.begins_with("UI_") else ("Voice" if cue_id.begins_with("VOICE_") else "SFX")))
@@ -459,7 +459,7 @@ func set_ambience_state(phase: String, quadrant: String, weather_intensity: floa
 
 	_apply_quadrant_lpf(_current_quadrant, 0.5)
 
-	if not has_output:
+	if not has_output or _amb_players.size() < 2:
 		return
 
 	var path := str(cfg.get("file", DEFAULT_AMBIENCE_FILES.get(safe_phase, DEFAULT_AMBIENCE_FILES["night"])))

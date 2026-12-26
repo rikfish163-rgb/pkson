@@ -1397,10 +1397,10 @@ func _capture_png(filename: String) -> void:
 		print("[DRY-RUN] Verified state & frame tick for ", filename)
 		return
 
-	# Wait 4 process frames + frame_post_draw so shaders, particles, lighting, and UI layouts settle cleanly.
+	# Wait 4 process frames + deterministic force_draw so shaders, particles, lighting, and UI layouts settle cleanly.
 	for _i: int in range(4):
 		await process_frame
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 
 	var vp_tex: ViewportTexture = root.get_texture()
 	var img: Image = vp_tex.get_image() if vp_tex != null else null

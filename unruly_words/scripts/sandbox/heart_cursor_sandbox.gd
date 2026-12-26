@@ -41,45 +41,46 @@ func _process(delta: float) -> void:
 func _build_world() -> void:
 	_camera = Camera3D.new()
 	_camera.name = "DeskCamera"
-	_camera.position = Vector3(0.0, 4.6, 6.8)
-	_camera.look_at_from_position(_camera.position, Vector3(0.0, 0.0, 0.0), Vector3.UP)
+	_camera.position = Vector3(0.0, 4.9, 5.2)
+	_camera.look_at_from_position(_camera.position, Vector3(0.0, -0.05, 0.10), Vector3.UP)
 	_camera.current = true
-	_camera.fov = 42.0
+	_camera.fov = 38.0
 	add_child(_camera)
 	_environment = WorldEnvironment.new()
 	_environment.name = "WarmDeskEnvironment"
 	var env: Environment = Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#EADBC7")
-	env.background_energy_multiplier = 0.72
+	env.background_color = Color("#B5967B")
+	env.background_energy_multiplier = 0.55
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("#FFEED9")
-	env.ambient_light_energy = 0.66
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.ambient_light_color = Color("#F5DFC4")
+	env.ambient_light_energy = 0.28
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 0.88
 	_environment.environment = env
 	add_child(_environment)
 	var key: DirectionalLight3D = DirectionalLight3D.new()
 	key.name = "WarmKeyLight"
-	key.rotation_degrees = Vector3(-55.0, -25.0, 0.0)
-	key.light_color = Color("#FFE0BA")
-	key.light_energy = 0.92
+	key.rotation_degrees = Vector3(-52.0, -28.0, 0.0)
+	key.light_color = Color("#FFE3C2")
+	key.light_energy = 0.62
 	key.shadow_enabled = true
 	add_child(key)
 	_lamp = OmniLight3D.new()
 	_lamp.name = "CompletionLamp"
-	_lamp.position = Vector3(3.5, 2.2, -1.4)
-	_lamp.light_color = Color("#FFC981")
-	_lamp.light_energy = 1.35
-	_lamp.omni_range = 5.5
+	_lamp.position = Vector3(2.8, 2.1, -1.2)
+	_lamp.light_color = Color("#FFC67A")
+	_lamp.light_energy = 0.45
+	_lamp.omni_range = 6.0
 	add_child(_lamp)
-	_add_box("DeskTop", Vector3(12.0, 0.42, 8.0), Vector3(0.0, -0.58, 0.0), Color("#9E7454"), 0.86)
-	_add_box("WarmPaper", Vector3(7.4, 0.10, 4.8), Vector3(0.0, -0.31, 0.10), Color("#F7F1E5"), 0.94)
+	_add_box("DeskTop", Vector3(13.0, 0.42, 8.5), Vector3(0.0, -0.58, 0.0), Color("#7D573B"), 0.88)
+	_add_box("WarmPaper", Vector3(7.9, 0.08, 4.4), Vector3(0.0, -0.32, 0.10), Color("#EEDFC8"), 0.96)
 	_add_tea_cup()
-	_gap_glow = _add_box("ElasticGapGlow", Vector3(0.035, 0.56, 0.025), Vector3(0.0, 0.02, -0.16), Color("#E5A7A0"), 0.42)
+	_gap_glow = _add_box("ElasticGapGlow", Vector3(0.06, 0.26, 0.92), Vector3(0.0, -0.14, 0.12), Color("#E06D61"), 0.52)
 	_gap_glow.visible = false
 	_cursor = HEART_CURSOR_SCRIPT.new() as Node3D
 	_cursor.name = "HeartClusterCursor"
-	_cursor.position = Vector3(0.0, 0.48, 0.42)
+	_cursor.position = Vector3(0.0, 0.12, 0.12)
 	add_child(_cursor)
 	_build_hud()
 
@@ -108,10 +109,10 @@ func _add_tea_cup() -> void:
 	cylinder.height = 0.38
 	cup.mesh = cylinder
 	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = Color("#F2E3C9")
-	material.roughness = 0.58
+	material.albedo_color = Color("#D8C2A2")
+	material.roughness = 0.65
 	cup.material_override = material
-	cup.position = Vector3(3.0, -0.31, -1.45)
+	cup.position = Vector3(3.05, -0.11, -1.25)
 	add_child(cup)
 	var saucer: MeshInstance3D = MeshInstance3D.new()
 	saucer.name = "CreamCupSaucer"
@@ -121,7 +122,7 @@ func _add_tea_cup() -> void:
 	saucer_mesh.height = 0.045
 	saucer.mesh = saucer_mesh
 	saucer.material_override = material
-	saucer.position = Vector3(3.0, -0.48, -1.45)
+	saucer.position = Vector3(3.05, -0.26, -1.25)
 	add_child(saucer)
 
 func _build_hud() -> void:
@@ -193,7 +194,7 @@ func load_stage(index: int) -> void:
 		_cursor.call("retreat_tag", 2)
 		_cursor.call("set_morph_state", 0)
 	if _lamp != null:
-		_lamp.light_energy = 1.35
+		_lamp.light_energy = 0.45
 	_gap_glow.visible = _stage_index == 3
 	if _stage_index == 1:
 		_build_stage_one()
@@ -231,13 +232,13 @@ func _make_card(card_name: String, text_value: String, position: Vector3, size: 
 	card.add_child(mesh_instance)
 	var label: Label3D = Label3D.new()
 	label.text = text_value
-	label.position = Vector3(0.0, size.y * 0.62, 0.0)
-	label.font_size = 84
-	label.pixel_size = 0.0034
+	label.position = Vector3(0.0, size.y * 0.5 + 0.015, 0.0)
+	label.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	label.font_size = 76
+	label.pixel_size = 0.0040
 	label.modulate = Color("#2B211A")
-	label.outline_size = 8
-	label.outline_modulate = Color("#FFF8EC")
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.outline_size = 0
+	label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	if _font != null:
 		label.font = _font
 	card.add_child(label)
@@ -247,26 +248,26 @@ func _make_card(card_name: String, text_value: String, position: Vector3, size: 
 	return card
 
 func _build_stage_one() -> void:
-	_make_card("TodayCard", "今天", Vector3(-2.05, -0.16, 0.10), Vector3(1.78, 0.16, 1.04), Color("#FFFBF3"))
-	_make_card("HesitationCard", "好像什么都没做好，", Vector3(0.0, -0.13, 0.12), Vector3(2.15, 0.18, 1.04), Color("#FFFBF3"))
-	_make_card("WarmCard", "先吃口热的。", Vector3(2.10, -0.16, 0.10), Vector3(1.95, 0.16, 1.04), Color("#FFFBF3"))
+	_make_card("TodayCard", "今天", Vector3(-2.35, -0.20, 0.12), Vector3(1.50, 0.14, 0.96), Color("#E8D6BC"))
+	_make_card("HesitationCard", "好像什么都没做好，", Vector3(0.0, -0.17, 0.12), Vector3(2.90, 0.16, 0.96), Color("#EFE1CB"))
+	_make_card("WarmCard", "先吃口热的。", Vector3(2.48, -0.20, 0.12), Vector3(1.76, 0.14, 0.96), Color("#E8D6BC"))
 
 func _build_stage_two() -> void:
-	_truth_card = _make_card("TruthCard", "其实很想有人陪", Vector3(0.0, -0.10, 0.02), Vector3(3.50, 0.17, 1.10), Color("#F3D5A9"))
+	_truth_card = _make_card("TruthCard", "其实很想有人陪", Vector3(0.0, -0.22, -0.02), Vector3(3.40, 0.14, 1.06), Color("#E7B980"))
 	_truth_label = _stage_labels[_stage_labels.size() - 1]
-	var top: Node3D = _make_card("FrostedCard", "不用麻烦了", Vector3(0.0, 0.12, 0.20), Vector3(3.90, 0.20, 1.14), Color("#E8DED0"))
+	var top: Node3D = _make_card("FrostedCard", "不用麻烦了", Vector3(0.0, 0.02, 0.18), Vector3(3.75, 0.16, 1.08), Color("#D8CBB8"))
 	var top_mesh: MeshInstance3D = top.get_child(0) as MeshInstance3D
 	var top_mat: StandardMaterial3D = top_mesh.material_override as StandardMaterial3D
 	top_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	top_mat.albedo_color = Color(0.88, 0.84, 0.79, 0.86)
+	top_mat.albedo_color = Color(0.84, 0.78, 0.70, 0.88)
 
 func _build_stage_three() -> void:
-	var left: Node3D = _make_card("LeftWordCard", "没", Vector3(-0.68, -0.14, 0.12), Vector3(1.00, 0.18, 1.10), Color("#FFFBF3"))
-	var right: Node3D = _make_card("RightWordCard", "事", Vector3(0.68, -0.14, 0.12), Vector3(1.00, 0.18, 1.10), Color("#FFFBF3"))
-	_truth_card = _make_card("FoldedTruthCard", "有一点累，但撑住了", Vector3(0.0, -0.02, -0.02), Vector3(0.95, 0.12, 0.76), Color("#F3D5A9"))
+	_make_card("LeftWordCard", "没", Vector3(-0.62, -0.18, 0.12), Vector3(1.06, 0.16, 1.02), Color("#E8D6BC"))
+	_make_card("RightWordCard", "事", Vector3(0.62, -0.18, 0.12), Vector3(1.06, 0.16, 1.02), Color("#E8D6BC"))
+	_truth_card = _make_card("FoldedTruthCard", "有一点累，但撑住了", Vector3(0.0, -0.19, 0.12), Vector3(3.25, 0.13, 0.86), Color("#E7B980"))
 	_truth_label = _stage_labels[_stage_labels.size() - 1]
 	_truth_label.modulate = Color(0.17, 0.13, 0.10, 0.0)
-	_truth_card.scale = Vector3(0.35, 1.0, 1.0)
+	_truth_card.scale = Vector3(0.12, 1.0, 1.0)
 
 func simulate_hover_target() -> void:
 	if _cursor == null:
@@ -367,7 +368,7 @@ func _complete_swipe() -> void:
 			_truth_card.visible = true
 			_truth_card.position.y = -0.06
 			_truth_label.modulate = Color("#5A321E")
-		_lamp.light_energy = 2.35
+		_lamp.light_energy = 1.15
 
 func _complete_wedge() -> void:
 	_stage_completed = true
@@ -377,19 +378,19 @@ func _complete_wedge() -> void:
 	_apply_wedge_positions()
 	_truth_card.scale = Vector3.ONE
 	_truth_label.modulate = Color("#5A321E")
-	_lamp.light_energy = 2.15
+	_lamp.light_energy = 1.05
 
 func _apply_wedge_positions() -> void:
 	if _stage_cards.size() < 2:
 		return
-	var spread: float = 0.68 + _wedge_amount * 0.72
+	var spread: float = 0.62 + _wedge_amount * 1.72
 	_stage_cards[0].position.x = -spread
 	_stage_cards[1].position.x = spread
-	_gap_glow.scale.x = 0.7 + _wedge_amount * 2.1
-	_gap_glow.visible = true
+	_gap_glow.scale.x = 0.5 + _wedge_amount * 2.0
+	_gap_glow.visible = not _stage_completed
 	if _truth_card != null and not _stage_completed:
-		_truth_card.scale.x = 0.35 + _wedge_amount * 0.65
-		_truth_label.modulate = Color(0.17, 0.13, 0.10, _wedge_amount * 0.72)
+		_truth_card.scale.x = 0.12 + _wedge_amount * 0.88
+		_truth_label.modulate = Color(0.17, 0.13, 0.10, clampf(_wedge_amount * 1.2, 0.0, 1.0))
 
 func _update_gap_glow(delta: float) -> void:
 	if _stage_index != 3 or _gap_glow == null:
@@ -403,8 +404,8 @@ func _update_gap_glow(delta: float) -> void:
 		gap_material.emission_energy_multiplier = pulse
 
 func _swipe_world_point(ratio: float) -> Vector3:
-	var x: float = lerpf(-0.88, 0.88, ratio)
-	return Vector3(x, 0.02, 0.16)
+	var x: float = lerpf(-1.25, 1.25, ratio)
+	return Vector3(x, -0.04, 0.42)
 
 func _point_in_target(screen_position: Vector2) -> bool:
 	var size: Vector2 = get_viewport().get_visible_rect().size

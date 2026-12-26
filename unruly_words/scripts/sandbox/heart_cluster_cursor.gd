@@ -39,13 +39,14 @@ func _build_visuals() -> void:
 		return
 	_heart_mesh = _make_heart_mesh()
 	_heart_material = StandardMaterial3D.new()
-	_heart_material.albedo_color = RED
-	_heart_material.roughness = 0.22
-	_heart_material.metallic = 0.02
+	_heart_material.albedo_color = Color("#E33B30")
+	_heart_material.roughness = 0.28
+	_heart_material.metallic = 0.0
+	_heart_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_heart_material.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
 	_heart_material.emission_enabled = true
-	_heart_material.emission = RED
-	_heart_material.emission_energy_multiplier = 0.25
+	_heart_material.emission = Color("#B8251C")
+	_heart_material.emission_energy_multiplier = 0.22
 	_cursor_mm = MultiMesh.new()
 	_cursor_mm.transform_format = MultiMesh.TRANSFORM_3D
 	_cursor_mm.mesh = _heart_mesh
@@ -161,8 +162,8 @@ func stamp_heart_at(world_pos: Vector3, tag: int) -> void:
 	if slot < 0:
 		return
 	_stamp_positions[slot] = to_local(world_pos)
-	_stamp_rotations[slot] = Vector3(0.0, 0.0, float(slot % 9) * 0.12)
-	_stamp_scales[slot] = Vector3.ONE * (0.28 + float(slot % 5) * 0.022)
+	_stamp_rotations[slot] = Vector3(deg_to_rad(-90.0), 0.0, float((slot % 5) - 2) * 0.16)
+	_stamp_scales[slot] = Vector3.ONE * (0.44 + float(slot % 4) * 0.05)
 	_stamp_tags[slot] = tag
 	_stamp_active[slot] = true
 	_stamp_modes[slot] = 0
@@ -220,32 +221,45 @@ func step_visuals(delta: float) -> void:
 func _target_position(index: int) -> Vector3:
 	var u: float = float(index) / float(HEART_COUNT - 1)
 	if _morph_state == MorphState.PEN:
-		var y: float = lerpf(-0.30, 0.30, u)
-		var x: float = lerpf(-0.42, 0.42, u)
-		return Vector3(x, y, cos(u * PI) * 0.02)
+		var layer: int = int(index / 3)
+		var ring_idx: int = index % 3
+		var t: float = float(layer) / 13.0
+		var radius: float = lerpf(0.035, 0.11, smoothstep(0.0, 0.35, t))
+		var ang: float = TAU * float(ring_idx) / 3.0 + float(layer) * 0.85
+		var local_x: float = cos(ang) * radius if index > 0 else 0.0
+		var local_z: float = sin(ang) * radius if index > 0 else 0.0
+		var along: float = lerpf(0.0, 1.38, t)
+		var tilt: float = deg_to_rad(32.0)
+		return Vector3(sin(tilt) * along + local_x, cos(tilt) * along - 0.18, local_z)
 	if _morph_state == MorphState.WEDGE:
 		var row: int = index % 21
 		var side: float = -1.0 if index < 21 else 1.0
-		return Vector3(side * 0.15, lerpf(-0.42, 0.42, float(row) / 20.0), sin(float(row) * 0.5) * 0.015)
-	var angle: float = TAU * float(index) / float(HEART_COUNT)
-	var radius: float = 0.13 + 0.018 * sin(float(index) * 1.7)
-	return Vector3(cos(angle) * radius, lerpf(-0.45, 0.45, u), sin(angle) * radius)
+		var spread: float = lerpf(0.07, 0.24, float(row) / 20.0)
+		var wy: float = lerpf(-0.18, 0.86, float(row) / 20.0)
+		var wz: float = float((row % 3) - 1) * 0.11
+		return Vector3(side * spread, wy, wz)
+	var ring: int = int(index / 6)
+	var slot: int = index % 6
+	var angle: float = TAU * float(slot) / 6.0 + float(ring) * 0.52
+	var cyl_r: float = 0.23
+	return Vector3(cos(angle) * cyl_r, lerpf(-0.16, 0.92, float(ring) / 6.0), sin(angle) * cyl_r)
 
 func _target_rotation(index: int) -> Vector3:
 	if _morph_state == MorphState.PEN:
-		return Vector3(0.0, 0.0, deg_to_rad(-32.0))
+		return Vector3(0.0, float(index % 3) * 0.35, deg_to_rad(-32.0))
 	if _morph_state == MorphState.WEDGE:
-		return Vector3(0.0, 0.0, deg_to_rad(90.0))
-	return Vector3(0.0, float(index) * 0.08, 0.0)
+		var side: float = -1.0 if index < 21 else 1.0
+		return Vector3(0.0, side * 0.25, side * deg_to_rad(-10.0))
+	return Vector3(0.0, TAU * float(index % 6) / 6.0, 0.0)
 
 func _target_scale(index: int) -> Vector3:
 	if _morph_state == MorphState.PEN and index == 0:
-		return Vector3.ONE * 0.30
+		return Vector3.ONE * 0.58
 	if _morph_state == MorphState.WEDGE:
-		return Vector3.ONE * 0.15
+		return Vector3.ONE * 0.36
 	if _morph_state == MorphState.PEN:
-		return Vector3.ONE * 0.14
-	return Vector3.ONE * 0.16
+		return Vector3.ONE * 0.34
+	return Vector3.ONE * 0.38
 
 func _update_stamp_instance(index: int) -> void:
 	if _trail_mm == null:

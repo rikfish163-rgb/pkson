@@ -53,6 +53,9 @@ var _voice_whisper_prompt: Control = null
 var _implicit_tracker: Variant = null
 var _prop_anchor_layout: Variant = null
 var _keepsake_exporter: Variant = null
+var _fusion_enabled: bool = true
+var _fusion_cursor_overlay: FusionCursorOverlay = null
+var _fusion_director: FusionActDirector = null
 
 var _bootstrapped: bool = false
 var _shutting_down: bool = false
@@ -160,6 +163,7 @@ func bootstrap() -> void:
 	_wire_transition_bridge_and_signals()
 	_configure_localized_ui_strings()
 	_ensure_voice_bindings_loaded()
+	_setup_fusion_layers()
 	_apply_settings_to_all(_get_settings_snapshot())
 	_enter_title_screen()
 
@@ -209,6 +213,10 @@ func prepare_shutdown() -> void:
 	_implicit_tracker = null
 	_prop_anchor_layout = null
 	_keepsake_exporter = null
+	if _fusion_director != null and is_instance_valid(_fusion_director):
+		_fusion_director.prepare_shutdown()
+	if _fusion_cursor_overlay != null and is_instance_valid(_fusion_cursor_overlay):
+		_fusion_cursor_overlay.prepare_shutdown()
 
 	var sr: Node = _story_runtime()
 	if sr != null and sr.has_method("prepare_shutdown"):
@@ -564,6 +572,9 @@ func _enter_title_screen() -> void:
 
 	if _voice_whisper_prompt != null and _voice_whisper_prompt.has_method("dismiss"):
 		_voice_whisper_prompt.call("dismiss", true)
+	if _fusion_enabled and _voice_bar != null:
+		_voice_bar.hide_bar(true)
+		_voice_bar.visible = false
 
 	if _title_screen != null:
 		var title_zh: String = _resolve_story_text(&"title.game_name", "给明天留一份")
@@ -640,6 +651,8 @@ func _apply_settings_to_all(settings: Dictionary) -> void:
 		_finale_view.apply_settings(settings)
 	if _pause_menu != null:
 		_pause_menu.apply_settings(settings)
+	if _fusion_director != null:
+		_fusion_director.apply_settings(settings)
 	_apply_stage3_settings(settings)
 
 
@@ -750,9 +763,46 @@ func _on_settings_updated(settings: Dictionary) -> void:
 func _on_title_start_requested() -> void:
 	_play_ui_sfx(&"sfx_paper_rustle")
 	_leave_title_for_story()
+	if _fusion_enabled and _fusion_director != null:
+		if _subtitle_bar != null:
+			_subtitle_bar.clear(true)
+		if _choice_pills != null:
+			_choice_pills.dismiss(true)
+		if _voice_bar != null:
+			_voice_bar.hide_bar(true)
+		if _prop_controller != null:
+			_prop_controller.set_enabled(false)
+		if _stage != null:
+			_stage.set_interaction_enabled(false)
+		_fusion_director.begin_act_1()
+		return
 	var sr: Node = _story_runtime()
 	if sr != null:
 		sr.call("start_new", _run_mode, _cast_seed)
+
+
+func _setup_fusion_layers() -> void:
+	if not _fusion_enabled or _qa_mode != NarrativeTypes.QAMode.NONE:
+		return
+	if _fusion_cursor_overlay == null:
+		_fusion_cursor_overlay = FusionCursorOverlay.new()
+		add_child(_fusion_cursor_overlay)
+	if _fusion_director == null and _cinema_hud != null:
+		_fusion_director = FusionActDirector.new()
+		_cinema_hud.add_child(_fusion_director)
+		_fusion_director.bind_dependencies(_stage, _fusion_cursor_overlay, _audio_stage())
+
+
+func get_fusion_director() -> FusionActDirector:
+	return _fusion_director
+
+
+func get_fusion_cursor_overlay() -> FusionCursorOverlay:
+	return _fusion_cursor_overlay
+
+
+func set_fusion_enabled(enabled: bool) -> void:
+	_fusion_enabled = enabled
 
 
 func _on_title_continue_requested() -> void:
@@ -931,7 +981,7 @@ func _on_story_silence_started(beat_id: StringName, phase: StringName, duration_
 
 
 func _on_story_voice_note_requested(voice_note: Dictionary) -> void:
-	if _voice_bar == null or voice_note.is_empty():
+	if _voice_bar == null or voice_note.is_empty() or _in_title or _fusion_enabled:
 		return
 	var duration_sec: float = maxf(1.0, float(voice_note.get("duration_sec", 12.0)))
 	var cue_id: StringName = StringName(String(voice_note.get("voice_note_id", voice_note.get("cue_id", ""))))
@@ -1011,8 +1061,12 @@ func _on_story_journey_ended(state: WarmthLedgerState) -> void:
 
 
 func _on_audio_voice_state_changed(view_state: VoiceNoteViewState) -> void:
-	if _voice_bar != null and view_state != null:
-		_voice_bar.render(view_state, _is_reduced_motion())
+	if _voice_bar == null:
+		return
+	if _in_title or _fusion_enabled or view_state == null or view_state.cue_id == &"":
+		_voice_bar.hide_bar(true)
+		return
+	_voice_bar.render(view_state, _is_reduced_motion())
 
 
 func _on_audio_voice_finished(cue_id: StringName) -> void:

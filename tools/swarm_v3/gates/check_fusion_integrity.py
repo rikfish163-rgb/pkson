@@ -194,7 +194,11 @@ def _check_telemetry(
         _record(checks, "telemetry_parse", False, f"Invalid JSON: {exc}")
         return
 
-    acts = int(data.get("acts_visited", 0))
+    acts_raw = data.get("acts_visited", data.get("acts_visited_count", 0))
+    if isinstance(acts_raw, list):
+        acts = len(acts_raw)
+    else:
+        acts = int(acts_raw or 0)
     _record(checks, "telemetry_acts_visited", acts >= args.min_acts, f"acts_visited={acts} (min {args.min_acts})")
 
     interactions = int(data.get("meaningful_interactions", 0))

@@ -429,21 +429,36 @@ func absorb_love_from(from_pos: Vector3, count: int) -> void:
 
 func step_visuals(delta: float) -> void:
 	_build_visuals()
-	var dt: float = clampf(delta, 0.0, 0.1)
-	_visual_time += dt
+	var total_dt: float = clampf(delta, 0.0, 0.05)
+	_visual_time += total_dt
 
-	# Smooth world-space follow (no teleport jitter)
-	if _has_target_pos and dt > 0.0:
+	# Sub-step spring integration so frame drops / PNG capture stalls never blow up to NaN/Inf
+	if _has_target_pos and total_dt > 0.0:
 		var cur_pos: Vector3 = _get_cursor_world_pos()
-		var follow_k: float = 160.0
-		var follow_d: float = 22.0
-		var f_force: Vector3 = (_target_world_pos - cur_pos) * follow_k - _follow_velocity * follow_d
-		_follow_velocity += f_force * dt
-		var next_pos: Vector3 = cur_pos + _follow_velocity * dt
+		if not cur_pos.is_finite():
+			cur_pos = _target_world_pos
+			_follow_velocity = Vector3.ZERO
+		if not _follow_velocity.is_finite():
+			_follow_velocity = Vector3.ZERO
+		var rem: float = total_dt
+		var follow_k: float = 120.0
+		var follow_d: float = 20.0
+		while rem > 0.0001:
+			var h: float = minf(rem, 0.016)
+			var f_force: Vector3 = (_target_world_pos - cur_pos) * follow_k - _follow_velocity * follow_d
+			_follow_velocity += f_force * h
+			_follow_velocity = _follow_velocity.limit_length(45.0)
+			cur_pos += _follow_velocity * h
+			rem -= h
+		if not cur_pos.is_finite():
+			cur_pos = _target_world_pos
+			_follow_velocity = Vector3.ZERO
 		if is_inside_tree():
-			global_position = next_pos
+			global_position = cur_pos
 		else:
-			position = next_pos
+			position = cur_pos
+
+	var dt: float = total_dt
 
 	# Smooth growth & absorption pulse spring
 	var growth_blend: float = 1.0 if dt <= 0.0 else clampf(dt * 5.2, 0.0, 1.0)
@@ -695,10 +710,12 @@ func _step_flights(dt: float) -> void:
 		# Tangent direction for graceful nose-forward tumble
 		var tan_v: Vector3 = 2.0 * inv * (_flight_ctrl[i] - _flight_from[i]) + 2.0 * eased * (end_pos - _flight_ctrl[i])
 		var basis: Basis = Basis.IDENTITY
-		if tan_v.length_squared() > 0.0004:
-			var forward: Vector3 = tan_v.normalized()
-			var up_ref: Vector3 = Vector3.UP if absf(forward.y) < 0.92 else Vector3.RIGHT
-			basis = Basis.looking_at(forward, up_ref)
+		var tan_len: float = tan_v.length()
+		if tan_len > 0.05 and is_finite(tan_len):
+			var forward: Vector3 = tan_v / tan_len
+			var up_ref: Vector3 = Vector3.UP if absf(forward.y) < 0.85 else Vector3.RIGHT
+			if forward.cross(up_ref).length_squared() > 0.01:
+				basis = Basis.looking_at(forward, up_ref)
 		var flutter: float = sin(_visual_time * 9.5 + _flight_phase[i]) * (0.28 if not _reduced_motion else 0.05)
 		basis = basis.rotated(Vector3.UP, flutter)
 

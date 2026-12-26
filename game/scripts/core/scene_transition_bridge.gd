@@ -738,8 +738,12 @@ func _on_story_voice_note_requested(voice_note: Dictionary) -> void:
 
 
 func _on_audio_voice_state_changed(view_state: VoiceNoteViewState) -> void:
-	if _voice_bar != null and view_state != null:
-		_voice_bar.render(view_state, _is_reduced_motion())
+	if _voice_bar == null:
+		return
+	if _in_title or view_state == null or view_state.cue_id == &"":
+		_voice_bar.hide_bar(true)
+		return
+	_voice_bar.render(view_state, _is_reduced_motion())
 
 
 func _on_audio_voice_finished(cue_id: StringName) -> void:

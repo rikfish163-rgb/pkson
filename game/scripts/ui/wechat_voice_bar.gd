@@ -78,6 +78,7 @@ func _ready() -> void:
 	if get_viewport() != null and not get_viewport().size_changed.is_connected(_on_viewport_resized):
 		get_viewport().size_changed.connect(_on_viewport_resized)
 	_apply_safe_area.call_deferred()
+	visible = false
 
 
 func _process(delta: float) -> void:
@@ -819,6 +820,9 @@ func _update_typography() -> void:
 
 
 func _reveal_bar(reduced_motion: bool) -> void:
+	if _cue_id == &"":
+		_hide_immediately()
+		return
 	_kill_fade_tween()
 	visible = true
 	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_INHERITED

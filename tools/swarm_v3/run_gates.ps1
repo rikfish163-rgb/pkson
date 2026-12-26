@@ -478,7 +478,9 @@ if (-not $PlaytestScript) {
         $artArgs += @("--baseline-dir", $BaselineDir)
     }
     if (-not $SkipVideo) {
-        $artArgs += @("--frames-dir", $CapDir, "--cleanup-frames")
+        $framesDir = Join-Path $CapDir "frames"
+        if (-not (Test-Path $framesDir)) { $framesDir = $CapDir }
+        $artArgs += @("--frames-dir", $framesDir, "--cleanup-frames")
         if ($FfmpegExe) { $artArgs += @("--ffmpeg", $FfmpegExe) }
     }
     $g3ArtLog = Join-Path $LogsDir "g3_artifacts.log"
@@ -556,19 +558,29 @@ if (-not $PythonExe -or -not (Test-Path $g7Script)) {
     )
     if (Test-Path $TelemetryPath) {
         $g7Args += @("--telemetry", $TelemetryPath)
+    } elseif ($Mode -eq "fusion") {
+        $Gates["G7_FLOW_ART_INTEGRITY"] = [ordered]@{
+            status = "REJECT"
+            summary = "mode=fusion requires playtest_telemetry.json but it is missing"
+        }
+        $FailedGates += "G7_FLOW_ART_INTEGRITY"
     }
-    if ($RequireHeartGrowth) { $g7Args += "--require-heart-growth" }
-    if ($RequireAudioSignal) { $g7Args += "--require-audio-signal" }
-    if ($AudioDummyOk) { $g7Args += "--audio-dummy-ok" }
-    $rG7 = Invoke-BoundedProcess -FilePath $PythonExe -Arguments $g7Args -TimeoutSeconds 60 -LogFile $g7Log
-    $g7Status = if ($rG7.exit_code -eq 0) { "PASS" } else { "REJECT" }
-    $Gates["G7_FLOW_ART_INTEGRITY"] = [ordered]@{
-        status = $g7Status
-        summary = "rc=$($rG7.exit_code), mode=$Mode, report=fusion_integrity.json"
-        report_json = "fusion_integrity.json"
-        log = "logs/g7_fusion_integrity.log"
+    if ($Gates.Contains("G7_FLOW_ART_INTEGRITY")) {
+        $rG7 = @{ exit_code = 1 }
+    } else {
+        if ($RequireHeartGrowth) { $g7Args += "--require-heart-growth" }
+        if ($RequireAudioSignal) { $g7Args += "--require-audio-signal" }
+        if ($AudioDummyOk) { $g7Args += "--audio-dummy-ok" }
+        $rG7 = Invoke-BoundedProcess -FilePath $PythonExe -Arguments $g7Args -TimeoutSeconds 60 -LogFile $g7Log
+        $g7Status = if ($rG7.exit_code -eq 0) { "PASS" } else { "REJECT" }
+        $Gates["G7_FLOW_ART_INTEGRITY"] = [ordered]@{
+            status = $g7Status
+            summary = "rc=$($rG7.exit_code), mode=$Mode, report=fusion_integrity.json"
+            report_json = "fusion_integrity.json"
+            log = "logs/g7_fusion_integrity.log"
+        }
+        if ($g7Status -eq "REJECT") { $FailedGates += "G7_FLOW_ART_INTEGRITY" }
     }
-    if ($g7Status -eq "REJECT") { $FailedGates += "G7_FLOW_ART_INTEGRITY" }
 }
 
 # =========================================================================

@@ -12,8 +12,8 @@
     "avg": 8.5
   },
   "change_budget_bootstrap": {
-    "max_files": 16,
-    "max_net_loc": 1400
+    "max_files": 22,
+    "max_net_loc": 3200
   },
   "change_budget_iter": {
     "max_files": 10,

@@ -1,19 +1,10 @@
 # res://tools/capture_live_gallery.gd
 # RTX 3070 Vulkan live gallery capture runner for 《给明天留一份》.
 # Boots REAL res://scenes/main.tscn and captures 12 live 1280x720 PNGs to:
-#   /home/dianrobot/pkson/build/reboot_v9/gallery/
-#
-# Run (RTX 3070 Vulkan via Xvfb):
-#   VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json \
-#     xvfb-run -a -s "-screen 0 1280x720x24" \
-#     timeout 90 /home/dianrobot/.local/bin/godot \
-#     --audio-driver Dummy --rendering-driver vulkan \
-#     --path /home/dianrobot/pkson/game \
-#     --script res://tools/capture_live_gallery.gd -- --memory-only
+# Default gallery output resolves dynamically from ProjectSettings.globalize_path("res://").
 extends SceneTree
 
 const MAIN_SCENE_PATH: String = "res://scenes/main.tscn"
-const DEFAULT_GALLERY_DIR: String = "/home/dianrobot/pkson/build/reboot_v9/gallery"
 const TARGET_WIDTH: int = 1280
 const TARGET_HEIGHT: int = 720
 const SETTLE_FRAMES: int = 6
@@ -23,12 +14,45 @@ var _failed: int = 0
 var _failures: Array[String] = []
 var _shots: Array[Dictionary] = []
 var _ui_layout_frames: Dictionary = {}
-var _out_dir: String = DEFAULT_GALLERY_DIR
+var _out_dir: String = ""
 
 
 func _initialize() -> void:
+	_out_dir = _resolve_default_gallery_dir()
 	_parse_args()
 	call_deferred("_run_capture")
+
+
+static func _resolve_default_gallery_dir() -> String:
+	var game_dir: String = ProjectSettings.globalize_path("res://").simplify_path()
+	if game_dir.ends_with("/"):
+		game_dir = game_dir.left(game_dir.length() - 1)
+	var repo_root: String = game_dir.get_base_dir()
+	return repo_root.path_join("build/v9_swarm/gallery_latest")
+
+
+static func _resolve_git_head_sha(repo_root: String) -> String:
+	var output: Array = []
+	var rc: int = OS.execute("git", PackedStringArray(["-C", repo_root, "rev-parse", "--short", "HEAD"]), output, true)
+	if rc == 0 and not output.is_empty():
+		return String(output[0]).strip_edges()
+	return "UNKNOWN"
+
+
+static func _sha256_file(path: String) -> String:
+	var ctx: HashingContext = HashingContext.new()
+	if ctx.start(HashingContext.HASH_SHA256) != OK:
+		return ""
+	var f: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return ""
+	while not f.eof_reached():
+		var chunk: PackedByteArray = f.get_buffer(65536)
+		if chunk.is_empty():
+			break
+		ctx.update(chunk)
+	f.close()
+	return ctx.finish().hex_encode().to_lower()
 
 
 func _parse_args() -> void:
@@ -349,12 +373,15 @@ func _capture_shot(shot_id: String, description: String, widgets: Array = []) ->
 		"hud_rects": _collect_hud_rects(widgets),
 	}
 
+	var filename: String = shot_id + ".png"
 	_shots.append({
 		"id": shot_id,
+		"filename": filename,
 		"description": description,
 		"path": file_path,
 		"width": w,
 		"height": h,
+		"sha256": _sha256_file(file_path),
 		"size_bytes": size_bytes,
 		"mean_rgb": stats["mean_rgb"],
 		"mean_luma": mean_luma,
@@ -528,10 +555,19 @@ func _record_fail(message: String) -> void:
 
 
 func _finish_and_quit(display_name: String, adapter_name: String, adapter_vendor: String, api_version: String) -> void:
-	var verdict: String = "PASS" if (_failed == 0 and _shots.size() >= 10) else "FAIL"
+	var game_dir: String = ProjectSettings.globalize_path("res://").simplify_path()
+	if game_dir.ends_with("/"):
+		game_dir = game_dir.left(game_dir.length() - 1)
+	var repo_root: String = game_dir.get_base_dir()
+	var git_sha: String = _resolve_git_head_sha(repo_root)
+	var all_ok: bool = (_failed == 0 and _shots.size() == 12)
+	var verdict: String = "PASS" if all_ok else "FAIL"
 	var report: Dictionary = {
 		"suite": "capture_live_gallery",
+		"ok": all_ok,
 		"verdict": verdict,
+		"git_head_sha": git_sha,
+		"captured_at_utc": Time.get_datetime_string_from_system(true) + "Z",
 		"display_server": display_name,
 		"gpu_adapter": adapter_name,
 		"gpu_vendor": adapter_vendor,

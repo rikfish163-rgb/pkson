@@ -2,7 +2,7 @@
 # Headless SceneTree test suite for AUD-4 9-bus AudioServer layout, voice_manifest.json,
 # VoiceNotePlayer (play / pause-at-0:03 / hold-to-listen / replay), and MicPresenceSensor
 # 100% zero-mic parity under force_mic_unavailable=true.
-# Run: godot --headless --audio-driver Dummy --path /home/dianrobot/pkson/game --script res://tests/test_audio_and_zero_mic.gd
+# Run: godot --headless --audio-driver Dummy --path game --script res://tests/test_audio_and_zero_mic.gd
 extends SceneTree
 
 const MANIFEST_PATH: String = "res://data/audio/voice_manifest.json"

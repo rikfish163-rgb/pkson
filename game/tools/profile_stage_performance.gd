@@ -10,16 +10,18 @@ extends SceneTree
 ##     CPU/GPU render budgets (<= 4.0 ms CPU, <= 8.0 ms GPU, <= 16.67 ms combined work),
 ##     shader/material counts, BackBufferCopy/steam/sunbeam caps, idle _process discipline,
 ##     and zero orphan/exit leaks.
-##   - Writes JSON report to /home/dianrobot/pkson/build/reboot_v9/qa/perf_profile_report.json.
+##   - Writes JSON report to <repo>/build/v9_swarm/perf_profile_report.json.
 ##
-## Run on real RTX 3070 Vulkan:
-##   VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json \
-##   xvfb-run -a -s "-screen 0 1280x720x24" \
-##   godot --audio-driver Dummy --rendering-driver vulkan \
-##     --path /home/dianrobot/pkson/game \
+## Run on real GPU:
+##   godot --audio-driver Dummy \
+##     --path game \
 ##     --script res://tools/profile_stage_performance.gd
 
-const DEFAULT_REPORT_PATH: String = "/home/dianrobot/pkson/build/reboot_v9/qa/perf_profile_report.json"
+static func _resolve_default_report_path() -> String:
+	var game_dir: String = ProjectSettings.globalize_path("res://").simplify_path()
+	if game_dir.ends_with("/"):
+		game_dir = game_dir.left(game_dir.length() - 1)
+	return game_dir.get_base_dir().path_join("build/v9_swarm/perf_profile_report.json")
 const WARMUP_FRAMES: int = 15
 const SAMPLE_FRAMES: int = 45
 
@@ -469,7 +471,7 @@ func _parse_report_path() -> String:
 	for i: int in range(user_args.size() - 1):
 		if user_args[i] == "--out":
 			return user_args[i + 1]
-	return DEFAULT_REPORT_PATH
+	return _resolve_default_report_path()
 
 
 func _write_json_report(abs_path: String, payload: Dictionary[String, Variant]) -> Error:

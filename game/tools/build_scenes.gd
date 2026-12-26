@@ -9,7 +9,7 @@ extends SceneTree
 ## ZERO autoload identifiers, ZERO runtime logic (_ready/_process/signals).
 ##
 ## Run headless:
-##   timeout 60 godot --headless --path /home/dianrobot/pkson/game --script res://tools/build_scenes.gd
+##   timeout 60 godot --headless --path game --script res://tools/build_scenes.gd
 
 const MAIN_SCENE_PATH: String = "res://scenes/main.tscn"
 

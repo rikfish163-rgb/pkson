@@ -4,16 +4,20 @@
 # family_boundary_locked=true + pure-silence playthrough from P0_BUS through
 # A4_FINALE_KEEPSAKE, verifies WarmthLedger atomic save/reload/hard-delete prop
 # rollback with zero disk residue, verifies zero FORBIDDEN_TELEMETRY_KEYS on disk,
-# and writes /home/dianrobot/pkson/build/reboot_v9/qa/e2e_playthrough_report.json.
+# and writes <repo>/build/v9_swarm/e2e_playthrough_report.json.
 #
 # Run:
-#   godot --headless --path /home/dianrobot/pkson/game --script res://tests/test_full_playthrough_e2e.gd
+#   godot --headless --path game --script res://tests/test_full_playthrough_e2e.gd
 extends SceneTree
 
 const STORY_RUNTIME_SCRIPT_PATH: String = "res://scripts/core/story_runtime.gd"
 const AUDIO_STAGE_SCRIPT_PATH: String = "res://scripts/audio/audio_stage.gd"
 const STORY_DATA_DIR: String = "res://data/story"
-const REPORT_OUTPUT_PATH: String = "/home/dianrobot/pkson/build/reboot_v9/qa/e2e_playthrough_report.json"
+static func _resolve_report_output_path() -> String:
+	var game_dir: String = ProjectSettings.globalize_path("res://").simplify_path()
+	if game_dir.ends_with("/"):
+		game_dir = game_dir.left(game_dir.length() - 1)
+	return game_dir.get_base_dir().path_join("build/v9_swarm/e2e_playthrough_report.json")
 
 const MAX_STEPS_PER_RUN: int = 500
 const START_EVENT_ID: StringName = &"P0_BUS"
@@ -97,9 +101,10 @@ func _initialize() -> void:
 			"status": "PASS" if case_failed == 0 and case_passed > 0 else "FAIL",
 		})
 
-	var report_ok: bool = _write_report_json()
+	var report_path: String = _resolve_report_output_path()
+	var report_ok: bool = _write_report_json(report_path)
 	if not report_ok:
-		_record_fail("failed to write E2E report to " + REPORT_OUTPUT_PATH)
+		_record_fail("failed to write E2E report to " + report_path)
 
 	for temp_dir: String in _temp_dirs:
 		_cleanup_user_dir(temp_dir)
@@ -108,7 +113,7 @@ func _initialize() -> void:
 	var summary: Dictionary = {
 		"suite": "test_full_playthrough_e2e",
 		"verdict": verdict,
-		"report_path": REPORT_OUTPUT_PATH,
+		"report_path": report_path,
 		"assertions_passed": _passed,
 		"assertions_failed": _failed,
 		"playthrough_count": _playthrough_reports.size(),
@@ -1007,8 +1012,8 @@ func _free_node_sync(node: Node) -> void:
 	node.free()
 
 
-func _write_report_json() -> bool:
-	var parent_dir: String = REPORT_OUTPUT_PATH.get_base_dir()
+func _write_report_json(report_path: String) -> bool:
+	var parent_dir: String = report_path.get_base_dir()
 	var mk_err: Error = DirAccess.make_dir_recursive_absolute(parent_dir)
 	if mk_err != OK and mk_err != ERR_ALREADY_EXISTS:
 		return false
@@ -1031,7 +1036,7 @@ func _write_report_json() -> bool:
 		"failures": _failures,
 	}
 
-	var tmp_path: String = REPORT_OUTPUT_PATH + ".tmp"
+	var tmp_path: String = report_path + ".tmp"
 	var f: FileAccess = FileAccess.open(tmp_path, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -1042,4 +1047,4 @@ func _write_report_json() -> bool:
 	if write_err != OK:
 		DirAccess.remove_absolute(tmp_path)
 		return false
-	return DirAccess.rename_absolute(tmp_path, REPORT_OUTPUT_PATH) == OK
+	return DirAccess.rename_absolute(tmp_path, report_path) == OK

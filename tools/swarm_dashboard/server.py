@@ -15,9 +15,12 @@ from urllib.parse import urlparse
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("SWARM_DASH_PORT", "8765"))
 
+BUILD_SUBDIR = os.environ.get("SWARM_BUILD_SUBDIR", "unruly_stage0").strip() or "unruly_stage0"
+EXPECTED_SHOTS = int(os.environ.get("SWARM_EXPECTED_SHOTS", "14"))
+
 DASH_DIR = Path(__file__).resolve().parent
 REPO_ROOT = DASH_DIR.parent.parent
-BUILD_DIR = REPO_ROOT / "build" / "unruly_stage0"
+BUILD_DIR = REPO_ROOT / "build" / BUILD_SUBDIR
 LOGS_DIR = BUILD_DIR / "logs"
 BASELINE_DIR = BUILD_DIR / "gallery_baseline"
 LATEST_DIR = BUILD_DIR / "gallery_latest"
@@ -115,7 +118,7 @@ def verify_manifest(folder: Path, head_sha: str) -> dict:
         return {"exists": False, "verified": False, "count": 0, "head_match": False, "shots": []}
     shots = mf.get("shots") or []
     head_match = bool(head_sha) and mf.get("git_head_sha") == head_sha
-    all_ok = bool(mf.get("ok")) and len(shots) == 14
+    all_ok = bool(mf.get("ok")) and len(shots) == EXPECTED_SHOTS
     checked_shots = []
     for s in shots:
         fn = s.get("filename", "")

@@ -1,7 +1,7 @@
 # res://tests/test_domain_and_routing.gd
 # Headless SceneTree test suite for Domain, ImplicitProfile, 6-Route BranchRouter,
 # irreversible family_boundary_locked safety, WarmthLedger atomic save/rollback, and telemetry ban.
-# Run: godot --headless --path /home/dianrobot/pkson/game --script res://tests/test_domain_and_routing.gd
+# Run: godot --headless --path game --script res://tests/test_domain_and_routing.gd
 extends SceneTree
 
 var _passed: int = 0

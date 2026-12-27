@@ -605,8 +605,18 @@ func _refresh_interaction_gate() -> void:
 		and not _transitioning
 		and not pause_open
 		and not journal_open
+		and not _is_v10_mainline_gate_active()
 	)
 	_set_interaction_gate(allow)
+
+
+func _is_v10_mainline_gate_active() -> bool:
+	var sr: Node = _story_runtime()
+	return (
+		sr != null
+		and sr.has_method("is_waiting_v10_mainline_gate")
+		and bool(sr.call("is_waiting_v10_mainline_gate"))
+	)
 
 
 func _pause_voice_for_modal() -> void:
@@ -739,6 +749,8 @@ func _on_audio_voice_finished(cue_id: StringName) -> void:
 	var sr: Node = _story_runtime()
 	if sr == null:
 		return
+	if sr.has_method("is_waiting_v10_mainline_gate") and bool(sr.call("is_waiting_v10_mainline_gate")):
+		return
 	if sr.has_method("submit_voice_note_completed"):
 		sr.call("submit_voice_note_completed", cue_id, &"finished")
 	elif sr.has_method("advance_beat"):
@@ -803,6 +815,8 @@ func _on_choice_requested(choice_id: StringName) -> void:
 		_call_if_present(audio, &"play_ui", [&"sfx_paper_rustle"])
 	var sr: Node = _story_runtime()
 	if sr != null:
+		if sr.has_method("is_waiting_v10_mainline_gate") and bool(sr.call("is_waiting_v10_mainline_gate")):
+			return
 		if choice_id == ChoicePills.STORY_ADVANCE_ID:
 			_call_if_present(sr, &"advance_beat")
 		else:

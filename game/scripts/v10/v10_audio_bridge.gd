@@ -89,6 +89,8 @@ var _active_wechat_turn_id: StringName = &""
 var _wechat_paused_pos_sec: float = 0.0
 var _wechat_active_res_path: String = ""
 var _active_radio_segment_id: StringName = &""
+var _active_radio_duration_sec: float = 0.0
+var _active_wechat_duration_sec: float = 0.0
 var _active_ambience_path: String = ""
 
 ## Tracked external panel signal connections for clean detach on shutdown.
@@ -236,6 +238,7 @@ func play_radio_segment(segment_or_id: Variant, channel_id: StringName = &"") ->
 		return false
 
 	_active_radio_segment_id = seg_id
+	_active_radio_duration_sec = stream.get_length()
 	_radio_player.bus = AudioBusNames.VOICE_DIEGETIC
 	if _can_emit_hardware_audio():
 		_radio_player.stop()
@@ -252,6 +255,7 @@ func play_radio_segment(segment_or_id: Variant, channel_id: StringName = &"") ->
 
 func stop_radio() -> void:
 	_active_radio_segment_id = &""
+	_active_radio_duration_sec = 0.0
 	if _radio_player != null:
 		_radio_player.stop()
 		_radio_player.stream = null
@@ -291,6 +295,7 @@ func play_wechat_voice(turn_or_id: Variant, thread_meta: Dictionary = {}) -> boo
 	_active_wechat_turn_id = turn_id
 	_wechat_active_res_path = res_path
 	_wechat_paused_pos_sec = 0.0
+	_active_wechat_duration_sec = stream.get_length()
 	_wechat_player.bus = AudioBusNames.VOICE_CLOSE
 	_duck_music_for_wechat(true)
 
@@ -337,12 +342,21 @@ func stop_wechat_voice(_reason: Variant = null) -> void:
 	_active_wechat_turn_id = &""
 	_wechat_active_res_path = ""
 	_wechat_paused_pos_sec = 0.0
+	_active_wechat_duration_sec = 0.0
 	if _wechat_player != null:
 		_wechat_player.stop()
 		_wechat_player.stream = null
 	_duck_music_for_wechat(false)
 	if ended_id != &"":
 		wechat_voice_finished.emit(ended_id)
+
+
+func get_active_audio_duration_sec() -> float:
+	if _active_wechat_turn_id != &"" and _active_wechat_duration_sec > 0.0:
+		return _active_wechat_duration_sec
+	if _active_radio_segment_id != &"" and _active_radio_duration_sec > 0.0:
+		return _active_radio_duration_sec
+	return 0.0
 
 
 ## Plays a v10 bespoke hero character line on its canonical AUD-4 voice bus (Voice_Close or Voice_Diegetic).

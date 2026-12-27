@@ -45,6 +45,15 @@ const V10_EXTRA_STAGE_PREFIXES: PackedStringArray = [
 	"scene_08",
 	"scene_09",
 ]
+const V10_MAINLINE_DIRECTOR_PATH: String = "res://scripts/v10/v10_mainline_director.gd"
+const V10_GATE_DEFAULT_STAGE: Dictionary = {
+	&"prologue_extension": &"scene_01_rain_commute_store",
+	&"act1_deep_evening": &"scene_02_apt_night_desk",
+	&"act2_blackout_encounter": &"scene_03_hallway_outage_awning",
+	&"act3_dusk_care": &"scene_04_dusk_doorway_kitchen",
+	&"act4_morning_gesture": &"scene_05_morning_open_window",
+	&"epilogue_afterglow": &"scene_05_morning_open_window",
+}
 const V10_STORY_FOCUS_HOTSPOTS: Dictionary[StringName, PackedStringArray] = {
 	&"scene_01_rain_commute_store": [&"red_stool", &"hot_paper_cup"],
 	&"scene_02_apt_night_desk": [&"hs_noodle_bowl", &"hs_phone"],
@@ -95,6 +104,7 @@ var _v10_scene_map_drawer: Control = null
 var _v10_epilogue_composer: Control = null
 var _v10_camera_rig: Node = null
 var _v10_ambient_events: Node = null
+var _v10_mainline_director: Node = null
 
 var _v10_in_free_roam: bool = false
 var _v10_active_drawer: StringName = &""
@@ -102,6 +112,15 @@ var _v10_unlocked_scenes: Array[StringName] = []
 var _v10_family_boundary_locked: bool = false
 var _v10_pending_epilogue_wax_phrase: String = ""
 var _v10_hovered_hotspot_id: StringName = &""
+var _v10_mainline_active: bool = false
+var _v10_mainline_wait_sec: float = -1.0
+var _v10_mainline_elapsed_sec: float = 0.0
+var _v10_mainline_waiting_choice: bool = false
+var _v10_mainline_waiting_reply: bool = false
+var _v10_mainline_current_beat: Dictionary = {}
+var _v10_mainline_audio_chunk_sec: float = 0.0
+var _v10_afterglow_started: bool = false
+var _v10_skip_mainline_cmdline: bool = false
 
 var _bootstrapped: bool = false
 var _shutting_down: bool = false
@@ -149,6 +168,9 @@ func _process(delta: float) -> void:
 			_v10_ambient_events.call("step_timer", delta)
 		if _v10_camera_rig != null and _v10_camera_rig.has_method("step_camera"):
 			_v10_camera_rig.call("step_camera", delta)
+	var pause_menu_open: bool = _pause_menu != null and _pause_menu.is_menu_open()
+	if _is_v10_mainline_active() and not in_title_now and not pause_menu_open:
+		_step_v10_mainline(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -162,6 +184,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_any_v10_drawer_open():
 		return
 	if _is_in_finale():
+		return
+
+	if _is_v10_mainline_active():
+		if _handle_v10_mainline_input(event):
+			get_viewport().set_input_as_handled()
 		return
 
 	if _v10_in_free_roam and not _is_transitioning():
@@ -437,6 +464,10 @@ func get_ambient_micro_events() -> Node:
 	return _v10_ambient_events
 
 
+func get_v10_mainline_director() -> Node:
+	return _v10_mainline_director
+
+
 func get_v10_module_audit() -> Dictionary:
 	return {
 		"V10ContentRegistry": _v10_content_registry != null,
@@ -454,6 +485,7 @@ func get_v10_module_audit() -> Dictionary:
 		"V10FreeRoamCameraRig": _v10_camera_rig != null,
 		"AmbientMicroEvents": _v10_ambient_events != null,
 		"V10PropWorkbenchCatalog": _v10_prop_catalog != null,
+		"V10MainlineDirector": _v10_mainline_director != null,
 	}
 
 
@@ -1402,6 +1434,9 @@ func _on_audio_voice_state_changed(view_state: VoiceNoteViewState) -> void:
 func _on_audio_voice_finished(cue_id: StringName) -> void:
 	if _in_title:
 		return
+	if _is_v10_mainline_active():
+		_on_v10_audio_voice_finished(cue_id)
+		return
 	var sr: Node = _story_runtime()
 	if sr == null:
 		return
@@ -1444,6 +1479,8 @@ func _on_condensation_mask_updated(mask_texture: ImageTexture) -> void:
 
 func _on_choice_requested(choice_id: StringName) -> void:
 	_play_ui_sfx(&"sfx_paper_rustle")
+	if _is_v10_mainline_active():
+		return
 	var sr: Node = _story_runtime()
 	if sr != null:
 		if choice_id == ChoicePills.STORY_ADVANCE_ID:
@@ -1531,10 +1568,11 @@ func _on_finale_exit_chosen(exit_id: StringName, _carried_phrase: String) -> voi
 
 
 func _on_pause_toggled(paused: bool) -> void:
+	var allow_interaction: bool = not paused and not _is_in_title() and not _is_in_finale() and not _is_v10_mainline_active()
 	if _prop_controller != null and not _is_in_title() and not _is_in_finale():
-		_prop_controller.set_enabled(not paused)
+		_prop_controller.set_enabled(allow_interaction)
 	if _stage != null and not _is_in_title() and not _is_in_finale():
-		_stage.set_interaction_enabled(not paused)
+		_stage.set_interaction_enabled(allow_interaction)
 
 
 func _on_family_boundary_lock_requested() -> void:
@@ -1557,6 +1595,8 @@ func _parse_cmdline_args() -> void:
 			_qa_mode = NarrativeTypes.QAMode.SMOKE
 		elif arg == "--showcase":
 			_run_mode = NarrativeTypes.RunMode.SHOWCASE_SLICE
+		elif arg == "--skip-v10-mainline":
+			_v10_skip_mainline_cmdline = true
 		elif arg == "--smoke-shot" and i + 1 < args.size():
 			_smoke_shot_path = args[i + 1]
 			_qa_mode = NarrativeTypes.QAMode.SMOKE
@@ -1745,6 +1785,15 @@ func _resolve_v10_modules() -> void:
 			_v10_rich_dialogue.call("bind_hud_anchors", _subtitle_bar, _choice_pills, _voice_bar)
 		if _v10_rich_dialogue.has_method("bind_app_settings"):
 			_v10_rich_dialogue.call("bind_app_settings", settings)
+	if _v10_mainline_director == null:
+		var director_script: Script = load(V10_MAINLINE_DIRECTOR_PATH) as Script
+		if director_script != null and director_script.can_instantiate():
+			_v10_mainline_director = director_script.new() as Node
+			if _v10_mainline_director != null:
+				_v10_mainline_director.name = "V10MainlineDirector"
+				add_child(_v10_mainline_director)
+	if _v10_mainline_director != null and _v10_mainline_director.has_method("configure"):
+		_v10_mainline_director.call("configure", _v10_content_registry, _v10_rich_dialogue, sr)
 	if _v10_guidance_overlay != null and _v10_guidance_overlay.has_method("bind_app_settings"):
 		_v10_guidance_overlay.call("bind_app_settings", settings)
 	if _v10_corner_tray != null and _v10_corner_tray.has_method("bind_app_settings"):
@@ -1789,6 +1838,24 @@ func _resolve_v10_modules() -> void:
 
 
 func _wire_v10_signals() -> void:
+	var runtime: Node = _story_runtime()
+	if runtime != null and runtime.has_method("set_v10_mainline_bridge_enabled"):
+		runtime.call("set_v10_mainline_bridge_enabled", not _v10_skip_mainline_cmdline)
+	if runtime != null:
+		_connect_if_present(runtime, &"v10_mainline_gate_requested", _on_v10_mainline_gate_requested)
+	if _v10_mainline_director != null:
+		_connect_if_present(_v10_mainline_director, &"gate_finished", _on_v10_mainline_gate_finished)
+		_connect_if_present(_v10_mainline_director, &"chapter_started", _on_v10_mainline_chapter_started)
+		_connect_if_present(_v10_mainline_director, &"easter_egg_finished", _on_v10_easter_egg_finished)
+	if _v10_rich_dialogue != null:
+		_connect_if_present(_v10_rich_dialogue, &"sequence_beat_presented", _on_v10_mainline_beat_presented)
+		_connect_if_present(_v10_rich_dialogue, &"sequence_choice_selected", _on_v10_mainline_choice_selected)
+		_connect_if_present(_v10_rich_dialogue, &"sequence_reply_presented", _on_v10_mainline_reply_presented)
+		_connect_if_present(_v10_rich_dialogue, &"sequence_advance_requested", _on_v10_mainline_advance_requested)
+	var audio: Node = _audio_stage()
+	if audio != null and _transition_bridge != null:
+		_connect_if_present(audio, &"voice_finished", _on_v10_audio_voice_finished)
+
 	if _v10_free_roam_director != null:
 		_connect_if_present(_v10_free_roam_director, &"hotspot_inspected", _on_v10_hotspot_inspected)
 		_connect_if_present(_v10_free_roam_director, &"whisper_requested", _on_v10_roam_whisper_requested)
@@ -1835,6 +1902,17 @@ func _wire_v10_signals() -> void:
 
 
 func _shutdown_v10_modules() -> void:
+	if _v10_mainline_director != null and is_instance_valid(_v10_mainline_director):
+		if _v10_mainline_director.has_method("prepare_shutdown"):
+			_v10_mainline_director.call("prepare_shutdown")
+		_v10_mainline_director.queue_free()
+		_v10_mainline_director = null
+	_v10_mainline_active = false
+	_v10_mainline_wait_sec = -1.0
+	_v10_mainline_elapsed_sec = 0.0
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = false
+	_v10_mainline_current_beat = {}
 	if _v10_audio_bridge != null and is_instance_valid(_v10_audio_bridge):
 		if _v10_audio_bridge.has_method("unbind_all"):
 			_v10_audio_bridge.call("unbind_all")
@@ -1871,6 +1949,16 @@ func _shutdown_v10_modules() -> void:
 
 
 func _v10_reset_for_title_screen() -> void:
+	if _v10_mainline_director != null and _v10_mainline_director.has_method("cancel"):
+		_v10_mainline_director.call("cancel", true)
+	_v10_mainline_active = false
+	_v10_mainline_wait_sec = -1.0
+	_v10_mainline_elapsed_sec = 0.0
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = false
+	_v10_mainline_current_beat = {}
+	_v10_mainline_audio_chunk_sec = 0.0
+	_v10_afterglow_started = false
 	exit_v10_free_roam(false)
 	if _v10_gesture_ribbon != null:
 		if _v10_gesture_ribbon.has_method("stop_morning_replay"):
@@ -2031,6 +2119,567 @@ func _on_v10_journey_ended(state: WarmthLedgerState) -> void:
 			_v10_gesture_ribbon.call("start_morning_replay", true)
 
 
+func _is_v10_mainline_active() -> bool:
+	return _v10_mainline_active and _v10_mainline_director != null and is_instance_valid(_v10_mainline_director)
+
+
+func _on_v10_mainline_gate_requested(gate_id: StringName) -> void:
+	if _shutting_down or _v10_mainline_active:
+		return
+	if _v10_in_free_roam:
+		exit_v10_free_roam(false)
+	var reduced: bool = _is_reduced_motion()
+	if _choice_pills != null:
+		_choice_pills.dismiss(reduced)
+	if _subtitle_bar != null:
+		_subtitle_bar.clear(reduced)
+	if _voice_bar != null:
+		_voice_bar.hide_bar(reduced)
+	if _prop_controller != null:
+		_prop_controller.set_enabled(false)
+		_prop_controller.cancel_active()
+	if _stage != null:
+		_stage.set_interaction_enabled(false)
+	if _v10_mainline_director == null or not _v10_mainline_director.has_method("start_gate"):
+		var sr_fallback: Node = _story_runtime()
+		if sr_fallback != null:
+			sr_fallback.call("resume_v10_mainline_gate", gate_id)
+		return
+
+	var default_stage: StringName = StringName(V10_GATE_DEFAULT_STAGE.get(gate_id, &""))
+	if default_stage != &"":
+		_load_v10_mainline_stage(default_stage)
+
+	_v10_mainline_active = true
+	_v10_mainline_wait_sec = -1.0
+	_v10_mainline_elapsed_sec = 0.0
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = false
+	_v10_mainline_current_beat = {}
+	_v10_mainline_audio_chunk_sec = 0.0
+	var started: bool = bool(_v10_mainline_director.call("start_gate", gate_id, reduced))
+	if not started:
+		_v10_mainline_active = false
+		_v10_mainline_wait_sec = -1.0
+		_v10_mainline_elapsed_sec = 0.0
+		_v10_mainline_waiting_choice = false
+		_v10_mainline_waiting_reply = false
+		_v10_mainline_current_beat = {}
+		_v10_mainline_audio_chunk_sec = 0.0
+		var sr: Node = _story_runtime()
+		if sr != null and sr.has_method("resume_v10_mainline_gate"):
+			sr.call("resume_v10_mainline_gate", gate_id)
+
+
+func _on_v10_mainline_chapter_started(chapter: Dictionary) -> void:
+	if not _v10_mainline_active:
+		return
+	_stop_v10_mainline_audio()
+	_v10_mainline_wait_sec = -1.0
+	_v10_mainline_elapsed_sec = 0.0
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = false
+	_v10_mainline_current_beat = {}
+	if _prop_controller != null:
+		_prop_controller.set_enabled(false)
+	if _stage != null:
+		_stage.set_interaction_enabled(false)
+	if _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("clear_radio_whisper"):
+		_v10_rich_dialogue.call("clear_radio_whisper", _is_reduced_motion())
+	var scene_id_str: String = String(chapter.get("scene_id", "")).strip_edges()
+	if not scene_id_str.is_empty():
+		_load_v10_mainline_stage(StringName(scene_id_str))
+	elif _stage != null and _stage.get_current_stage_id() == TITLE_STAGE_ID:
+		var gate_stage: StringName = StringName(V10_GATE_DEFAULT_STAGE.get(
+			StringName(String(_v10_mainline_director.call("get_active_gate_id"))),
+			&"scene_01_rain_commute_store"
+		))
+		_load_v10_mainline_stage(gate_stage)
+	if _v10_in_free_roam:
+		if _v10_guidance_overlay != null:
+			if _v10_guidance_overlay.has_method("set_free_roam_active"):
+				_v10_guidance_overlay.call("set_free_roam_active", false, true)
+			_v10_guidance_overlay.visible = false
+		if _v10_corner_tray != null:
+			if _v10_corner_tray.has_method("set_free_roam_active"):
+				_v10_corner_tray.call("set_free_roam_active", false, true)
+			if _v10_corner_tray.has_method("hide_tray"):
+				_v10_corner_tray.call("hide_tray", true)
+
+
+func _on_v10_mainline_beat_presented(
+	sequence_kind: StringName,
+	_beat_index: int,
+	beat: Dictionary
+) -> void:
+	if not _v10_mainline_active or sequence_kind != &"mainline" or beat.is_empty():
+		return
+	var reduced: bool = _is_reduced_motion()
+	_v10_mainline_elapsed_sec = 0.0
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = false
+	_v10_mainline_current_beat = beat.duplicate(true)
+	var kind_str: String = String(beat.get("kind", "dialogue"))
+	var choices_raw: Variant = beat.get("choices", [])
+	var has_choices: bool = choices_raw is Array and not (choices_raw as Array).is_empty()
+	var has_new_voice: bool = _beat_has_voice(beat)
+	var should_stop_audio: bool = (
+		has_new_voice
+		or has_choices
+		or kind_str == "chapter_open"
+		or kind_str == "silence"
+		or bool(beat.get("silence_beat", false))
+	)
+	if should_stop_audio:
+		_stop_v10_mainline_audio()
+
+	var sfx_lists: Array[String] = []
+	var single_sfx: String = String(beat.get("sfx_id", "")).strip_edges()
+	if not single_sfx.is_empty():
+		sfx_lists.append(single_sfx)
+	var extra_sfx: Variant = beat.get("sfx_ids", [])
+	if extra_sfx is Array:
+		for item: Variant in (extra_sfx as Array):
+			var sid: String = String(item).strip_edges()
+			if not sid.is_empty() and not sfx_lists.has(sid):
+				sfx_lists.append(sid)
+	for sid: String in sfx_lists:
+		_play_v10_mainline_sfx(sid)
+
+	var voice_started: bool = false
+	if has_new_voice:
+		voice_started = _play_v10_mainline_voice(beat)
+		var actual_audio_sec: float = _get_v10_mainline_audio_duration_sec(beat)
+		var chunk_total: int = maxi(1, int(beat.get("voice_chunk_count", 1)))
+		if actual_audio_sec > 0.05:
+			_v10_mainline_audio_chunk_sec = actual_audio_sec / float(chunk_total)
+		else:
+			_v10_mainline_audio_chunk_sec = 0.0
+
+	if _v10_rich_dialogue != null:
+		var radio_text: String = String(beat.get("radio_whisper_text", "")).strip_edges()
+		var station_label: String = String(beat.get("station_label", "")).strip_edges()
+		if not radio_text.is_empty() and _v10_rich_dialogue.has_method("show_radio_whisper"):
+			var radio_hold: float = maxf(2.4, float(beat.get("duration_sec", 2.4)) + 0.6)
+			_v10_rich_dialogue.call(
+				"show_radio_whisper",
+				radio_text,
+				station_label,
+				radio_hold,
+				reduced,
+				bool(beat.get("family_boundary_safe", true))
+			)
+		elif kind_str == "chapter_open" and _v10_rich_dialogue.has_method("clear_radio_whisper"):
+			_v10_rich_dialogue.call("clear_radio_whisper", reduced)
+
+	if has_choices:
+		_v10_mainline_waiting_choice = true
+		_v10_mainline_wait_sec = -1.0
+		return
+
+	var subtitle_text: String = String(beat.get("subtitle", "")).strip_edges()
+	var thought_text: String = String(beat.get("thought_text", "")).strip_edges()
+	var text_len: int = subtitle_text.length() + thought_text.length()
+	var base_duration: float = maxf(0.85, float(beat.get("duration_sec", 1.5)))
+	var read_min: float = clampf(0.95 + float(text_len) * 0.052, 1.15, 3.8)
+	var wait_sec: float = base_duration
+	var voice_chunk_index: int = int(beat.get("voice_chunk_index", 0))
+	if not beat.has("audio_channel"):
+		wait_sec = maxf(base_duration, read_min)
+	if voice_started and _v10_mainline_audio_chunk_sec > 0.0:
+		wait_sec = maxf(wait_sec, _v10_mainline_audio_chunk_sec + 0.12)
+	elif voice_chunk_index > 1 and _v10_mainline_audio_chunk_sec > 0.0:
+		wait_sec = maxf(wait_sec, _v10_mainline_audio_chunk_sec + 0.08)
+	if kind_str == "chapter_open":
+		wait_sec = maxf(wait_sec, 1.55)
+	elif kind_str == "silence" or bool(beat.get("silence_beat", false)):
+		wait_sec = maxf(base_duration, 1.45)
+	elif voice_started and base_duration <= 0.85:
+		wait_sec = maxf(wait_sec, 1.05)
+	_v10_mainline_wait_sec = clampf(wait_sec, 0.95, 12.0)
+
+
+func _on_v10_mainline_choice_selected(_choice_id: StringName, _choice_data: Dictionary) -> void:
+	if not _v10_mainline_active:
+		return
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = true
+	_v10_mainline_wait_sec = -1.0
+	_v10_mainline_elapsed_sec = 0.0
+	_stop_v10_mainline_audio()
+
+
+func _on_v10_mainline_reply_presented(choice_data: Dictionary) -> void:
+	if not _v10_mainline_active:
+		return
+	var reduced: bool = _is_reduced_motion()
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = true
+	_v10_mainline_elapsed_sec = 0.0
+	var reply_beat: Dictionary = {
+		"beat_id": "reply_%s" % String(choice_data.get("choice_id", "choice")),
+		"voice_meta": choice_data.get("voice_meta", {}),
+		"v10_voice_line_id": choice_data.get("reply_voice_line_id", ""),
+		"voice_key": choice_data.get("reply_voice_key", ""),
+		"voice_res_path": choice_data.get("reply_voice_res_path", ""),
+		"bus": choice_data.get("reply_voice_bus", "Voice_Close"),
+		"family_boundary_safe": bool(choice_data.get("family_boundary_safe", true)),
+		"_is_reply": true,
+	}
+	var reply_audio_sec: float = 0.0
+	if _beat_has_voice(reply_beat):
+		_stop_v10_mainline_audio()
+		if _play_v10_mainline_voice(reply_beat):
+			reply_audio_sec = _get_v10_mainline_audio_duration_sec(reply_beat)
+	_v10_mainline_current_beat = reply_beat
+	var hold_sec: float = 1.05
+	if _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("get_sequence_reply_hold_sec"):
+		hold_sec = float(_v10_rich_dialogue.call("get_sequence_reply_hold_sec"))
+	if hold_sec <= 0.0:
+		hold_sec = 1.05
+	var reply_duration: float = float(choice_data.get("reply_duration_sec", 0.0))
+	if reply_duration > 0.0:
+		hold_sec = maxf(hold_sec, reply_duration + 0.35)
+	if reply_audio_sec > 0.05:
+		hold_sec = maxf(hold_sec, reply_audio_sec + 0.3)
+	var radio_text: String = String(choice_data.get("radio_whisper_text", "")).strip_edges()
+	if not radio_text.is_empty() and _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("show_radio_whisper"):
+		_v10_rich_dialogue.call("show_radio_whisper", radio_text, String(choice_data.get("station_label", "")), hold_sec, reduced, true)
+	_v10_mainline_wait_sec = clampf(hold_sec, 0.9, 9.0)
+
+
+func _on_v10_mainline_advance_requested() -> void:
+	if not _v10_mainline_active or _v10_rich_dialogue == null:
+		return
+	if _v10_rich_dialogue.has_method("is_waiting_for_sequence_choice") and bool(_v10_rich_dialogue.call("is_waiting_for_sequence_choice")):
+		return
+	if _v10_rich_dialogue.has_method("is_showing_sequence_reply") and bool(_v10_rich_dialogue.call("is_showing_sequence_reply")):
+		return
+	if _v10_mainline_wait_sec > 0.16:
+		_v10_mainline_wait_sec = 0.16
+		_v10_mainline_elapsed_sec = 0.0
+
+
+func _step_v10_mainline(delta: float) -> void:
+	if not _v10_mainline_active or delta <= 0.0:
+		return
+	if _v10_mainline_wait_sec < 0.0:
+		return
+	_v10_mainline_elapsed_sec += delta
+	_v10_mainline_wait_sec -= delta
+	if _v10_mainline_wait_sec <= 0.0:
+		_perform_v10_mainline_advance(false)
+
+
+func _handle_v10_mainline_input(event: InputEvent) -> bool:
+	if not _v10_mainline_active or _v10_rich_dialogue == null:
+		return false
+	if _v10_rich_dialogue.has_method("is_waiting_for_sequence_choice") and bool(_v10_rich_dialogue.call("is_waiting_for_sequence_choice")):
+		return false
+	var advance_pressed: bool = (
+		event.is_action_pressed(&"ui_accept")
+		or (InputMap.has_action(&"interact") and event.is_action_pressed(&"interact", false))
+		or (event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and (event as InputEventMouseButton).pressed)
+	)
+	if not advance_pressed:
+		return false
+	if _v10_mainline_elapsed_sec < 0.24:
+		return true
+	_perform_v10_mainline_advance(true)
+	return true
+
+
+func _perform_v10_mainline_advance(manual: bool) -> void:
+	if _v10_rich_dialogue == null or not _v10_mainline_active:
+		return
+	if _v10_rich_dialogue.has_method("is_waiting_for_sequence_choice") and bool(_v10_rich_dialogue.call("is_waiting_for_sequence_choice")):
+		return
+	_v10_mainline_wait_sec = -1.0
+	_v10_mainline_elapsed_sec = 0.0
+	var showing_reply: bool = (
+		_v10_rich_dialogue.has_method("is_showing_sequence_reply")
+		and bool(_v10_rich_dialogue.call("is_showing_sequence_reply"))
+	)
+	if showing_reply:
+		_v10_mainline_waiting_reply = false
+		_v10_rich_dialogue.call("complete_sequence_reply", _is_reduced_motion())
+		return
+	if manual:
+		_stop_v10_mainline_audio()
+	_v10_rich_dialogue.call("advance_sequence", _is_reduced_motion())
+
+
+func _on_v10_mainline_gate_finished(gate_id: StringName) -> void:
+	_v10_mainline_active = false
+	_v10_mainline_wait_sec = -1.0
+	_v10_mainline_elapsed_sec = 0.0
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = false
+	_v10_mainline_current_beat = {}
+	_v10_mainline_audio_chunk_sec = 0.0
+	_stop_v10_mainline_audio()
+	_clear_v10_mainline_hud()
+	var sr: Node = _story_runtime()
+	if sr != null and sr.has_method("resume_v10_mainline_gate"):
+		sr.call("resume_v10_mainline_gate", gate_id)
+
+
+func _on_v10_audio_voice_finished(_cue_id: StringName) -> void:
+	if not _v10_mainline_active:
+		return
+	if _v10_mainline_waiting_choice:
+		return
+	if _v10_mainline_waiting_reply:
+		_v10_mainline_wait_sec = minf(_v10_mainline_wait_sec, 0.72) if _v10_mainline_wait_sec > 0.0 else 0.72
+		return
+	if _beat_has_voice(_v10_mainline_current_beat) and _v10_mainline_wait_sec > 0.25:
+		_v10_mainline_wait_sec = 0.25
+
+
+func _on_v10_easter_egg_finished(action_id: StringName, payload: Dictionary) -> void:
+	_v10_mainline_active = false
+	_v10_mainline_wait_sec = -1.0
+	_v10_mainline_elapsed_sec = 0.0
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = false
+	_v10_mainline_current_beat = {}
+	_v10_mainline_audio_chunk_sec = 0.0
+	_stop_v10_mainline_audio()
+	_clear_v10_mainline_hud()
+	_finish_v10_afterglow_action.call_deferred(action_id, payload)
+
+
+func _finish_v10_afterglow_action(action_id: StringName, payload: Dictionary) -> void:
+	if _shutting_down or _is_in_title() or _is_in_finale():
+		return
+	if _v10_in_free_roam:
+		enter_v10_free_roam(FINALE_STAGE_ID)
+	var phrase: String = ""
+	var postcard: Dictionary = {}
+	if payload.get("postcard") is Dictionary:
+		postcard = payload.get("postcard") as Dictionary
+	if not postcard.is_empty():
+		phrase = String(postcard.get("voice_caption", "")).strip_edges()
+	if phrase.is_empty():
+		var sr: Node = _story_runtime()
+		if sr != null and sr.has_method("get_route_carryout_phrase"):
+			phrase = String(sr.call("get_route_carryout_phrase")).strip_edges()
+	_v10_pending_epilogue_wax_phrase = phrase
+	if action_id == &"open_composer":
+		open_v10_epilogue_ritual()
+	elif action_id == &"open_wax":
+		open_v10_drawer(&"wax_seal", {
+			"model_id": "heart_wax_seal_3d",
+			"wax_seal_mode": true,
+			"inscription": phrase,
+		})
+
+
+func _start_v10_afterglow_easter_egg() -> void:
+	if _shutting_down or _is_in_title() or _v10_mainline_active:
+		return
+	if _v10_mainline_director == null or not _v10_mainline_director.has_method("start_afterglow"):
+		return
+	var sr: Node = _story_runtime()
+	if sr != null and sr.has_method("is_v10_mainline_bridge_enabled") and not bool(sr.call("is_v10_mainline_bridge_enabled")):
+		return
+	_v10_mainline_active = true
+	_v10_mainline_wait_sec = -1.0
+	_v10_mainline_elapsed_sec = 0.0
+	_v10_mainline_waiting_choice = false
+	_v10_mainline_waiting_reply = false
+	_v10_mainline_current_beat = {}
+	_v10_mainline_audio_chunk_sec = 0.0
+	var started: bool = bool(_v10_mainline_director.call("start_afterglow", _is_reduced_motion()))
+	if not started:
+		_v10_mainline_active = false
+
+
+func _load_v10_mainline_stage(stage_id: StringName) -> void:
+	if _stage == null or stage_id == &"":
+		return
+	var mood: int = int(_v10_mood_for_stage(stage_id))
+	if _stage.get_current_stage_id() != stage_id:
+		var prop_states: Dictionary[StringName, StringName] = _extract_stage_prop_states(_get_ledger_snapshot(), stage_id)
+		_stage.load_stage(stage_id, prop_states, mood)
+	_stage.set_interaction_enabled(false)
+	_apply_stage_anchors_and_weather(stage_id, mood)
+	_v10_unlock_scene(stage_id)
+	if _v10_scene_map_drawer != null and _v10_scene_map_drawer.has_method("set_current_scene"):
+		_v10_scene_map_drawer.call("set_current_scene", stage_id)
+	if _v10_camera_rig != null and _v10_camera_rig.has_method("load_atmosphere_preset"):
+		_v10_camera_rig.call("load_atmosphere_preset", String(stage_id))
+	if _v10_ambient_events != null and _v10_ambient_events.has_method("configure_scene"):
+		_v10_ambient_events.call("configure_scene", stage_id)
+	if _v10_audio_bridge != null and _v10_audio_bridge.has_method("set_scene_ambience"):
+		_v10_audio_bridge.call("set_scene_ambience", stage_id)
+	if _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("apply_scene_preset_luminance"):
+		_v10_rich_dialogue.call("apply_scene_preset_luminance", stage_id)
+
+
+func _v10_mood_for_stage(stage_id: StringName) -> NarrativeTypes.LightingMood:
+	match stage_id:
+		&"scene_00_title_warm_window", &"scene_02_apt_night_desk", &"scene_08_midnight_kitchen_corner":
+			return NarrativeTypes.LightingMood.WARM_LAMP
+		&"scene_01_rain_commute_store", &"scene_03_hallway_outage_awning", &"scene_06_rainy_balcony_pothos":
+			return NarrativeTypes.LightingMood.RAIN_NIGHT
+		&"scene_04_dusk_doorway_kitchen":
+			return NarrativeTypes.LightingMood.STEAM_DUSK
+		&"scene_05_morning_open_window", &"scene_09_keepsake_desk_workbench":
+			return NarrativeTypes.LightingMood.MORNING_SUN
+		&"scene_07_alley_parcel_bench":
+			return NarrativeTypes.LightingMood.CONVENIENCE_NEON
+	return NarrativeTypes.LightingMood.WARM_LAMP
+
+
+func _beat_has_voice(beat: Dictionary) -> bool:
+	for key: String in ["v10_voice_line_id", "voice_id", "voice_key", "voice_res_path", "stream_path"]:
+		if not String(beat.get(key, "")).strip_edges().is_empty():
+			return true
+	var payload: Variant = beat.get("audio_payload", {})
+	if payload is Dictionary:
+		for key: String in ["v10_voice_line_id", "voice_id", "voice_res_path", "target_ogg_path", "ogg_path", "transcript"]:
+			if not String((payload as Dictionary).get(key, "")).strip_edges().is_empty():
+				return true
+	return false
+
+
+func _play_v10_mainline_voice(beat: Dictionary) -> bool:
+	if beat.is_empty():
+		return false
+	var family_safe: bool = bool(beat.get("family_boundary_safe", true))
+	if _v10_family_boundary_locked and not family_safe:
+		return false
+	var payload: Dictionary = {}
+	if beat.get("audio_payload") is Dictionary:
+		payload = (beat.get("audio_payload") as Dictionary).duplicate(true)
+	elif beat.get("voice_meta") is Dictionary:
+		payload = (beat.get("voice_meta") as Dictionary).duplicate(true)
+	for key: String in ["family_boundary_safe", "family_boundary_locked", "thread_id", "contact_name"]:
+		if beat.has(key) and not payload.has(key):
+			payload[key] = beat.get(key)
+	if _v10_family_boundary_locked and payload.has("family_boundary_safe") and not bool(payload.get("family_boundary_safe", true)):
+		return false
+
+	var audio_channel: String = String(beat.get("audio_channel", "")).strip_edges().to_lower()
+	if audio_channel == "radio" and _v10_audio_bridge != null and not payload.is_empty() and _v10_audio_bridge.has_method("play_radio_segment"):
+		if bool(_v10_audio_bridge.call("play_radio_segment", payload, StringName(String(beat.get("station_label", ""))))):
+			return true
+	if audio_channel == "wechat" and _v10_audio_bridge != null and not payload.is_empty() and _v10_audio_bridge.has_method("play_wechat_voice"):
+		if bool(_v10_audio_bridge.call("play_wechat_voice", payload, payload)):
+			return true
+
+	var res_path: String = _resolve_v10_mainline_voice_path(beat, payload)
+	var audio: Node = _audio_stage()
+	if res_path.is_empty() or audio == null:
+		if audio != null and audio.has_method("play_voice_for_beat"):
+			var beat_id: String = String(beat.get("beat_id", "")).strip_edges()
+			if not beat_id.is_empty():
+				var state: WarmthLedgerState = _get_ledger_snapshot()
+				var dialect: NarrativeTypes.DialectAffinity = state.profile.dialect_affinity if state != null and state.profile != null else NarrativeTypes.DialectAffinity.MANDARIN
+				var cast_seed: int = state.profile.cast_seed if state != null and state.profile != null else _cast_seed
+				return bool(audio.call("play_voice_for_beat", StringName(beat_id), dialect, cast_seed))
+		return false
+
+	var cue: VoiceCue = VoiceCue.new()
+	var cue_id_str: String = String(beat.get("v10_voice_line_id", beat.get("voice_id", beat.get("beat_id", "v10_line")))).strip_edges()
+	cue.cue_id = StringName(cue_id_str if not cue_id_str.is_empty() else "v10_line")
+	cue.stream_path = res_path
+	cue.character_voice_key = StringName(String(beat.get("voice_key", beat.get("character_voice_key", ""))))
+	var bus_name: String = String(beat.get("bus", beat.get("voice_bus", ""))).strip_edges()
+	if audio_channel == "radio" or bus_name == "Voice_Diegetic":
+		cue.bus_name = AudioBusNames.VOICE_DIEGETIC
+	else:
+		cue.bus_name = AudioBusNames.VOICE_CLOSE
+	var state_now: WarmthLedgerState = _get_ledger_snapshot()
+	var dialect_now: NarrativeTypes.DialectAffinity = state_now.profile.dialect_affinity if state_now != null and state_now.profile != null else NarrativeTypes.DialectAffinity.MANDARIN
+	var seed_now: int = state_now.profile.cast_seed if state_now != null and state_now.profile != null else _cast_seed
+	audio.call("play_voice", cue, dialect_now, seed_now)
+	return true
+
+
+func _resolve_v10_mainline_voice_path(beat: Dictionary, payload: Dictionary) -> String:
+	var voice_key: String = String(beat.get("v10_voice_line_id", beat.get("voice_id", beat.get("voice_key", "")))).strip_edges()
+	if _v10_family_boundary_locked and (voice_key.to_lower().contains("home_voice") or voice_key.to_lower().contains("parent")):
+		return ""
+	for dict_obj: Dictionary in [beat, payload]:
+		for key: String in ["res_path", "stream_path", "voice_res_path", "ogg_path", "target_ogg_path", "voice_ref_ogg"]:
+			var path: String = String(dict_obj.get(key, "")).strip_edges()
+			if path.begins_with("res://") and (FileAccess.file_exists(path) or ResourceLoader.exists(path)):
+				return path
+	var hint: Dictionary = beat.duplicate(true)
+	for k: Variant in payload.keys():
+		if not hint.has(k):
+			hint[k] = payload[k]
+	var lookup_key: String = String(beat.get("v10_voice_line_id", beat.get("voice_id", beat.get("voice_key", beat.get("beat_id", ""))))).strip_edges()
+	if _v10_audio_bridge != null and _v10_audio_bridge.has_method("resolve_v10_voice_path"):
+		var resolved: String = String(_v10_audio_bridge.call("resolve_v10_voice_path", StringName(lookup_key), hint)).strip_edges()
+		if not resolved.is_empty():
+			return resolved
+	var audio: Node = _audio_stage()
+	if audio != null and audio.has_method("resolve_voice_ogg"):
+		var from_audio: String = String(audio.call("resolve_voice_ogg", StringName(String(beat.get("beat_id", ""))), StringName(String(beat.get("voice_key", ""))))).strip_edges()
+		if not from_audio.is_empty():
+			return from_audio
+	return ""
+
+
+func _play_v10_mainline_sfx(sfx_id: String) -> void:
+	var clean: String = sfx_id.strip_edges()
+	if clean.is_empty() or clean.to_lower().begins_with("amb_"):
+		return
+	if _v10_audio_bridge != null and _v10_audio_bridge.has_method("resolve_v10_foley_path") and _v10_audio_bridge.has_method("play_v10_foley"):
+		var resolved: String = String(_v10_audio_bridge.call("resolve_v10_foley_path", StringName(clean))).strip_edges()
+		if not resolved.is_empty():
+			_v10_audio_bridge.call("play_v10_foley", StringName(clean), 0.0)
+			return
+	var audio: Node = _audio_stage()
+	if audio != null and audio.has_method("play_sfx"):
+		audio.call("play_sfx", StringName(clean))
+
+
+func _stop_v10_mainline_audio() -> void:
+	_v10_mainline_audio_chunk_sec = 0.0
+	var audio: Node = _audio_stage()
+	if audio != null:
+		audio.call("stop_voice")
+		audio.call("stop_mic")
+	if _v10_audio_bridge != null:
+		if _v10_audio_bridge.has_method("stop_radio"):
+			_v10_audio_bridge.call("stop_radio")
+		if _v10_audio_bridge.has_method("stop_wechat_voice"):
+			_v10_audio_bridge.call("stop_wechat_voice")
+
+
+func _get_v10_mainline_audio_duration_sec(beat: Dictionary) -> float:
+	var channel: String = String(beat.get("audio_channel", "")).strip_edges().to_lower()
+	if (channel == "radio" or channel == "wechat") and _v10_audio_bridge != null and _v10_audio_bridge.has_method("get_active_audio_duration_sec"):
+		var bridge_duration: float = float(_v10_audio_bridge.call("get_active_audio_duration_sec"))
+		if bridge_duration > 0.05:
+			return bridge_duration
+	var audio: Node = _audio_stage()
+	if audio != null and audio.has_method("get_active_voice_duration_sec"):
+		return float(audio.call("get_active_voice_duration_sec"))
+	return 0.0
+
+
+func _clear_v10_mainline_hud() -> void:
+	var reduced: bool = _is_reduced_motion()
+	if _subtitle_bar != null:
+		_subtitle_bar.clear(reduced)
+	if _choice_pills != null:
+		_choice_pills.dismiss(reduced)
+	if _voice_bar != null:
+		_voice_bar.hide_bar(reduced)
+	if _voice_whisper_prompt != null and _voice_whisper_prompt.has_method("dismiss"):
+		_voice_whisper_prompt.call("dismiss", reduced)
+	if _v10_rich_dialogue != null:
+		if _v10_rich_dialogue.has_method("clear_all"):
+			_v10_rich_dialogue.call("clear_all", reduced)
+		if _v10_rich_dialogue.has_method("clear_radio_whisper"):
+			_v10_rich_dialogue.call("clear_radio_whisper", reduced)
+
+
 func _on_v10_story_free_roam_requested(scene_id: StringName) -> void:
 	var reduced: bool = _is_reduced_motion()
 	if _choice_pills != null:
@@ -2055,6 +2704,13 @@ func _on_v10_story_free_roam_requested(scene_id: StringName) -> void:
 
 func _on_v10_finale_stay_here_observer() -> void:
 	enter_v10_free_roam(FINALE_STAGE_ID)
+	if _v10_afterglow_started or _v10_skip_mainline_cmdline:
+		return
+	var sr: Node = _story_runtime()
+	if sr != null and sr.has_method("is_v10_mainline_bridge_enabled") and not bool(sr.call("is_v10_mainline_bridge_enabled")):
+		return
+	_v10_afterglow_started = true
+	_start_v10_afterglow_easter_egg.call_deferred()
 
 
 func _handle_v10_free_roam_input(event: InputEvent) -> bool:

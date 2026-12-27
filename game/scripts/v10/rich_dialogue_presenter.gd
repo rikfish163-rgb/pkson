@@ -27,10 +27,15 @@ signal sequence_voice_requested(voice_line_id: String, voice_key: String, bus_na
 signal sequence_sfx_requested(sfx_id: String, bus_name: StringName)
 signal sequence_silence_requested(duration_sec: float)
 signal sequence_choice_selected(choice_id: StringName, choice_data: Dictionary)
+signal sequence_reply_presented(choice_data: Dictionary)
+signal sequence_advance_requested()
 signal sequence_finished(sequence_kind: StringName, sequence_id: String)
 
 const SEQUENCE_KIND_DEEP_CONV: StringName = &"deep_conversation"
 const SEQUENCE_KIND_INTERLUDE: StringName = &"interlude"
+const SEQUENCE_KIND_MAINLINE: StringName = &"mainline"
+const SEQUENCE_CONTINUE_ID: StringName = &"__v10_continue__"
+const SEQUENCE_MORE_CHOICES_ID: StringName = &"__v10_more_choices__"
 const CANONICAL_AUDIO_BUSES: Array[StringName] = [
 	&"Master",
 	&"Music",
@@ -173,6 +178,11 @@ var _sequence_speakers: Dictionary[String, String] = {}
 var _sequence_beat_index: int = -1
 var _sequence_waiting_choice: bool = false
 var _sequence_active_choices: Array[Dictionary] = []
+var _sequence_choice_page: int = 0
+var _sequence_showing_reply: bool = false
+var _sequence_reply_hold_sec: float = 0.0
+var _sequence_pending_next_index: int = -1
+var _sequence_pending_finish: bool = false
 var _sequence_choice_connected: bool = false
 
 var _top_margin: MarginContainer = null
@@ -811,11 +821,52 @@ func present_interlude(interlude_data: Dictionary, reduced_motion: bool = false)
 	return _present_current_sequence_beat(use_reduced)
 
 
+## Presents a mandatory v10 mainline chapter from the unified mainline director.
+## Every chapter uses the same subtitle, inner-thought, role-badge, choice feedback,
+## voice and foley pipeline as deep conversations and interludes.
+func present_mainline_chapter(chapter_data: Dictionary, reduced_motion: bool = false) -> bool:
+	ensure_layout()
+	var use_reduced: bool = reduced_motion or _reduced_motion
+	if chapter_data.is_empty():
+		return false
+	var raw_beats: Variant = chapter_data.get("beats", [])
+	if not (raw_beats is Array):
+		return false
+	var parsed_beats: Array[Dictionary] = _extract_dict_array(raw_beats as Array)
+	if parsed_beats.is_empty():
+		return false
+
+	_disconnect_sequence_choice_signal()
+	_reset_sequence_state()
+
+	_sequence_active = true
+	_sequence_kind = SEQUENCE_KIND_MAINLINE
+	_sequence_id = _sanitize_single_line(_safe_str(chapter_data.get("chapter_id", "mainline_chapter")))
+	_sequence_title = _sanitize_single_line(_safe_str(chapter_data.get("title", chapter_data.get("display_title", ""))))
+	_sequence_beats = parsed_beats
+	_index_sequence_beats()
+	var speakers_raw: Variant = chapter_data.get("speakers", chapter_data.get("speaker_cast", []))
+	if speakers_raw is Array:
+		_index_sequence_speakers(speakers_raw as Array)
+	else:
+		_index_sequence_speakers([])
+
+	var scene_id_str: String = _sanitize_single_line(_safe_str(chapter_data.get("scene_id", "")))
+	if not scene_id_str.is_empty():
+		apply_scene_preset_luminance(StringName(scene_id_str))
+
+	sequence_started.emit(_sequence_kind, _sequence_id, _sequence_title)
+	_sequence_beat_index = 0
+	return _present_current_sequence_beat(use_reduced)
+
+
 ## Advances the active deep conversation or interlude to the next beat (returns false if waiting on choice or finished).
 func advance_sequence(reduced_motion: bool = false) -> bool:
 	if not _sequence_active or _sequence_waiting_choice:
 		return false
 	var use_reduced: bool = reduced_motion or _reduced_motion
+	if _sequence_showing_reply:
+		return complete_sequence_reply(use_reduced)
 	if _sequence_beat_index < 0 or _sequence_beat_index >= _sequence_beats.size():
 		_finish_sequence(use_reduced)
 		return false
@@ -834,11 +885,17 @@ func advance_sequence(reduced_motion: bool = false) -> bool:
 	return _present_current_sequence_beat(use_reduced)
 
 
-## Resolves a player choice in an active deep conversation or interlude and advances cleanly.
+## Resolves a player choice and holds the authored reply/consequence on screen.
+## This is the visible feedback phase: the selected pill stays dimmed/active while
+## the response subtitle, inner consequence and reply voice remain readable.
 func select_sequence_choice(choice_id: StringName, reduced_motion: bool = false) -> bool:
 	if not _sequence_active or not _sequence_waiting_choice:
 		return false
 	var use_reduced: bool = reduced_motion or _reduced_motion
+	if choice_id == SEQUENCE_MORE_CHOICES_ID:
+		_sequence_choice_page += 1
+		_present_sequence_choice_page(use_reduced)
+		return true
 	var chosen: Dictionary = {}
 	var matched: bool = false
 	for item: Dictionary in _sequence_active_choices:
@@ -851,35 +908,86 @@ func select_sequence_choice(choice_id: StringName, reduced_motion: bool = false)
 		return false
 
 	_sequence_waiting_choice = false
+	sequence_choice_selected.emit(choice_id, chosen.duplicate(true))
+
+	var reply_sub: String = _sanitize_single_line(_safe_str(
+		chosen.get("reply_subtitle", chosen.get("response_line", chosen.get("reply_text", "")))
+	))
+	var reply_thought: String = _sanitize_single_line(_safe_str(
+		chosen.get("reply_thought", chosen.get("consequence_note", ""))
+	))
+	var reply_speaker: String = _sanitize_single_line(_safe_str(chosen.get("reply_speaker", "")))
+	var reply_voice: String = _sanitize_single_line(_safe_str(
+		chosen.get("reply_voice_line_id", chosen.get("v10_voice_line_id", ""))
+	))
+	var reply_voice_key: String = _sanitize_single_line(_safe_str(
+		chosen.get("reply_voice_key", chosen.get("character_voice_key", ""))
+	))
+	var reply_bus: StringName = _resolve_canonical_bus(
+		_safe_str(chosen.get("reply_voice_bus", chosen.get("bus", ""))),
+		&"Voice_Close"
+	)
+	if not reply_thought.is_empty():
+		show_thought(reply_thought, 0.0, use_reduced, true)
+	else:
+		clear_thought(use_reduced)
+	if not reply_sub.is_empty():
+		var reply_subtitle_speaker: String = reply_speaker if reply_speaker.length() <= 6 else ""
+		if _bound_subtitle_bar != null and is_instance_valid(_bound_subtitle_bar):
+			_bound_subtitle_bar.show_line(reply_sub, reply_subtitle_speaker, use_reduced)
+		sequence_subtitle_requested.emit(reply_sub, reply_subtitle_speaker, chosen)
+	else:
+		if _bound_subtitle_bar != null and is_instance_valid(_bound_subtitle_bar):
+			_bound_subtitle_bar.clear(use_reduced)
+		sequence_silence_requested.emit(0.0)
+	if not reply_voice.is_empty():
+		sequence_voice_requested.emit(reply_voice, reply_voice_key, reply_bus)
+	_recompute_bottom_clearance()
+	_refresh_layout_deferred.call_deferred()
+	_emit_layout_telemetry()
+
+	var cur_beat: Dictionary = _sequence_beats[_sequence_beat_index] if (_sequence_beat_index >= 0 and _sequence_beat_index < _sequence_beats.size()) else {}
+	var explicit_next: String = _sanitize_single_line(_safe_str(
+		chosen.get("next", chosen.get("next_beat_id", cur_beat.get("next", cur_beat.get("next_beat_id", ""))))
+	))
+	var next_index: int = _resolve_next_beat_index(cur_beat, _sequence_beat_index + 1)
+	if not explicit_next.is_empty() and _sequence_beat_id_to_index.has(explicit_next):
+		next_index = _sequence_beat_id_to_index[explicit_next]
+
+	_sequence_showing_reply = true
+	_sequence_pending_finish = next_index < 0 or next_index >= _sequence_beats.size() or bool(chosen.get("end", false))
+	_sequence_pending_next_index = -1 if _sequence_pending_finish else next_index
+	var authored_hold: float = maxf(0.0, _safe_float(chosen.get("reply_duration_sec", 0.0), 0.0))
+	var reply_len: int = maxi(reply_sub.length(), reply_thought.length())
+	if authored_hold > 0.0:
+		_sequence_reply_hold_sec = clampf(authored_hold + 0.35, 0.9, 4.5)
+	elif not reply_voice.is_empty():
+		_sequence_reply_hold_sec = clampf(1.05 + float(reply_len) * 0.075, 1.1, 3.8)
+	else:
+		_sequence_reply_hold_sec = clampf(0.72 + float(reply_len) * 0.065, 0.9, 2.8)
+	sequence_reply_presented.emit(chosen.duplicate(true))
+	return true
+
+
+## Completes the protected reply pause and opens the next beat (or ends the sequence).
+func complete_sequence_reply(reduced_motion: bool = false) -> bool:
+	if not _sequence_active or not _sequence_showing_reply:
+		return false
+	var use_reduced: bool = reduced_motion or _reduced_motion
+	_sequence_showing_reply = false
+	_sequence_reply_hold_sec = 0.0
+	_sequence_waiting_choice = false
 	_sequence_active_choices.clear()
 	_disconnect_sequence_choice_signal()
 	if _bound_choice_pills != null and is_instance_valid(_bound_choice_pills) and _bound_choice_pills.visible:
 		_bound_choice_pills.dismiss(use_reduced)
-
-	sequence_choice_selected.emit(choice_id, chosen.duplicate(true))
-
-	var reply_sub: String = _sanitize_single_line(_safe_str(chosen.get("reply_subtitle", chosen.get("response_line", ""))))
-	var reply_voice: String = _sanitize_single_line(_safe_str(chosen.get("v10_voice_line_id", "")))
-	if not reply_voice.is_empty():
-		sequence_voice_requested.emit(reply_voice, "", &"Voice_Close")
-	if not reply_sub.is_empty():
-		if _bound_subtitle_bar != null and is_instance_valid(_bound_subtitle_bar):
-			_bound_subtitle_bar.show_line(reply_sub, "", use_reduced)
-		sequence_subtitle_requested.emit(reply_sub, "", chosen)
-		_recompute_bottom_clearance()
-		_refresh_layout_deferred.call_deferred()
-		_emit_layout_telemetry()
-
-	var cur_beat: Dictionary = _sequence_beats[_sequence_beat_index] if (_sequence_beat_index >= 0 and _sequence_beat_index < _sequence_beats.size()) else {}
-	var explicit_next: String = _sanitize_single_line(_safe_str(chosen.get("next", cur_beat.get("next", ""))))
-	var next_index: int = _sequence_beat_index + 1
-	if not explicit_next.is_empty() and _sequence_beat_id_to_index.has(explicit_next):
-		next_index = _sequence_beat_id_to_index[explicit_next]
-
-	if next_index < 0 or next_index >= _sequence_beats.size():
+	if _sequence_pending_finish:
+		_sequence_pending_finish = false
+		_sequence_pending_next_index = -1
 		_finish_sequence(use_reduced)
-		return true
-
+		return false
+	var next_index: int = _sequence_pending_next_index
+	_sequence_pending_next_index = -1
 	_sequence_beat_index = next_index
 	return _present_current_sequence_beat(use_reduced)
 
@@ -893,6 +1001,8 @@ func stop_sequence(reduced_motion: bool = false) -> void:
 	_reset_sequence_state()
 	clear_thought(use_reduced)
 	clear_speaker_role(use_reduced)
+	if _bound_choice_pills != null and is_instance_valid(_bound_choice_pills) and _bound_choice_pills.visible:
+		_bound_choice_pills.dismiss(use_reduced)
 	if was_active:
 		sequence_finished.emit(ended_kind, ended_id)
 
@@ -923,6 +1033,14 @@ func get_sequence_beat_count() -> int:
 
 func is_waiting_for_sequence_choice() -> bool:
 	return _sequence_waiting_choice
+
+
+func is_showing_sequence_reply() -> bool:
+	return _sequence_showing_reply
+
+
+func get_sequence_reply_hold_sec() -> float:
+	return _sequence_reply_hold_sec
 
 
 func get_current_sequence_beat() -> Dictionary:
@@ -2036,10 +2154,16 @@ func _index_sequence_speakers(raw_speakers: Variant) -> void:
 
 
 func _resolve_beat_speaker_display(beat: Dictionary) -> String:
-	var explicit_disp: String = _sanitize_single_line(_safe_str(beat.get("speaker_display", beat.get("speaker_name", ""))))
+	var raw_disp: Variant = beat.get("speaker_display", beat.get("speaker_name", beat.get("speaker", "")))
+	var explicit_disp: String = ""
+	if raw_disp is Dictionary:
+		var disp_dict: Dictionary = raw_disp as Dictionary
+		explicit_disp = _sanitize_single_line(_safe_str(disp_dict.get("display_name", disp_dict.get("name", ""))))
+	else:
+		explicit_disp = _sanitize_single_line(_safe_str(raw_disp))
 	if not explicit_disp.is_empty():
 		return explicit_disp
-	var sid: String = _sanitize_single_line(_safe_str(beat.get("speaker_id", "")))
+	var sid: String = _sanitize_single_line(_safe_str(beat.get("speaker_id", beat.get("speaker_branch_id", ""))))
 	if sid.is_empty() or sid == "none" or sid == "narrator" or sid == "self" or sid == "player":
 		return ""
 	if _sequence_speakers.has(sid):
@@ -2048,20 +2172,72 @@ func _resolve_beat_speaker_display(beat: Dictionary) -> String:
 
 
 func _resolve_next_beat_index(beat: Dictionary, fallback_index: int) -> int:
-	var next_id: String = _sanitize_single_line(_safe_str(beat.get("next", "")))
+	var next_id: String = _sanitize_single_line(_safe_str(
+		beat.get("next", beat.get("next_beat_id", beat.get("next_beat", beat.get("jump_to_beat_id", ""))))
+	))
 	if not next_id.is_empty() and _sequence_beat_id_to_index.has(next_id):
 		return _sequence_beat_id_to_index[next_id]
 	return fallback_index
+
+
+func _sequence_choice_page_slice(page_index: int) -> Dictionary:
+	var total: int = _sequence_active_choices.size()
+	if total <= 0:
+		return {}
+	if total <= ChoicePills.MAX_PILLS:
+		return {"start": 0, "count": total, "has_more": false}
+	var start: int = 0
+	var page: int = 0
+	while start < total:
+		var remaining: int = total - start
+		if remaining <= ChoicePills.MAX_PILLS:
+			return {"start": start, "count": remaining, "has_more": false}
+		var count: int = ChoicePills.MAX_PILLS - 1
+		if page == page_index:
+			return {"start": start, "count": count, "has_more": true}
+		start += count
+		page += 1
+	return {"start": 0, "count": mini(total, ChoicePills.MAX_PILLS), "has_more": false}
+
+
+func _present_sequence_choice_page(use_reduced: bool) -> void:
+	if _bound_choice_pills == null or not is_instance_valid(_bound_choice_pills):
+		return
+	var slice: Dictionary = _sequence_choice_page_slice(_sequence_choice_page)
+	if slice.is_empty():
+		return
+	var start: int = int(slice.get("start", 0))
+	var count: int = int(slice.get("count", 0))
+	var page_items: Array[Dictionary] = []
+	for i: int in range(count):
+		var idx: int = start + i
+		if idx >= 0 and idx < _sequence_active_choices.size():
+			page_items.append(_sequence_active_choices[idx].duplicate(true))
+	if bool(slice.get("has_more", false)):
+		page_items.append({
+			"choice_id": String(SEQUENCE_MORE_CHOICES_ID),
+			"label_text": "还有选择",
+		})
+	if page_items.is_empty():
+		return
+	if _bound_subtitle_bar != null and is_instance_valid(_bound_subtitle_bar) and _bound_subtitle_bar.has_active_subtitle():
+		_bound_choice_pills.set_bottom_clearance_px(_bound_subtitle_bar.get_required_clearance_px() + 18.0)
+	_connect_sequence_choice_signal()
+	_bound_choice_pills.present_dicts(page_items, use_reduced)
 
 
 func _present_current_sequence_beat(use_reduced: bool) -> bool:
 	var safety_steps: int = 0
 	while _sequence_beat_index >= 0 and _sequence_beat_index < _sequence_beats.size() and safety_steps <= _sequence_beats.size():
 		safety_steps += 1
+		_sequence_showing_reply = false
+		_sequence_reply_hold_sec = 0.0
+		_sequence_pending_next_index = -1
+		_sequence_pending_finish = false
 		var beat: Dictionary = _sequence_beats[_sequence_beat_index]
 		var beat_safe: bool = bool(beat.get("family_boundary_safe", true))
 		var boundary_skip: bool = bool(beat.get("boundary_skip", false))
-		var alt_text: String = _sanitize_single_line(_safe_str(beat.get("boundary_alt_text", "")))
+		var alt_text: String = _sanitize_single_line(_safe_str(beat.get("boundary_alt_text", beat.get("boundary_alt_subtitle", ""))))
 		if _family_boundary_locked and (boundary_skip or (not beat_safe and alt_text.is_empty())):
 			var skipped_next: int = _resolve_next_beat_index(beat, _sequence_beat_index + 1)
 			if skipped_next == _sequence_beat_index or skipped_next < 0 or skipped_next >= _sequence_beats.size():
@@ -2070,21 +2246,39 @@ func _present_current_sequence_beat(use_reduced: bool) -> bool:
 			_sequence_beat_index = skipped_next
 			continue
 
-		var raw_kind: String = _sanitize_single_line(_safe_str(beat.get("kind", beat.get("type", beat.get("beat_type", ""))))).to_lower()
-		var sub_text: String = _sanitize_single_line(_safe_str(beat.get("subtitle", beat.get("line_text", ""))))
+		var raw_kind: String = _sanitize_single_line(_safe_str(
+			beat.get("kind", beat.get("type", beat.get("beat_type", beat.get("delivery_mode", ""))))
+		)).to_lower()
+		var sub_text: String = _sanitize_single_line(_safe_str(
+			beat.get("subtitle", beat.get("line_text", beat.get("display_caption", beat.get("transcript", ""))))
+		))
 		if _family_boundary_locked and not beat_safe and not alt_text.is_empty():
 			sub_text = alt_text
 		var thought_str: String = _sanitize_single_line(_safe_str(beat.get("thought_text", "")))
-		var cue_str: String = _sanitize_single_line(_safe_str(beat.get("action_cue", beat.get("stage_action", ""))))
+		if _family_boundary_locked and not beat_safe:
+			var alt_thought: String = _sanitize_single_line(_safe_str(
+				beat.get("boundary_alt_thought", beat.get("boundary_alt_thought_text", ""))
+			))
+			thought_str = alt_thought
+		var cue_str: String = _sanitize_single_line(_safe_str(
+			beat.get("action_cue", beat.get("stage_action", beat.get("action_note", beat.get("action_hint", ""))))
+		))
 		var speaker_disp: String = _resolve_beat_speaker_display(beat)
+		if _family_boundary_locked and not beat_safe:
+			speaker_disp = _sanitize_single_line(_safe_str(beat.get("boundary_alt_speaker", "")))
 		var is_silence: bool = (
 			raw_kind == "ambient_pause"
 			or raw_kind == "silence"
 			or raw_kind == "breathing"
+			or raw_kind == "silence_hold"
+			or raw_kind == "silence_action"
+			or raw_kind == "silence_foley"
 			or bool(beat.get("is_silence_beat", false))
+			or bool(beat.get("silence_beat", false))
 			or bool(beat.get("is_breathing_beat", false))
 		)
-		var hold_sec: float = maxf(0.0, _safe_float(beat.get("duration_sec", beat.get("hold_sec", beat.get("pause_sec", 0.0))), 0.0))
+		var raw_hold: Variant = beat.get("duration_sec", beat.get("hold_sec", beat.get("silence_hold_sec", beat.get("pause_sec", 0.0))))
+		var hold_sec: float = maxf(0.0, _safe_float(raw_hold, 0.0))
 
 		# 1. Speaker Role Badge (companion speakers only; quiet clear during silence/narrator beats)
 		if not speaker_disp.is_empty() and speaker_disp != "我" and not is_silence:
@@ -2103,26 +2297,36 @@ func _present_current_sequence_beat(use_reduced: bool) -> bool:
 
 		# 3. Subtitle / Silence coordination (never overlaps thought pill or role badge)
 		if not sub_text.is_empty():
+			var subtitle_speaker: String = speaker_disp if speaker_disp.length() <= 6 else ""
 			if _bound_subtitle_bar != null and is_instance_valid(_bound_subtitle_bar):
-				_bound_subtitle_bar.show_line(sub_text, speaker_disp, use_reduced)
-			sequence_subtitle_requested.emit(sub_text, speaker_disp, beat.duplicate(true))
+				_bound_subtitle_bar.show_line(sub_text, subtitle_speaker, use_reduced)
+			sequence_subtitle_requested.emit(sub_text, subtitle_speaker, beat.duplicate(true))
 		elif is_silence:
 			if _bound_subtitle_bar != null and is_instance_valid(_bound_subtitle_bar):
 				_bound_subtitle_bar.clear(use_reduced)
 			sequence_silence_requested.emit(hold_sec)
 
 		# 4. Canonical AUD-4 voice & foley cue signals
-		var voice_line_id: String = _sanitize_single_line(_safe_str(beat.get("v10_voice_line_id", "")))
-		var voice_key: String = _sanitize_single_line(_safe_str(beat.get("character_voice_key", "")))
-		var voice_bus: StringName = _resolve_canonical_bus(_safe_str(beat.get("bus", "")), &"Voice_Close")
+		var voice_line_id: String = _sanitize_single_line(_safe_str(
+			beat.get("v10_voice_line_id", beat.get("voice_id", ""))
+		))
+		var voice_key: String = _sanitize_single_line(_safe_str(
+			beat.get("character_voice_key", beat.get("voice_key", ""))
+		))
+		var voice_bus: StringName = _resolve_canonical_bus(
+			_safe_str(beat.get("bus", beat.get("bus_name", beat.get("voice_bus", "")))),
+			&"Voice_Close"
+		)
 		if not voice_line_id.is_empty():
 			sequence_voice_requested.emit(voice_line_id, voice_key, voice_bus)
 
-		var single_sfx: String = _sanitize_single_line(_safe_str(beat.get("sfx_id", beat.get("foley_cue", ""))))
+		var single_sfx: String = _sanitize_single_line(_safe_str(
+			beat.get("sfx_id", beat.get("foley_cue", beat.get("sfx_cue", beat.get("foley_sfx", ""))))
+		))
 		if not single_sfx.is_empty():
 			var sfx_bus: StringName = &"Ambience" if single_sfx.begins_with("amb_") else &"SFX"
 			sequence_sfx_requested.emit(single_sfx, sfx_bus)
-		var raw_sfx_list: Variant = beat.get("sfx_ids", [])
+		var raw_sfx_list: Variant = beat.get("sfx_ids", beat.get("ambience_ids", []))
 		if raw_sfx_list is Array:
 			for s_item: Variant in (raw_sfx_list as Array):
 				var sid_str: String = _sanitize_single_line(_safe_str(s_item))
@@ -2133,19 +2337,38 @@ func _present_current_sequence_beat(use_reduced: bool) -> bool:
 		# 5. Multi-choice turn (equal-dignity pills including silent options)
 		var raw_choices: Variant = beat.get("choices", [])
 		var parsed_choices: Array[Dictionary] = _extract_dict_array(raw_choices as Array) if (raw_choices is Array) else []
+		if _family_boundary_locked and not parsed_choices.is_empty():
+			var safe_choices: Array[Dictionary] = []
+			for choice_item: Dictionary in parsed_choices:
+				if bool(choice_item.get("family_boundary_safe", true)):
+					safe_choices.append(choice_item)
+			parsed_choices = safe_choices
 		if not parsed_choices.is_empty():
 			_sequence_waiting_choice = true
 			_sequence_active_choices = parsed_choices
+			_sequence_choice_page = 0
 			var beat_id_str: String = _sanitize_single_line(_safe_str(beat.get("beat_id", "")))
 			if _bound_choice_pills != null and is_instance_valid(_bound_choice_pills):
-				if _bound_subtitle_bar != null and is_instance_valid(_bound_subtitle_bar) and _bound_subtitle_bar.has_active_subtitle():
-					_bound_choice_pills.set_bottom_clearance_px(_bound_subtitle_bar.get_required_clearance_px() + 18.0)
-				_connect_sequence_choice_signal()
-				_bound_choice_pills.present_dicts(parsed_choices, use_reduced)
+				_present_sequence_choice_page(use_reduced)
 			sequence_choices_requested.emit(parsed_choices, beat_id_str)
 		else:
 			_sequence_waiting_choice = false
 			_sequence_active_choices.clear()
+			_sequence_choice_page = 0
+			if _bound_choice_pills != null and is_instance_valid(_bound_choice_pills):
+				if is_silence:
+					_bound_choice_pills.dismiss(use_reduced)
+					_disconnect_sequence_choice_signal()
+				else:
+					var advance_label: String = "进入" if raw_kind == "chapter_open" else "继续"
+					var advance_items: Array[Dictionary] = [{
+						"choice_id": String(SEQUENCE_CONTINUE_ID),
+						"label_text": advance_label,
+					}]
+					if _bound_subtitle_bar != null and is_instance_valid(_bound_subtitle_bar) and _bound_subtitle_bar.has_active_subtitle():
+						_bound_choice_pills.set_bottom_clearance_px(_bound_subtitle_bar.get_required_clearance_px() + 18.0)
+					_connect_sequence_choice_signal()
+					_bound_choice_pills.present_dicts(advance_items, use_reduced)
 
 		_recompute_bottom_clearance()
 		_refresh_layout_deferred.call_deferred()
@@ -2164,6 +2387,8 @@ func _finish_sequence(use_reduced: bool) -> void:
 	_reset_sequence_state()
 	clear_thought(use_reduced)
 	clear_speaker_role(use_reduced)
+	if _bound_choice_pills != null and is_instance_valid(_bound_choice_pills) and _bound_choice_pills.visible:
+		_bound_choice_pills.dismiss(use_reduced)
 	sequence_finished.emit(ended_kind, ended_id)
 
 
@@ -2178,6 +2403,11 @@ func _reset_sequence_state() -> void:
 	_sequence_beat_index = -1
 	_sequence_waiting_choice = false
 	_sequence_active_choices.clear()
+	_sequence_choice_page = 0
+	_sequence_showing_reply = false
+	_sequence_reply_hold_sec = 0.0
+	_sequence_pending_next_index = -1
+	_sequence_pending_finish = false
 
 
 func _connect_sequence_choice_signal() -> void:
@@ -2197,4 +2427,10 @@ func _disconnect_sequence_choice_signal() -> void:
 
 func _on_bound_choice_requested(choice_id: StringName) -> void:
 	if _sequence_active and _sequence_waiting_choice:
-		select_sequence_choice(choice_id, _reduced_motion)
+		if choice_id == SEQUENCE_MORE_CHOICES_ID:
+			_sequence_choice_page += 1
+			_present_sequence_choice_page(_reduced_motion)
+		else:
+			select_sequence_choice(choice_id, _reduced_motion)
+	elif _sequence_active and not _sequence_showing_reply and choice_id == SEQUENCE_CONTINUE_ID:
+		sequence_advance_requested.emit()

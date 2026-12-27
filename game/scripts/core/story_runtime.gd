@@ -17,6 +17,7 @@ signal voice_note_requested(voice_note: Dictionary)
 signal free_roam_window_requested(scene_id: StringName)
 signal free_roam_window_entered(scene_id: String)
 signal free_roam_window_exited(scene_id: String)
+signal v10_mainline_gate_requested(gate_id: StringName)
 
 enum HoldPhase {
 	IDLE = 0,
@@ -26,6 +27,7 @@ enum HoldPhase {
 	POST_HOLD = 4,
 	AFTERTASTE_HOLD = 5,
 	FREE_ROAM = 6,
+	V10_GATE = 7,
 }
 
 const STORY_DATA_DIR: String = "res://data/story"
@@ -46,6 +48,13 @@ const V10_SILENCE_ENDING_ID: String = "ending_08_pure_silence_keepsake"
 const V10_FREE_ROAM_EVENTS: Array[StringName] = [
 	&"P0_STORE", &"A1_HOT_MEAL", &"A2_HANDS", &"act3_being_loved", &"act4_love_others",
 ]
+const V10_MAINLINE_GATES_AFTER_EVENT: Dictionary[StringName, Array] = {
+	&"P0_DOOR": [&"prologue_extension"],
+	&"A1_SAVE_TOMORROW": [&"act1_deep_evening"],
+	&"A2_RETURN": [&"act2_blackout_encounter"],
+	&"act3_being_loved": [&"act3_dusk_care"],
+	&"act4_love_others": [&"act4_morning_gesture", &"epilogue_afterglow"],
+}
 const BEAT_FILES: PackedStringArray = [
 	"beats_prologue.json",
 	"beats_act1.json",
@@ -76,6 +85,8 @@ var _v10_loaded: bool = false
 var _in_free_roam_window: bool = false
 var _free_roam_scene_id: String = ""
 var _paused_hold_was_processing: bool = false
+var _v10_mainline_bridge_enabled: bool = true
+var _v10_waiting_gate_id: StringName = &""
 
 var _current_event: SceneEventDef = null
 var _playable_beats: Array[DialogueBeat] = []
@@ -233,6 +244,11 @@ func continue_saved(slot_id: StringName = &"slot_1") -> bool:
 	var resume_id: StringName = _state.current_event_id
 	if resume_id == &"" or not _has_event(resume_id):
 		resume_id = _resolve_start_event_id(_state.run_mode)
+	var pending_gate: StringName = _pending_started_v10_gate_for_event(resume_id)
+	if _can_run_v10_mainline() and pending_gate != &"":
+		_restore_v10_gate_context(resume_id, pending_gate)
+		v10_mainline_gate_requested.emit(pending_gate)
+		return true
 	if resume_id != &"":
 		_enter_event(resume_id)
 	return true
@@ -401,6 +417,7 @@ func prepare_shutdown() -> void:
 	_active_hold_phase_name = &""
 	_in_free_roam_window = false
 	_free_roam_scene_id = ""
+	_v10_waiting_gate_id = &""
 	_paused_hold_was_processing = false
 	set_process(false)
 	if _state != null and _state.current_event_id != &"":
@@ -430,6 +447,7 @@ func _release_cached_resources() -> void:
 		_v10_registry = null
 	_in_free_roam_window = false
 	_free_roam_scene_id = ""
+	_v10_waiting_gate_id = &""
 	_paused_hold_was_processing = false
 	_completed_event_actions.clear()
 	_resolved_choice_beats.clear()
@@ -461,6 +479,148 @@ func load_v10_content(base_dir: String = V10_DATA_DIR) -> Dictionary:
 func get_v10_registry() -> V10ContentRegistry:
 	_ensure_v10_loaded()
 	return _v10_registry
+
+
+func set_v10_mainline_bridge_enabled(enabled: bool) -> void:
+	_v10_mainline_bridge_enabled = enabled
+
+
+func is_v10_mainline_bridge_enabled() -> bool:
+	return _v10_mainline_bridge_enabled
+
+
+func is_waiting_v10_mainline_gate() -> bool:
+	return _phase == HoldPhase.V10_GATE and _v10_waiting_gate_id != &""
+
+
+func get_waiting_v10_mainline_gate_id() -> StringName:
+	return _v10_waiting_gate_id
+
+
+func has_v10_gate_completed(gate_id: StringName) -> bool:
+	if _state == null or _state.profile == null or gate_id == &"":
+		return false
+	return _state.profile.has_flag(StringName("v10_gate_done_" + String(gate_id)))
+
+
+func has_v10_chapter_completed(chapter_id: String) -> bool:
+	if _state == null or _state.profile == null:
+		return false
+	var clean_id: String = chapter_id.strip_edges()
+	if clean_id.is_empty():
+		return false
+	return _state.profile.has_flag(StringName("v10_chapter_done_" + clean_id))
+
+
+func apply_v10_mainline_beat_effects(beat_data: Dictionary, chapter_id: String = "") -> void:
+	if _state == null or _state.profile == null or beat_data.is_empty():
+		return
+	var profile: ImplicitProfile = _state.profile
+	var changed: bool = false
+	if bool(beat_data.get("locks_family_boundary", false)) and not profile.family_boundary_locked:
+		profile.lock_family_boundary()
+		changed = true
+	var raw_flags: Variant = beat_data.get("sets_flags", [])
+	if raw_flags is Array:
+		for flag_var: Variant in (raw_flags as Array):
+			var flag_name: String = String(flag_var).strip_edges()
+			if flag_name.is_empty():
+				continue
+			var sn: StringName = StringName(flag_name)
+			if not profile.has_flag(sn):
+				profile.set_flag(sn)
+				changed = true
+	var raw_boundaries: Variant = beat_data.get("sets_boundaries", [])
+	if raw_boundaries is Array:
+		for boundary_var: Variant in (raw_boundaries as Array):
+			var boundary_name: String = String(boundary_var).strip_edges()
+			if boundary_name.is_empty():
+				continue
+			var bsn: StringName = StringName(boundary_name)
+			if not profile.has_boundary(bsn):
+				profile.set_boundary(bsn)
+				changed = true
+	var deltas_raw: Variant = beat_data.get("pillar_deltas", {})
+	if deltas_raw is Dictionary and not (deltas_raw as Dictionary).is_empty():
+		var deltas: Dictionary = deltas_raw as Dictionary
+		for raw_key: Variant in deltas.keys():
+			var delta: float = float(deltas[raw_key])
+			if not is_zero_approx(delta):
+				profile.apply_pillar_delta(_parse_pillar_enum(raw_key), delta)
+				changed = true
+	if changed:
+		_state.state_epoch += 1
+		_commit_and_publish()
+
+
+func apply_v10_mainline_choice(
+	choice_id: StringName,
+	choice_data: Dictionary,
+	chapter_id: String = ""
+) -> void:
+	if _state == null or _state.profile == null or choice_id == &"" or choice_data.is_empty():
+		return
+	var profile: ImplicitProfile = _state.profile
+	if bool(choice_data.get("locks_family_boundary", false)):
+		profile.lock_family_boundary()
+
+	var raw_flags: Variant = choice_data.get("sets_flags", [])
+	if raw_flags is Array:
+		for flag_var: Variant in (raw_flags as Array):
+			var flag_name: String = String(flag_var).strip_edges()
+			if not flag_name.is_empty():
+				profile.set_flag(StringName(flag_name))
+	var raw_boundaries: Variant = choice_data.get("sets_boundaries", [])
+	if raw_boundaries is Array:
+		for boundary_var: Variant in (raw_boundaries as Array):
+			var boundary_name: String = String(boundary_var).strip_edges()
+			if not boundary_name.is_empty():
+				profile.set_boundary(StringName(boundary_name))
+
+	var deltas_raw: Variant = choice_data.get("pillar_deltas", {})
+	if deltas_raw is Dictionary:
+		var deltas: Dictionary = deltas_raw as Dictionary
+		for raw_key: Variant in deltas.keys():
+			var pillar: NarrativeTypes.EmotionalPillar = _parse_pillar_enum(raw_key)
+			profile.apply_pillar_delta(pillar, float(deltas[raw_key]))
+
+	var sets_state_raw: Variant = choice_data.get("sets_state", {})
+	if sets_state_raw is Dictionary:
+		_apply_qualitative_state_map(sets_state_raw as Dictionary)
+
+	if not chapter_id.strip_edges().is_empty():
+		profile.set_flag(StringName("v10_choice_" + chapter_id.strip_edges()))
+	_state.state_epoch += 1
+	_commit_and_publish()
+
+
+func mark_v10_mainline_chapter_complete(chapter_id: String) -> void:
+	if _state == null or _state.profile == null:
+		return
+	var clean_id: String = chapter_id.strip_edges()
+	if clean_id.is_empty():
+		return
+	var flag_name: StringName = StringName("v10_chapter_done_" + clean_id)
+	if _state.profile.has_flag(flag_name):
+		return
+	_state.profile.set_flag(flag_name)
+	_state.state_epoch += 1
+	_commit_and_publish()
+
+
+func resume_v10_mainline_gate(gate_id: StringName) -> void:
+	if _phase != HoldPhase.V10_GATE or gate_id == &"" or gate_id != _v10_waiting_gate_id:
+		return
+	if _state == null or _state.profile == null:
+		return
+	_v10_waiting_gate_id = &""
+	var done_flag: StringName = StringName("v10_gate_done_" + String(gate_id))
+	if not _state.profile.has_flag(done_flag):
+		_state.profile.set_flag(done_flag)
+		_state.state_epoch += 1
+		_commit_and_publish()
+	_phase = HoldPhase.IDLE
+	_transition_after_event()
 
 
 func enter_free_roam_window(scene_id: String) -> void:
@@ -620,6 +780,24 @@ func get_v10_all_epilogue_bundles() -> Array[Dictionary]:
 			continue
 		out.append(_sanitize_v10_bundle_for_lock(cand.duplicate(true), locked))
 	return out
+
+
+func get_v10_postcard_for_route(route_id: String = "") -> Dictionary:
+	_ensure_v10_loaded()
+	var target_route: String = route_id.strip_edges().to_lower()
+	if target_route.is_empty():
+		target_route = String(active_route()).to_lower()
+	var locked: bool = is_family_boundary_locked()
+	for key: String in _v10_epilogues.keys():
+		var doc: Dictionary = _v10_epilogues[key]
+		if not doc.has("postcard_id"):
+			continue
+		if String(doc.get("route_id", "")).strip_edges().to_lower() != target_route:
+			continue
+		if locked and not _is_v10_entry_allowed_under_lock(doc):
+			return {}
+		return _sanitize_v10_bundle_for_lock(doc.duplicate(true), locked)
+	return {}
 
 
 func _ensure_v10_loaded() -> void:
@@ -904,6 +1082,7 @@ func _enter_event(event_id: StringName) -> void:
 	_resolved_choice_beats.clear()
 	_resolved_voice_beats.clear()
 	_pending_jump_beat_id = &""
+	_v10_waiting_gate_id = &""
 	_current_beat = null
 	_current_beat_index = -1
 
@@ -1024,6 +1203,80 @@ func _open_free_roam_or_transition() -> void:
 	_transition_after_event()
 
 
+func _can_run_v10_mainline() -> bool:
+	return (
+		_v10_mainline_bridge_enabled
+		and _state != null
+		and _state.run_mode == NarrativeTypes.RunMode.FULL_RUN
+		and v10_mainline_gate_requested.has_connections()
+	)
+
+
+func _v10_gates_for_event(event_id: StringName) -> Array[StringName]:
+	var out: Array[StringName] = []
+	if not V10_MAINLINE_GATES_AFTER_EVENT.has(event_id):
+		return out
+	var raw_gates: Array = V10_MAINLINE_GATES_AFTER_EVENT[event_id]
+	for raw_gate: Variant in raw_gates:
+		var gate_id: StringName = StringName(String(raw_gate))
+		if gate_id != &"":
+			out.append(gate_id)
+	return out
+
+
+func _next_pending_v10_gate_for_event(event_id: StringName) -> StringName:
+	if _state == null or _state.profile == null:
+		return &""
+	for gate_id: StringName in _v10_gates_for_event(event_id):
+		if not _state.profile.has_flag(StringName("v10_gate_done_" + String(gate_id))):
+			return gate_id
+	return &""
+
+
+func _pending_started_v10_gate_for_event(event_id: StringName) -> StringName:
+	if _state == null or _state.profile == null:
+		return &""
+	for gate_id: StringName in _v10_gates_for_event(event_id):
+		var started: bool = _state.profile.has_flag(StringName("v10_gate_started_" + String(gate_id)))
+		var done: bool = _state.profile.has_flag(StringName("v10_gate_done_" + String(gate_id)))
+		if started and not done:
+			return gate_id
+	return &""
+
+
+func _begin_v10_gate_wait(gate_id: StringName) -> void:
+	if gate_id == &"" or _state == null or _state.profile == null:
+		return
+	var started_flag: StringName = StringName("v10_gate_started_" + String(gate_id))
+	if not _state.profile.has_flag(started_flag):
+		_state.profile.set_flag(started_flag)
+		_state.state_epoch += 1
+		_commit_and_publish()
+	_phase = HoldPhase.V10_GATE
+	_v10_waiting_gate_id = gate_id
+	_hold_remaining_sec = 0.0
+	_active_hold_phase_name = &""
+	set_process(false)
+	v10_mainline_gate_requested.emit(gate_id)
+
+
+func _restore_v10_gate_context(event_id: StringName, gate_id: StringName) -> void:
+	var resolved: StringName = _resolve_event_id(event_id)
+	_current_event = _events_by_id.get(resolved, null) as SceneEventDef
+	_playable_beats.clear()
+	_current_beat_index = -1
+	_current_beat = null
+	_pending_jump_beat_id = &""
+	_completed_event_actions.clear()
+	_resolved_choice_beats.clear()
+	_resolved_voice_beats.clear()
+	_phase = HoldPhase.V10_GATE
+	_v10_waiting_gate_id = gate_id
+	_hold_remaining_sec = 0.0
+	_active_hold_phase_name = &""
+	set_process(false)
+
+
 func _transition_after_event() -> void:
 	if _current_event == null:
 		return
@@ -1033,6 +1286,11 @@ func _transition_after_event() -> void:
 			_commit_and_publish()
 
 	var finished_event: SceneEventDef = _current_event
+	if _can_run_v10_mainline():
+		var pending_gate: StringName = _next_pending_v10_gate_for_event(finished_event.event_id)
+		if pending_gate != &"":
+			_begin_v10_gate_wait(pending_gate)
+			return
 	var next_id: StringName = _select_next_event_id(finished_event)
 	if next_id != &"" and next_id != finished_event.event_id and _has_event(next_id):
 		_enter_event(next_id)
@@ -1240,6 +1498,7 @@ func _reset_runtime_cursors() -> void:
 	_active_hold_phase_name = &""
 	_in_free_roam_window = false
 	_free_roam_scene_id = ""
+	_v10_waiting_gate_id = &""
 	_paused_hold_was_processing = false
 	set_process(false)
 

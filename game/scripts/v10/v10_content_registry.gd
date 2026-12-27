@@ -53,6 +53,8 @@ var _vignettes: Array[Dictionary] = []
 
 var _rituals_by_scene: Dictionary = {}
 var _ritual_scene_aliases: Dictionary = {}
+var _micro_action_packs: Array[Dictionary] = []
+var _micro_action_pack_safe: Array[bool] = []
 var _deep_conversations: Array[Dictionary] = []
 var _epilogue_chapters: Array[Dictionary] = []
 var _linger_by_scene: Dictionary = {}
@@ -118,6 +120,8 @@ func clear() -> void:
 	_vignettes.clear()
 	_rituals_by_scene.clear()
 	_ritual_scene_aliases.clear()
+	_micro_action_packs.clear()
+	_micro_action_pack_safe.clear()
 	_deep_conversations.clear()
 	_epilogue_chapters.clear()
 	_linger_by_scene.clear()
@@ -425,6 +429,17 @@ func get_all_rituals(family_locked: bool = false) -> Array[Dictionary]:
 			if family_locked and not _is_entry_family_boundary_safe(ritual, true):
 				continue
 			result.append(ritual.duplicate(true))
+	return result
+
+
+func get_micro_action_packs(family_locked: bool = false) -> Array[Dictionary]:
+	_ensure_loaded()
+	var result: Array[Dictionary] = []
+	var count: int = _micro_action_packs.size()
+	for i: int in range(count):
+		if family_locked and i < _micro_action_pack_safe.size() and not _micro_action_pack_safe[i]:
+			continue
+		result.append(_micro_action_packs[i].duplicate(true))
 	return result
 
 
@@ -775,6 +790,12 @@ func get_inventory_summary() -> Dictionary:
 			var r_arr: Array = rv
 			total_rituals += r_arr.size()
 
+	var total_micro_actions: int = 0
+	for pack: Dictionary in _micro_action_packs:
+		var micro_var: Variant = pack.get("micro_actions", [])
+		if micro_var is Array:
+			total_micro_actions += (micro_var as Array).size()
+
 	var total_linger_thoughts: int = 0
 	for raw_lsk: Variant in _linger_by_scene.keys():
 		var lv: Variant = _linger_by_scene[raw_lsk]
@@ -814,6 +835,8 @@ func get_inventory_summary() -> Dictionary:
 		"vignette_beats_total": total_vignette_beats,
 		"ritual_scenes_count": _rituals_by_scene.size(),
 		"rituals_total": total_rituals,
+		"micro_action_packs_count": _micro_action_packs.size(),
+		"micro_actions_total": total_micro_actions,
 		"deep_conversations_count": _deep_conversations.size(),
 		"epilogue_chapters_count": _epilogue_chapters.size(),
 		"linger_scenes_count": _linger_by_scene.size(),
@@ -1041,6 +1064,11 @@ func _load_interactions() -> void:
 			continue
 		_file_counts[DIR_INTERACTIONS] = int(_file_counts[DIR_INTERACTIONS]) + 1
 		var stem: String = path.get_file().get_basename()
+		var pack_safe: bool = _is_entry_family_boundary_safe(doc, true)
+		var micro_var: Variant = doc.get("micro_actions", null)
+		if micro_var is Array:
+			_micro_action_packs.append(doc)
+			_micro_action_pack_safe.append(pack_safe)
 		var scene_id: String = _get_str(doc, "scene_id", stem).strip_edges()
 		if scene_id.is_empty():
 			scene_id = stem

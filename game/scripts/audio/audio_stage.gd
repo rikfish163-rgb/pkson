@@ -584,6 +584,13 @@ func get_voice_state() -> VoiceNoteViewState:
 	return _voice_note_player.state()
 
 
+func get_active_voice_duration_sec() -> float:
+	_ensure_rig()
+	if _voice_note_player == null:
+		return 0.0
+	return _voice_note_player.get_duration_sec()
+
+
 func get_manifest_summary() -> Dictionary:
 	return _manifest_summary.duplicate(true)
 

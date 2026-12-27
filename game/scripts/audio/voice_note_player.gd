@@ -112,15 +112,15 @@ func play_resolved(cue: VoiceCue, stream: AudioStream, metadata: Dictionary = {}
 	_cue_id = cue.cue_id if cue.cue_id != &"" else StringName(String(metadata.get("cue_id", "voice_note")))
 	_current_bus = _resolve_safe_voice_bus(cue.bus_name)
 	_target_volume_db = clampf(cue.volume_db, -24.0, 6.0)
-	_measured_rms_db = float(metadata.get("measured_rms_dbfs", -18.5))
+	_measured_rms_db = _metadata_float(metadata, "measured_rms_dbfs", -18.5)
 
-	var meta_hesitation: float = float(metadata.get("mid_pause_at_sec", 0.0))
+	var meta_hesitation: float = _metadata_float(metadata, "mid_pause_at_sec", 0.0)
 	if meta_hesitation > 0.0:
 		hesitation_pause_sec = meta_hesitation
 	_hesitation_fired = false
 
 	var stream_len: float = stream.get_length() if stream != null else 0.0
-	var meta_len: float = float(metadata.get("duration_sec", 0.0))
+	var meta_len: float = _metadata_float(metadata, "duration_sec", 0.0)
 	if stream_len > 0.05:
 		_duration_sec = stream_len
 	elif meta_len > 0.05:
@@ -320,6 +320,10 @@ func get_formatted_duration() -> String:
 
 func get_active_bus() -> StringName:
 	return _current_bus
+
+
+func get_duration_sec() -> float:
+	return _duration_sec
 
 
 func is_playing() -> bool:
@@ -530,6 +534,15 @@ func _make_paused_waveform() -> PackedFloat32Array:
 	for i: int in range(WAVEFORM_BAR_COUNT):
 		arr[i] = clampf(_waveform_profile[i] * 0.48, MIN_BAR_HEIGHT, 0.65)
 	return arr
+
+
+func _metadata_float(metadata: Dictionary, key: String, fallback: float) -> float:
+	var raw: Variant = metadata.get(key, null)
+	if raw is float or raw is int:
+		return float(raw)
+	if raw is String and (raw as String).is_valid_float():
+		return float(raw as String)
+	return fallback
 
 
 func _load_audio_stream(res_path: String) -> AudioStream:

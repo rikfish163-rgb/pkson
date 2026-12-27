@@ -145,6 +145,8 @@ func test_title_to_optional_story_exploration() -> bool:
 	var runtime: Node = root.get_node("StoryRuntime")
 	var audio: Node = root.get_node("AudioStage")
 	var player: VoiceNotePlayer = audio.call("get_voice_note_player")
+	if runtime.has_method("set_v10_mainline_bridge_enabled"):
+		runtime.call("set_v10_mainline_bridge_enabled", false)
 	runtime.call("set_instant_holds_for_tests", true)
 	enter_button.pressed.emit()
 	var tray: Node = main.get_node("CinemaHUD/FreeRoamCornerTray")
@@ -317,6 +319,8 @@ func test_title_to_optional_story_exploration() -> bool:
 	_assert_true(protect_button.disabled and protect_hint.text.begins_with("保护已开启"), "Enabling protection changes the action and its description together")
 	_assert_true(runtime.call("snapshot").profile.family_boundary_locked, "The visible lock reflects the story's recorded protection")
 	runtime.call("set_instant_holds_for_tests", false)
+	if runtime.has_method("set_v10_mainline_bridge_enabled"):
+		runtime.call("set_v10_mainline_bridge_enabled", true)
 	main.queue_free()
 	await process_frame
 	return true

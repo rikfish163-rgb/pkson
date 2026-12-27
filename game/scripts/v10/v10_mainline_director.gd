@@ -1783,7 +1783,7 @@ func _build_radio_chapters(gate: String, locked: bool) -> Array[Dictionary]:
 					"beat_id": sid,
 					"kind": "dialogue",
 					"subtitle": caption,
-					"thought_text": host_intro,
+					"thought_text": "",
 					"duration_sec": maxf(1.2, _float_or(_first_value(seg, ["duration_sec"]), 3.0)),
 					"audio_channel": "radio",
 					"v10_voice_line_id": _first_text(seg, ["voice_id", "id"], sid),
@@ -2129,11 +2129,15 @@ func _build_diary_chapters(gate: String, locked: bool) -> Array[Dictionary]:
 		var thought: String = _first_text(entry, ["thought_text"], "")
 		if title.is_empty() and subtitle.is_empty() and thought.is_empty():
 			continue
+		var diary_subtitle: String = title if not title.is_empty() else subtitle
+		var diary_thought: String = thought
+		if not title.is_empty() and not subtitle.is_empty():
+			diary_thought = subtitle if thought.is_empty() else "%s %s" % [subtitle, thought]
 		raw_beats.append({
 			"beat_id": eid,
 			"kind": "dialogue",
-			"subtitle": title if not title.is_empty() else subtitle,
-			"thought_text": subtitle if not title.is_empty() and not subtitle.is_empty() else thought,
+			"subtitle": diary_subtitle,
+			"thought_text": diary_thought,
 			"speaker_display": "",
 			"duration_sec": 2.0,
 			"family_boundary_safe": bool(entry.get("family_boundary_safe", true)),
@@ -2319,11 +2323,21 @@ func _normalize_chapter_beats(
 			["subtitle", "line_text", "text", "display_caption", "transcript", "caption", "whisper_text", "voice_caption"],
 			""
 		)
-		var thought_raw: String = _first_text(
+		var thought_base: String = _first_text(
 			raw,
-			["thought_text", "inner_thought", "mandarin_gloss", "host_intro", "action_cue", "action_note", "action_hint", "stage_action", "prompt"],
-			default_thought
+			["thought_text", "inner_thought", "mandarin_gloss", "host_intro", "prompt"],
+			""
 		)
+		var action_extra: String = _first_text(
+			raw,
+			["stage_action", "action_cue", "action_note", "action_hint"],
+			""
+		)
+		var thought_raw: String = thought_base
+		if not action_extra.is_empty() and action_extra != sub_raw and not thought_base.contains(action_extra):
+			thought_raw = action_extra if thought_base.is_empty() else "%s %s" % [thought_base, action_extra]
+		if thought_raw.is_empty() and not default_thought.is_empty():
+			thought_raw = default_thought
 		var stage_action: String = _first_text(raw, ["stage_action", "visual_state_after", "action_note"], "")
 		if use_boundary_alt:
 			if not alt_text_raw.is_empty():

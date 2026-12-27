@@ -317,6 +317,8 @@ func test_all_mainline_voice_beats_resolve_to_packaged_audio() -> bool:
 	var voice_resolved: int = 0
 	var radio_total: int = 0
 	var radio_resolved: int = 0
+	var reply_voice_total: int = 0
+	var reply_voice_resolved: int = 0
 	for route: String in ROUTES:
 		for gate_id: StringName in V10MainlineDirector.GATE_ORDER:
 			for chapter: Dictionary in director.build_gate_program(String(gate_id), route, false):
@@ -328,30 +330,44 @@ func test_all_mainline_voice_beats_resolve_to_packaged_audio() -> bool:
 					for key: String in ["v10_voice_line_id", "voice_id", "voice_key", "voice_res_path"]:
 						if not String(beat.get(key, "")).strip_edges().is_empty():
 							has_voice = true
-					if not has_voice:
-						continue
-					voice_total += 1
-					var payload: Dictionary = {}
-					if beat.get("audio_payload") is Dictionary:
-						payload = beat.get("audio_payload") as Dictionary
-					var hint: Dictionary = beat.duplicate(true)
-					for p_key: Variant in payload.keys():
-						if not hint.has(p_key):
-							hint[p_key] = payload[p_key]
-					var lookup_key: String = String(beat.get(
-						"v10_voice_line_id",
-						beat.get("voice_id", beat.get("voice_key", beat.get("beat_id", "")))
-					))
-					var resolved_path: String = String(bridge.resolve_v10_voice_path(StringName(lookup_key), hint))
-					if not resolved_path.is_empty() and (FileAccess.file_exists(resolved_path) or ResourceLoader.exists(resolved_path)):
-						voice_resolved += 1
-					if String(beat.get("audio_channel", "")) == "radio":
-						radio_total += 1
-						if not resolved_path.is_empty():
-							radio_resolved += 1
+					if has_voice:
+						voice_total += 1
+						var payload: Dictionary = {}
+						if beat.get("audio_payload") is Dictionary:
+							payload = beat.get("audio_payload") as Dictionary
+						var hint: Dictionary = beat.duplicate(true)
+						for p_key: Variant in payload.keys():
+							if not hint.has(p_key):
+								hint[p_key] = payload[p_key]
+						var lookup_key: String = String(beat.get(
+							"v10_voice_line_id",
+							beat.get("voice_id", beat.get("voice_key", beat.get("beat_id", "")))
+						))
+						var resolved_path: String = String(bridge.resolve_v10_voice_path(StringName(lookup_key), hint))
+						if not resolved_path.is_empty() and (FileAccess.file_exists(resolved_path) or ResourceLoader.exists(resolved_path)):
+							voice_resolved += 1
+						if String(beat.get("audio_channel", "")) == "radio":
+							radio_total += 1
+							if not resolved_path.is_empty():
+								radio_resolved += 1
+					for choice_var: Variant in (beat.get("choices", []) as Array):
+						if not (choice_var is Dictionary):
+							continue
+						var choice: Dictionary = choice_var as Dictionary
+						var reply_voice_id: String = String(choice.get("reply_voice_line_id", "")).strip_edges()
+						if reply_voice_id.is_empty():
+							continue
+						reply_voice_total += 1
+						var reply_path: String = String(bridge.resolve_v10_voice_path(StringName(reply_voice_id), choice))
+						if reply_path.is_empty() and not String(choice.get("reply_voice_key", "")).is_empty():
+							reply_path = String(bridge.resolve_v10_voice_path(StringName(String(choice.get("reply_voice_key", ""))), choice))
+						if not reply_path.is_empty() and (FileAccess.file_exists(reply_path) or ResourceLoader.exists(reply_path)):
+							reply_voice_resolved += 1
 	_assert_true(voice_total >= 2000, "all six route programs contain a rich real-voice footprint (%s beats)" % str(voice_total))
 	_assert_eq(voice_resolved, voice_total, "every route mainline voice/radio/WeChat beat resolves to a packaged real OGG")
 	_assert_eq(radio_resolved, radio_total, "all scheduled radio beats resolve to real collected-voice audio")
+	_assert_true(reply_voice_total >= 50, "authored choice replies carry real voice lines")
+	_assert_eq(reply_voice_resolved, reply_voice_total, "every authored choice reply voice resolves to a packaged OGG")
 	bridge.queue_free()
 	director.queue_free()
 	await process_frame

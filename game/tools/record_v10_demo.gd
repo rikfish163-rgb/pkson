@@ -49,6 +49,8 @@ var _workbench_3d: Keepsake3DWorkbench = null
 var _gesture_ribbon: GestureMemoryRibbon = null
 var _epilogue_composer: V10EpilogueLetterComposer = null
 var _spawned_v10_nodes: Array[Node] = []
+var _demo_guide_root: Control = null
+var _demo_guide_label: Label = null
 
 var _dialogue_player: AudioStreamPlayer = null
 var _diegetic_player: AudioStreamPlayer = null
@@ -119,6 +121,7 @@ func _run_v10_demo() -> void:
 		return
 
 	_ensure_v10_nodes()
+	_ensure_demo_guide()
 	_setup_demo_audio_players()
 	_configure_demo_settings()
 
@@ -126,6 +129,7 @@ func _run_v10_demo() -> void:
 
 	await _sec_01_title()
 	await _sec_02_rain_bus_and_glass_wipe()
+	await _sec_03_active_story_choice()
 	await _sec_03_autonomous_free_roam(ledger)
 	await _sec_04_wechat_phone_and_voice_note(ledger)
 	await _sec_05_late_night_radio_6_stations()
@@ -275,6 +279,7 @@ func _configure_demo_settings() -> void:
 func _sec_01_title() -> void:
 	_mark("v10_01_title_warm_window")
 	_reset_all_overlays(true)
+	_demo_guide("玩法展示", "12–18 分钟互动叙事 · 点选、划词、停留和倾听都会留下回应。")
 	_stage.load_stage(SceneStage25D.STAGE_TITLE, {}, int(NarrativeTypes.LightingMood.WARM_LAMP))
 	_set_ambience(&"amb_rain_night", 0)
 	_title_ui.render(false, "给明天留一份", "进入", "继续", "Save Some for Tomorrow")
@@ -291,6 +296,7 @@ func _sec_01_title() -> void:
 func _sec_02_rain_bus_and_glass_wipe() -> void:
 	_mark("v10_02_prologue_rain_bus_wipe")
 	_reset_all_overlays(false)
+	_demo_guide("序章 · 先看你会怎么照顾自己", "点选你的反应。这里没有标准答案，故事会记住你的选择。")
 	_pause_ui.set_corner_icon_visible(true)
 	_stage.transition_to(SceneStage25D.STAGE_COMMUTE_STORE, {}, false, int(NarrativeTypes.LightingMood.RAIN_NIGHT))
 	_set_ambience(&"amb_rain_night", 0)
@@ -338,10 +344,42 @@ func _sec_02_rain_bus_and_glass_wipe() -> void:
 
 
 # ------------------------------------------------------------------------------
+# Section 3 (21.0s - 30.0s): Active story choice — Cross out the old habit
+# ------------------------------------------------------------------------------
+func _sec_03_active_story_choice() -> void:
+	_mark("v10_03_active_story_choice")
+	_demo_guide("第一幕 · 爱自己", "划掉“做完再吃”，或点下方等效按钮。选择后会出现专属回应。")
+	_stage.transition_to(
+		SceneStage25D.STAGE_NIGHT_DESK,
+		{&"prop_desk_lamp": &"high", &"prop_noodle_bowl": &"hot", &"prop_phone": &"idle"},
+		true,
+		int(NarrativeTypes.LightingMood.WARM_LAMP)
+	)
+	_set_ambience(&"amb_room_warm", 1)
+	_stage.set_camera_cue(&"cam_desk", true)
+	_subtitle_ui.show_line("工作群又亮了。肚子也叫了。", "", true)
+	_choices_ui.present_items(
+		[&"A1_1_05_PHONE", &"A1_1_05_LAMP", &"A1_1_05_TV"],
+		["扣下手机", "开台灯", "开小声电视"],
+		true,
+		{"choice_id": &"A1_1_05_PHONE", "phrase": "做完再吃"}
+	)
+	await _hold_sec(2.5, Vector2(-0.04, 0.02), Vector2(0.10, -0.01))
+	await _stroke_phrase_choice()
+	_choices_ui.dismiss(true)
+	_stage.set_prop_state(&"prop_phone", &"face_down")
+	_subtitle_ui.show_line("先吃饭。我去接壶水。", "", true)
+	await _hold_sec(2.8, Vector2(0.10, -0.01), Vector2(0.0, 0.02))
+	_subtitle_ui.clear(true)
+	await _hold_sec(0.7, Vector2(0.0, 0.02), Vector2(0.0, 0.0))
+
+
+# ------------------------------------------------------------------------------
 # Section 3 (21.0s - 36.0s): Autonomous Free-Roam Exploration
 # ------------------------------------------------------------------------------
 func _sec_03_autonomous_free_roam(ledger: WarmthLedgerState) -> void:
 	_mark("v10_03_autonomous_free_roam")
+	_demo_guide("停留空间 · 在房间里听完回应", "点两个物件，听它们说完，再点“继续剧情”回到主线。")
 	_stage.transition_to(
 		SceneStage25D.STAGE_NIGHT_DESK,
 		{&"prop_desk_lamp": &"high", &"prop_noodle_bowl": &"hot", &"prop_tangerine": &"peeled"},
@@ -410,6 +448,7 @@ func _sec_03_autonomous_free_roam(ledger: WarmthLedgerState) -> void:
 # ------------------------------------------------------------------------------
 func _sec_04_wechat_phone_and_voice_note(ledger: WarmthLedgerState) -> void:
 	_mark("v10_04_wechat_voice_note")
+	_demo_guide("第三幕 · 被人爱", "语音可以暂停，也可以安静放下手机。被照顾不需要立刻还回去。")
 	_guidance_ui.set_modal_active(true, false)
 	_corner_tray.set_modal_active(true, false)
 	_corner_tray.clear_phone_unread()
@@ -465,6 +504,7 @@ func _sec_04_wechat_phone_and_voice_note(ledger: WarmthLedgerState) -> void:
 # ------------------------------------------------------------------------------
 func _sec_05_late_night_radio_6_stations() -> void:
 	_mark("v10_05_late_night_radio_6stations")
+	_demo_guide("可选探索 · 旧收音机", "收音机、手机和手记是可选停留，不会替代主线。")
 	_stage.transition_to(
 		SceneStage25D.STAGE_DUSK_KITCHEN,
 		{&"prop_thermos": &"hot", &"prop_warm_bag": &"hot"},
@@ -507,6 +547,7 @@ func _sec_05_late_night_radio_6_stations() -> void:
 # ------------------------------------------------------------------------------
 func _sec_06_3d_glb_keepsake_workbench(ledger: WarmthLedgerState) -> void:
 	_mark("v10_06_3d_glb_workbench")
+	_demo_guide("留下具体的东西", "转一转物件，记住这次被照顾的细节。")
 	_play_ui_sfx(&"sfx_paper_rustle")
 	_workbench_3d.open_workbench("noodle_bowl_3d", false)
 	_workbench_3d.set_inscription("热汤面碗", "周五夜里先吃一口热的。", "手作 3D 纪念物件")
@@ -539,6 +580,7 @@ func _sec_06_3d_glb_keepsake_workbench(ledger: WarmthLedgerState) -> void:
 # ------------------------------------------------------------------------------
 func _sec_07_act4_wax_seal_ribbon_and_epilogue(ledger: WarmthLedgerState) -> void:
 	_mark("v10_07_act4_wax_seal_ribbon_epilogue")
+	_demo_guide("第四幕 · 爱别人", "最后留下你愿意说的一句话。故事从“先照顾自己”走到“把照顾递出去”。")
 	_guidance_ui.set_free_roam_active(false, true)
 	_corner_tray.set_free_roam_active(false, true)
 	_pause_ui.set_corner_icon_visible(false)
@@ -626,6 +668,38 @@ func _animate_condensation_wipe_with_ribbon(duration_sec: float) -> void:
 		prev_uv = next_uv
 		_set_parallax_pointer(Vector2(lerpf(-0.12, 0.14, progress), 0.02))
 		await _step_frames(1)
+
+
+func _stroke_phrase_choice() -> void:
+	await _step_frames(2)
+	var phrase: Control = _choices_ui.find_child("PhraseStroke", true, false) as Control
+	if phrase == null or not phrase.is_visible_in_tree():
+		return
+	var rect: Rect2 = phrase.get_global_rect()
+	var start_pos := Vector2(rect.position.x + 5.0, rect.get_center().y)
+	var end_pos := Vector2(rect.end.x - 5.0, rect.get_center().y)
+	_push_mouse_button(start_pos, true)
+	var steps: int = 18
+	for i: int in range(steps):
+		var t: float = float(i + 1) / float(steps)
+		var pos := start_pos.lerp(end_pos, t)
+		var motion := InputEventMouseMotion.new()
+		motion.position = pos
+		motion.global_position = pos
+		motion.relative = pos - (start_pos if i == 0 else start_pos.lerp(end_pos, float(i) / float(steps)))
+		motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+		root.push_input(motion, true)
+		await _step_frames(1)
+	_push_mouse_button(end_pos, false)
+
+
+func _push_mouse_button(position: Vector2, pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.position = position
+	event.global_position = position
+	event.pressed = pressed
+	root.push_input(event, true)
 
 
 func _orbit_workbench_sec(seconds: float, total_yaw_deg: float, total_pitch_deg: float) -> void:
@@ -717,6 +791,8 @@ func _reset_all_overlays(immediate: bool) -> void:
 	_workbench_3d.close_workbench()
 	_gesture_ribbon.stop_morning_replay(immediate)
 	_epilogue_composer.close_composer()
+	if _demo_guide_root != null:
+		_demo_guide_root.visible = true
 
 
 func _hold_sec(seconds: float, pointer_from: Vector2, pointer_to: Vector2) -> void:
@@ -785,6 +861,50 @@ func _mark(section_id: String) -> void:
 
 func _autoload(singleton_name: String) -> Node:
 	return root.get_node_or_null(singleton_name)
+
+
+func _ensure_demo_guide() -> void:
+	if _demo_guide_root != null and is_instance_valid(_demo_guide_root):
+		return
+	_demo_guide_root = Control.new()
+	_demo_guide_root.name = "GameplayDemoGuide"
+	_demo_guide_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_demo_guide_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_demo_guide_root.z_index = 200
+	_hud_layer.add_child(_demo_guide_root)
+
+	var panel := PanelContainer.new()
+	panel.position = Vector2(30.0, 26.0)
+	panel.size = Vector2(520.0, 92.0)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.06, 0.08, 0.11, 0.78)
+	style.border_color = Color(0.95, 0.71, 0.43, 0.70)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 16.0
+	style.content_margin_right = 16.0
+	style.content_margin_top = 10.0
+	style.content_margin_bottom = 10.0
+	panel.add_theme_stylebox_override("panel", style)
+	_demo_guide_root.add_child(panel)
+
+	_demo_guide_label = Label.new()
+	_demo_guide_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_demo_guide_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_demo_guide_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_demo_guide_label.add_theme_font_size_override("font_size", 17)
+	_demo_guide_label.add_theme_color_override("font_color", Color("fff4df"))
+	_demo_guide_label.add_theme_color_override("font_shadow_color", Color(0.02, 0.03, 0.04, 0.75))
+	_demo_guide_label.add_theme_constant_override("shadow_offset_x", 1)
+	_demo_guide_label.add_theme_constant_override("shadow_offset_y", 1)
+	panel.add_child(_demo_guide_label)
+
+
+func _demo_guide(chapter: String, instruction: String) -> void:
+	if _demo_guide_label == null:
+		return
+	_demo_guide_label.text = "%s\n%s\n爱自己  →  理解爱  →  被人爱  →  爱别人" % [chapter, instruction]
 
 
 func _record_error(message: String) -> void:

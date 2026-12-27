@@ -1,0 +1,139 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "extra_thread_06_radio_listeners",
+  "pack_title": "午夜93.4听友群",
+  "family_boundary_safe": true,
+  "threads": [
+    {
+      "thread_id": "thread_radio_934_listeners",
+      "contact_id": "radio_934_listeners",
+      "contact_name": "午夜93.4听友群",
+      "is_group": true,
+      "avatar_tag": "group_radio_934",
+      "route_ref": "community",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 2,
+      "last_preview": "老广阿叔：[语音] 以前香港嗰啲電影...",
+      "turns": [
+        {
+          "turn_id": "rad934_t01",
+          "sender": "group_member",
+          "speaker_id": "night_radio_host",
+          "speaker_name": "主播林深",
+          "kind": "text",
+          "text": "刚播完这首粤语老歌，外头雨还没停。",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "rad934_t02",
+          "sender": "group_member",
+          "speaker_id": "guning",
+          "speaker_name": "顾宁",
+          "kind": "text",
+          "text": "[图片] 车窗上全是水珠，路灯糊成一团。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "rad934_t03",
+          "sender": "group_member",
+          "speaker_id": "cantonese_uncle",
+          "speaker_name": "老广阿叔",
+          "kind": "voice",
+          "v10_voice_line_id": "yue_male_004",
+          "voice_res_path": "res://assets/audio/voices/radio_and_life/yue_male_004.ogg",
+          "transcript": "以前香港嗰啲電影同埋電視劇都係粵語字幕",
+          "mandarin_gloss": "以前香港那些电影和电视剧都是粤语字幕。",
+          "duration_sec": 3.92,
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "rad934_t04",
+          "sender": "group_member",
+          "speaker_id": "azhen",
+          "speaker_name": "热粥铺·阿珍",
+          "kind": "text",
+          "text": "这前奏一响，像回到以前骑楼下躲雨。",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "rad934_t05",
+          "sender": "group_member",
+          "speaker_id": "listener_alin",
+          "speaker_name": "夜班阿林",
+          "kind": "voice",
+          "v10_voice_line_id": "yue_male_007",
+          "voice_res_path": "res://assets/audio/voices/radio_and_life/yue_male_007.ogg",
+          "transcript": "我之前係遇過噉嘅例子不過而家醒唔起",
+          "mandarin_gloss": "我之前遇过这样的曲子，不过现在想不起。",
+          "duration_sec": 3.43,
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "rad934_t06",
+          "sender": "group_member",
+          "speaker_id": "night_radio_host",
+          "speaker_name": "主播林深",
+          "kind": "text",
+          "text": "歌单我发群公告了，B面第二首就是。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "rad934_t07",
+          "sender": "group_member",
+          "speaker_id": "qiaoqiao",
+          "speaker_name": "乔乔",
+          "kind": "text",
+          "text": "[图片] 阳台玻璃起雾了，顺手拍一张。",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "rad934_t08",
+          "sender": "group_member",
+          "speaker_id": "night_radio_host",
+          "speaker_name": "主播林深",
+          "kind": "text",
+          "text": "还在路上的听友慢点走，下一首放纯音乐。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "rad934_t09",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "rad934_c1_window",
+              "label": "发张窗外雨景",
+              "is_silent": false,
+              "reply_text": "[图片] 书桌窗外也在下，雨声挺轻。",
+              "consequence_note": "主播点了个赞，收音机里切进了吉他前奏。",
+              "contact_followup": "主播林深：这扇窗的灯光很暖，晚安。",
+              "sets_flag": "wechat_radio934_shared_photo"
+            },
+            {
+              "choice_id": "rad934_c2_save_song",
+              "label": "记下那首老歌",
+              "is_silent": false,
+              "reply_text": "刚那首粤语歌真好听，我去存一下。",
+              "consequence_note": "你把歌名抄在便签角，雨点还在敲窗沿。",
+              "contact_followup": "老广阿叔：呢首百听不厌，落雨听最啱。",
+              "sets_flag": "wechat_radio934_saved_song"
+            },
+            {
+              "choice_id": "rad934_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "把手机调成静音放回桌角，只留收音机亮着。",
+              "contact_followup": null,
+              "sets_flag": "wechat_radio934_listened_quietly"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

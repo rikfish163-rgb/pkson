@@ -1,0 +1,277 @@
+{
+  "schema": "pkson.v10.street_encounter.v1",
+  "encounter_id": "encounter_01_elevator_pause",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "title": "电梯口的一分钟",
+  "boundary_safe": true,
+  "family_boundary_safe": true,
+  "speakers": [
+    {
+      "speaker_id": "zhoushu",
+      "display_name": "周叔",
+      "character_voice_key": "zhoushu",
+      "anchor_ogg": "res://assets/audio/voices/anchors/zhoushu.ogg"
+    },
+    {
+      "speaker_id": "cantonese_uncle",
+      "display_name": "粤语街坊阿叔",
+      "character_voice_key": "cantonese_uncle",
+      "anchor_ogg": "res://assets/audio/voices/anchors/cantonese_uncle.ogg"
+    },
+    {
+      "speaker_id": "player",
+      "display_name": "我",
+      "character_voice_key": "player_silent",
+      "anchor_ogg": null
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "enc01_b01",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "老电梯显示灯停在五楼。",
+      "duration_sec": 2.2,
+      "sfx_id": "sfx_rain_awning_drip",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b02",
+      "kind": "dialogue",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "zhoushu",
+      "v10_voice_line_id": "p0_voice_laozhou",
+      "subtitle": "刚才跳闸，电梯在重启呢。",
+      "duration_sec": 2.8,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b03",
+      "kind": "dialogue",
+      "speaker_id": "cantonese_uncle",
+      "character_voice_key": "cantonese_uncle",
+      "v10_voice_line_id": "a2_cantonese_uncle",
+      "subtitle": "等陣先啦，唔好急住撳。",
+      "mandarin_gloss": "等一下吧，别急着按。",
+      "duration_sec": 2.5,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b04",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "阿叔手里拎着两把滴水的伞。",
+      "duration_sec": 2.3,
+      "sfx_id": "sfx_umbrella_drip",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b05",
+      "kind": "dialogue",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "zhoushu",
+      "v10_voice_line_id": "a3_vo_zhou",
+      "subtitle": "伞放墙角，免得一会滑倒。",
+      "duration_sec": 2.7,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b06",
+      "kind": "choice_prompt",
+      "speaker_id": "player",
+      "subtitle": "电梯数字跳回了四楼。",
+      "choices": [
+        {
+          "choice_id": "enc01_c1_hold",
+          "label": "按住开门键",
+          "is_silent": false,
+          "reply_subtitle": "（伸手替他们挡住电梯门）",
+          "consequence_flag": "held_elevator_door"
+        },
+        {
+          "choice_id": "enc01_c1_stairs",
+          "label": "走楼梯上去",
+          "is_silent": true,
+          "reply_subtitle": "我走楼梯，你们先上。",
+          "consequence_flag": "took_stairs_quietly"
+        }
+      ],
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b07",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "铁门哗啦一声滑开了。",
+      "duration_sec": 2.0,
+      "sfx_id": "sfx_metal_door_click",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b08",
+      "kind": "dialogue",
+      "speaker_id": "cantonese_uncle",
+      "character_voice_key": "cantonese_uncle",
+      "v10_voice_line_id": "a2_cantonese_uncle",
+      "subtitle": "唔該晒，入嚟企埋啲。",
+      "mandarin_gloss": "谢谢啦，进来站着吧。",
+      "duration_sec": 2.4,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b09",
+      "kind": "dialogue",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "zhoushu",
+      "v10_voice_line_id": "a2_zhou_balcony",
+      "subtitle": "今晚风大，阳台窗关了没？",
+      "duration_sec": 2.8,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b10",
+      "kind": "dialogue",
+      "speaker_id": "player",
+      "character_voice_key": "player_silent",
+      "v10_voice_line_id": null,
+      "subtitle": "出门前扣上了。",
+      "duration_sec": 2.1,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b11",
+      "kind": "dialogue",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "zhoushu",
+      "v10_voice_line_id": "a3_vo_zhou",
+      "subtitle": "那就好，省得半夜爬起来。",
+      "duration_sec": 2.7,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b12",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "轿厢晃了一下，慢慢往上。",
+      "duration_sec": 2.4,
+      "sfx_id": "sfx_hallway_light_buzz",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b13",
+      "kind": "dialogue",
+      "speaker_id": "cantonese_uncle",
+      "character_voice_key": "cantonese_uncle",
+      "v10_voice_line_id": "a2_cantonese_uncle",
+      "subtitle": "三樓樓梯燈聽日換膽啦。",
+      "mandarin_gloss": "三楼楼道灯明天换灯泡。",
+      "duration_sec": 2.6,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b14",
+      "kind": "dialogue",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "zhoushu",
+      "v10_voice_line_id": "p0_voice_laozhou",
+      "subtitle": "嗯，刚才老刘拿了两个新灯泡。",
+      "duration_sec": 2.9,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b15",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "四楼到了，指示灯叮一声。",
+      "duration_sec": 2.2,
+      "sfx_id": "sfx_elevator_chime",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b16",
+      "kind": "choice_prompt",
+      "speaker_id": "player",
+      "subtitle": "门开了，楼道里亮着黄灯。",
+      "choices": [
+        {
+          "choice_id": "enc01_c2_bye",
+          "label": "说声晚上好",
+          "is_silent": false,
+          "reply_subtitle": "周叔阿叔，先回屋了。",
+          "consequence_flag": "said_bye_elevator"
+        },
+        {
+          "choice_id": "enc01_c2_step",
+          "label": "侧身让门",
+          "is_silent": false,
+          "reply_subtitle": "（按住开门键等他们出去）",
+          "consequence_flag": "stepped_aside_elevator"
+        },
+        {
+          "choice_id": "enc01_c2_quiet",
+          "label": "点头就走",
+          "is_silent": true,
+          "reply_subtitle": "（朝两人点点头，拐进走廊）",
+          "consequence_flag": "quiet_nod_elevator"
+        }
+      ],
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b17",
+      "kind": "dialogue",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "zhoushu",
+      "v10_voice_line_id": "a3_vo_zhou",
+      "subtitle": "早点休息，明天雨大概小了。",
+      "duration_sec": 2.8,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b18",
+      "kind": "dialogue",
+      "speaker_id": "cantonese_uncle",
+      "character_voice_key": "cantonese_uncle",
+      "v10_voice_line_id": "a2_cantonese_uncle",
+      "subtitle": "慢慢行，早啲唞。",
+      "mandarin_gloss": "慢慢走，早点休息。",
+      "duration_sec": 2.1,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b19",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "电梯门在身后合上了。",
+      "duration_sec": 2.3,
+      "sfx_id": "sfx_door_close_soft",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b20",
+      "kind": "inner_thought",
+      "speaker_id": "player",
+      "subtitle": "钥匙插进锁孔，一下就开了。",
+      "thought_text": "不用找话题，站着等一分钟也挺好。",
+      "duration_sec": 2.8,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b21",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "走廊雨声隔在了门外。",
+      "duration_sec": 2.4,
+      "sfx_id": "sfx_rain_window_soft",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc01_b22",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "玄关的灯温温地亮着。",
+      "duration_sec": 2.2,
+      "boundary_safe": true
+    }
+  ]
+}

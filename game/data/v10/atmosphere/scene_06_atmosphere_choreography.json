@@ -1,0 +1,153 @@
+{
+  "schema": "pkson.v10.atmosphere_choreography.v1",
+  "scene_id": "scene_06_rainy_balcony_pothos",
+  "display_title": "雨后老阳台",
+  "mood_tag": "rain_afterglow_courtyard_quiet",
+  "family_boundary_safe": true,
+  "lighting_palette": {
+    "lum_mean_target": 0.34,
+    "lum_min": 0.24,
+    "lum_max": 0.62,
+    "cool_ambient_ratio": 0.56,
+    "warm_practical_kelvin": 2700,
+    "swatches": {
+      "rain_shadow_floor": "#24303D",
+      "courtyard_slate": "#364A5B",
+      "wet_tile_midtone": "#5E6B73",
+      "plaster_wall_cool": "#85897E",
+      "pothos_leaf_wet": "#5F8349",
+      "bamboo_pole_warm": "#A98E63",
+      "doorway_amber_spill": "#EAB56A",
+      "fogged_glass_glow": "#F2CFA0",
+      "terracotta_pot_accent": "#AE6244"
+    }
+  },
+  "shader_uniforms": {
+    "pulse_preset": "balcony_rain_breeze",
+    "rain_streak_intensity": 0.28,
+    "rain_drip_rate": 0.42,
+    "condensation_fog_alpha": 0.36,
+    "warm_doorlight_spill": 0.64,
+    "steam_curl_alpha": 0.08,
+    "dust_mote_density": 0.05,
+    "breeze_sway_amplitude": 0.24,
+    "canvas_modulate_rgb": [0.89, 0.91, 0.94]
+  },
+  "camera_choreography": {
+    "resting_zoom": 1.0,
+    "default_inspect_zoom": 1.09,
+    "max_pan_px": [36.0, 18.0],
+    "drift_period_sec": 24.0,
+    "smoothing_rate": 4.2,
+    "inspect_zoom_points": [
+      {
+        "hotspot_id": "hs_dripping_pothos_vine",
+        "anchor_norm": [0.16, 0.42],
+        "zoom_target": 1.1,
+        "caption_hint": "叶尖垂水"
+      },
+      {
+        "hotspot_id": "hs_hanging_shirts",
+        "anchor_norm": [0.3, 0.34],
+        "zoom_target": 1.08,
+        "caption_hint": "檐下湿衣"
+      },
+      {
+        "hotspot_id": "hs_bamboo_clothes_pole",
+        "anchor_norm": [0.38, 0.2],
+        "zoom_target": 1.07,
+        "caption_hint": "竹竿铁钩"
+      },
+      {
+        "hotspot_id": "hs_stray_cat_bowl",
+        "anchor_norm": [0.66, 0.56],
+        "zoom_target": 1.1,
+        "caption_hint": "窗台猫碗"
+      },
+      {
+        "hotspot_id": "hs_neighbor_windows",
+        "anchor_norm": [0.72, 0.26],
+        "zoom_target": 1.06,
+        "caption_hint": "对楼灯窗"
+      },
+      {
+        "hotspot_id": "hs_balcony_door_glass",
+        "anchor_norm": [0.8, 0.64],
+        "zoom_target": 1.08,
+        "caption_hint": "起雾门玻"
+      }
+    ]
+  },
+  "ambient_sound_cues": [
+    {
+      "cue_id": "amb_06_post_rain_courtyard",
+      "bus": "Ambience",
+      "asset_ref": "amb_rain_night",
+      "volume_db": -16.0,
+      "loop": true,
+      "interval_sec": [0.0, 0.0],
+      "description": "雨后老院子低频湿气与远处树叶沙沙声"
+    },
+    {
+      "cue_id": "sfx_06_awning_drip",
+      "bus": "SFX",
+      "asset_ref": "sfx_water_pour",
+      "volume_db": -18.0,
+      "loop": false,
+      "interval_sec": [8.0, 18.0],
+      "description": "雨棚边沿偶发的单滴水珠落点"
+    },
+    {
+      "cue_id": "sfx_06_bamboo_hanger_tick",
+      "bus": "SFX",
+      "asset_ref": "sfx_switch_click",
+      "volume_db": -22.0,
+      "loop": false,
+      "interval_sec": [14.0, 28.0],
+      "description": "晚风轻晃竹竿时衣架铁丝轻碰声"
+    },
+    {
+      "cue_id": "sfx_06_glass_fog_wipe",
+      "bus": "SFX",
+      "asset_ref": "sfx_glass_wipe",
+      "volume_db": -17.0,
+      "loop": false,
+      "interval_sec": [0.0, 0.0],
+      "description": "指腹擦过阳台起雾推拉门玻璃"
+    },
+    {
+      "cue_id": "diegetic_06_courtyard_radio_bleed",
+      "bus": "Voice_Diegetic",
+      "asset_ref": "sfx_radio_tune",
+      "volume_db": -24.0,
+      "loop": false,
+      "interval_sec": [26.0, 48.0],
+      "description": "对楼窗缝隐约飘来的夜间慢电台底噪"
+    },
+    {
+      "cue_id": "bgm_06_rain_night_felt",
+      "bus": "MusicDuck",
+      "asset_ref": "bgm_rain_night_felt",
+      "volume_db": -24.0,
+      "loop": true,
+      "interval_sec": [0.0, 0.0],
+      "description": "雨夜毛毡钢琴温和铺底"
+    }
+  ],
+  "reduced_motion_fallback": {
+    "drift_enabled": false,
+    "zoom_enabled": false,
+    "pulse_multiplier": 1.0,
+    "pan_offset_px": [0.0, 0.0],
+    "resting_zoom": 1.0,
+    "shader_overrides": {
+      "rain_streak_intensity": 0.12,
+      "rain_drip_rate": 0.0,
+      "condensation_fog_alpha": 0.36,
+      "warm_doorlight_spill": 0.64,
+      "steam_curl_alpha": 0.0,
+      "dust_mote_density": 0.0,
+      "breeze_sway_amplitude": 0.0
+    }
+  }
+}

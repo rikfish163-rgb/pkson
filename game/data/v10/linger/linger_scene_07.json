@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "thoughts": [
+    {
+      "thought_id": "linger_07_01",
+      "trigger_after_sec": 15,
+      "weather_mood": "post_rain_dusk",
+      "line_text": "自提柜散热风扇嗡嗡转着。",
+      "thought_text": "站近了能听见里面很小的电流声，像冰箱刚启动。",
+      "ambient_cue": "自提柜背面传出低沉的风扇声",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_02",
+      "trigger_after_sec": 30,
+      "weather_mood": "warm_lamp_haze",
+      "line_text": "路灯罩里两只蛾子撞了一下。",
+      "thought_text": "光圈晃了半寸，又很快贴回原来的地方。",
+      "ambient_cue": "老式钠灯的暖黄光晕微微闪动",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_03",
+      "trigger_after_sec": 45,
+      "weather_mood": "damp_breeze",
+      "line_text": "面包房排风口又吹出一阵热气。",
+      "thought_text": "黄油和焦糖混在一块，把刚下的雨味盖掉了一半。",
+      "ambient_cue": "百叶风口送出温热的烤面包香气",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_04",
+      "trigger_after_sec": 60,
+      "weather_mood": "cool_curb_mist",
+      "line_text": "路牙水坑里的倒影慢慢平了。",
+      "thought_text": "刚才有人骑车过去溅起的水花，这会儿全收住了。",
+      "ambient_cue": "水面重新映出半截橙黄招牌",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_05",
+      "trigger_after_sec": 75,
+      "weather_mood": "post_rain_dusk",
+      "line_text": "台阶上的狸花换了只爪子垫下巴。",
+      "thought_text": "它没看过来，只把尾巴往身侧又卷紧了一点。",
+      "ambient_cue": "干燥台阶上传来极轻的抓挠声",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_06",
+      "trigger_after_sec": 90,
+      "weather_mood": "damp_breeze",
+      "line_text": "电瓶车雨衣角滴下最后一颗水。",
+      "thought_text": "啪嗒一声落在水泥地上，之后就听不见了。",
+      "ambient_cue": "蓝塑料雨衣下摆轻晃了一下",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_07",
+      "trigger_after_sec": 105,
+      "weather_mood": "warm_lamp_haze",
+      "line_text": "楼道里好像有人关了防盗门。",
+      "thought_text": "铁门合上的闷响顺着巷子传过来，随即又安静了。",
+      "ambient_cue": "远处单元门发出沉闷的落锁声",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_08",
+      "trigger_after_sec": 120,
+      "weather_mood": "post_rain_dusk",
+      "line_text": "塑料袋里的饭盒还透着点热。",
+      "thought_text": "隔着薄薄一层袋子贴在膝盖边，刚好不烫。",
+      "ambient_cue": "便利店提袋发出轻微的塑料褶皱声",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_09",
+      "trigger_after_sec": 140,
+      "weather_mood": "damp_breeze",
+      "line_text": "水果摊里屋飘出半句电视声。",
+      "thought_text": "听不清在演什么，只听见锅铲敲了一下碗沿。",
+      "ambient_cue": "卷帘门缝里透出一点厨房动静",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_10",
+      "trigger_after_sec": 160,
+      "weather_mood": "cool_curb_mist",
+      "line_text": "长椅木板被体温捂热了一小块。",
+      "thought_text": "刚坐下时还凉得扎人，现在倒有点舍不得站起来。",
+      "ambient_cue": "木长椅中间那根木条微微发出轻响",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_11",
+      "trigger_after_sec": 180,
+      "weather_mood": "warm_lamp_haze",
+      "line_text": "兜里的砂糖橘被手心攥得有点温。",
+      "thought_text": "指尖沾着的那点橘皮味，比晚风散得还慢。",
+      "ambient_cue": "外衣口袋里传来圆滚滚的触感",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_12",
+      "trigger_after_sec": 200,
+      "weather_mood": "post_rain_dusk",
+      "line_text": "二楼不知哪户的抽油烟机停了。",
+      "thought_text": "风里的葱花味淡下去，只剩湿漉漉的柏油路味。",
+      "ambient_cue": "头顶窗口的排风扇慢慢停转",
+      "boundary_safe": true
+    }
+  ]
+}

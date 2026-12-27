@@ -1,0 +1,128 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "extra_thread_07_sunday_noodle_shop",
+  "pack_title": "彭哥面馆老客通知",
+  "family_boundary_safe": true,
+  "threads": [
+    {
+      "thread_id": "thread_pengge_noodle_notice",
+      "contact_id": "pengge_noodle_shop",
+      "contact_name": "彭哥面馆老客通知",
+      "is_group": true,
+      "avatar_tag": "pengge",
+      "route_ref": "self",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 3,
+      "last_preview": "[语音] 姜汤留了一小桶，顺路来盛",
+      "turns": [
+        {
+          "turn_id": "peng_n_t01",
+          "sender": "contact",
+          "speaker_id": "pengge",
+          "speaker_name": "彭哥",
+          "kind": "text",
+          "text": "周日降温，今早多熬了老姜骨头汤。",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "peng_n_t02",
+          "sender": "contact",
+          "speaker_id": "pengge",
+          "speaker_name": "彭哥",
+          "kind": "voice",
+          "v10_voice_line_id": "a2_pengge_greens",
+          "voice_res_path": "res://assets/audio/voices/lines/a2_pengge_greens.ogg",
+          "transcript": "香葱和小青菜都洗好了，要多放说一声。",
+          "duration_sec": 3.4,
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "peng_n_t03",
+          "sender": "contact",
+          "speaker_id": "regular_neighbor",
+          "speaker_name": "三楼老周",
+          "kind": "text",
+          "text": "给我留碗宽面，少油多放葱花。",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "peng_n_t04",
+          "sender": "contact",
+          "speaker_id": "pengge",
+          "speaker_name": "彭哥",
+          "kind": "text",
+          "text": "记下了，锅里一直温着，不急。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "peng_n_t05",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "今天几点收摊？",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "peng_n_t06",
+          "sender": "contact",
+          "speaker_id": "pengge",
+          "speaker_name": "彭哥",
+          "kind": "voice",
+          "v10_voice_line_id": "adult_male_001",
+          "voice_res_path": "res://assets/audio/voices/radio_and_life/adult_male_001.ogg",
+          "transcript": "开到晚上十点半，姜汤留着一小桶。",
+          "duration_sec": 3.83,
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "peng_n_t07",
+          "sender": "contact",
+          "speaker_id": "pengge",
+          "speaker_name": "彭哥",
+          "kind": "text",
+          "text": "晚饭没着落就下来，不用提前约。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "peng_n_t08",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "peng_n_c1_scallion",
+              "label": "晚点去多放葱",
+              "is_silent": false,
+              "reply_text": "好，晚点下楼吃碗姜汤面，多放葱。",
+              "consequence_note": "胃里好像先跟着暖了一点。",
+              "contact_followup": "行，葱花给你切新鲜的。",
+              "sets_flag": "wechat_pengge_noodle_replied"
+            },
+            {
+              "choice_id": "peng_n_c2_ginger",
+              "label": "顺路打碗姜汤",
+              "is_silent": false,
+              "reply_text": "我带个保温杯，顺路打点姜汤。",
+              "consequence_note": "你顺手把保温杯冲了一遍热水。",
+              "contact_followup": "带杯子来，管够。",
+              "sets_flag": "wechat_pengge_noodle_replied"
+            },
+            {
+              "choice_id": "peng_n_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "知道楼下十点半前都亮着灯，心里松了半拍。",
+              "contact_followup": null,
+              "sets_flag": "wechat_pengge_noodle_read_quietly"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

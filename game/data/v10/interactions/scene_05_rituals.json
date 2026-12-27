@@ -1,0 +1,167 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_05_morning_open_window",
+  "rituals": [
+    {
+      "ritual_id": "ritual_05_unlatch_monday_window",
+      "title": "推开周一清晨的铝窗",
+      "canonical_prop_id": "prop_window_latch",
+      "steps": [
+        {
+          "step_id": "r05_win_01",
+          "prompt": "擦去窗框上的水汽",
+          "gesture": "WIPE",
+          "sfx_id": "SFX_STONE_WIPE",
+          "subtitle": "铝合金槽里还留着一点昨夜的潮气。",
+          "thought_text": "袖口擦过去湿了一小块，天已经亮透了。",
+          "visual_state_after": "window_frame_condensation_cleared",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_win_02",
+          "prompt": "向上拨开旧插销",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "SFX_WINDOW_OPEN",
+          "subtitle": "金属插销卡得紧，咯哒一声松开了。",
+          "thought_text": "平时冬天都锁着，今天风不冷。",
+          "visual_state_after": "window_latch_unlocked",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_win_03",
+          "prompt": "把窗扇往外推一格",
+          "gesture": "HOLD",
+          "sfx_id": "SFX_MORNING_BREEZE",
+          "subtitle": "风顺着缝钻进来，凉衣白布鼓了一下。",
+          "thought_text": "对面楼有人在抖被子，楼下早点摊支起来了。",
+          "visual_state_after": "window_ajar_level_1",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_win_04",
+          "prompt": "卡住底下的限位扣",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "SFX_WINDOW_OPEN",
+          "subtitle": "限位扣咬住轨道，窗扇不再乱晃。",
+          "thought_text": "留这一掌宽的口子，屋里散气刚好。",
+          "visual_state_after": "window_stop_engaged",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_win_05",
+          "prompt": "把手搭在晒暖的窗台",
+          "gesture": "HOLD",
+          "sfx_id": "SFX_CURTAIN_SWAY",
+          "subtitle": "太阳刚好落到水磨石边上，有点温热。",
+          "thought_text": "不用急着低头看表，站半分钟再拿包。",
+          "visual_state_after": "sunlit_sill_hand_resting",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_05_mist_sunlit_pothos",
+      "title": "照看窗台上的绿萝",
+      "canonical_prop_id": "prop_pothos_leaf",
+      "steps": [
+        {
+          "step_id": "r05_pot_01",
+          "prompt": "轻拨卷边的新叶",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "SFX_LEAF_RUSTLE",
+          "subtitle": "根茎旁边新抽的嫩叶轻轻晃了两下。",
+          "thought_text": "上周五还是个小尖，周末两天自己长开了。",
+          "visual_state_after": "pothos_new_leaf_swaying",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_pot_02",
+          "prompt": "擦掉老叶上的浮灰",
+          "gesture": "WIPE",
+          "sfx_id": "SFX_CLOTH_WRAP",
+          "subtitle": "指腹抹过叶面，绿颜色亮出来一点。",
+          "thought_text": "靠窗摆着就是容易落灰，摸着倒还厚实。",
+          "visual_state_after": "pothos_leaves_cleaned",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_pot_03",
+          "prompt": "往玻璃瓶里添半杯水",
+          "gesture": "POUR",
+          "sfx_id": "SFX_POUR_WATER",
+          "subtitle": "水线漫过白根须，瓶底晃起一圈光。",
+          "thought_text": "添这点够撑到周三，水太满反而容易沤。",
+          "visual_state_after": "pothos_jar_water_topped",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_pot_04",
+          "prompt": "把瓶身转个面晒太阳",
+          "gesture": "ROTATE_DIAL",
+          "sfx_id": "SFX_POT_SLIDE",
+          "subtitle": "背阴那侧转到外头，叶背绒毛发着亮。",
+          "thought_text": "等下班回来，这片新叶大概就全展开了。",
+          "visual_state_after": "pothos_jar_rotated_sunlit",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_05_sip_celadon_mug",
+      "title": "喝完这半杯青釉早茶",
+      "canonical_prop_id": "prop_hot_cup",
+      "steps": [
+        {
+          "step_id": "r05_mug_01",
+          "prompt": "揭开小茶壶盖透气",
+          "gesture": "PEEL",
+          "sfx_id": "SFX_POT_SLIDE",
+          "subtitle": "白瓷壶盖揭开一条缝，热气直往上冒。",
+          "thought_text": "焖了三分钟，颜色刚泡开，不苦。",
+          "visual_state_after": "teapot_lid_vented",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_mug_02",
+          "prompt": "给青釉杯添满热茶",
+          "gesture": "POUR",
+          "sfx_id": "SFX_POUR_TEA",
+          "subtitle": "茶水细细落进豆青杯，水面晃出茶香。",
+          "thought_text": "平时早上只灌凉白开，今天多等了五分钟。",
+          "visual_state_after": "celadon_mug_filled_steaming",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_mug_03",
+          "prompt": "双手捧住杯壁暖手",
+          "gesture": "HOLD",
+          "sfx_id": "SFX_CERAMIC_WARM",
+          "subtitle": "陶土杯壁温温的，刚好把指尖捂暖。",
+          "thought_text": "窗外风吹在手上凉，杯子贴着掌心正好。",
+          "visual_state_after": "hands_warmed_around_mug",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_mug_04",
+          "prompt": "趁温热喝上一口",
+          "gesture": "HOLD",
+          "sfx_id": "SFX_POUR_TEA",
+          "subtitle": "不烫嘴，咽下去胃里一下踏实了。",
+          "thought_text": "地铁站口风大，先垫点热的再出门。",
+          "visual_state_after": "celadon_mug_half_sipped",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r05_mug_05",
+          "prompt": "把杯子放回木垫上",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "SFX_WOOD_TILT",
+          "subtitle": "杯底在木垫上轻磕一下，水痕收进边里。",
+          "thought_text": "剩下半杯留到晚上，钥匙就在旁边。",
+          "visual_state_after": "celadon_mug_settled_on_coaster",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

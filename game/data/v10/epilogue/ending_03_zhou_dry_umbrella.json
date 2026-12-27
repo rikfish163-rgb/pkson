@@ -1,0 +1,351 @@
+{
+  "schema": "pkson.v10.epilogue_chapter.v1",
+  "ending_id": "ending_03_zhou_dry_umbrella",
+  "route_id": "zhou",
+  "scene_id": "scene_05_morning_open_window",
+  "title": "门外晒干的伞",
+  "family_boundary_safe": true,
+  "letter_templates": [
+    {
+      "template_id": "lt_zhou_01",
+      "text": "伞晒干了，放门口鞋架上。"
+    },
+    {
+      "template_id": "lt_zhou_02",
+      "text": "阳台绿萝浇过水，不用管。"
+    },
+    {
+      "template_id": "lt_zhou_03",
+      "text": "竹竿靠墙收好了，风停了。"
+    },
+    {
+      "template_id": "lt_zhou_04",
+      "text": "今天不下雨，出门慢点走。"
+    }
+  ],
+  "gesture_ribbon_lines": [
+    {
+      "ribbon_id": "gr_zhou_01",
+      "gesture_verb": "HOLD",
+      "line_text": "竹竿伸出去，把衣架勾回来。"
+    },
+    {
+      "ribbon_id": "gr_zhou_02",
+      "gesture_verb": "PLACE",
+      "line_text": "晾干的折叠伞，靠在门框边。"
+    },
+    {
+      "ribbon_id": "gr_zhou_03",
+      "gesture_verb": "WIPE",
+      "line_text": "擦掉窗台水渍，留出一块干地。"
+    },
+    {
+      "ribbon_id": "gr_zhou_04",
+      "gesture_verb": "FLIP",
+      "line_text": "台历翻到周一，没写多余的话。"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "ep_zhou_01",
+      "order": 1,
+      "kind": "silence",
+      "hold_sec": 2.5,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "周一 07:12。",
+      "thought_text": "雨停了，铝窗缝里透进一点早上的凉风。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_02"
+    },
+    {
+      "beat_id": "ep_zhou_02",
+      "order": 2,
+      "kind": "observation",
+      "hold_sec": 1.5,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "门外鞋架上多了一把伞。",
+      "thought_text": "昨天淋湿借走的那把，伞骨收得整整齐齐。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_03"
+    },
+    {
+      "beat_id": "ep_zhou_03",
+      "order": 3,
+      "kind": "observation",
+      "hold_sec": 1.5,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "伞柄上还绕着那根旧布条。",
+      "thought_text": "周叔昨天在阳台晒了一下午，才拿过来。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_04"
+    },
+    {
+      "beat_id": "ep_zhou_04",
+      "order": 4,
+      "kind": "choice",
+      "hold_sec": 0.0,
+      "character_voice_key": "zhoushu",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_ep_zhou_01",
+      "subtitle": "周叔拎着菜篮从楼梯下来。",
+      "thought_text": "他抬眼往窗边看了一下，没立刻开口。",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_zhou_01_call",
+          "label": "开窗叫一声",
+          "is_quiet": false,
+          "next_beat_id": "ep_zhou_05"
+        },
+        {
+          "choice_id": "c_zhou_01_nod",
+          "label": "点点头就算",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhou_05"
+        },
+        {
+          "choice_id": "c_zhou_01_wait",
+          "label": "先站在窗边",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhou_05"
+        }
+      ]
+    },
+    {
+      "beat_id": "ep_zhou_05",
+      "order": 5,
+      "kind": "dialogue",
+      "hold_sec": 1.8,
+      "character_voice_key": "zhoushu",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_ep_zhou_02",
+      "subtitle": "“伞干了，放你门口了。”",
+      "thought_text": "他说话还是直来直去，拎着菜没多停留。",
+      "family_boundary_safe": false,
+      "boundary_skip": true,
+      "boundary_alt_subtitle": "“伞干了，放门外架子上。”",
+      "boundary_alt_thought_text": "老邻居说话简短，说完便顺着楼梯下去了。",
+      "next_beat_id": "ep_zhou_06"
+    },
+    {
+      "beat_id": "ep_zhou_06",
+      "order": 6,
+      "kind": "dialogue",
+      "hold_sec": 1.8,
+      "character_voice_key": "zhoushu",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_ep_zhou_03",
+      "subtitle": "“阳台风大，衣架收好。”",
+      "thought_text": "笨拙的提醒总是先落到天气和物件上。",
+      "family_boundary_safe": false,
+      "boundary_skip": true,
+      "boundary_alt_subtitle": "“楼道风大，衣架收好。”",
+      "boundary_alt_thought_text": "实用的提醒不带半句说教，听完反而松快。",
+      "next_beat_id": "ep_zhou_07"
+    },
+    {
+      "beat_id": "ep_zhou_07",
+      "order": 7,
+      "kind": "silence",
+      "hold_sec": 2.2,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "楼下传来竹竿碰栏杆的轻响。",
+      "thought_text": "没追着问近况，也没催着谁按时吃饭。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_08"
+    },
+    {
+      "beat_id": "ep_zhou_08",
+      "order": 8,
+      "kind": "ambient_voice",
+      "hold_sec": 1.5,
+      "character_voice_key": "child_corridor",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_ep_zhou_04",
+      "subtitle": "“爷爷，书包拉链卡住了！”",
+      "thought_text": "隔壁小孩背着书包跑过，楼梯间一下活过来。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_09"
+    },
+    {
+      "beat_id": "ep_zhou_09",
+      "order": 9,
+      "kind": "choice",
+      "hold_sec": 0.0,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "你把晒干的折叠伞拿进玄关。",
+      "thought_text": "伞绳绕得很紧，上面没有半点潮气。",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_zhou_02_bag",
+          "label": "塞进通勤包",
+          "is_quiet": false,
+          "next_beat_id": "ep_zhou_10"
+        },
+        {
+          "choice_id": "c_zhou_02_door",
+          "label": "先靠在门边",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhou_10"
+        },
+        {
+          "choice_id": "c_zhou_02_touch",
+          "label": "摸摸伞骨看",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhou_10"
+        }
+      ]
+    },
+    {
+      "beat_id": "ep_zhou_10",
+      "order": 10,
+      "kind": "observation",
+      "hold_sec": 1.8,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "伞面干透了，带着太阳味。",
+      "thought_text": "有些照顾不用说破，手碰到就知道。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_11"
+    },
+    {
+      "beat_id": "ep_zhou_11",
+      "order": 11,
+      "kind": "observation",
+      "hold_sec": 1.5,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "窗台那盆绿萝抽了片新叶。",
+      "thought_text": "昨晚用竹竿勾回来的衬衫，也已经干了。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_12"
+    },
+    {
+      "beat_id": "ep_zhou_12",
+      "order": 12,
+      "kind": "ambient_voice",
+      "hold_sec": 1.5,
+      "character_voice_key": "chen_apo",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_ep_zhou_05",
+      "subtitle": "“今早出太阳咯，慢点走。”",
+      "thought_text": "陈阿婆推开纱门透气，声音顺着走廊飘过来。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_13"
+    },
+    {
+      "beat_id": "ep_zhou_13",
+      "order": 13,
+      "kind": "choice",
+      "hold_sec": 0.0,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "桌上摆着四张空白牛皮纸签。",
+      "thought_text": "笔压在马克杯旁边，墨水还没干透。",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_zhou_03_write",
+          "label": "写一张留门",
+          "is_quiet": false,
+          "next_beat_id": "ep_zhou_14"
+        },
+        {
+          "choice_id": "c_zhou_03_pocket",
+          "label": "折进衣袋里",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhou_14"
+        },
+        {
+          "choice_id": "c_zhou_03_skip",
+          "label": "先不写字了",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhou_14"
+        }
+      ]
+    },
+    {
+      "beat_id": "ep_zhou_14",
+      "order": 14,
+      "kind": "gesture_ribbon",
+      "hold_sec": 2.0,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "台灯关掉，晨光铺满桌面。",
+      "thought_text": "金色丝带般的旧动作在记忆里慢慢收拢。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_15"
+    },
+    {
+      "beat_id": "ep_zhou_15",
+      "order": 15,
+      "kind": "silence",
+      "hold_sec": 2.5,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "你把昨晚的台历翻到周一。",
+      "thought_text": "不用写多满，能按自己的步子走就行。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_16"
+    },
+    {
+      "beat_id": "ep_zhou_16",
+      "order": 16,
+      "kind": "dialogue",
+      "hold_sec": 1.8,
+      "character_voice_key": "zhoushu",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_ep_zhou_06",
+      "subtitle": "“路滑，鞋底踩稳再下楼。”",
+      "thought_text": "隔着一扇窗，这句话听起来不再那么沉。",
+      "family_boundary_safe": false,
+      "boundary_skip": true,
+      "boundary_alt_subtitle": "“台阶潮，鞋底踩稳些。”",
+      "boundary_alt_thought_text": "楼下传来的叮嘱很轻，听过就各自出门。",
+      "next_beat_id": "ep_zhou_17"
+    },
+    {
+      "beat_id": "ep_zhou_17",
+      "order": 17,
+      "kind": "observation",
+      "hold_sec": 1.5,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "锁好门，顺手带走门边那把伞。",
+      "thought_text": "手里握着干爽的伞柄，周一不算太难开头。",
+      "family_boundary_safe": true,
+      "next_beat_id": "ep_zhou_18"
+    },
+    {
+      "beat_id": "ep_zhou_18",
+      "order": 18,
+      "kind": "silence",
+      "hold_sec": 3.0,
+      "is_end": true,
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "subtitle": "楼梯间亮着早上的光。",
+      "thought_text": "给明天留的一份，今天正好用上。",
+      "family_boundary_safe": true,
+      "next_beat_id": null
+    }
+  ]
+}

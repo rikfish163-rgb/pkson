@@ -566,10 +566,10 @@
         {
           "beat_id": "A2_1_06_T6",
           "scene_id": "scene_02_apt_night_desk",
-          "delivery_mode": "PROP_NOTE",
+          "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "A2_S07",
-          "line_text": "周末回来吗。",
+          "line_key": "",
+          "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.5,
@@ -578,9 +578,9 @@
           "route_filter": {
             "match_routes": [],
             "required_flags": [],
-            "forbidden_flags": [],
-            "require_family_boundary_locked": true
+            "forbidden_flags": []
           },
+          "require_family_boundary_locked": true,
           "required_flags": [],
           "blocked_by_boundaries": [],
           "allow_mic_voice_response": false,
@@ -592,7 +592,7 @@
           "silence_hold_sec": 3.5,
           "optional": false,
           "is_family_reconcile_prompt": false,
-          "notes": "仅预览，不播父母声，不配 home_voice"
+          "notes": "T6 第一眼：锁屏预览仅在手机屏显示，震完即静不自动播放，不配 home_voice，不重复进字幕（SUP-8 F-04 / IR-03）"
         },
         {
           "beat_id": "A2_1_07",
@@ -5368,7 +5368,6 @@
     "A2_S04": "谁家还有蜡烛？",
     "A2_S05": "慢点，扶着墙。",
     "A2_S06": "电筒借我一下。",
-    "A2_S07": "周末回来吗。",
     "A2_S08": "沙沙的。",
     "A2_S09": "更晚可能有更大的雨势。",
     "A2_S10": "今晚小区检修。",

@@ -1,0 +1,447 @@
+{
+  "schema": "pkson.v10.free_roam_scene.v1",
+  "scene_id": "scene_05_morning_open_window",
+  "display_title": "周一清晨推开的窗",
+  "ambient_mood": "morning_sunlit_breeze",
+  "entry_whisper": "风从窗缝挤进来，床单动了一下。",
+  "guidance_breadcrumb": "屋里刚晒着太阳，先随手看看。",
+  "advance_doorway": {
+    "label": "收好东西出门",
+    "min_inspected": 2,
+    "ready_whisper": "包拎在手里了，水也还有半杯。"
+  },
+  "boundary_safe": true,
+  "hotspots": [
+    {
+      "hotspot_id": "hs_05_window_latch",
+      "canonical_prop_id": "prop_window_latch",
+      "label": "铝窗插销",
+      "hover_whisper": "风把窗扇顶得轻响",
+      "anchor_norm": [0.19, 0.48],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "SFX_WINDOW_OPEN",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "铝合金插销还挂着一点夜里的潮气。",
+          "inner_thought": "昨晚下雨没敢开大，早上推开才觉得闷散了。",
+          "state_change": "window_open_step +1; outside_breeze_gain +0.15",
+          "profile_signal": { "openness": 0.1 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "楼下有人推着买菜车经过，轮子咕噜响。",
+          "inner_thought": "周一七点半，对面阳台的衣服已经晒出去了。",
+          "state_change": "street_ambience_level 2; dust_motes_drift_fast",
+          "profile_signal": { "grounding": 0.12 },
+          "optional_choices": [
+            {
+              "choice_id": "ch_latch_wide",
+              "label": "再推开一格",
+              "response_line": "凉风一下灌进袖口，窗框咔哒卡住。",
+              "unlock_keepsake": "ks_morning_breeze_latch"
+            },
+            {
+              "choice_id": "ch_latch_keep",
+              "label": "就留这条缝",
+              "response_line": "风吹得慢一点，桌子上的纸不会翻。",
+              "unlock_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "太阳刚好爬过对面屋檐，落在窗台边上。",
+          "inner_thought": "把手缩回来时，指节上晒到一小块热的。",
+          "state_change": "sill_sun_patch_expand; window_rattle_stop",
+          "profile_signal": { "presence": 0.15 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_cotton_sheet",
+      "canonical_prop_id": "prop_cotton_sheet",
+      "label": "晾衣白布",
+      "hover_whisper": "太阳透过棉布发亮",
+      "anchor_norm": [0.46, 0.34],
+      "gesture": "WIPE",
+      "sfx_id": "SFX_CLOTH_WRAP",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "昨天洗的纯棉床单，边角已经干透了。",
+          "inner_thought": "阳光透过来的时候，布面上的织纹看得清清楚楚。",
+          "state_change": "cloth_ripple_wave; dust_motes_release 8",
+          "profile_signal": { "sensory_calm": 0.1 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "风一鼓起来，布角就扫过晾衣杆的铁环。",
+          "inner_thought": "有股晒干后的洗衣液味，比屋里暖气味好闻。",
+          "state_change": "cloth_sway_amplitude +0.2; warm_highlight_shift",
+          "profile_signal": { "routine_care": 0.12 },
+          "optional_choices": [
+            {
+              "choice_id": "ch_sheet_smooth",
+              "label": "顺手抻平布角",
+              "response_line": "褶子拉平了，风穿过布面时轻了不少。",
+              "unlock_keepsake": null
+            },
+            {
+              "choice_id": "ch_sheet_leave",
+              "label": "让它再晒会儿",
+              "response_line": "等下班回来收，应该能带着热气叠进柜子。",
+              "unlock_keepsake": "ks_sun_dried_cotton"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "白布底下浮着几粒灰尘，慢吞吞地打转。",
+          "inner_thought": "难得不用赶着出门，看着它晃两下也不算耽误。",
+          "state_change": "sunbeam_motes_settle; cloth_idle_gentle",
+          "profile_signal": { "presence": 0.15 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_pothos_leaf",
+      "canonical_prop_id": "prop_pothos_leaf",
+      "label": "窗台绿萝",
+      "hover_whisper": "新抽的嫩叶卷着边",
+      "anchor_norm": [0.29, 0.59],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "SFX_LEAF_RUSTLE",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "根茎旁边冒出一片浅绿的新叶，还没完全展开。",
+          "inner_thought": "上周五看着还是个小尖，周末两天就长这么长了。",
+          "state_change": "pothos_leaf_bend_elastic; water_jar_glint",
+          "profile_signal": { "observation": 0.1 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "玻璃瓶里的水浅了一指，根须缠在瓶底。",
+          "inner_thought": "冬天水凉，换水总忘，它倒自己撑过来了。",
+          "state_change": "leaf_bounce_soft; jar_water_ripple",
+          "profile_signal": { "patience": 0.12 }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "叶片背面的细绒毛被清晨的光照得发亮。",
+          "inner_thought": "水还够撑到周三，晚上再给它添半杯。",
+          "state_change": "leaf_rim_glow_warm; jar_steady",
+          "profile_signal": { "routine_care": 0.12 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_sage_mug",
+      "canonical_prop_id": "prop_hot_cup",
+      "label": "青釉早茶杯",
+      "hover_whisper": "杯口还冒着一点白气",
+      "anchor_norm": [0.44, 0.66],
+      "gesture": "HOLD",
+      "sfx_id": "SFX_CERAMIC_WARM",
+      "opens_drawer": null,
+      "glb_model_id": "glb_sage_ceramic_mug",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "豆青色马克杯刚倒了热水，杯壁温温的。",
+          "inner_thought": "手心贴上去正好不烫，早上不用急着吹凉。",
+          "state_change": "mug_steam_curl +1; ceramic_warm_tint",
+          "profile_signal": { "self_care": 0.12 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "杯沿有一道浅浅的茶渍，怎么刷都留着印子。",
+          "inner_thought": "去年搬来时楼下五金店买的，十块钱一个。",
+          "state_change": "steam_drift_breeze; mug_handle_highlight",
+          "profile_signal": { "grounding": 0.1 },
+          "optional_choices": [
+            {
+              "choice_id": "ch_mug_sip",
+              "label": "先喝一口热的",
+              "response_line": "水不算烫，咽下去胃里一下踏实了。",
+              "unlock_keepsake": "ks_morning_warm_sip"
+            },
+            {
+              "choice_id": "ch_mug_warm_hands",
+              "label": "捂一会儿手",
+              "response_line": "等指尖暖过来，再把杯子放回垫子上。",
+              "unlock_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "杯底在木桌垫上留了一圈干掉的水印。",
+          "inner_thought": "喝完这半杯再出门，地铁站风大。",
+          "state_change": "mug_water_level_low; steam_fade_soft",
+          "profile_signal": { "self_care": 0.14 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_photo_frame",
+      "canonical_prop_id": "prop_oak_photo_frame",
+      "label": "橡木相框",
+      "hover_whisper": "玻璃面上反着窗外的天",
+      "anchor_norm": [0.65, 0.55],
+      "gesture": "FLIP_FACE",
+      "sfx_id": "SFX_WOOD_TILT",
+      "opens_drawer": "workbench_3d",
+      "glb_model_id": "glb_oak_photo_frame",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "橡木相框斜立在桌角，玻璃反光遮住了半边。",
+          "inner_thought": "往左掰一点，就能避开窗户照进来的亮斑。",
+          "state_change": "frame_tilt_5deg; glass_specular_slide",
+          "profile_signal": { "reflection": 0.1 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "照片是傍晚天台拍的，两个影子拖得很长。",
+          "inner_thought": "那天风也挺大，拍照的人没等大家站稳就按了。",
+          "state_change": "workbench_3d_preview_ready; wood_grain_warm",
+          "profile_signal": { "memory_hold": 0.12 },
+          "optional_choices": [
+            {
+              "choice_id": "ch_frame_upright",
+              "label": "把相框摆正",
+              "response_line": "底座卡稳了，傍晚那片橘色正好对着桌灯。",
+              "unlock_keepsake": "ks_sunset_rooftop_frame"
+            },
+            {
+              "choice_id": "ch_frame_angled",
+              "label": "就斜着放着",
+              "response_line": "不用正对着人，余光能扫到就行。",
+              "unlock_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "相框背面的支架螺丝有点松，但还站得住。",
+          "inner_thought": "改天找把小螺丝刀拧紧，先这么放着吧。",
+          "state_change": "frame_settle_steady; dust_clear_glass",
+          "profile_signal": { "acceptance": 0.12 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_folded_envelope",
+      "canonical_prop_id": "prop_fold_seal",
+      "label": "折角信封",
+      "hover_whisper": "蜡印压着一枚干叶子",
+      "anchor_norm": [0.57, 0.61],
+      "gesture": "PEEL",
+      "sfx_id": "SFX_PAPER_FOLD_STAMP",
+      "opens_drawer": "journal",
+      "glb_model_id": "glb_folded_keepsake_envelope",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "牛皮纸信封折成小方块，封口压了一枚浅蜡印。",
+          "inner_thought": "边角有点磨毛了，是前几天自己叠好放这儿的。",
+          "state_change": "envelope_corner_lift; paper_creak_soft",
+          "profile_signal": { "continuity": 0.1 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "里面夹着几张车票和一张没写完的便签。",
+          "inner_thought": "上周写的那行字还在，墨水干透后颜色变浅了。",
+          "state_change": "journal_drawer_hint; wax_seal_glint",
+          "profile_signal": { "reflection": 0.14 },
+          "optional_choices": [
+            {
+              "choice_id": "ch_env_pocket",
+              "label": "装进外套内袋",
+              "response_line": "纸边很薄，放进兜里几乎感觉不到重量。",
+              "unlock_keepsake": "ks_folded_keepsake_seal"
+            },
+            {
+              "choice_id": "ch_env_desk",
+              "label": "压在相框底下",
+              "response_line": "信封角露在外面一截，晚上回来一眼就能看见。",
+              "unlock_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "蜡印边缘缺了一个小角，像昨晚拆完又按回去的。",
+          "inner_thought": "留着当个记号挺好，不用非得再补一张新的。",
+          "state_change": "envelope_rest_flat; shadow_soften",
+          "profile_signal": { "continuity": 0.15 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_terrazzo_sill",
+      "canonical_prop_id": "prop_terrazzo_sill",
+      "label": "水磨石窗台",
+      "hover_whisper": "石面晒得有点温热",
+      "anchor_norm": [0.22, 0.72],
+      "gesture": "WIPE",
+      "sfx_id": "SFX_STONE_WIPE",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "老式水磨石窗台上嵌着碎石子，积了点薄灰。",
+          "inner_thought": "手指抹过去留下一道亮印，昨晚雨水没泼进来。",
+          "state_change": "terrazzo_dust_clear; sun_grain_reveal",
+          "profile_signal": { "sensory_calm": 0.1 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "石面边角磕掉过一小块，露出里面的灰水泥。",
+          "inner_thought": "以前租客大概在这儿放过花盆，留了一圈印。",
+          "state_change": "sill_texture_highlight; shadow_edge_crisp",
+          "profile_signal": { "observation": 0.12 }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "太阳把那一块晒热了，靠着胳膊很舒服。",
+          "inner_thought": "老房子隔音差了点，可早上这半截窗台是真亮。",
+          "state_change": "sill_warm_glow; breeze_dust_sweep",
+          "profile_signal": { "grounding": 0.14 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_warm_curtain",
+      "canonical_prop_id": "prop_warm_curtain",
+      "label": "米白窗帘",
+      "hover_whisper": "棉麻帘角被风吹起",
+      "anchor_norm": [0.12, 0.35],
+      "gesture": "HOLD",
+      "sfx_id": "SFX_CURTAIN_SWAY",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "米白色棉麻窗帘拢在左边，挂钩卡在滑轨上。",
+          "inner_thought": "风大的时候帘脚会拍一下窗框，软绵绵的。",
+          "state_change": "curtain_pull_back_slight; room_lux +0.08",
+          "profile_signal": { "openness": 0.1 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "布料底边洗得有点缩水，离地高出一截。",
+          "inner_thought": "前年自己拿卷尺量错了两厘米，将就挂到了现在。",
+          "state_change": "curtain_fold_soften; sun_shaft_widen",
+          "profile_signal": { "grounding": 0.1 }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "整面窗帘透着淡淡的奶黄色，把墙角照亮了。",
+          "inner_thought": "不用拉太死，留一点遮光就行。",
+          "state_change": "curtain_tie_gentle; ambient_warmth_steady",
+          "profile_signal": { "presence": 0.12 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_breeze_chime",
+      "canonical_prop_id": "prop_breeze_chime",
+      "label": "风铃挂绳",
+      "hover_whisper": "铜片碰了一下又停住",
+      "anchor_norm": [0.31, 0.23],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "SFX_CHIME_SOFT",
+      "opens_drawer": null,
+      "glb_model_id": "glb_morning_breeze_chime",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "两片小铜片挂在细麻绳上，风一过才响一声。",
+          "inner_thought": "声音不算脆，哑哑的一声，像楼道里谁家的钥匙。",
+          "state_change": "chime_swing_1; chime_tone_single",
+          "profile_signal": { "sensory_calm": 0.12 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "麻绳下端系着一张褪色的硬纸片，字都晒白了。",
+          "inner_thought": "好像是哪个集市顺手拿的，具体哪天记不清了。",
+          "state_change": "chime_paper_flutter; rope_twist_slow",
+          "profile_signal": { "observation": 0.1 }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "铜片慢慢停下来，在窗框边垂成一条直线。",
+          "inner_thought": "有风的时候听个响，没风的时候也安静。",
+          "state_change": "chime_settle_still; breeze_tail_fade",
+          "profile_signal": { "presence": 0.14 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_tea_steam_pot",
+      "canonical_prop_id": "prop_thermos",
+      "label": "小茶壶",
+      "hover_whisper": "壶嘴还留着一点热气",
+      "anchor_norm": [0.37, 0.69],
+      "gesture": "POUR",
+      "sfx_id": "SFX_POUR_TEA",
+      "opens_drawer": null,
+      "glb_model_id": "glb_morning_teapot",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "白瓷小茶壶里泡着隔夜换的新茶，壶身微烫。",
+          "inner_thought": "刚烧开的水倒进去焖了三分钟，颜色正合适。",
+          "state_change": "teapot_tilt_pour; cup_steam_boost",
+          "profile_signal": { "self_care": 0.12 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "壶盖上有个透气小孔，正往外顶着细细的白雾。",
+          "inner_thought": "平时早上只灌冷白开，今天多花了五分钟烧水。",
+          "state_change": "teapot_lid_steam; saucer_shadow_warm",
+          "profile_signal": { "routine_care": 0.14 },
+          "optional_choices": [
+            {
+              "choice_id": "ch_pot_refill",
+              "label": "给杯子添半杯",
+              "response_line": "水流细细落进杯里，茶香顺着风散开了一点。",
+              "unlock_keepsake": null
+            },
+            {
+              "choice_id": "ch_pot_lid",
+              "label": "盖好留着晚上",
+              "response_line": "壶身还暖着，扣上盖子能多留一会儿味。",
+              "unlock_keepsake": "ks_morning_tea_leaf"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "壶嘴挂着一滴水珠，被窗外光照得亮晶晶的。",
+          "inner_thought": "水壶归位，桌子空出一半，看着挺利落。",
+          "state_change": "teapot_rest_mat; water_drop_glint",
+          "profile_signal": { "self_care": 0.12 }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_05_desk_radio",
+      "canonical_prop_id": "prop_radio",
+      "label": "旧收音机",
+      "hover_whisper": "调频旋钮停在本地台",
+      "anchor_norm": [0.81, 0.58],
+      "gesture": "ROTATE_DIAL",
+      "sfx_id": "SFX_RADIO_DIAL",
+      "opens_drawer": "radio",
+      "glb_model_id": "glb_desk_radio",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "小收音机的塑料外壳有点发黄，旋钮还很紧。",
+          "inner_thought": "拨过去一阵沙沙声，接着是早间路况播报。",
+          "state_change": "radio_dial_turn; broadcast_murmur_low",
+          "profile_signal": { "connection": 0.1 }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "主持人正念着今天早高峰哪几条路有点堵。",
+          "inner_thought": "声音开得很小，像隔壁屋里有人在做早饭。",
+          "state_change": "radio_drawer_available; speaker_hum_warm",
+          "profile_signal": { "grounding": 0.12 }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "播报员说完天气转晴，插了一段轻快的吉他声。",
+          "inner_thought": "出门前听两句天气，心里大概有个谱。",
+          "state_change": "radio_volume_soft; morning_chime_cue",
+          "profile_signal": { "openness": 0.14 }
+        }
+      }
+    }
+  ]
+}

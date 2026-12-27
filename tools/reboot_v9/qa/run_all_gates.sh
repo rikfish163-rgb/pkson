@@ -338,7 +338,7 @@ fi
 AUDIO_MANIFEST="${GAME_DIR}/data/audio/voice_manifest.json"
 if [[ -f "${AUDIO_MANIFEST}" ]]; then
 	AUD_ARGS=(--game-dir "${GAME_DIR}" --manifest "${AUDIO_MANIFEST}")
-	for EXTRA_MF in "hero_lines_manifest.json" "foley_bgm_manifest.json"; do
+	for EXTRA_MF in hero_lines_manifest.json foley_bgm_manifest.json v10_hero_lines_manifest.json v10_radio_voice_manifest.json v10_foley_manifest.json; do
 		if [[ -f "${GAME_DIR}/data/audio/${EXTRA_MF}" ]]; then
 			AUD_ARGS+=(--manifest "${GAME_DIR}/data/audio/${EXTRA_MF}")
 		fi

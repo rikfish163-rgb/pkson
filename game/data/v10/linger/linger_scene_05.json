@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_05_morning_open_window",
+  "thoughts": [
+    {
+      "thought_id": "linger_05_01",
+      "trigger_after_sec": 8,
+      "weather_mood": "post_rain_air",
+      "line_text": "楼下早点摊支起来了，蒸笼冒着白气。",
+      "thought_text": "雨停了之后街面发亮，连豆浆味都飘得比平时远。",
+      "ambient_cue": "distant_street_morning_murmur",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_02",
+      "trigger_after_sec": 16,
+      "weather_mood": "morning_breeze",
+      "line_text": "晾衣杆上的白布被风吹得鼓起一个角。",
+      "thought_text": "太阳照在棉布上有点晃眼，屋里一下子亮了半截。",
+      "ambient_cue": "cloth_flutter_soft",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_03",
+      "trigger_after_sec": 25,
+      "weather_mood": "clear_sunlight",
+      "line_text": "灰尘在光柱里慢吞吞地打转，不往地上落。",
+      "thought_text": "平时这个点早就在挤地铁了，难得看见屋里的光。",
+      "ambient_cue": "sunbeam_dust_quiet",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_04",
+      "trigger_after_sec": 34,
+      "weather_mood": "morning_breeze",
+      "line_text": "窗框边的铜片风铃碰了一下，又停住了。",
+      "thought_text": "哑哑的一声，像隔壁谁出门前顺手带上了防盗门。",
+      "ambient_cue": "SFX_CHIME_SOFT",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_05",
+      "trigger_after_sec": 45,
+      "weather_mood": "clear_sunlight",
+      "line_text": "水磨石窗台晒得温温的，手肘靠上去不凉。",
+      "thought_text": "老房子隔音差了点，可早上这半截窗台是真敞亮。",
+      "ambient_cue": "warm_sill_stillness",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_06",
+      "trigger_after_sec": 56,
+      "weather_mood": "post_rain_air",
+      "line_text": "对面阳台刚晾出一排蓝白格子衬衫。",
+      "thought_text": "周一早上大家都把周末洗的东西挂出来了。",
+      "ambient_cue": "neighbor_balcony_distant_clack",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_07",
+      "trigger_after_sec": 68,
+      "weather_mood": "clear_sunlight",
+      "line_text": "绿萝瓶底的水线晃出一圈细小的光斑。",
+      "thought_text": "那片新叶子卷着边，照这长势后天就能完全摊平。",
+      "ambient_cue": "water_jar_light_shimmer",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_08",
+      "trigger_after_sec": 80,
+      "weather_mood": "morning_breeze",
+      "line_text": "青釉杯口还飘着一丝几乎看不见的白气。",
+      "thought_text": "水温降到刚好能一口喝下的程度，不急着倒掉。",
+      "ambient_cue": "tea_steam_wisp",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_09",
+      "trigger_after_sec": 95,
+      "weather_mood": "post_rain_air",
+      "line_text": "远处高架桥上的车流声听起来闷闷的。",
+      "thought_text": "隔着两栋旧居民楼，周一早高峰好像没那么吵了。",
+      "ambient_cue": "distant_traffic_haze",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_10",
+      "trigger_after_sec": 110,
+      "weather_mood": "clear_sunlight",
+      "line_text": "桌角那个橡木相框斜着，刚好避开反光。",
+      "thought_text": "有些事不用天天摆在正中间盯着，知道它在就行。",
+      "ambient_cue": "wood_desk_creak_tiny",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_11",
+      "trigger_after_sec": 128,
+      "weather_mood": "morning_breeze",
+      "line_text": "米白窗帘掠过椅子背，又轻轻落回去。",
+      "thought_text": "昨晚还觉得屋里乱糟糟的，天亮后看着也还好。",
+      "ambient_cue": "SFX_CURTAIN_SWAY",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_12",
+      "trigger_after_sec": 145,
+      "weather_mood": "clear_sunlight",
+      "line_text": "门口鞋柜上的钥匙晒到一小块太阳。",
+      "thought_text": "等风再吹半分钟，就拎包下去买两个热包子。",
+      "ambient_cue": "morning_bird_chirp_far",
+      "boundary_safe": true
+    }
+  ]
+}

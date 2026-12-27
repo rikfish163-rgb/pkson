@@ -1,0 +1,82 @@
+{
+  "schema": "pkson.v10.micro_actions.v1",
+  "pack_id": "micro_action_pack_08",
+  "scene_id": "scene_01_rain_commute_store",
+  "prop_id": "prop_fog_glass",
+  "title": "擦开便利店雾玻璃",
+  "family_boundary_safe": true,
+  "micro_actions": [
+    {
+      "action_id": "ma08_01",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "light_cool_contact",
+      "sfx_cue": "sfx_glass_wipe",
+      "subtitle": "玻璃内侧浮着一层细水汽。",
+      "thought": "指腹刚贴上去，凉意顺着指尖往里渗了一下。",
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma08_02",
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "soft_fabric_drag",
+      "sfx_cue": "sfx_glass_wipe",
+      "subtitle": "袖口横着抹开一道亮痕。",
+      "thought": "外头红绿灯的倒影一下子从雾里漏了进来。",
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma08_03",
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "steady_palm_sweep",
+      "sfx_cue": "sfx_glass_wipe",
+      "subtitle": "顺手再擦宽半掌。",
+      "thought": "街对面公交站牌的灯箱刚好完整露出来。",
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma08_04",
+      "gesture": "HOLD_WARMTH",
+      "haptic_weight": "still_condensation_drop",
+      "sfx_cue": "sfx_water_pour",
+      "subtitle": "水珠沿着边沿慢慢往下滑。",
+      "thought": "一道细水线顺着刚才擦过的边界垂到底框。",
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma08_05",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "soft_paper_press",
+      "sfx_cue": "sfx_bag_crinkle",
+      "subtitle": "拿餐巾纸角按住底框水珠。",
+      "thought": "纸角很快吸湿变重，叠成小方块攥在手里。",
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma08_06",
+      "gesture": "HOLD_WARMTH",
+      "haptic_weight": "calm_rain_rest",
+      "sfx_cue": "sfx_glass_wipe",
+      "subtitle": "外面的雨丝斜着打在玻璃上。",
+      "thought": "隔着一层玻璃，雨声听起来比巷口闷了一截。",
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma08_07",
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "light_final_sweep",
+      "sfx_cue": "sfx_glass_wipe",
+      "subtitle": "热柜飘过来的汽又爬上边角。",
+      "thought": "关东煮锅盖掀开时，白雾比刚才起得更快。",
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma08_08",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "warm_cup_settle",
+      "sfx_cue": "sfx_switch_click",
+      "subtitle": "留出一小块亮窗，刚好够看雨。",
+      "thought": "不用擦完一整面，看得见外头雨势就够了。",
+      "family_boundary_safe": true
+    }
+  ]
+}

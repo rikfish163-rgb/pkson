@@ -1,0 +1,177 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "rituals": [
+    {
+      "ritual_id": "ritual_parcel_locker_pickup",
+      "title": "自提柜取件",
+      "hotspot_id": "parcel_locker_keypad",
+      "steps": [
+        {
+          "step_id": "locker_wake_screen",
+          "prompt": "轻触唤醒屏幕",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "蓝光亮起来，玻璃上还留着几道雨痕。",
+          "thought_text": "输完这六位数，就能早点上楼歇着了。",
+          "visual_state_after": "keypad_backlit_awake",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "locker_tap_digits",
+          "prompt": "按取件码数字",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "按键嘀嘀响了六声，最后一下稍微停顿。",
+          "thought_text": "尾号是八六，没记错。",
+          "visual_state_after": "keypad_code_accepted",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "locker_pop_door",
+          "prompt": "推开弹开的柜门",
+          "gesture": "FLIP_FACE",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "右下角那扇铁门弹开半寸，里面黑乎乎的。",
+          "thought_text": "纸箱比想的小，单手就能夹住。",
+          "visual_state_after": "locker_door_ajar",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "locker_check_slip",
+          "prompt": "核对纸箱面单",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_paper_rustle",
+          "subtitle": "胶带粘得挺紧，热敏纸上的字有点淡。",
+          "thought_text": "是上周买的那卷厨房纸，总算送到了。",
+          "visual_state_after": "parcel_in_hand",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "locker_close_door",
+          "prompt": "顺手合上铁门",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "咔哒一声锁好，屏幕过了两秒自己暗下去。",
+          "thought_text": "不响了，巷口又剩风吹塑料袋的声音。",
+          "visual_state_after": "locker_door_closed",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_alley_bench_rest",
+      "title": "巷口长椅歇脚",
+      "hotspot_id": "wooden_alley_bench",
+      "steps": [
+        {
+          "step_id": "bench_wipe_dew",
+          "prompt": "抹去椅面水汽",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "袖口擦过木板，最右头那截刚好被屋檐遮住。",
+          "thought_text": "木头有点凉，倒没有积水。",
+          "visual_state_after": "bench_seat_wiped",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "bench_set_bag",
+          "prompt": "放下塑料提袋",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "提袋落到木板上，勒红的手指一下松开。",
+          "thought_text": "酸奶和热饭挤在一块，别压坏了。",
+          "visual_state_after": "bag_resting_on_bench",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "bench_sit_quietly",
+          "prompt": "靠着椅背歇会儿",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "长椅吱呀响了一声，路灯刚好照在鞋尖前。",
+          "thought_text": "站着走了一天，坐两分钟再爬楼梯。",
+          "visual_state_after": "seated_under_streetlamp",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "bench_warm_hands",
+          "prompt": "对着风口吹暖手",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_radio_tune",
+          "subtitle": "旁边面包房百叶窗吹出热风，带着点黄油味。",
+          "thought_text": "指节慢慢暖回来了，不那么僵。",
+          "visual_state_after": "hands_warmed_by_vent",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "bench_pick_bag_up",
+          "prompt": "重新拎起提袋",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "换左手拎着，袋底还传出一点温热。",
+          "thought_text": "歇够了，顺着楼梯口上去吧。",
+          "visual_state_after": "ready_to_ascend",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_tangerine_crate_pick",
+      "title": "摊头挑砂糖橘",
+      "hotspot_id": "fruit_stall_tangerines",
+      "steps": [
+        {
+          "step_id": "tangerine_scan_crate",
+          "prompt": "拨开上面小橘子",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_ceramic_tap",
+          "subtitle": "绿塑料框里剩的不多，纸牌写着五块一斤。",
+          "thought_text": "老板大概进里屋吃饭去了，灯还留着。",
+          "visual_state_after": "crate_tangerines_shifted",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "tangerine_pinch_skin",
+          "prompt": "轻捏果皮试软硬",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_tangerine_peel",
+          "subtitle": "挑了个皮薄带青蒂的，捏起来有点弹性。",
+          "thought_text": "太软的放不住，这种刚好。",
+          "visual_state_after": "tangerine_selected",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "tangerine_peel_corner",
+          "prompt": "掐开一小块橘皮",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_tangerine_peel",
+          "subtitle": "指甲一掐冒出细水星，清苦的橘味散开。",
+          "thought_text": "就剥这一颗，剩下的带回去。",
+          "visual_state_after": "tangerine_half_peeled",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "tangerine_pocket_three",
+          "prompt": "挑三个揣进兜里",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "外衣兜一下鼓起来，圆滚滚的贴着掌心。",
+          "thought_text": "不用另拿塑料袋，揣兜里正好。",
+          "visual_state_after": "tangerines_pocketed",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "tangerine_scan_pay",
+          "prompt": "扫码付两块钱",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "里屋传出“到账两元”，没人出来打扰。",
+          "thought_text": "指尖还留着橘子油味，一路都能闻见。",
+          "visual_state_after": "payment_confirmed",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2153 @@
+{
+  "schema": "pkson.v10.route_expanded.v1",
+  "route_id": "self",
+  "posture_id": "T6_FAMILY_LOCK",
+  "display_title": "留一盏微灯",
+  "subtitle": "彭哥与自己",
+  "primary_voice_anchor": "pengge",
+  "secondary_voice_anchor": "xiaogu",
+  "family_boundary_anchor": true,
+  "forbid_voice_keys": [
+    "home_voice_f",
+    "home_voice_m"
+  ],
+  "default_carryout_lines": [
+    "我先睡了，温水放桌边。",
+    "冷冻室里还有一份。",
+    "那碗别放香菜。"
+  ],
+  "scenes": [
+    {
+      "scene_key": "prologue_extension",
+      "scene_id": "scene_01_rain_commute_store",
+      "display_title": "急诊走廊与热柜",
+      "time_label": "周五 · 22:18",
+      "ambience_track_id": "AMB_RAIN_STORE",
+      "beats": [
+        {
+          "beat_id": "SELF_P0_01",
+          "scene_key": "prologue_extension",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_clinic_ticket_beep",
+            "sfx_rain_glass_low"
+          ],
+          "prop_callback": "prop_clinic_receipt",
+          "stage_action": "自助机吐出一张热敏纸小票，手背贴着一条歪掉的输液胶布。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "went_clinic_alone"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_P0_02",
+          "scene_key": "prologue_extension",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "38.2℃，退烧药两盒。",
+          "thought_text": "自己挂号、抽血、取药，前后四十分钟，没惊动任何人。",
+          "sfx_ids": [
+            "sfx_paper_fold"
+          ],
+          "prop_callback": "prop_clinic_receipt",
+          "stage_action": "药袋提手勒在无名指上，走廊尽头的自动门开合一次，灌进一阵冷雨气。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_P0_03",
+          "scene_key": "prologue_extension",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "手背棉签有点渗红。",
+          "thought_text": "候诊排椅冰凉，门口离便利店只隔半条街。",
+          "sfx_ids": [
+            "sfx_plastic_chair_creak"
+          ],
+          "prop_callback": "prop_clinic_receipt",
+          "stage_action": "左手拇指压在胶布上，另一只手拎着白色塑料药袋。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_01",
+              "label": "多按半分钟",
+              "choice_tone": "quiet_self",
+              "response_line": "不急着赶这班车。",
+              "sets_flags": [
+                "paced_self_at_clinic"
+              ],
+              "callback_beat_id": "SELF_A1_04"
+            },
+            {
+              "choice_id": "CH_SELF_02",
+              "label": "直接出门",
+              "choice_tone": "practical",
+              "response_line": "雨小了点，先回屋再说。",
+              "sets_flags": [
+                "rushed_from_clinic"
+              ],
+              "callback_beat_id": "SELF_A1_04"
+            },
+            {
+              "choice_id": "CH_SELF_03",
+              "label": "先坐着发呆",
+              "choice_tone": "pause_refusal",
+              "response_line": "长椅空着，再靠一会儿。",
+              "sets_flags": [
+                "sat_quiet_at_clinic"
+              ],
+              "callback_beat_id": "SELF_A1_04"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_P0_04",
+          "scene_key": "prologue_extension",
+          "beat_type": "ambient_foley",
+          "is_silence_beat": true,
+          "hold_sec": 3.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_store_chime",
+            "sfx_freezer_hum"
+          ],
+          "prop_callback": "prop_wonton_box",
+          "stage_action": "推开 24 小时便利店玻璃门，冷柜白雾扑在眼镜片上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_P0_05",
+          "scene_key": "prologue_extension",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 1.6,
+          "speaker_display": "便利店员",
+          "character_voice_key": "convenience_clerk",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_p0_001",
+          "emotion_tag": "practical",
+          "line_text": "矿泉水要常温还是热柜的？",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_barcode_scan"
+          ],
+          "prop_callback": "prop_water_bottle",
+          "stage_action": "店员扫过一盒鲜肉小馄饨和一瓶水，抬眼看了一眼柜台上的药袋。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_P0_06",
+          "scene_key": "prologue_extension",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "便利店员",
+          "character_voice_key": "convenience_clerk",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_p0_002",
+          "emotion_tag": "practical",
+          "line_text": "热柜里刚补了两瓶温水。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_warmer_door_slide"
+          ],
+          "prop_callback": "prop_water_bottle",
+          "stage_action": "他顺手从身后玻璃热柜拿出一瓶不烫手的矿泉水，换下台面上那瓶冰的。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_P0_07",
+          "scene_key": "prologue_extension",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 1.6,
+          "speaker_display": "便利店员",
+          "character_voice_key": "convenience_clerk",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_p0_003",
+          "emotion_tag": "restrained",
+          "line_text": "冻馄饨我给你套两层袋。",
+          "thought_text": "袋子不滴水，也不会把药盒弄湿。",
+          "sfx_ids": [
+            "sfx_plastic_bag_rustle"
+          ],
+          "prop_callback": "prop_wonton_box",
+          "stage_action": "两层白塑料袋打了个活结，连小票一起压进袋口。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "bought_frozen_wontons"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_P0_08",
+          "scene_key": "prologue_extension",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "手机在兜里震了两下。",
+          "thought_text": "屏幕亮起又暗下去，备注栏那条未读一直停在最上面。",
+          "sfx_ids": [
+            "sfx_phone_vibrate_muted"
+          ],
+          "prop_callback": "prop_phone",
+          "stage_action": "雨棚下灯管轻微嗡鸣，公交卡还夹在指缝里。",
+          "family_boundary_safe": false,
+          "boundary_skip": true,
+          "boundary_alt_text": "雨棚下灯管嗡了一声，车来了。",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_P0_09",
+          "scene_key": "prologue_extension",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "锁屏还亮着半秒。",
+          "thought_text": "今晚嗓子发紧，连打字都觉得重。",
+          "sfx_ids": [],
+          "prop_callback": "prop_phone",
+          "stage_action": "大拇指停在侧边电源键上。",
+          "family_boundary_safe": false,
+          "boundary_skip": true,
+          "boundary_alt_text": "直接把手机滑回外套内袋。",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_04",
+              "label": "直接按灭",
+              "choice_tone": "pause_refusal",
+              "response_line": "屏幕黑下去，兜里安静了。",
+              "sets_flags": [
+                "silenced_phone_early",
+                "family_boundary_locked"
+              ],
+              "callback_beat_id": "SELF_A3_07"
+            },
+            {
+              "choice_id": "CH_SELF_05",
+              "label": "开勿扰模式",
+              "choice_tone": "quiet_self",
+              "response_line": "右上角多了一弯小月亮。",
+              "sets_flags": [
+                "dnd_enabled_tonight",
+                "family_boundary_locked"
+              ],
+              "callback_beat_id": "SELF_A3_07"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_P0_10",
+          "scene_key": "prologue_extension",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 4.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_rain_umbrella_open",
+            "sfx_footsteps_wet_pavement"
+          ],
+          "prop_callback": "prop_umbrella",
+          "stage_action": "撑开伞，左手温水，右手药袋和冻馄饨，一步一步走回老小区。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_key": "act1_deep_evening",
+      "scene_id": "scene_02_apt_night_desk",
+      "display_title": "冷冻室与小夜灯",
+      "time_label": "周五 · 23:55",
+      "ambience_track_id": "AMB_NIGHT_ROOM",
+      "beats": [
+        {
+          "beat_id": "SELF_A1_01",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 3.2,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_key_unlock",
+            "sfx_slippers_floor"
+          ],
+          "prop_callback": "prop_slippers",
+          "stage_action": "钥匙拧开防盗门，没开顶灯，摸黑换上门口那双棉拖鞋。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A1_02",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "顶灯太白，先不开。",
+          "thought_text": "只把插在踢脚线上的感应小夜灯拨到常亮，地板铺出一小片暖黄。",
+          "sfx_ids": [
+            "sfx_nightlight_click"
+          ],
+          "prop_callback": "prop_nightlight",
+          "stage_action": "低矮的暖光照着鞋柜边角，屋里没那么刺眼。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "nightlight_plugged_in"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A1_03",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "ambient_foley",
+          "is_silence_beat": true,
+          "hold_sec": 2.8,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_fridge_open",
+            "sfx_freezer_drawer_slide"
+          ],
+          "prop_callback": "prop_wonton_box",
+          "stage_action": "拉开冰箱冷冻抽屉，把两盒鲜肉小馄饨推到最靠手边的位置。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "stored_frozen_wontons"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A1_04",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "先吃药，水还是温的。",
+          "thought_text": "拧开便利店那瓶水，把两粒胶囊咽下去，顺手撕掉手背上的旧棉签。",
+          "sfx_ids": [
+            "sfx_blister_pack_pop",
+            "sfx_water_sip"
+          ],
+          "prop_callback": "prop_water_bottle",
+          "stage_action": "铝箔药板按瘪两格，空壳随手压在桌角。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "took_medicine_friday"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A1_05",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "深夜电台",
+          "character_voice_key": "night_radio_host",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_self_a1_001",
+          "emotion_tag": "distant",
+          "line_text": "零点整，外头雨还没停。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_radio_dial_soft"
+          ],
+          "prop_callback": "prop_radio",
+          "stage_action": "旧电池收音机开到最小一格，沙沙底噪把屋里的空静垫软了一点。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A1_06",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "深夜电台",
+          "character_voice_key": "night_radio_host",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_self_a1_002",
+          "emotion_tag": "distant",
+          "line_text": "明早降温两度，出门记得加件外套。",
+          "thought_text": "",
+          "sfx_ids": [],
+          "prop_callback": "prop_radio",
+          "stage_action": "窗玻璃上凝出一层细水珠，顺着铝合金窗框慢慢滑下来。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A1_07",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "桌角有一叠空白便签。",
+          "thought_text": "烧退下去之前，明早醒来大概还是迷糊的。",
+          "sfx_ids": [
+            "sfx_pen_click"
+          ],
+          "prop_callback": "prop_calendar_note",
+          "stage_action": "冰箱门上吸着两枚旧磁铁，中间空出一块。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_06",
+              "label": "写冷冻室有馄饨",
+              "choice_tone": "quiet_self",
+              "response_line": "字写得有点歪，贴在视线平齐处。",
+              "sets_flags": [
+                "note_wonton_written"
+              ],
+              "callback_beat_id": "SELF_A4_02"
+            },
+            {
+              "choice_id": "CH_SELF_07",
+              "label": "写明早多睡会儿",
+              "choice_tone": "quiet_self",
+              "response_line": "顺手把明早八点的闹钟关了。",
+              "sets_flags": [
+                "note_sleep_in_written"
+              ],
+              "callback_beat_id": "SELF_A4_02"
+            },
+            {
+              "choice_id": "CH_SELF_08",
+              "label": "不写了直接睡",
+              "choice_tone": "pause_refusal",
+              "response_line": "放下笔，明天醒来再算。",
+              "sets_flags": [
+                "skipped_fridge_note"
+              ],
+              "callback_beat_id": "SELF_A4_02"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_A1_08",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "工作群还有三条未读。",
+          "thought_text": "明天周六，方案的事周一上午九点再看。",
+          "sfx_ids": [
+            "sfx_phone_place_wood"
+          ],
+          "prop_callback": "prop_phone",
+          "stage_action": "把手机屏幕朝下扣在书桌最远那端，离床两步远。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "phone_facedown_desk"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A1_09",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "ambient_foley",
+          "is_silence_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_kettle_boil_off",
+            "sfx_water_pour_mug"
+          ],
+          "prop_callback": "prop_morning_mug",
+          "stage_action": "电水壶跳闸，倒了半杯热水兑进凉白开，搁在床头柜垫子上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "bedside_water_ready"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A1_10",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "小夜灯还亮着。",
+          "thought_text": "夜里起来喝水，脚底不会磕到椅子腿。",
+          "sfx_ids": [],
+          "prop_callback": "prop_nightlight",
+          "stage_action": "被子拉到下巴，墙角那一点暖黄刚好不照眼睛。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_09",
+              "label": "留着小夜灯",
+              "choice_tone": "quiet_self",
+              "response_line": "屋里留一点光，起夜不黑。",
+              "sets_flags": [
+                "kept_nightlight_on"
+              ],
+              "callback_beat_id": "SELF_E0_05"
+            },
+            {
+              "choice_id": "CH_SELF_10",
+              "label": "关灯全黑睡",
+              "choice_tone": "practical",
+              "response_line": "按灭开关，听见雨点打在窗台。",
+              "sets_flags": [
+                "slept_in_dark"
+              ],
+              "callback_beat_id": "SELF_E0_05"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_A1_11",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "楼道远声",
+          "character_voice_key": "cantonese_uncle",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_self_a1_003",
+          "emotion_tag": "distant",
+          "line_text": "落雨收衫啦，明天湿透晒。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_distant_window_close"
+          ],
+          "prop_callback": null,
+          "stage_action": "隔着两层楼，谁家阳台拉上了玻璃推拉门。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A1_12",
+          "scene_key": "act1_deep_evening",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 4.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_rain_steady_night"
+          ],
+          "prop_callback": "prop_nightlight",
+          "stage_action": "药效慢慢上来，呼吸沉下去，只剩窗外均匀的雨声。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_key": "act2_blackout_encounter",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "display_title": "楼梯口与那碗不放香菜",
+      "time_label": "周六 · 19:45",
+      "ambience_track_id": "AMB_HALL_OUTAGE",
+      "beats": [
+        {
+          "beat_id": "SELF_A2_01",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_power_outage_clunk",
+            "sfx_emergency_light_hum"
+          ],
+          "prop_callback": "prop_emergency_light",
+          "stage_action": "整栋楼啪地一暗，楼梯间应急灯亮起一层微弱的琥珀光。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_02",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "楼道少年",
+          "character_voice_key": "teen_corridor",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_self_a2_001",
+          "emotion_tag": "distant",
+          "line_text": "物业说二十分钟修好。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_stair_footsteps_far"
+          ],
+          "prop_callback": null,
+          "stage_action": "楼上传来几步轻快的拖鞋声，又退回门里去了。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_03",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "小顾",
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a2_002",
+          "emotion_tag": "restrained",
+          "line_text": "你也下来透口气？",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_terrazzo_step"
+          ],
+          "prop_callback": "prop_stair_step",
+          "stage_action": "一楼楼梯口第三级台阶上，小顾垫了张旧报纸坐着，手里晃着半瓶乌龙茶。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_04",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "小顾",
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a2_003",
+          "emotion_tag": "practical",
+          "line_text": "报纸还剩一半，垫着不凉。",
+          "thought_text": "他往旁边挪了半个身位，没问我怎么脸色有点白。",
+          "sfx_ids": [
+            "sfx_newspaper_tear"
+          ],
+          "prop_callback": "prop_stair_step",
+          "stage_action": "小顾撕下半张报纸顺着台阶推过来，自己继续看门口滴水的雨棚。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_05",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "楼梯口风不大。",
+          "thought_text": "今天烧已经退了，只是懒得开口说长话。",
+          "sfx_ids": [],
+          "prop_callback": "prop_stair_step",
+          "stage_action": "半张报纸平平铺在旁边的水磨石台阶上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_11",
+              "label": "挨着坐会儿",
+              "choice_tone": "quiet_self",
+              "response_line": "坐下来，谁也没急着找话题。",
+              "sets_flags": [
+                "sat_with_xiaogu"
+              ],
+              "callback_beat_id": "SELF_A3_10"
+            },
+            {
+              "choice_id": "CH_SELF_12",
+              "label": "靠墙站着听雨",
+              "choice_tone": "pause_refusal",
+              "response_line": "小顾点点头，没再让座。",
+              "sets_flags": [
+                "stood_quiet_stairwell"
+              ],
+              "callback_beat_id": "SELF_A3_10"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_A2_06",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "小顾",
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a2_004",
+          "emotion_tag": "restrained",
+          "line_text": "晚饭吃了吗？阿珍摊还亮着。",
+          "thought_text": "",
+          "sfx_ids": [],
+          "prop_callback": "prop_porridge_pot",
+          "stage_action": "他朝单元门外指了一下，雨棚下吊着一盏自带电池的小白灯。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_07",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 3.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_rain_awning_drip",
+            "sfx_pot_lid_clink"
+          ],
+          "prop_callback": "prop_porridge_pot",
+          "stage_action": "彭哥收着雨伞走进阿珍雨棚，袖口还别着一张折叠的医院陪诊胸牌。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_08",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "彭哥",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a2_005",
+          "emotion_tag": "practical",
+          "line_text": "阿珍，两份清汤小馄饨。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_ladle_soup"
+          ],
+          "prop_callback": "prop_wonton_box",
+          "stage_action": "彭哥把伞甩了两下靠在红塑料凳边，抬头看见楼梯口站着的我。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_09",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "彭哥",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a2_006",
+          "emotion_tag": "practical",
+          "line_text": "有一份别放香菜，葱花也免。",
+          "thought_text": "上个月在楼下拼过一次桌，我只把香菜挑到碗边，没说过话。",
+          "sfx_ids": [
+            "sfx_ceramic_bowl_set"
+          ],
+          "prop_callback": "prop_noodle_bowl",
+          "stage_action": "阿珍手上勺子一顿，往另一只打包碗里只撒了一撮紫菜。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "pengge_remembered_no_cilantro"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_10",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "阿珍",
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a2_007",
+          "emotion_tag": "warm_short",
+          "line_text": "晓得了，清汤底，刚滚的。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_soup_pour"
+          ],
+          "prop_callback": "prop_porridge_pot",
+          "stage_action": "白雾顺着塑料盖边缘钻出来，阿珍麻利地扣紧盖子。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_11",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "彭哥",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a2_008",
+          "emotion_tag": "tired",
+          "line_text": "昨晚在急诊走廊，看见你取药了。",
+          "thought_text": "",
+          "sfx_ids": [],
+          "prop_callback": "prop_clinic_receipt",
+          "stage_action": "彭哥没走太近，隔着半步把那份没放香菜的袋子递过来。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_12",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "彭哥",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a2_009",
+          "emotion_tag": "practical",
+          "line_text": "当时我带老人做 CT，没来得及喊你。",
+          "thought_text": "他没问“怎么一个人去”，也没说“下次叫我”。",
+          "sfx_ids": [],
+          "prop_callback": "prop_noodle_bowl",
+          "stage_action": "塑料袋提手在雨棚灯下泛着一点热气凝出来的水光。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A2_13",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "打包袋还烫手。",
+          "thought_text": "碗底传来的热气顺着指尖往上走。",
+          "sfx_ids": [],
+          "prop_callback": "prop_noodle_bowl",
+          "stage_action": "彭哥手稳稳托着碗底，等着我接。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_13",
+              "label": "接过来扫钱",
+              "choice_tone": "practical",
+              "response_line": "彭哥摆摆手，指了指阿珍摊的二维码。",
+              "sets_flags": [
+                "paid_wonton_qr"
+              ],
+              "callback_beat_id": "SELF_A3_03"
+            },
+            {
+              "choice_id": "CH_SELF_14",
+              "label": "说声谢谢收下",
+              "choice_tone": "gentle_reach",
+              "response_line": "“嗯，趁热吃，退烧了也得垫垫胃。”",
+              "sets_flags": [
+                "accepted_pengge_wonton"
+              ],
+              "callback_beat_id": "SELF_A3_03"
+            },
+            {
+              "choice_id": "CH_SELF_15",
+              "label": "问他自己吃没",
+              "choice_tone": "gentle_reach",
+              "response_line": "他晃晃另一只手：“我那份加了辣椒。”",
+              "sets_flags": [
+                "asked_pengge_dinner"
+              ],
+              "callback_beat_id": "SELF_A3_03"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_A2_14",
+          "scene_key": "act2_blackout_encounter",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 4.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_power_restore_hum",
+            "sfx_hallway_light_on"
+          ],
+          "prop_callback": "prop_noodle_bowl",
+          "stage_action": "楼道顶灯咔哒重新亮起，三个人各自拎着东西，慢慢散回各自的楼层。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_key": "act3_dusk_care",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "display_title": "门把上的温碗与不催回的语音",
+      "time_label": "周日 · 17:48",
+      "ambience_track_id": "AMB_DUSK_HALLWAY",
+      "beats": [
+        {
+          "beat_id": "SELF_A3_01",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_door_handle_bag_clink",
+            "sfx_elevator_ding_far"
+          ],
+          "prop_callback": "prop_porridge_bag",
+          "stage_action": "黄昏光线斜照进门厅，门外有人轻轻把一只布袋挂在门把上，没敲门就走了。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_02",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "袋口压着一张便利贴。",
+          "thought_text": "里面是一盒温着的白粥、一小包姜糖，还有一张手写便签：无香菜。",
+          "sfx_ids": [
+            "sfx_door_open_creak"
+          ],
+          "prop_callback": "prop_porridge_bag",
+          "stage_action": "楼道已经空了，只剩电梯显示灯停在一楼。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "found_pengge_doorbag"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_03",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "彭哥（语音）",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a3_001",
+          "emotion_tag": "practical",
+          "line_text": "顺路带了碗白粥，挂你门把上了。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_wechat_voice_tap"
+          ],
+          "prop_callback": "prop_phone",
+          "stage_action": "手机屏幕亮起一条 6 秒语音，背景有电瓶车转向灯滴答声。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_04",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "彭哥（语音）",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a3_002",
+          "emotion_tag": "practical",
+          "line_text": "里头没放香菜，姜糖泡水喝。",
+          "thought_text": "",
+          "sfx_ids": [],
+          "prop_callback": "prop_porridge_bag",
+          "stage_action": "语音在第三秒停顿了一下，听见他拉上外套拉链的声音。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_05",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "彭哥（语音）",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a3_003",
+          "emotion_tag": "restrained",
+          "line_text": "袋子不用急着还，挂门口就行。",
+          "thought_text": "",
+          "sfx_ids": [],
+          "prop_callback": "prop_porridge_bag",
+          "stage_action": "语音条播完自动停住，没有下一句催回复。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_06",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_spoon_ceramic_gentle"
+          ],
+          "prop_callback": "prop_noodle_bowl",
+          "stage_action": "揭开保温盖，白粥表面结了一层薄米油，热气慢慢散开。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_07",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "聊天列表最上面还停着红点。",
+          "thought_text": "退回聊天列表时，那个静音的对话栏又浮到眼前，没点开也没删。",
+          "sfx_ids": [],
+          "prop_callback": "prop_phone",
+          "stage_action": "手机平放在桌面，窗外晚霞把桌沿染成一层淡橘。",
+          "family_boundary_safe": false,
+          "boundary_skip": true,
+          "boundary_alt_text": "关掉屏幕，先趁热喝完这口白粥。",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_08",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "粥还热着，手机在手边。",
+          "thought_text": "周日傍晚的屋子很安静，想怎么安排都由自己定。",
+          "sfx_ids": [],
+          "prop_callback": "prop_phone",
+          "stage_action": "左手握着瓷勺，右手拇指挨在桌面上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_16",
+              "label": "把手机扣下",
+              "choice_tone": "pause_refusal",
+              "response_line": "先吃饭，别的都不管。",
+              "sets_flags": [
+                "chose_meal_over_phone"
+              ],
+              "callback_beat_id": "SELF_A4_05"
+            },
+            {
+              "choice_id": "CH_SELF_17",
+              "label": "给彭哥回个收到",
+              "choice_tone": "practical",
+              "response_line": "只发了两个字：“收到。”",
+              "sets_flags": [
+                "replied_pengge_short"
+              ],
+              "callback_beat_id": "SELF_A4_05"
+            },
+            {
+              "choice_id": "CH_SELF_18",
+              "label": "放着等凉点吃",
+              "choice_tone": "quiet_self",
+              "response_line": "吹开米油，慢慢舀了一勺。",
+              "sets_flags": [
+                "ate_porridge_slowly"
+              ],
+              "callback_beat_id": "SELF_A4_05"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_A3_09",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "楼下阿婆",
+          "character_voice_key": "cantonese_auntie",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_self_a3_004",
+          "emotion_tag": "distant",
+          "line_text": "收晒衫啦，起风咯。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_courtyard_wind"
+          ],
+          "prop_callback": null,
+          "stage_action": "楼下天井传来竹竿敲在栏杆上的轻响。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_10",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "小顾（语音）",
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a3_005",
+          "emotion_tag": "restrained",
+          "line_text": "今天不用解释，我也刚睡醒。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_wechat_voice_tap"
+          ],
+          "prop_callback": "prop_phone",
+          "stage_action": "小顾发来两条短短的语音，第一条 5 秒。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_11",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.6,
+          "speaker_display": "小顾（语音）",
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a3_006",
+          "emotion_tag": "warm_short",
+          "line_text": "想坐会儿我在一楼，不想说话也行。",
+          "thought_text": "",
+          "sfx_ids": [],
+          "prop_callback": "prop_phone",
+          "stage_action": "句尾有半秒吸气声，随即自然收住。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "heard_xiaogu_boundary_voice"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_12",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "小顾（语音）",
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a3_007",
+          "emotion_tag": "practical",
+          "line_text": "不用回我，我下楼取个快递。",
+          "thought_text": "不追问、不劝说，只把门留了一条缝。",
+          "sfx_ids": [],
+          "prop_callback": "prop_phone",
+          "stage_action": "语音播放完毕，桌面重新静下来。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_13",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "姜糖拆开两颗，泡进温水。",
+          "thought_text": "把彭哥那只布袋叠整齐，搭在门把内侧，明天出门顺手挂回去。",
+          "sfx_ids": [
+            "sfx_wrapper_crinkle"
+          ],
+          "prop_callback": "prop_porridge_bag",
+          "stage_action": "浅黄色的姜糖在水底慢慢化开一圈细雾。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A3_14",
+          "scene_key": "act3_dusk_care",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 4.2,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_dusk_room_tone"
+          ],
+          "prop_callback": "prop_morning_mug",
+          "stage_action": "天色一点一点沉下去，手里杯子温热，窗外亮起零星厨房灯。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_key": "act4_morning_gesture",
+      "scene_id": "scene_05_morning_open_window",
+      "display_title": "给明早留一份",
+      "time_label": "周日 22:20 → 周一 07:10",
+      "ambience_track_id": "AMB_MORNING_BREEZE",
+      "beats": [
+        {
+          "beat_id": "SELF_A4_01",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "ambient_foley",
+          "is_silence_beat": true,
+          "hold_sec": 3.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_freezer_drawer_slide",
+            "sfx_pot_water_simmer"
+          ],
+          "prop_callback": "prop_wonton_box",
+          "stage_action": "周日夜里十点半，冷冻室里还剩半盒鲜肉小馄饨。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A4_02",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "分装两份，明晚回来直接下锅。",
+          "thought_text": "冰箱门上那张周五夜里写歪的便签还在，边角微微翘起来一点。",
+          "sfx_ids": [
+            "sfx_ziplock_seal"
+          ],
+          "prop_callback": "prop_wonton_box",
+          "stage_action": "把剩下的馄饨装进保鲜袋压平空气，放回冷冻室上层第一格。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "packed_wontons_for_tomorrow"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A4_03",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "睡前最后看一眼桌面。",
+          "thought_text": "明天周一，早高峰还要挤地铁，先把今晚能省的事做完。",
+          "sfx_ids": [],
+          "prop_callback": "prop_nightlight",
+          "stage_action": "桌边摆着空杯、充电线、退烧药空盒和一盏微亮的小夜灯。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_19",
+              "label": "倒满温水留灯",
+              "choice_tone": "quiet_self",
+              "response_line": "温水盖上杯盖，小夜灯稳稳亮着。",
+              "sets_flags": [
+                "left_water_and_nightlight"
+              ],
+              "callback_beat_id": "SELF_A4_06"
+            },
+            {
+              "choice_id": "CH_SELF_20",
+              "label": "备好明早衣服",
+              "choice_tone": "practical",
+              "response_line": "外套搭在椅背，公交卡放进外袋。",
+              "sets_flags": [
+                "prepped_monday_coat"
+              ],
+              "callback_beat_id": "SELF_A4_06"
+            },
+            {
+              "choice_id": "CH_SELF_21",
+              "label": "不折腾直接睡",
+              "choice_tone": "pause_refusal",
+              "response_line": "拉上被子，今晚什么也不再安排。",
+              "sets_flags": [
+                "slept_without_chores"
+              ],
+              "callback_beat_id": "SELF_A4_06"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_A4_04",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 4.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_morning_birds_distant",
+            "sfx_curtain_light_shift"
+          ],
+          "prop_callback": "prop_window_latch",
+          "stage_action": "周一清晨 07:10，浅白阳光切过窗台，落在床头那只浅青瓷杯上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A4_05",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "额头凉的，没再发烧。",
+          "thought_text": "推开铝合金窗，雨停透了，楼下早餐铺飘上来一点豆浆味。",
+          "sfx_ids": [
+            "sfx_window_latch_open"
+          ],
+          "prop_callback": "prop_window_latch",
+          "stage_action": "白纱窗帘被晨风吹起一角，又轻轻落回绿萝叶子上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A4_06",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "ambient_foley",
+          "is_silence_beat": true,
+          "hold_sec": 2.8,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_water_sip",
+            "sfx_mug_set_down"
+          ],
+          "prop_callback": "prop_morning_mug",
+          "stage_action": "喝掉昨晚留好的那杯温水，嗓子不再发干。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A4_07",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "彭哥",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a4_001",
+          "emotion_tag": "practical",
+          "line_text": "今天去上班？烧退了吧。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_hallway_door_click"
+          ],
+          "prop_callback": "prop_porridge_bag",
+          "stage_action": "开门准备去挂布袋，正好撞见彭哥拎着帆布包往楼梯口走。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A4_08",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "彭哥",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a4_002",
+          "emotion_tag": "warm_short",
+          "line_text": "袋子我拿走了，里头那颗橘子你留着。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_bag_handover"
+          ],
+          "prop_callback": "prop_tangerine",
+          "stage_action": "他把叠好的布袋接过去，顺手从外套兜里摸出一颗带叶橘子放在门框边。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "received_morning_tangerine"
+          ],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A4_09",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "彭哥",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_a4_003",
+          "emotion_tag": "practical",
+          "line_text": "走了，中午别忘了吃热的。",
+          "thought_text": "没多余的话，他转身下楼，脚步稳稳当当。",
+          "sfx_ids": [
+            "sfx_stair_footsteps_down"
+          ],
+          "prop_callback": null,
+          "stage_action": "楼道窗透进一格亮光，照在楼梯扶手上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A4_10",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "离出门还有十分钟。",
+          "thought_text": "手机还安静地躺在桌上，没有未接来电。",
+          "sfx_ids": [],
+          "prop_callback": "prop_phone",
+          "stage_action": "橘子滚到桌面边缘，被手掌轻轻挡住。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_22",
+              "label": "给小顾发张晴天",
+              "choice_tone": "gentle_reach",
+              "response_line": "拍了窗外蓝天，没配字直接发出去。",
+              "sets_flags": [
+                "sent_sky_to_xiaogu"
+              ],
+              "callback_beat_id": "SELF_E0_03"
+            },
+            {
+              "choice_id": "CH_SELF_23",
+              "label": "把橘子装进包",
+              "choice_tone": "quiet_self",
+              "response_line": "放进包里外侧兜，下午剥着吃。",
+              "sets_flags": [
+                "packed_tangerine"
+              ],
+              "callback_beat_id": "SELF_E0_03"
+            },
+            {
+              "choice_id": "CH_SELF_24",
+              "label": "什么都不发",
+              "choice_tone": "pause_refusal",
+              "response_line": "直接把手机塞进裤兜，不欠谁一条消息。",
+              "sets_flags": [
+                "kept_morning_silent"
+              ],
+              "callback_beat_id": "SELF_E0_03"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_A4_11",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "楼下阿珍",
+          "character_voice_key": "azhen",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_self_a4_004",
+          "emotion_tag": "distant",
+          "line_text": "油条刚出锅，趁热拿。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_street_morning_chatter"
+          ],
+          "prop_callback": null,
+          "stage_action": "楼下街道醒过来了，电动车铃声清脆地响了一声。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_A4_12",
+          "scene_key": "act4_morning_gesture",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_morning_breeze_curtain"
+          ],
+          "prop_callback": "prop_pothos",
+          "stage_action": "窗台绿萝的新叶上还挂着一点昨晚的水气，被风吹得轻轻晃动。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_key": "epilogue_afterglow",
+      "scene_id": "scene_05_morning_open_window",
+      "display_title": "出门前的安静",
+      "time_label": "周一 · 07:28",
+      "ambience_track_id": "AMB_MORNING_OPEN",
+      "beats": [
+        {
+          "beat_id": "SELF_E0_01",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_shoes_lace",
+            "sfx_keys_jingle_soft"
+          ],
+          "prop_callback": "prop_keys",
+          "stage_action": "换上晒干的帆布鞋，摸了一下外套兜里的钥匙和公交卡。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_E0_02",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "手背针眼只剩一个小点。",
+          "thought_text": "周五夜里的退烧药盒已经收进抽屉，小票折好压在杯垫下面。",
+          "sfx_ids": [],
+          "prop_callback": "prop_clinic_receipt",
+          "stage_action": "门厅地板干净，拖鞋并排摆在门垫上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_E0_03",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "深夜电台（留声）",
+          "character_voice_key": "night_radio_host",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_self_e0_001",
+          "emotion_tag": "distant",
+          "line_text": "今天晴，最高二十二度。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_radio_click_off"
+          ],
+          "prop_callback": "prop_radio",
+          "stage_action": "伸手旋灭收音机旋钮，屋里彻底静下来。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_E0_04",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "冷冻室里还有一份馄饨。",
+          "thought_text": "今晚要是加班晚了，回来烧开水五分钟就能吃上热的。",
+          "sfx_ids": [],
+          "prop_callback": "prop_wonton_box",
+          "stage_action": "冰箱嗡嗡运行着，门上磁铁牢牢吸住那张手写便签。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_E0_05",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "ambient_foley",
+          "is_silence_beat": true,
+          "hold_sec": 3.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_nightlight_click"
+          ],
+          "prop_callback": "prop_nightlight",
+          "stage_action": "弯腰把踢脚线上的小夜灯拨回自动感应档，等天黑它自己会亮。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_E0_06",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "spoken",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "小顾（语音）",
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_self_e0_002",
+          "emotion_tag": "amused_light",
+          "line_text": "天真晴了，早安。",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_wechat_soft_ping"
+          ],
+          "prop_callback": "prop_phone",
+          "stage_action": "屏幕闪过一条三秒短语音，不用回，也没有问号。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [
+            "sent_sky_to_xiaogu"
+          ],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_E0_07",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "inner_monologue",
+          "is_silence_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "桌上留着一张空白棉纸。",
+          "thought_text": "不用写给谁看，带走一句或者直接关门出门都行。",
+          "sfx_ids": [
+            "sfx_paper_brush"
+          ],
+          "prop_callback": "prop_keepsake_note",
+          "stage_action": "阳光正照在折好的棉纸边角上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_E0_08",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "choice_gate",
+          "is_silence_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "手已经搭在门把上。",
+          "thought_text": "屋里安静，门外太阳正好。",
+          "sfx_ids": [],
+          "prop_callback": "prop_keepsake_note",
+          "stage_action": "棉纸便签静静躺在玄关台面上。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": [
+            {
+              "choice_id": "CH_SELF_25",
+              "label": "带走那句短话",
+              "choice_tone": "quiet_self",
+              "response_line": "我先睡了，温水放桌边。",
+              "sets_flags": [
+                "epilogue_carryout_taken"
+              ],
+              "callback_beat_id": "SELF_E0_10"
+            },
+            {
+              "choice_id": "CH_SELF_26",
+              "label": "留在这里出门",
+              "choice_tone": "pause_refusal",
+              "response_line": "轻轻带上防盗门，走进晴天里。",
+              "sets_flags": [
+                "epilogue_stayed_quiet"
+              ],
+              "callback_beat_id": "SELF_E0_10"
+            }
+          ]
+        },
+        {
+          "beat_id": "SELF_E0_09",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 4.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_door_close_latch",
+            "sfx_morning_street_open"
+          ],
+          "prop_callback": null,
+          "stage_action": "锁舌轻轻扣上，楼道声控灯没亮，清晨的天光已经够亮了。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [],
+          "choices": []
+        },
+        {
+          "beat_id": "SELF_E0_10",
+          "scene_key": "epilogue_afterglow",
+          "beat_type": "silence_hold",
+          "is_silence_beat": true,
+          "hold_sec": 5.0,
+          "speaker_display": "",
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "line_text": "",
+          "thought_text": "",
+          "sfx_ids": [
+            "sfx_morning_wind_fade"
+          ],
+          "prop_callback": "prop_morning_mug",
+          "stage_action": "镜头停在空屋窗台：洗净的杯子、绿萝叶和一盏等天黑的小夜灯。",
+          "family_boundary_safe": true,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "required_flags": [],
+          "sets_flags": [
+            "route_self_completed"
+          ],
+          "choices": []
+        }
+      ]
+    }
+  ]
+}

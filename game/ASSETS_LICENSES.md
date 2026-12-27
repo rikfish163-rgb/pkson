@@ -105,3 +105,85 @@
 | **开源字体 SIL OFL 1.1 随包附带** | PASS | `game/assets/fonts/OFL.txt` 与 `lxgw_wenkai.ttf` 同目录随包导出 |
 | **开发测试文件零泄露打包** | PASS | `export_presets.cfg` 排除 `tests/*,tools/*,docs/*,*.blend,.skills_ref/*,*.bak,*.tmp`，APK 解包清单自动校验 |
 | **发布物完整性校验和** | PASS | `build/save_some_for_tomorrow/SHA256SUMS.txt` 由 `tools/reboot_v9/build_release.sh` 自动生成（含 `.apk.idsig` 如有）并执行 `sha256sum -c` |
+
+<!-- V10_PROVENANCE_START -->
+
+---
+
+## 7. v10 活态世界扩展资产与开源许可溯源（自动同步）
+
+### 7.1 v10 深夜电台与扩展多龄真人实录（`v10_radio_voice_manifest.json`）
+
+- **实装规模**：共 **167 条** OGG（其中新增独立源声 **128 条**，总计 `7.67 MiB`），覆盖全部 **7 / 7** 个年龄/粤语分组。
+- **开源许可分布**：`Apache-2.0` 22 条、`CC0 1.0` 145 条。
+- **上游数据集分布**：AISHELL-3 (22)、Mozilla Common Voice 21.0 (zh-CN) (67)、Mozilla Common Voice 22.0 (yue Cantonese) (25)、Mozilla Common Voice 25.0 (zh-TW) (53)（AISHELL-3 遵循同文档 §3.3 Apache-2.0 修改声明）。
+
+### 7.2 v10 离线 F5-TTS 定制剧情台词（`v10_hero_lines_manifest.json`）
+
+- **实装规模**：共 **36 条** 离线预烘焙 OGG（`1.189 MiB`），零运行时推理；参考源许可分布：`Apache-2.0` 6 条、`CC0 1.0` 30 条。
+
+### 7.3 v10 程序化环境声与微交互拟音（`v10_foley_manifest.json`）
+
+- **实装规模**：共 **12 条** 原创 DSP OGG（`0.574 MiB`），许可协议 **`CC0 1.0`（项目原创）**。
+
+### 7.4 v10 手工 Blender 4.5.18 3D 纪念物模型（53 件 `.glb`，合计 `17.48 MiB`）
+
+- 全部 3D 模型均由本项目 `tools/v10/blender/build_*.py` 在 Blender 4.5.18 LTS 原创程序化建模生成，遵循本项目 **MIT License**（零第三方未授权模型）：
+
+| 模型 ID | 仓库路径 | 字节数 | SHA-256 (前12位) |
+| :--- | :--- | ---: | :--- |
+| `balcony_window_frame_3d` | `game/assets/models/v10/balcony_window_frame_3d.glb` | 451,728 | `39db9082ee55` |
+| `bamboo_clothes_pole_3d` | `game/assets/models/v10/bamboo_clothes_pole_3d.glb` | 144,964 | `fc68d4c5df10` |
+| `bamboo_steamer_3d` | `game/assets/models/v10/bamboo_steamer_3d.glb` | 272,052 | `e2f0ade7af33` |
+| `bicycle_bell_3d` | `game/assets/models/v10/bicycle_bell_3d.glb` | 138,688 | `f142bcc79aee` |
+| `bus_transit_card_3d` | `game/assets/models/v10/bus_transit_card_3d.glb` | 2,082,156 | `f8de2911f76c` |
+| `calendar_notebook_3d` | `game/assets/models/v10/calendar_notebook_3d.glb` | 136,732 | `d38ffa4121d6` |
+| `canvas_coin_pouch_3d` | `game/assets/models/v10/canvas_coin_pouch_3d.glb` | 87,596 | `b9a6afc3c3a9` |
+| `cassette_tape_3d` | `game/assets/models/v10/cassette_tape_3d.glb` | 121,804 | `c9a35350a30f` |
+| `ceramic_mug_3d` | `game/assets/models/v10/ceramic_mug_3d.glb` | 237,432 | `487b33bfc66f` |
+| `clay_pot_soup_3d` | `game/assets/models/v10/clay_pot_soup_3d.glb` | 77,880 | `9574c820d441` |
+| `cotton_cloth_shoes_3d` | `game/assets/models/v10/cotton_cloth_shoes_3d.glb` | 97,728 | `f77d2ef01a98` |
+| `desk_lamp_3d` | `game/assets/models/v10/desk_lamp_3d.glb` | 255,460 | `1b8a9b76cf5b` |
+| `dried_orange_peel_tin_3d` | `game/assets/models/v10/dried_orange_peel_tin_3d.glb` | 96,300 | `88b178426a6a` |
+| `electric_kettle_3d` | `game/assets/models/v10/electric_kettle_3d.glb` | 143,532 | `fd6a60fb28fc` |
+| `enamel_teacup_set_3d` | `game/assets/models/v10/enamel_teacup_set_3d.glb` | 82,904 | `d46d88afcac8` |
+| `floral_thermos_3d` | `game/assets/models/v10/floral_thermos_3d.glb` | 108,004 | `ffb7426584ed` |
+| `folded_raincoat_3d` | `game/assets/models/v10/folded_raincoat_3d.glb` | 719,432 | `b5c2395fffe3` |
+| `folded_towels_3d` | `game/assets/models/v10/folded_towels_3d.glb` | 125,276 | `9fe8599d1359` |
+| `folded_umbrella_3d` | `game/assets/models/v10/folded_umbrella_3d.glb` | 257,960 | `2d851c8dadb7` |
+| `garlic_mesh_bag_3d` | `game/assets/models/v10/garlic_mesh_bag_3d.glb` | 144,712 | `6b8b8d32d37e` |
+| `ginger_tea_cup_3d` | `game/assets/models/v10/ginger_tea_cup_3d.glb` | 70,676 | `b7f9d6fd397f` |
+| `green_soda_bottle_3d` | `game/assets/models/v10/green_soda_bottle_3d.glb` | 142,812 | `00be5890d96f` |
+| `heart_wax_seal_3d` | `game/assets/models/v10/heart_wax_seal_3d.glb` | 69,708 | `748b5abadddf` |
+| `home_slippers_3d` | `game/assets/models/v10/home_slippers_3d.glb` | 61,360 | `3bbaf38d209d` |
+| `house_keys_tag_3d` | `game/assets/models/v10/house_keys_tag_3d.glb` | 746,264 | `2a5e66c5346c` |
+| `keepsake_wooden_tray_3d` | `game/assets/models/v10/keepsake_wooden_tray_3d.glb` | 2,837,848 | `a79988988815` |
+| `knitted_wool_scarf_3d` | `game/assets/models/v10/knitted_wool_scarf_3d.glb` | 173,356 | `0dd9dfd5bbf0` |
+| `mosquito_coil_tin_3d` | `game/assets/models/v10/mosquito_coil_tin_3d.glb` | 151,128 | `59160b42c61d` |
+| `nightlight_plug_3d` | `game/assets/models/v10/nightlight_plug_3d.glb` | 59,200 | `b532c57661b3` |
+| `noodle_bowl_3d` | `game/assets/models/v10/noodle_bowl_3d.glb` | 361,648 | `353e84cbcf99` |
+| `onigiri_pack_3d` | `game/assets/models/v10/onigiri_pack_3d.glb` | 141,088 | `ba5dcc33e15a` |
+| `osmanthus_jar_3d` | `game/assets/models/v10/osmanthus_jar_3d.glb` | 78,856 | `55c31a6dc80c` |
+| `outage_lantern_3d` | `game/assets/models/v10/outage_lantern_3d.glb` | 131,340 | `5908616e823f` |
+| `parcel_box_twine_3d` | `game/assets/models/v10/parcel_box_twine_3d.glb` | 789,532 | `478bcc137a89` |
+| `peachwood_comb_3d` | `game/assets/models/v10/peachwood_comb_3d.glb` | 81,748 | `d9beb8b35134` |
+| `porcelain_soup_spoon_3d` | `game/assets/models/v10/porcelain_soup_spoon_3d.glb` | 59,036 | `1ae2172b70bf` |
+| `porcelain_windchime_3d` | `game/assets/models/v10/porcelain_windchime_3d.glb` | 1,166,928 | `d088bc0a0759` |
+| `porridge_bag_3d` | `game/assets/models/v10/porridge_bag_3d.glb` | 182,784 | `1959b31b5176` |
+| `pothos_plant_3d` | `game/assets/models/v10/pothos_plant_3d.glb` | 1,864,724 | `c79d9a529741` |
+| `reading_glasses_3d` | `game/assets/models/v10/reading_glasses_3d.glb` | 646,644 | `a64537fb453b` |
+| `red_plastic_stool_3d` | `game/assets/models/v10/red_plastic_stool_3d.glb` | 70,356 | `6f29ec7f75ff` |
+| `retro_table_fan_3d` | `game/assets/models/v10/retro_table_fan_3d.glb` | 131,636 | `00651d3a86b6` |
+| `smartphone_3d` | `game/assets/models/v10/smartphone_3d.glb` | 86,924 | `ca013997ef5c` |
+| `soy_milk_cup_3d` | `game/assets/models/v10/soy_milk_cup_3d.glb` | 226,872 | `e756c3ad35c1` |
+| `steamed_bun_plate_3d` | `game/assets/models/v10/steamed_bun_plate_3d.glb` | 141,440 | `fcd4143aa306` |
+| `tangerine_peeled_3d` | `game/assets/models/v10/tangerine_peeled_3d.glb` | 109,124 | `803f6423c526` |
+| `thermos_lunchbox_3d` | `game/assets/models/v10/thermos_lunchbox_3d.glb` | 104,012 | `8909848d765c` |
+| `veggie_tote_3d` | `game/assets/models/v10/veggie_tote_3d.glb` | 216,884 | `2dbd3045ea4d` |
+| `vintage_radio_3d` | `game/assets/models/v10/vintage_radio_3d.glb` | 169,300 | `2311ef7b156b` |
+| `warm_paper_lantern_3d` | `game/assets/models/v10/warm_paper_lantern_3d.glb` | 965,044 | `b66b6eb765b8` |
+| `watering_can_3d` | `game/assets/models/v10/watering_can_3d.glb` | 82,876 | `6aa9f18a6221` |
+| `wonton_box_3d` | `game/assets/models/v10/wonton_box_3d.glb` | 46,244 | `3e816fac6afb` |
+| `wooden_photo_frame_3d` | `game/assets/models/v10/wooden_photo_frame_3d.glb` | 377,908 | `553f3766039c` |
+
+<!-- V10_PROVENANCE_END -->

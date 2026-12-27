@@ -1,0 +1,391 @@
+{
+  "schema": "pkson.v10.deep_conversation.v1",
+  "conv_id": "deep_conv_04_qiao_zhou_peng_courtyard",
+  "scene_id": "scene_04_dusk_doorway_kitchen",
+  "title": "周日傍晚的院子",
+  "family_boundary_safe": true,
+  "speakers": [
+    {
+      "speaker_id": "qiaoqiao",
+      "display_name": "乔乔",
+      "character_voice_key": "anchor_qiaoqiao",
+      "res_path": "res://assets/audio/voices/anchors/qiaoqiao.ogg"
+    },
+    {
+      "speaker_id": "zhoushu",
+      "display_name": "周叔",
+      "character_voice_key": "anchor_zhoushu",
+      "res_path": "res://assets/audio/voices/anchors/zhoushu.ogg"
+    },
+    {
+      "speaker_id": "pengge",
+      "display_name": "彭哥",
+      "character_voice_key": "anchor_pengge",
+      "res_path": "res://assets/audio/voices/anchors/pengge.ogg"
+    },
+    {
+      "speaker_id": "self",
+      "display_name": "你",
+      "character_voice_key": "",
+      "res_path": ""
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "b01",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_conv04_zhou_01",
+      "subtitle": "风凉下来了，坐会儿。",
+      "thought_text": "周叔把竹凳往墙根挪了半寸，膝盖上搁着一篮四季豆。",
+      "pause_sec": 2.2,
+      "family_boundary_safe": true,
+      "next": "b02"
+    },
+    {
+      "beat_id": "b02",
+      "speaker_id": "qiaoqiao",
+      "character_voice_key": "anchor_qiaoqiao",
+      "v10_voice_line_id": "v10_conv04_qiao_01",
+      "subtitle": "刚睡实，我下楼透口气。",
+      "thought_text": "乔乔把折叠推车靠在门框边，手腕上还套着小方巾。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b03"
+    },
+    {
+      "beat_id": "b03",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_conv04_zhou_02",
+      "subtitle": "三楼的灯我换了个暖泡。",
+      "thought_text": "他低头掐掉豆角两头的筋，动作很慢。",
+      "pause_sec": 1.8,
+      "family_boundary_safe": true,
+      "next": "b04"
+    },
+    {
+      "beat_id": "b04",
+      "speaker_id": "qiaoqiao",
+      "character_voice_key": "anchor_qiaoqiao",
+      "v10_voice_line_id": "v10_conv04_qiao_02",
+      "subtitle": "难怪昨晚推车没晃眼。",
+      "thought_text": "她靠着门框呼出一口气，肩膀往下一沉。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b05"
+    },
+    {
+      "beat_id": "b05",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "院子石阶还留着晒意。",
+      "thought_text": "夕阳退到对楼空调外机后面，风里有点炒菜香。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c01_sit",
+          "label": "坐到台阶上",
+          "next": "b06"
+        },
+        {
+          "choice_id": "c01_beans",
+          "label": "抓一把豆角",
+          "next": "b07"
+        },
+        {
+          "choice_id": "c01_quiet",
+          "label": "先不插话",
+          "next": "b08"
+        }
+      ]
+    },
+    {
+      "beat_id": "b06",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_conv04_zhou_03",
+      "subtitle": "垫张报纸，石板凉。",
+      "thought_text": "周叔从裤袋里抽出一张折得方正的旧报纸。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b09"
+    },
+    {
+      "beat_id": "b07",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_conv04_zhou_04",
+      "subtitle": "老的挑出来，别混着。",
+      "thought_text": "篮子往你这边偏了偏，豆荚脆生生的。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b09"
+    },
+    {
+      "beat_id": "b08",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "铁门外响起电动车声。",
+      "thought_text": "你靠着门边站了一会儿，听着巷口远去的铃铛。",
+      "pause_sec": 2.5,
+      "family_boundary_safe": true,
+      "next": "b09"
+    },
+    {
+      "beat_id": "b09",
+      "speaker_id": "pengge",
+      "character_voice_key": "anchor_pengge",
+      "v10_voice_line_id": "v10_conv04_peng_01",
+      "subtitle": "都下班啦？今天真凉快。",
+      "thought_text": "彭哥拎着帆布包走进院子，帆布带勒得肩膀微红。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b10"
+    },
+    {
+      "beat_id": "b10",
+      "speaker_id": "qiaoqiao",
+      "character_voice_key": "anchor_qiaoqiao",
+      "v10_voice_line_id": "v10_conv04_qiao_03",
+      "subtitle": "彭哥，医院那单刚结束？",
+      "thought_text": "乔乔往旁边让出半步，把小推车轮子卡住。",
+      "pause_sec": 1.8,
+      "family_boundary_safe": true,
+      "next": "b11"
+    },
+    {
+      "beat_id": "b11",
+      "speaker_id": "pengge",
+      "character_voice_key": "anchor_pengge",
+      "v10_voice_line_id": "v10_conv04_peng_02",
+      "subtitle": "嗯，老爷子非自己走回去。",
+      "thought_text": "彭哥拧开保温杯喝了一口，喉结动了动。",
+      "pause_sec": 2.2,
+      "family_boundary_safe": true,
+      "next": "b12"
+    },
+    {
+      "beat_id": "b12",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_conv04_zhou_05",
+      "subtitle": "年纪大了，总要自己走一段。",
+      "thought_text": "周叔没抬头，手里的豆角排成齐整的一小把。",
+      "pause_sec": 2.2,
+      "family_boundary_safe": true,
+      "next": "b13"
+    },
+    {
+      "beat_id": "b13",
+      "speaker_id": "pengge",
+      "character_voice_key": "anchor_pengge",
+      "v10_voice_line_id": "v10_conv04_peng_03",
+      "subtitle": "我就跟后头十米，省得他烦。",
+      "thought_text": "他把帆布包放在脚边，甩了甩酸胀的右手。",
+      "pause_sec": 2.4,
+      "family_boundary_safe": true,
+      "next": "b14"
+    },
+    {
+      "beat_id": "b14",
+      "speaker_id": "qiaoqiao",
+      "character_voice_key": "anchor_qiaoqiao",
+      "v10_voice_line_id": "v10_conv04_qiao_04",
+      "subtitle": "兜里还有橘子，刚剥一半。",
+      "thought_text": "乔乔从外套口袋摸出两颗砂糖橘，递过来一颗。",
+      "pause_sec": 1.8,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c02_take",
+          "label": "接过一颗橘子",
+          "next": "b15"
+        },
+        {
+          "choice_id": "c02_pass",
+          "label": "递给彭哥先吃",
+          "next": "b16"
+        },
+        {
+          "choice_id": "c02_pause",
+          "label": "摇手说刚喝过水",
+          "next": "b17"
+        }
+      ]
+    },
+    {
+      "beat_id": "b15",
+      "speaker_id": "qiaoqiao",
+      "character_voice_key": "anchor_qiaoqiao",
+      "v10_voice_line_id": "v10_conv04_qiao_05",
+      "subtitle": "这批挺甜，皮薄。",
+      "thought_text": "橘子微凉，指尖沾了一点柑橘皮的青气。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b18"
+    },
+    {
+      "beat_id": "b16",
+      "speaker_id": "pengge",
+      "character_voice_key": "anchor_pengge",
+      "v10_voice_line_id": "v10_conv04_peng_04",
+      "subtitle": "谢了，正好嘴里发干。",
+      "thought_text": "彭哥接过去直接剥开，分了一半放回乔乔掌心。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b18"
+    },
+    {
+      "beat_id": "b17",
+      "speaker_id": "qiaoqiao",
+      "character_voice_key": "anchor_qiaoqiao",
+      "v10_voice_line_id": "v10_conv04_qiao_06",
+      "subtitle": "那放窗台上，谁想吃拿。",
+      "thought_text": "她把两颗橘子并排搁在水泥窗台边。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b18"
+    },
+    {
+      "beat_id": "b18",
+      "speaker_id": "qiaoqiao",
+      "character_voice_key": "anchor_qiaoqiao",
+      "v10_voice_line_id": "v10_conv04_qiao_07",
+      "subtitle": "今天难得没人催我回微信。",
+      "thought_text": "乔乔低头看了眼黑屏的手机，又塞回兜里。",
+      "pause_sec": 2.4,
+      "family_boundary_safe": true,
+      "next": "b19"
+    },
+    {
+      "beat_id": "b19",
+      "speaker_id": "pengge",
+      "character_voice_key": "anchor_pengge",
+      "v10_voice_line_id": "v10_conv04_peng_05",
+      "subtitle": "周日嘛，消息明天再回。",
+      "thought_text": "他往后靠着冰凉的铁栏杆，闭了闭眼。",
+      "pause_sec": 2.2,
+      "family_boundary_safe": true,
+      "next": "b20"
+    },
+    {
+      "beat_id": "b20",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_conv04_zhou_06",
+      "subtitle": "明天周一，早点歇着。",
+      "thought_text": "周叔把掐完的豆角收进塑料盆，拍掉膝盖上的豆丝。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b21"
+    },
+    {
+      "beat_id": "b21",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "二楼窗户亮起一片暖黄。",
+      "thought_text": "陈阿婆在楼上敲了敲锅沿，院子里一下安静下来。",
+      "pause_sec": 2.8,
+      "family_boundary_safe": true,
+      "next": "b22"
+    },
+    {
+      "beat_id": "b22",
+      "speaker_id": "pengge",
+      "character_voice_key": "anchor_pengge",
+      "v10_voice_line_id": "v10_conv04_peng_06",
+      "subtitle": "巷口新开了家豆浆，还行。",
+      "thought_text": "彭哥站起身拎包，顺手理了理皱了的衣角。",
+      "pause_sec": 1.8,
+      "family_boundary_safe": true,
+      "next": "b23"
+    },
+    {
+      "beat_id": "b23",
+      "speaker_id": "qiaoqiao",
+      "character_voice_key": "anchor_qiaoqiao",
+      "v10_voice_line_id": "v10_conv04_qiao_08",
+      "subtitle": "明早顺路我去买两杯。",
+      "thought_text": "她也直起身，听了听楼上婴儿车方向有没有动静。",
+      "pause_sec": 1.8,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c03_nod",
+          "label": "点头说好",
+          "next": "b24"
+        },
+        {
+          "choice_id": "c03_stay",
+          "label": "多坐两分钟",
+          "next": "b25"
+        },
+        {
+          "choice_id": "c03_silent",
+          "label": "先上楼休息",
+          "next": "b26"
+        }
+      ]
+    },
+    {
+      "beat_id": "b24",
+      "speaker_id": "pengge",
+      "character_voice_key": "anchor_pengge",
+      "v10_voice_line_id": "v10_conv04_peng_07",
+      "subtitle": "行，少糖的留一杯给周叔。",
+      "thought_text": "彭哥朝楼梯口摆摆手，脚步踩在水泥阶上很轻。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true,
+      "next": "b27"
+    },
+    {
+      "beat_id": "b25",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_conv04_zhou_07",
+      "subtitle": "门虚掩着，风吹不关。",
+      "thought_text": "周叔端着盆进屋前，拿块小木楔卡住了楼道铁门。",
+      "pause_sec": 2.4,
+      "family_boundary_safe": true,
+      "next": "b27"
+    },
+    {
+      "beat_id": "b26",
+      "speaker_id": "qiaoqiao",
+      "character_voice_key": "anchor_qiaoqiao",
+      "v10_voice_line_id": "v10_conv04_qiao_09",
+      "subtitle": "晚安，明天见。",
+      "thought_text": "她轻轻拉起推车扶手，避开门槛上的那道缝。",
+      "pause_sec": 2.2,
+      "family_boundary_safe": true,
+      "next": "b27"
+    },
+    {
+      "beat_id": "b27",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "窗台上的橘子还留着。",
+      "thought_text": "院子里的风彻底凉了，楼道新换的暖灯泡照在门框边。",
+      "pause_sec": 3.0,
+      "family_boundary_safe": true,
+      "next": "b28"
+    },
+    {
+      "beat_id": "b28",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "今晚不用急着去哪。",
+      "thought_text": "你把钥匙揣回兜里，听见楼上谁家关好了纱窗。",
+      "pause_sec": 3.0,
+      "family_boundary_safe": true,
+      "end": true
+    }
+  ]
+}

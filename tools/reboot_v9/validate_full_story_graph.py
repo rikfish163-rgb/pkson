@@ -465,30 +465,79 @@ def main() -> int:
         if sb and sb not in locked_speakers:
             add_blocker("UNKNOWN_ROUTE_SPEAKER", f"chapters.json:route.{r.get('route_id')}", f"Speaker '{sb}' not locked")
 
-    # SUP-S2-2 BLOCKER-1: chapters.json <-> beats_*.json event & child beat scene_id agreement
+    # SUP-S2-2 BLOCKER-1 & SUP-S4-STORY: chapters.json <-> beats_*.json direct, alias-resolved, and child beat scene_id agreement
+    scene_short_to_id: dict[str, str] = {
+        str(sk): str(sinfo.get("scene_id", ""))
+        for sk, sinfo in chapters.get("scenes", {}).items()
+        if isinstance(sinfo, dict) and sinfo.get("scene_id")
+    }
     chapter_event_scenes: dict[str, str] = {}
     for ch_obj in chapters.get("chapters", []):
         for ch_ev in ch_obj.get("events", []):
-            if ch_ev.get("event_id") and ch_ev.get("scene_id"):
-                chapter_event_scenes[str(ch_ev["event_id"])] = str(ch_ev["scene_id"])
+            ch_eid = str(ch_ev.get("event_id") or "")
+            ch_sid = str(ch_ev.get("scene_id") or "")
+            ch_short = str(ch_ev.get("scene_short_id") or "")
+            if ch_eid and ch_sid:
+                chapter_event_scenes[ch_eid] = ch_sid
+                if ch_short and ch_short in scene_short_to_id and scene_short_to_id[ch_short] != ch_sid:
+                    add_blocker(
+                        "CHAPTER_EVENT_SCENE_SHORT_MISMATCH",
+                        f"chapters.json:{ch_eid}",
+                        f"scene_short_id={ch_short} ({scene_short_to_id[ch_short]}) != scene_id={ch_sid}",
+                    )
     all_beat_ids: set[str] = set()
+    beat_scenes: dict[str, str] = {}
     for eid, ev in events_by_id.items():
         ev_sid = str(ev.get("scene_id") or ev.get("stage_id") or "")
         if eid in chapter_event_scenes and ev_sid != chapter_event_scenes[eid]:
             add_blocker("CROSS_FILE_SCENE_CONFLICT", f"{ev['_source_file']}:{eid}", f"chapters={chapter_event_scenes[eid]} != beats={ev_sid}")
         for b in ev.get("beats", []):
             if isinstance(b, dict):
-                if b.get("beat_id"):
-                    all_beat_ids.add(str(b["beat_id"]))
                 b_sid = str(b.get("scene_id") or "")
+                if b.get("beat_id"):
+                    bid_str = str(b["beat_id"])
+                    all_beat_ids.add(bid_str)
+                    beat_scenes[bid_str] = b_sid or ev_sid
                 if b_sid and b_sid != ev_sid:
                     add_blocker("BEAT_SCENE_CONFLICT", f"{ev['_source_file']}:{eid}:{b.get('beat_id')}", f"beat={b_sid} != event={ev_sid}")
 
-    # SUP-S2-2 BLOCKER-2: 100% showcase_slice.focus_beats resolution
+    for ch_eid, ch_sid in chapter_event_scenes.items():
+        if ch_eid in events_by_id:
+            continue
+        resolved_eid = aliases.get(ch_eid, "")
+        if resolved_eid and resolved_eid in events_by_id:
+            ev = events_by_id[resolved_eid]
+            ev_sid = str(ev.get("scene_id") or ev.get("stage_id") or "")
+            if ev_sid != ch_sid:
+                add_blocker(
+                    "ALIAS_EVENT_SCENE_CONFLICT",
+                    f"chapters.json:{ch_eid}->{resolved_eid}",
+                    f"chapters={ch_sid} != beats={ev_sid}",
+                )
+
+    # SUP-S2-2 BLOCKER-2 & SUP-S4-STORY: 100% showcase_slice.focus_beats resolution & scene_id agreement
     for node in chapters.get("showcase_slice", {}).get("node_sequence", []):
+        node_eid = str(node.get("event_id") or "")
+        node_sid = str(node.get("scene_id") or "")
+        resolved_node_eid = node_eid if node_eid in events_by_id else aliases.get(node_eid, "")
+        if resolved_node_eid and resolved_node_eid in events_by_id and node_sid:
+            ev_sid = str(events_by_id[resolved_node_eid].get("scene_id") or events_by_id[resolved_node_eid].get("stage_id") or "")
+            if ev_sid and node_sid != ev_sid:
+                add_blocker(
+                    "SHOWCASE_EVENT_SCENE_CONFLICT",
+                    f"chapters.json:showcase.{node_eid}->{resolved_node_eid}",
+                    f"showcase={node_sid} != beats={ev_sid}",
+                )
         for fb in node.get("focus_beats", []):
-            if str(fb) not in all_beat_ids:
-                add_blocker("MISSING_SHOWCASE_FOCUS_BEAT", f"chapters.json:showcase.{node.get('event_id')}", f"focus_beat '{fb}' not found in beats_*.json")
+            fb_str = str(fb)
+            if fb_str not in all_beat_ids:
+                add_blocker("MISSING_SHOWCASE_FOCUS_BEAT", f"chapters.json:showcase.{node_eid}", f"focus_beat '{fb_str}' not found in beats_*.json")
+            elif node_sid and beat_scenes.get(fb_str) and beat_scenes[fb_str] != node_sid:
+                add_blocker(
+                    "SHOWCASE_FOCUS_BEAT_SCENE_CONFLICT",
+                    f"chapters.json:showcase.{node_eid}:{fb_str}",
+                    f"showcase={node_sid} != beat={beat_scenes[fb_str]}",
+                )
 
     # SUP-S2-2 BLOCKER-3: Draft 2020-12 JSON Schema validation against story_schema_contract.json
     try:

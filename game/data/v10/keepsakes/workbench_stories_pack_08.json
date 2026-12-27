@@ -1,0 +1,63 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_08",
+  "family_boundary_safe": true,
+  "stories": [
+    {
+      "model_id": "bamboo_steamer_3d",
+      "title": "双层小竹笼",
+      "subtitle": "蒸完包子后还带一点淡竹青味。",
+      "origin_scene": "scene_04_dusk_doorway_kitchen",
+      "tactile_weight": "轻巧带一点受潮后的沉手",
+      "angle_notes": {
+        "front": "盖面竹篾编得密，边沿有一圈常年蒸出来的微黄水渍。",
+        "side": "笼身卡口稍微磨圆了，单手掀盖时不会发涩卡住。",
+        "back": "底格缝隙里卡过一点蒸笼纸边，晾干后轻轻一敲就掉。"
+      },
+      "carryout_phrase": "笼盖掀开前，先等两秒散汽。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "clay_pot_soup_3d",
+      "title": "广式瓦煲",
+      "subtitle": "离火五分钟，锅盖边还在轻响。",
+      "origin_scene": "scene_08_midnight_kitchen_corner",
+      "tactile_weight": "厚实压手，端起要垫一块干布",
+      "angle_notes": {
+        "front": "瓦盖顶上的小气孔挂着细水珠，米香和姜味从那儿出来。",
+        "side": "双耳釉面偏暗，长期受火的锅底留着一圈浅灰烟痕。",
+        "back": "锅壁有几道极细的开片纹，浸过汤水后颜色深了一点。"
+      },
+      "carryout_phrase": "垫块干毛巾再端，锅底烫。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "retro_table_fan_3d",
+      "title": "旧式小台扇",
+      "subtitle": "一档风最轻，够把闷气吹散。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "底座沉稳，摆在桌角不打滑",
+      "angle_notes": {
+        "front": "细铁网罩漆面微泛青白，停转时三片扇叶停得歪歪斜斜。",
+        "side": "底座三个琴键开关按下去有清脆一声，一档键面磨得最亮。",
+        "back": "后盖散热孔沾了一点细灰，摇头拉钮拔起来还算顺手。"
+      },
+      "carryout_phrase": "开一档就行，风别直吹。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "porcelain_soup_spoon_3d",
+      "title": "青白瓷汤匙",
+      "subtitle": "搁在小碟上，刚好盛一口清汤。",
+      "origin_scene": "scene_04_dusk_doorway_kitchen",
+      "tactile_weight": "凉润轻手，碰着碗沿一声脆响",
+      "angle_notes": {
+        "front": "匙腹弧度圆滑，舀起馄饨和清汤时不容易往两边洒。",
+        "side": "匙柄末端微微上翘，搭在粗陶碗沿上不会滑进汤里。",
+        "back": "底面留着一圈没上釉的细胎，搁在配套小碟里很稳。"
+      },
+      "carryout_phrase": "汤还烫，先沿着碗边舀。",
+      "family_boundary_safe": true
+    }
+  ]
+}

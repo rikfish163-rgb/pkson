@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_01_rain_commute_store",
+  "thoughts": [
+    {
+      "thought_id": "linger_01_bus_brake",
+      "trigger_after_sec": 12,
+      "weather_mood": "RAIN_NIGHT",
+      "line_text": "公交车进站时，刹车轻轻叹了口气。",
+      "thought_text": "雨天站台积了水，司机特意多往前滑了半米才停稳。",
+      "ambient_cue": "amb_rain_night",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_02_wiper_rhythm",
+      "trigger_after_sec": 20,
+      "weather_mood": "RAIN_NIGHT",
+      "line_text": "雨刷刮过去两秒，玻璃又被雨丝盖满。",
+      "thought_text": "不用一直盯着看表，反正这一站到了自然会报。",
+      "ambient_cue": "sfx_glass_wipe",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_03_shoe_edge",
+      "trigger_after_sec": 28,
+      "weather_mood": "RAIN_MIST",
+      "line_text": "运动鞋边沿湿了一圈，袜子倒还干着。",
+      "thought_text": "还好出门前换了深色袜子，蹭上泥点也不太显。",
+      "ambient_cue": "amb_rain_night",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_awning_drip",
+      "trigger_after_sec": 36,
+      "weather_mood": "RAIN_NIGHT",
+      "line_text": "绿色帆布雨棚边，水珠连成了一串线。",
+      "thought_text": "站在店门口檐下躲十秒雨，好像也没人催着让路。",
+      "ambient_cue": "sfx_water_pour",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_05_store_hum",
+      "trigger_after_sec": 45,
+      "weather_mood": "STORE_WARM",
+      "line_text": "冷饮柜压缩机嗡嗡响，倒把夜衬安静了。",
+      "thought_text": "二十四小时便利店最稳当的地方，是半夜灯也一样亮。",
+      "ambient_cue": "sfx_switch_click",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_asphalt_amber",
+      "trigger_after_sec": 55,
+      "weather_mood": "RAIN_NIGHT",
+      "line_text": "门外柏油路反着橘黄光，被车轮压碎。",
+      "thought_text": "这光不算亮，不过顺着往前走足够看清脚下水洼。",
+      "ambient_cue": "amb_rain_night",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_07_oden_steam",
+      "trigger_after_sec": 65,
+      "weather_mood": "STORE_WARM",
+      "line_text": "关东煮汤面起着小泡，顶着亚克力盖。",
+      "thought_text": "九点半以后萝卜最入味，咬开里头还是烫的。",
+      "ambient_cue": "sfx_water_pour",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_clerk_silence",
+      "trigger_after_sec": 76,
+      "weather_mood": "STORE_WARM",
+      "line_text": "收银员低头补着货架，谁也没有搭话。",
+      "thought_text": "累到不想寒暄的时候，这种各自安静刚好合适。",
+      "ambient_cue": "sfx_bag_crinkle",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_radio_static",
+      "trigger_after_sec": 88,
+      "weather_mood": "STORE_WARM",
+      "line_text": "收音机隔着货架，断断续续报着路况。",
+      "thought_text": "高架桥南段积水退了，不知道明天早上还会不会堵。",
+      "ambient_cue": "sfx_radio_tune",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_10_red_stool_corner",
+      "trigger_after_sec": 100,
+      "weather_mood": "STORE_WARM",
+      "line_text": "靠窗那张红塑料凳，边角磨出了白印。",
+      "thought_text": "坐在这里喝完半杯热豆浆，腿上的酸劲缓下不少。",
+      "ambient_cue": "sfx_switch_click",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_11_pocket_receipt",
+      "trigger_after_sec": 115,
+      "weather_mood": "RAIN_MIST",
+      "line_text": "热敏纸小票揣进兜里，还带一点余温。",
+      "thought_text": "周五这一天总算过去，周末两天不用定早闹钟。",
+      "ambient_cue": "sfx_paper_fold_stamp",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_12_alley_ready",
+      "trigger_after_sec": 130,
+      "weather_mood": "RAIN_NIGHT",
+      "line_text": "门外雨点小了一点，街角路灯还亮着。",
+      "thought_text": "伞还在桶里等着，走完这最后两百米就能歇了。",
+      "ambient_cue": "amb_rain_night",
+      "boundary_safe": true
+    }
+  ]
+}

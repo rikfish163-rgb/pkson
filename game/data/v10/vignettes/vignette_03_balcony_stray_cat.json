@@ -1,0 +1,558 @@
+{
+  "schema": "pkson.v10.side_vignette.v1",
+  "vignette_id": "vignette_03_balcony_stray_cat",
+  "scene_id": "scene_06_rainy_balcony_pothos",
+  "title": "阳台的橘猫",
+  "pillar": "LOVE_OTHERS",
+  "family_boundary_safe": true,
+  "unlock_condition": {
+    "after_act": "act2",
+    "required_flags": [],
+    "forbidden_flags": [],
+    "blocked_by_boundaries": []
+  },
+  "lighting_mood": "RAIN_NIGHT",
+  "ambience_track_id": "amb_rain_night",
+  "music_stem_id": "bgm_rain_night_felt",
+  "voice_keys_used": [
+    "anchor_chen_apo",
+    "06_elderly",
+    "03_young_adult"
+  ],
+  "start_beat_id": "V03_01",
+  "beats": [
+    {
+      "beat_id": "V03_01",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 3.5,
+      "post_hold_sec": 3.5,
+      "ambience_ids": [
+        "amb_rain_night"
+      ],
+      "sfx_ids": [],
+      "next_beat_id": "V03_02",
+      "choices": [],
+      "notes": "雨打阳台雨棚，绿萝花盆后的湿影微微动了一下，无字幕"
+    },
+    {
+      "beat_id": "V03_02",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "V03_L01",
+      "subtitle": "绿萝后面，有只湿猫。",
+      "thought_text": "绿萝后面，有只湿猫。",
+      "silence_beat": false,
+      "silence_hold_sec": 0.0,
+      "post_hold_sec": 1.8,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_03",
+      "choices": []
+    },
+    {
+      "beat_id": "V03_03",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 2.0,
+      "post_hold_sec": 2.0,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": null,
+      "choices": [
+        {
+          "choice_id": "V03_C1_QUIET",
+          "text": "蹲着不动",
+          "is_quiet_option": true,
+          "next_beat_id": "V03_04_quiet",
+          "sets_flags": [
+            "balcony_cat_patient_squat"
+          ]
+        },
+        {
+          "choice_id": "V03_C1_CALL",
+          "text": "轻声叫一声",
+          "is_quiet_option": false,
+          "next_beat_id": "V03_04_call",
+          "sets_flags": [
+            "balcony_cat_soft_call"
+          ]
+        },
+        {
+          "choice_id": "V03_C1_BACK",
+          "text": "先退回门边",
+          "is_quiet_option": true,
+          "next_beat_id": "V03_04_stepback",
+          "sets_flags": [
+            "balcony_cat_gave_space"
+          ]
+        }
+      ]
+    },
+    {
+      "beat_id": "V03_04_quiet",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 2.8,
+      "post_hold_sec": 2.8,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_05",
+      "choices": [],
+      "notes": "蹲下不伸手，橘猫甩了甩耳朵上的雨水"
+    },
+    {
+      "beat_id": "V03_04_call",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "V03_L02",
+      "subtitle": "咪。",
+      "thought_text": "声音被雨声盖住了大半。",
+      "silence_beat": false,
+      "silence_hold_sec": 0.0,
+      "post_hold_sec": 2.0,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_05",
+      "choices": [],
+      "notes": "橘猫压低耳朵，盯着手腕位置"
+    },
+    {
+      "beat_id": "V03_04_stepback",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 2.6,
+      "post_hold_sec": 2.6,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_05",
+      "choices": [],
+      "notes": "退到玻璃门内侧，留出半平米空地，猫从花盆后挪出来一点"
+    },
+    {
+      "beat_id": "V03_05",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "V03_L03",
+      "subtitle": "右后腿沾了泥，在发抖。",
+      "thought_text": "右后腿沾了泥，在发抖。",
+      "silence_beat": false,
+      "silence_hold_sec": 0.0,
+      "post_hold_sec": 2.0,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_06",
+      "choices": []
+    },
+    {
+      "beat_id": "V03_06",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 1.8,
+      "post_hold_sec": 1.8,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": null,
+      "choices": [
+        {
+          "choice_id": "V03_C2_TOWEL",
+          "text": "铺块干毛巾",
+          "is_quiet_option": false,
+          "next_beat_id": "V03_07_towel",
+          "sets_flags": [
+            "balcony_cat_towel_laid"
+          ]
+        },
+        {
+          "choice_id": "V03_C2_WATER",
+          "text": "倒半碗温水",
+          "is_quiet_option": false,
+          "next_beat_id": "V03_07_water",
+          "sets_flags": [
+            "balcony_cat_warm_water"
+          ]
+        },
+        {
+          "choice_id": "V03_C2_AJAR",
+          "text": "只把门虚掩",
+          "is_quiet_option": true,
+          "next_beat_id": "V03_07_ajar",
+          "sets_flags": [
+            "balcony_cat_door_ajar"
+          ]
+        }
+      ]
+    },
+    {
+      "beat_id": "V03_07_towel",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 2.8,
+      "post_hold_sec": 2.8,
+      "ambience_ids": [],
+      "sfx_ids": [
+        "sfx_paper_rustle"
+      ],
+      "next_beat_id": "V03_08",
+      "choices": [],
+      "notes": "把旧毛巾折两下铺在洗衣机旁干处，猫先凑近闻了闻边角"
+    },
+    {
+      "beat_id": "V03_07_water",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 2.8,
+      "post_hold_sec": 2.8,
+      "ambience_ids": [],
+      "sfx_ids": [
+        "sfx_water_pour",
+        "sfx_ceramic_tap"
+      ],
+      "next_beat_id": "V03_08",
+      "choices": [],
+      "notes": "缺口浅瓷碟里倒了半碟温水，放在花盆底座旁"
+    },
+    {
+      "beat_id": "V03_07_ajar",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 3.0,
+      "post_hold_sec": 3.0,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_08",
+      "choices": [],
+      "notes": "玻璃门留一掌宽的缝，屋里暖黄灯光斜切到湿砖上"
+    },
+    {
+      "beat_id": "V03_08",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "speaker_branch_id": "chen_apo",
+      "voice_cue": "anchor_chen_apo",
+      "voice_bus": "Voice_Close",
+      "age_group": "06_elderly",
+      "line_key": "V03_L04",
+      "subtitle": "哟，又躲你这儿来了。",
+      "thought_text": "",
+      "silence_beat": false,
+      "silence_hold_sec": 0.0,
+      "post_hold_sec": 1.6,
+      "ambience_ids": [],
+      "sfx_ids": [
+        "sfx_switch_click"
+      ],
+      "next_beat_id": "V03_09",
+      "choices": [],
+      "notes": "隔壁阳台灯啪地亮了，陈阿婆扶着晾衣杆探头"
+    },
+    {
+      "beat_id": "V03_09",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "speaker_branch_id": "chen_apo",
+      "voice_cue": "anchor_chen_apo",
+      "voice_bus": "Voice_Close",
+      "age_group": "06_elderly",
+      "line_key": "V03_L05",
+      "subtitle": "前天在楼下躲雨，右耳缺个角。",
+      "thought_text": "",
+      "silence_beat": false,
+      "silence_hold_sec": 0.0,
+      "post_hold_sec": 2.0,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_10",
+      "choices": []
+    },
+    {
+      "beat_id": "V03_10",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 1.8,
+      "post_hold_sec": 1.8,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": null,
+      "choices": [
+        {
+          "choice_id": "V03_C3_FOOD",
+          "text": "它肯吃东西吗",
+          "is_quiet_option": false,
+          "next_beat_id": "V03_11_ask",
+          "sets_flags": [
+            "balcony_cat_asked_apo"
+          ]
+        },
+        {
+          "choice_id": "V03_C3_STAY",
+          "text": "先让它待会儿",
+          "is_quiet_option": true,
+          "next_beat_id": "V03_11_letstay",
+          "sets_flags": [
+            "balcony_cat_let_stay"
+          ]
+        },
+        {
+          "choice_id": "V03_C3_NOD",
+          "text": "点点头没说话",
+          "is_quiet_option": true,
+          "next_beat_id": "V03_11_nod",
+          "sets_flags": [
+            "balcony_cat_silent_nod"
+          ]
+        }
+      ]
+    },
+    {
+      "beat_id": "V03_11_ask",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "speaker_branch_id": "chen_apo",
+      "voice_cue": "anchor_chen_apo",
+      "voice_bus": "Voice_Close",
+      "age_group": "06_elderly",
+      "line_key": "V03_L06",
+      "subtitle": "我那儿还有半袋猫粮，等下递给你。",
+      "thought_text": "",
+      "silence_beat": false,
+      "silence_hold_sec": 0.0,
+      "post_hold_sec": 2.0,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_12",
+      "choices": []
+    },
+    {
+      "beat_id": "V03_11_letstay",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "speaker_branch_id": "chen_apo",
+      "voice_cue": "anchor_chen_apo",
+      "voice_bus": "Voice_Close",
+      "age_group": "06_elderly",
+      "line_key": "V03_L07",
+      "subtitle": "别急着摸，它认地方，不认人。",
+      "thought_text": "",
+      "silence_beat": false,
+      "silence_hold_sec": 0.0,
+      "post_hold_sec": 2.0,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_12",
+      "choices": []
+    },
+    {
+      "beat_id": "V03_11_nod",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "speaker_branch_id": "chen_apo",
+      "voice_cue": "anchor_chen_apo",
+      "voice_bus": "Voice_Close",
+      "age_group": "06_elderly",
+      "line_key": "V03_L08",
+      "subtitle": "行，不吵它了。夜里凉，关紧窗。",
+      "thought_text": "",
+      "silence_beat": false,
+      "silence_hold_sec": 0.0,
+      "post_hold_sec": 2.0,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": "V03_12",
+      "choices": []
+    },
+    {
+      "beat_id": "V03_12",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 3.5,
+      "post_hold_sec": 3.5,
+      "ambience_ids": [
+        "amb_rain_night"
+      ],
+      "sfx_ids": [
+        "sfx_switch_click"
+      ],
+      "next_beat_id": "V03_13",
+      "choices": [],
+      "notes": "隔壁灯灭。雨声匀下来，橘猫走到干纸箱边舔了两口毛"
+    },
+    {
+      "beat_id": "V03_13",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "",
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "silence_hold_sec": 1.8,
+      "post_hold_sec": 1.8,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": null,
+      "choices": [
+        {
+          "choice_id": "V03_C4_GAP",
+          "text": "关灯留道门缝",
+          "is_quiet_option": true,
+          "next_beat_id": "V03_14_ending",
+          "sets_flags": [
+            "balcony_cat_left_gap"
+          ]
+        },
+        {
+          "choice_id": "V03_C4_LEAF",
+          "text": "扶正绿萝叶子",
+          "is_quiet_option": false,
+          "next_beat_id": "V03_14_ending",
+          "sets_flags": [
+            "balcony_cat_tended_pothos"
+          ]
+        },
+        {
+          "choice_id": "V03_C4_WATCH",
+          "text": "站在门里看它",
+          "is_quiet_option": true,
+          "next_beat_id": "V03_14_ending",
+          "sets_flags": [
+            "balcony_cat_watched_quietly"
+          ]
+        }
+      ]
+    },
+    {
+      "beat_id": "V03_14_ending",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "speaker_branch_id": "",
+      "voice_cue": null,
+      "age_group": "03_young_adult",
+      "line_key": "V03_L09",
+      "subtitle": "明早雨停，它自己会走。",
+      "thought_text": "明早雨停，它自己会走。",
+      "silence_beat": false,
+      "silence_hold_sec": 0.0,
+      "post_hold_sec": 4.0,
+      "ambience_ids": [],
+      "sfx_ids": [],
+      "next_beat_id": null,
+      "choices": [],
+      "grants_memento_id": "memento_v03_pawprint_pothos_leaf",
+      "sets_flags": [
+        "vignette_03_balcony_stray_cat_completed"
+      ],
+      "is_end": true,
+      "notes": "橘猫把鼻子埋进尾巴里；花盆边湿砖上留着一片沾了泥爪印的绿萝落叶"
+    }
+  ],
+  "keepsake_memento": {
+    "memento_id": "memento_v03_pawprint_pothos_leaf",
+    "title": "带泥爪印的绿萝叶",
+    "subtitle": "缺角塑料盆边捡的。",
+    "description": "阳台地砖干了之后，叶背还留着半个浅灰泥印，边缘有一点猫毛。",
+    "scene_id": "scene_06_rainy_balcony_pothos",
+    "family_boundary_safe": true
+  }
+}

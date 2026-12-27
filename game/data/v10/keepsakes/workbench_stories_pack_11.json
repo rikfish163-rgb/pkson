@@ -1,0 +1,67 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_11",
+  "family_boundary_safe": true,
+  "stories": [
+    {
+      "model_id": "reading_glasses_3d",
+      "glb_path": "res://assets/models/v10/reading_glasses_3d.glb",
+      "title": "玳瑁圆框老花镜",
+      "subtitle": "镜布折过两道，还带着书桌灯温。",
+      "origin_scene": "scene_03_hallway_outage_awning",
+      "tactile_weight": "轻，镜腿合拢时铰链略有一点紧。",
+      "angle_notes": {
+        "front": "圆框泛着深琥珀纹，右镜片边缘擦得很亮，能映出桌灯一点暖黄。",
+        "side": "半合的镜腿压在亚麻布角上，鼻托微微发黄，是常年戴出的痕迹。",
+        "back": "镜布折痕里还留着半个指纹，没收进镜盒，方便明早顺手拿起来。"
+      },
+      "carryout_phrase": "看不清小字时，歇会儿再看。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "knitted_wool_scarf_3d",
+      "glb_path": "res://assets/models/v10/knitted_wool_scarf_3d.glb",
+      "title": "燕麦红褐毛线围巾",
+      "subtitle": "折成三叠，还有一点楼道风的凉意。",
+      "origin_scene": "scene_01_rain_commute_store",
+      "tactile_weight": "蓬松微沉，攥在手里立刻暖起一层。",
+      "angle_notes": {
+        "front": "粗针罗纹一棱一棱排得齐，燕麦米白里夹着几道暖陶红横条。",
+        "side": "叠口边角起了一点细毛球，针脚在收边处微微偏紧，像手织的。",
+        "back": "流苏穗子有两根打过结又拆开，垂在桌面上，沾过一点夜雨湿气。"
+      },
+      "carryout_phrase": "明早风凉，出门记得围上。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "canvas_coin_pouch_3d",
+      "glb_path": "res://assets/models/v10/canvas_coin_pouch_3d.glb",
+      "title": "条纹帆布口金零钱包",
+      "subtitle": "黄铜扣一掰咔哒响，装着硬币和钥匙。",
+      "origin_scene": "scene_07_alley_parcel_bench",
+      "tactile_weight": "坠手，晃一晃能听见三两枚硬币轻碰。",
+      "angle_notes": {
+        "front": "粗织棉布印着陶红细条纹，口金圆珠被指腹磨得泛出一点哑光。",
+        "side": "包身鼓出个小圆弧，侧面针线走得密，角上略微沾了点旧灰。",
+        "back": "背面布纹洗得发软，塞进大衣口袋不硌人，刚好放一张公交卡。"
+      },
+      "carryout_phrase": "口袋里有零钱，买豆浆不用找。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "peachwood_comb_3d",
+      "glb_path": "res://assets/models/v10/peachwood_comb_3d.glb",
+      "title": "弯月细齿桃木梳",
+      "subtitle": "木背磨得温润，带着极淡的木头气味。",
+      "origin_scene": "scene_05_morning_open_window",
+      "tactile_weight": "贴手，木料沉实但不凉，握着顺掌心。",
+      "angle_notes": {
+        "front": "月牙弧背打磨得很圆滑，浅蜜色木纹顺着梳脊一路铺过去。",
+        "side": "细齿根部留着手工修圆的倒角，齿尖不扎头皮，间隙干干净净。",
+        "back": "背面靠左有一道深色天然木结，用久了被手温养出淡淡油润光。"
+      },
+      "carryout_phrase": "洗完头慢点梳，不急着出门。",
+      "family_boundary_safe": true
+    }
+  ]
+}

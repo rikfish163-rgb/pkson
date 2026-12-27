@@ -1,0 +1,393 @@
+{
+  "schema": "pkson.v10.epilogue_chapter.v1",
+  "ending_id": "ending_08_pure_silence_keepsake",
+  "route_id": "self",
+  "posture_tag": "pure_silence",
+  "scene_id": "scene_05_morning_open_window",
+  "title": "没说话的早安",
+  "time_label": "周一 07:38",
+  "family_boundary_safe": true,
+  "letter_templates": [
+    {
+      "template_id": "lt_08_01",
+      "text": "今天不用先开口。",
+      "paper_tone": "warm_cotton"
+    },
+    {
+      "template_id": "lt_08_02",
+      "text": "门外风很干爽。",
+      "paper_tone": "ivory_linen"
+    },
+    {
+      "template_id": "lt_08_03",
+      "text": "水还温着，先喝。",
+      "paper_tone": "pale_oat"
+    },
+    {
+      "template_id": "lt_08_04",
+      "text": "留一份给自己。",
+      "paper_tone": "warm_cotton"
+    }
+  ],
+  "golden_ribbon_reflections": [
+    {
+      "reflection_id": "gr_08_01",
+      "trigger_flag": "phone_face_down",
+      "line": "手机扣着，桌面空出好大一块。"
+    },
+    {
+      "reflection_id": "gr_08_02",
+      "trigger_flag": "door_item_left_at_door",
+      "line": "没拿进来的东西，在门边好好待着。"
+    },
+    {
+      "reflection_id": "gr_08_03",
+      "trigger_flag": "pure_silence_run",
+      "line": "一句话没说，昨晚也安稳睡过去了。"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "e08_b01",
+      "order": 1,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "07:38，光从窗缝斜切进来。",
+      "thought_text": "闹钟还没响，人已经醒了。",
+      "pause_sec": 2.6,
+      "visual_cue": "morning_sun_window_slit",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b02"
+    },
+    {
+      "beat_id": "e08_b02",
+      "order": 2,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "推开铝合金窗栓，喀哒一声。",
+      "thought_text": "雨后的风有点凉，不潮。",
+      "pause_sec": 2.4,
+      "gesture_kind": "SLIDE_OPEN",
+      "visual_cue": "window_latch_open_breeze",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b03"
+    },
+    {
+      "beat_id": "e08_b03",
+      "order": 3,
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker_id": "environment",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "楼下有人推着自行车经过。",
+      "thought_text": "车铃没响，只听见链条轻响。",
+      "pause_sec": 2.2,
+      "visual_cue": "courtyard_bicycle_pass",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b04"
+    },
+    {
+      "beat_id": "e08_b04",
+      "order": 4,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "床头那杯温水还留着半杯。",
+      "thought_text": "喝一口，嗓子不干了。",
+      "pause_sec": 2.0,
+      "gesture_kind": "TAP_TOUCH",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "e08_c01_drink",
+          "label": "端起来喝完",
+          "set_flags": ["e08_finished_water"],
+          "next_beat_id": "e08_b05"
+        },
+        {
+          "choice_id": "e08_c01_pothos",
+          "label": "先浇给绿萝",
+          "set_flags": ["e08_watered_pothos"],
+          "next_beat_id": "e08_b05"
+        },
+        {
+          "choice_id": "e08_c01_leave",
+          "label": "先放着不管",
+          "is_silent_option": true,
+          "set_flags": ["e08_left_water"],
+          "next_beat_id": "e08_b05"
+        }
+      ]
+    },
+    {
+      "beat_id": "e08_b05",
+      "order": 5,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "书桌角上，手机屏幕朝下。",
+      "thought_text": "昨晚调成静音后，一直没翻过来。",
+      "pause_sec": 2.5,
+      "visual_cue": "phone_face_down_sunlight",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b06"
+    },
+    {
+      "beat_id": "e08_b06",
+      "order": 6,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "绿萝叶片上挂着一点水珠。",
+      "thought_text": "窗台影子慢慢往桌面中间移。",
+      "pause_sec": 2.8,
+      "visual_cue": "pothos_morning_shadow",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b07"
+    },
+    {
+      "beat_id": "e08_b07",
+      "order": 7,
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker_id": "chen_apo",
+      "speaker_display": "陈阿婆",
+      "voice_key": "anchor_chen_apo",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "早啊，今日好天。",
+      "thought_text": "是楼下晒衣服的声音，没敲你的门。",
+      "pause_sec": 2.4,
+      "visual_cue": "balcony_neighbor_ambient",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b08"
+    },
+    {
+      "beat_id": "e08_b08",
+      "order": 8,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "听见了，但不用急着接话。",
+      "thought_text": "点点头就够了，哪怕门没开。",
+      "pause_sec": 1.8,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "e08_c02_nod",
+          "label": "心里应一声",
+          "is_silent_option": true,
+          "set_flags": ["e08_silent_nod"],
+          "next_beat_id": "e08_b09"
+        },
+        {
+          "choice_id": "e08_c02_window",
+          "label": "看一眼窗外",
+          "is_silent_option": true,
+          "set_flags": ["e08_looked_outside"],
+          "next_beat_id": "e08_b09"
+        }
+      ]
+    },
+    {
+      "beat_id": "e08_b09",
+      "order": 9,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "几道淡金色丝带从桌沿飘过。",
+      "thought_text": "绕过没拆的信封和温水杯，很轻。",
+      "pause_sec": 3.0,
+      "visual_cue": "golden_gesture_ribbon_quiet_drift",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b10"
+    },
+    {
+      "beat_id": "e08_b10",
+      "order": 10,
+      "delivery_mode": "PROP_NOTE",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Close",
+      "subtitle": "桌角摆着一张空白厚便签。",
+      "thought_text": "没有谁要求你一定写点什么。",
+      "pause_sec": 2.2,
+      "visual_cue": "blank_cotton_note_on_desk",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b11"
+    },
+    {
+      "beat_id": "e08_b11",
+      "order": 11,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "手指停在便签边缘。",
+      "thought_text": "留着空白，或者挑一句短的。",
+      "pause_sec": 1.6,
+      "gesture_kind": "TAP_TOUCH",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "e08_c03_blank",
+          "label": "就留着空白",
+          "is_silent_option": true,
+          "set_flags": ["e08_note_kept_blank"],
+          "next_beat_id": "e08_b12"
+        },
+        {
+          "choice_id": "e08_c03_template",
+          "label": "盖个蜡封章",
+          "set_flags": ["e08_note_wax_sealed"],
+          "next_beat_id": "e08_b12"
+        },
+        {
+          "choice_id": "e08_c03_fold",
+          "label": "直接对折好",
+          "is_silent_option": true,
+          "set_flags": ["e08_note_folded"],
+          "next_beat_id": "e08_b12"
+        }
+      ]
+    },
+    {
+      "beat_id": "e08_b12",
+      "order": 12,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "便签压在木托盘一角。",
+      "thought_text": "风吹过来，边角只动了一下。",
+      "pause_sec": 2.6,
+      "visual_cue": "note_resting_on_wooden_tray",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b13"
+    },
+    {
+      "beat_id": "e08_b13",
+      "order": 13,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "换上外套，钥匙在门边挂钩。",
+      "thought_text": "包里东西不多，拉链顺手拉上。",
+      "pause_sec": 2.2,
+      "visual_cue": "coat_and_keys_by_door",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b14"
+    },
+    {
+      "beat_id": "e08_b14",
+      "order": 14,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "出门前，回头看了一眼桌面。",
+      "thought_text": "手机还在桌角，带走还是晚点看。",
+      "pause_sec": 1.6,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "e08_c04_pocket",
+          "label": "静音放口袋",
+          "is_silent_option": true,
+          "set_flags": ["e08_phone_silent_pocket"],
+          "next_beat_id": "e08_b15"
+        },
+        {
+          "choice_id": "e08_c04_bag",
+          "label": "直接塞包里",
+          "is_silent_option": true,
+          "set_flags": ["e08_phone_in_bag"],
+          "next_beat_id": "e08_b15"
+        }
+      ]
+    },
+    {
+      "beat_id": "e08_b15",
+      "order": 15,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "台灯关掉，屋里只剩自然光。",
+      "thought_text": "窗帘不用拉严，留着透光就行。",
+      "pause_sec": 2.5,
+      "gesture_kind": "TAP_TOUCH",
+      "visual_cue": "desk_lamp_off_sunlight_stays",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b16"
+    },
+    {
+      "beat_id": "e08_b16",
+      "order": 16,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "金色丝带在桌面慢慢散开。",
+      "thought_text": "像把昨晚的安静叠好放进了木纹里。",
+      "pause_sec": 3.0,
+      "visual_cue": "golden_gesture_ribbon_fade_clean",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b17"
+    },
+    {
+      "beat_id": "e08_b17",
+      "order": 17,
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker_id": "environment",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "防盗门轻轻带上，落锁。",
+      "thought_text": "楼道里声控灯亮了一下，又暗下去。",
+      "pause_sec": 2.6,
+      "visual_cue": "door_close_quiet_hallway",
+      "family_boundary_safe": true,
+      "next_beat_id": "e08_b18"
+    },
+    {
+      "beat_id": "e08_b18",
+      "order": 18,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "07:49，街口的风正干爽。",
+      "thought_text": "没对谁交代什么，今天照常开始。",
+      "pause_sec": 4.0,
+      "visual_cue": "morning_street_quiet_walk",
+      "grants_memento_id": "memento_pure_silence_morning",
+      "family_boundary_safe": true,
+      "is_end": true
+    }
+  ]
+}

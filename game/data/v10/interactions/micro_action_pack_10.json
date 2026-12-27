@@ -1,0 +1,89 @@
+{
+  "schema": "pkson.v10.micro_actions.v1",
+  "pack_id": "micro_action_pack_10",
+  "scene_id": "scene_09_keepsake_desk_workbench",
+  "title": "按下一枚朱红火漆",
+  "family_boundary_safe": true,
+  "micro_actions": [
+    {
+      "action_id": "ma10_01_fold_letter",
+      "gesture": "swipe_down_gentle",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_paper_fold_crisp",
+      "subtitle": "把信纸对折齐。",
+      "thought": "棉纸边角微厚，指腹压过去有一道浅折痕。",
+      "hold_sec": 1.6,
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma10_02_tuck_flap",
+      "gesture": "tap_seal_flap",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_envelope_flap_close",
+      "subtitle": "信封口合拢压平。",
+      "thought": "没写收件人名字，只留了今天日期。",
+      "hold_sec": 1.5,
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma10_03_warm_wax_spoon",
+      "gesture": "hold_steady",
+      "haptic_weight": "soft_pulse",
+      "sfx_cue": "sfx_wax_melt_soft",
+      "subtitle": "小铜勺里的蜡慢慢化开。",
+      "thought": "朱红蜡粒融成一小滩亮面，带点松香。",
+      "hold_sec": 2.0,
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma10_04_pour_wax_drop",
+      "gesture": "tilt_pour_slow",
+      "haptic_weight": "medium_soft",
+      "sfx_cue": "sfx_wax_drop_paper",
+      "subtitle": "在封口正中滴落一勺。",
+      "thought": "圆润地摊开一指宽，边缘微微鼓着。",
+      "hold_sec": 1.8,
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma10_05_lift_brass_stamp",
+      "gesture": "tap_pickup",
+      "haptic_weight": "medium",
+      "sfx_cue": "sfx_brass_stamp_lift",
+      "subtitle": "握住木柄铜章。",
+      "thought": "黄铜印面凉丝丝的，垂在蜡面上方停半秒。",
+      "hold_sec": 1.6,
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma10_06_press_seal",
+      "gesture": "press_and_hold",
+      "haptic_weight": "firm",
+      "sfx_cue": "sfx_wax_seal_press",
+      "subtitle": "稳稳往下按实。",
+      "thought": "软蜡从铜边挤出一圈匀称的卷边。",
+      "hold_sec": 2.4,
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma10_07_wait_cool",
+      "gesture": "hold_still",
+      "haptic_weight": "none",
+      "sfx_cue": "sfx_room_tone_morning",
+      "subtitle": "等它凉透两秒。",
+      "thought": "窗外风掠过绿萝叶，桌面静了一会儿。",
+      "hold_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "action_id": "ma10_08_lift_clean",
+      "gesture": "swipe_up_gentle",
+      "haptic_weight": "crisp_release",
+      "sfx_cue": "sfx_wax_stamp_release",
+      "subtitle": "轻轻起章，纹路清楚。",
+      "thought": "信封放在橡木托盘边，这一页算收好了。",
+      "hold_sec": 2.0,
+      "family_boundary_safe": true
+    }
+  ]
+}

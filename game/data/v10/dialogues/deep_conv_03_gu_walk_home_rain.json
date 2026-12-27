@@ -1,0 +1,371 @@
+{
+  "schema": "pkson.v10.deep_conversation.v1",
+  "conv_id": "deep_conv_03_gu_walk_home_rain",
+  "title": "雨后巷口长椅",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "family_boundary_safe": true,
+  "speakers": [
+    {
+      "speaker_id": "gu",
+      "display_name": "顾宁",
+      "character_voice_key": "anchor_xiaogu",
+      "age_group": "03_young_adult"
+    },
+    {
+      "speaker_id": "player",
+      "display_name": "我",
+      "character_voice_key": "03_young_adult",
+      "age_group": "03_young_adult"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "dc3_b01",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "雨刚停，顾宁拿纸巾把木长椅擦干半边。",
+      "duration_sec": 2.4,
+      "sfx_id": "amb_rain_night",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b02",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_01",
+      "subtitle": "这边擦干了，能坐。",
+      "duration_sec": 2.1,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b03",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_02",
+      "subtitle": "便利店温柜拿的大麦茶，还热。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b04",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_take_tea",
+          "label": "接过来暖手",
+          "is_silent_option": false,
+          "reply_subtitle": "谢了，手正好有点凉。",
+          "v10_voice_line_id": "v10_dc3_player_01",
+          "state_delta": { "gu_bench_tea": 1 }
+        },
+        {
+          "choice_id": "c_ask_overtime",
+          "label": "你也刚下班",
+          "is_silent_option": false,
+          "reply_subtitle": "你也忙到这会儿才散？",
+          "v10_voice_line_id": "v10_dc3_player_02",
+          "state_delta": { "gu_bench_talk": 1 }
+        },
+        {
+          "choice_id": "c_sit_quietly",
+          "label": "接过挨着坐下",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "dc3_b05",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "易拉罐扣环轻响一声，热气顺着指节散开。",
+      "duration_sec": 2.3,
+      "sfx_id": "sfx_ceramic_tap",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b06",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_03",
+      "subtitle": "嗯，刚开完组里那个复盘会。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b07",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_04",
+      "subtitle": "干坐两小时，笑得腮帮子都酸。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b08",
+      "speaker_id": "player",
+      "type": "dialogue",
+      "character_voice_key": "03_young_adult",
+      "v10_voice_line_id": "v10_dc3_player_03",
+      "subtitle": "我也是，群里回了一晚上收到。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b09",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_05",
+      "subtitle": "每次发完波浪号，人就空一截。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b10",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "巷口梧桐叶落下一滴水，砸在铁皮柜顶上。",
+      "duration_sec": 2.6,
+      "sfx_id": "amb_rain_night",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b11",
+      "speaker_id": "player",
+      "type": "dialogue",
+      "character_voice_key": "03_young_adult",
+      "v10_voice_line_id": "v10_dc3_player_04",
+      "subtitle": "刚才出地铁站，我差点不想走路。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b12",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_06",
+      "subtitle": "我看见你站在雨棚底下发呆了。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b13",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_07",
+      "subtitle": "所以没喊你，先去买了两罐热的。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b14",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_no_need_talk",
+          "label": "不用硬找话聊",
+          "is_silent_option": false,
+          "reply_subtitle": "在你旁边不用硬找话聊。",
+          "v10_voice_line_id": "v10_dc3_player_05",
+          "state_delta": { "gu_unmasked_rest": 1 }
+        },
+        {
+          "choice_id": "c_good_timing",
+          "label": "买得刚刚好",
+          "is_silent_option": false,
+          "reply_subtitle": "这口热茶买得刚刚好。",
+          "v10_voice_line_id": "v10_dc3_player_06",
+          "state_delta": { "gu_bench_tea": 1 }
+        },
+        {
+          "choice_id": "c_drink_sip",
+          "label": "低头喝一口茶",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "dc3_b15",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_08",
+      "subtitle": "今晚咱俩都别撑着精神了。",
+      "duration_sec": 2.4,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b16",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_09",
+      "subtitle": "不想说话就听会儿水滴声。",
+      "duration_sec": 2.4,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b17",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "两人都没开口，路灯把积水照得亮亮的。",
+      "duration_sec": 3.0,
+      "sfx_id": "amb_rain_night",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b18",
+      "speaker_id": "player",
+      "type": "dialogue",
+      "character_voice_key": "03_young_adult",
+      "v10_voice_line_id": "v10_dc3_player_07",
+      "subtitle": "你鞋边是不是也湿了一块？",
+      "duration_sec": 2.2,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b19",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_10",
+      "subtitle": "踩水坑了，袜子脚尖都是凉的。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b20",
+      "speaker_id": "player",
+      "type": "dialogue",
+      "character_voice_key": "03_young_adult",
+      "v10_voice_line_id": "v10_dc3_player_08",
+      "subtitle": "那喝完这半罐就赶紧上楼。",
+      "duration_sec": 2.3,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b21",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_11",
+      "subtitle": "行，再吹两分钟夜风。",
+      "duration_sec": 2.1,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b22",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "顾宁把伞柄挂在长椅扶手上，肩膀松下来。",
+      "duration_sec": 2.5,
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b23",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_12",
+      "subtitle": "明天周六，我睡到自然醒。",
+      "duration_sec": 2.4,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b24",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_13",
+      "subtitle": "谁发消息都等下午再看。",
+      "duration_sec": 2.3,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b25",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_me_too_sleep",
+          "label": "我也关掉闹钟",
+          "is_silent_option": false,
+          "reply_subtitle": "巧了，我刚把早闹钟关了。",
+          "v10_voice_line_id": "v10_dc3_player_09",
+          "state_delta": { "weekend_alarm_off": true }
+        },
+        {
+          "choice_id": "c_walk_upstairs",
+          "label": "一起往楼道走",
+          "is_silent_option": false,
+          "reply_subtitle": "走吧，顺路走到单元门。",
+          "v10_voice_line_id": "v10_dc3_player_10",
+          "state_delta": { "gu_walk_doorway": 1 }
+        },
+        {
+          "choice_id": "c_clink_can",
+          "label": "碰一下热茶罐",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "dc3_b26",
+      "speaker_id": "gu",
+      "type": "dialogue",
+      "character_voice_key": "anchor_xiaogu",
+      "v10_voice_line_id": "v10_dc3_gu_14",
+      "subtitle": "走了，上楼换干袜子去。",
+      "duration_sec": 2.2,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b27",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "两只空罐放进分类桶，脚步声一前一后很慢。",
+      "duration_sec": 2.4,
+      "sfx_id": "sfx_ceramic_tap",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc3_b28",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "巷口的风带着潮气，今晚不用再装作不累了。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    }
+  ]
+}

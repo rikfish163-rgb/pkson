@@ -1,0 +1,2114 @@
+{
+  "schema_version": "10.0",
+  "route_id": "zhen",
+  "profile_tag": "T2_SOCIAL_LOW",
+  "display_title": "雨棚下的红塑料凳",
+  "mirror_character": "azhen",
+  "mirror_display_name": "阿珍",
+  "theme_focus": "低电量、躲群消息、雨棚红塑料凳、半个甜馒头、不寒暄的陪伴",
+  "voice_anchors_used": [
+    "azhen",
+    "convenience_clerk",
+    "night_radio_host",
+    "xiaogu",
+    "pengge",
+    "cantonese_auntie",
+    "cantonese_uncle",
+    "child_corridor"
+  ],
+  "family_boundary_policy": {
+    "enforced": true,
+    "zero_reconcile": true,
+    "forbid_voice_keys": [
+      "home_voice_f",
+      "home_voice_m"
+    ],
+    "boundary_protected_beat_ids": [
+      "Z10_P0_11",
+      "Z10_A1_10",
+      "Z10_A3_06"
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "prologue_extension",
+      "title": "下车后绕开人群",
+      "time_label": "周五 · 22:05",
+      "stage_id": "scene_01_rain_commute_store",
+      "ambience_id": "AMB_RAIN_STREET",
+      "beats": [
+        {
+          "beat_id": "Z10_P0_01",
+          "scene_id": "prologue_extension",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "末班车靠站，湿鞋底踩进站台水洼，公交卡在刷卡机上滴了一声，兜里手机连震三下没掏。",
+          "sfx": [
+            "SFX_BUS_CARD_BEEP",
+            "SFX_RAIN_PUDDLE",
+            "SFX_PHONE_BUZZ_MUFFLED"
+          ],
+          "tactile_props": [
+            "bus_card",
+            "phone_in_pocket"
+          ],
+          "hold_sec": 3.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_P0_02",
+          "scene_id": "prologue_extension",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "工作群九十九条未读，先装没看见。",
+          "stage_action": "收伞甩了两下水，指节发凉，往便利店亮着的白灯走过去。",
+          "sfx": [
+            "SFX_UMBRELLA_SHAKE"
+          ],
+          "tactile_props": [
+            "wet_umbrella"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_P0_03",
+          "scene_id": "prologue_extension",
+          "beat_type": "spoken",
+          "speaker": "便利店员",
+          "line_text": "饭团要加热吗？",
+          "thought_text": "",
+          "stage_action": "推开便利店自动门，热柜玻璃蒙着一层细水雾，店员在收银台后扫码。",
+          "sfx": [
+            "SFX_STORE_CHIME",
+            "SFX_BARCODE_BEEP"
+          ],
+          "tactile_props": [
+            "foggy_warmer_glass",
+            "onigiri"
+          ],
+          "hold_sec": 1.8,
+          "silence_beat": false,
+          "character_voice_key": "convenience_clerk",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_001",
+          "emotion_tag": "practical",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_P0_04",
+          "scene_id": "prologue_extension",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "微波炉转一分钟，还得站在柜台前等。",
+          "stage_action": "手搭在冰凉的三角饭团包装角上。",
+          "sfx": [],
+          "tactile_props": [
+            "onigiri"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C01",
+              "label": "热一下",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "heated_onigiri"
+              ],
+              "callback_note": "微波炉叮一声后揣进兜里暖手"
+            },
+            {
+              "choice_id": "Z10_C02",
+              "label": "不用，拿冷的",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "cold_onigiri"
+              ],
+              "callback_note": "省去等待，直接拿走"
+            },
+            {
+              "choice_id": "Z10_C03",
+              "label": "多拿瓶热茶",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "bought_hot_tea"
+              ],
+              "callback_note": "上楼前掌心多一点温度"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_P0_05",
+          "scene_id": "prologue_extension",
+          "beat_type": "spoken",
+          "speaker": "便利店员",
+          "line_text": "袋子两毛，伞放门边架子就行。",
+          "thought_text": "",
+          "stage_action": "店员把小票和塑料袋递过柜台，没多寒暄。",
+          "sfx": [
+            "SFX_PLASTIC_BAG_RUSTLE"
+          ],
+          "tactile_props": [
+            "plastic_bag"
+          ],
+          "hold_sec": 2.0,
+          "silence_beat": false,
+          "character_voice_key": "convenience_clerk",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_002",
+          "emotion_tag": "practical",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_P0_06",
+          "scene_id": "prologue_extension",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "拐进老小区巷口，塑料袋勒在食指上，阿珍的蓝白雨棚下还亮着一盏黄灯泡。",
+          "sfx": [
+            "SFX_FOOTSTEPS_WET_ALLEY"
+          ],
+          "tactile_props": [
+            "plastic_bag",
+            "rain_awning"
+          ],
+          "hold_sec": 3.0,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_P0_07",
+          "scene_id": "prologue_extension",
+          "beat_type": "environmental_foley",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "雨点砸在塑料棚顶噼啪响，大铝锅边沿冒着白气，铁勺刮过锅底。",
+          "sfx": [
+            "SFX_RAIN_TARP",
+            "SFX_LADLE_SCRAPE_POT"
+          ],
+          "tactile_props": [
+            "rain_awning",
+            "porridge_pot"
+          ],
+          "hold_sec": 3.2,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_P0_08",
+          "scene_id": "prologue_extension",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "姜粥还剩两勺。",
+          "thought_text": "",
+          "stage_action": "阿珍掀开锅盖搅了两下，没抬头，也没拦路，只朝巷口报了一句数。",
+          "sfx": [
+            "SFX_POT_LID_CLINK"
+          ],
+          "tactile_props": [
+            "ginger_porridge"
+          ],
+          "hold_sec": 2.0,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhen_003",
+          "emotion_tag": "practical",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_P0_09",
+          "scene_id": "prologue_extension",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "雨棚下摆着两张红塑料凳，空着。",
+          "stage_action": "脚步在雨棚滴水线外停了半秒。",
+          "sfx": [],
+          "tactile_props": [
+            "red_plastic_stool"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C04",
+              "label": "摆摆手先上楼",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "skipped_stall_friday"
+              ],
+              "callback_note": "今晚确实没电说话，直接进单元门"
+            },
+            {
+              "choice_id": "Z10_C05",
+              "label": "站棚边躲会儿雨",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "paused_under_awning"
+              ],
+              "callback_note": "在棚边站半分钟，不开口也不尴尬"
+            },
+            {
+              "choice_id": "Z10_C06",
+              "label": "要一盒带走",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "took_friday_porridge"
+              ],
+              "callback_note": "阿珍装进保温袋递过来"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_P0_10",
+          "scene_id": "prologue_extension",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "不吃也行，楼道灯坏了一半。",
+          "thought_text": "",
+          "stage_action": "阿珍用脚把红塑料凳往里挪半寸，腾出干水泥地。",
+          "sfx": [
+            "SFX_PLASTIC_STOOL_SLIDE"
+          ],
+          "tactile_props": [
+            "red_plastic_stool"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_004",
+          "emotion_tag": "warm_short",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_P0_11",
+          "scene_id": "prologue_extension",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "「家里」群也在闪，今晚不想接电话。",
+          "stage_action": "单元门里手机屏幕自己亮了一下，又暗下去。",
+          "sfx": [
+            "SFX_PHONE_VIBRATE_SHORT"
+          ],
+          "tactile_props": [
+            "phone_screen"
+          ],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": false,
+          "boundary_skip": true,
+          "boundary_alt_text": "小区物业群也在闪，今晚不想看字。",
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_P0_12",
+          "scene_id": "prologue_extension",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "钥匙插进门锁转两圈，楼道声控灯正好灭了，屋里暗着，门缝透进一点街灯。",
+          "sfx": [
+            "SFX_KEY_UNLOCK",
+            "SFX_DOOR_CLOSE_SOFT"
+          ],
+          "tactile_props": [
+            "house_keys"
+          ],
+          "hold_sec": 4.0,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_id": "act1_deep_evening",
+      "title": "反扣手机与两格电视声",
+      "time_label": "周五 · 23:52",
+      "stage_id": "scene_02_apt_night_desk",
+      "ambience_id": "AMB_APT_TV_LOW",
+      "beats": [
+        {
+          "beat_id": "Z10_A1_01",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "脱下湿鞋，脚伸进门口偏大的棉拖鞋，塑料袋搁在玄关小凳上。",
+          "sfx": [
+            "SFX_SLIPPERS_SHUFFLE"
+          ],
+          "tactile_props": [
+            "slippers",
+            "plastic_bag"
+          ],
+          "hold_sec": 3.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A1_02",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "屋里太静，静得能听见冰箱压缩机响。",
+          "stage_action": "摸黑按开电视遥控器，把音量连按减号调到两格。",
+          "sfx": [
+            "SFX_REMOTE_CLICK",
+            "SFX_FRIDGE_HUM"
+          ],
+          "tactile_props": [
+            "tv_remote"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A1_03",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "spoken",
+          "speaker": "深夜电台",
+          "line_text": "明天午后转阴，出门记得带伞。",
+          "thought_text": "",
+          "stage_action": "两格音量的人声从客厅那头漫过来，不用听清，只垫个底。",
+          "sfx": [],
+          "tactile_props": [
+            "tv_low_volume"
+          ],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": "night_radio_host",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhen_005",
+          "emotion_tag": "distant",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A1_04",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "environmental_foley",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "桌面手机连震两下，锁屏弹出项目群的“@所有人”，催周一早会前把终版发群里。",
+          "sfx": [
+            "SFX_PHONE_BUZZ_DESK"
+          ],
+          "tactile_props": [
+            "phone_screen"
+          ],
+          "hold_sec": 3.0,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A1_05",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "二十三点五十二分，屏幕亮得有点刺眼。",
+          "stage_action": "指尖停在手机边缘。",
+          "sfx": [],
+          "tactile_props": [
+            "phone_facedown"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C07",
+              "label": "直接反扣手机",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "phone_facedown"
+              ],
+              "callback_note": "屏幕朝下贴住木桌，红点消失"
+            },
+            {
+              "choice_id": "Z10_C08",
+              "label": "开群免打扰",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "muted_work_group"
+              ],
+              "callback_note": "关掉震动，不再亮屏"
+            },
+            {
+              "choice_id": "Z10_C09",
+              "label": "回个收到就退",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "replied_roger_only"
+              ],
+              "callback_note": "两字发完立刻退出聊天框"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_A1_06",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "屏幕贴在桌面上，红点看不见了。",
+          "stage_action": "手掌从手机壳上抬起来，桌面留下一圈很淡的水印。",
+          "sfx": [
+            "SFX_PHONE_PLACE_WOOD"
+          ],
+          "tactile_props": [
+            "phone_facedown"
+          ],
+          "hold_sec": 2.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A1_07",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "桌角袋子里滚出两个蜜橘，拇指掐进橘皮，细雾溅在指腹上，一点点撕掉白络。",
+          "sfx": [
+            "SFX_TANGERINE_PEEL"
+          ],
+          "tactile_props": [
+            "tangerine"
+          ],
+          "hold_sec": 3.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A1_08",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "voice_note",
+          "speaker": "小顾",
+          "line_text": "群里别管了，我也没回。",
+          "thought_text": "",
+          "stage_action": "翻过手机看了一眼，只有小顾发来一条四秒语音，背景里有点风扇声。",
+          "sfx": [
+            "SFX_VOICE_NOTE_CLICK"
+          ],
+          "tactile_props": [
+            "phone_screen"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_006",
+          "emotion_tag": "tired",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A1_09",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "指腹上还沾着橘子皮的潮气。",
+          "stage_action": "聊天框的光标闪了三下。",
+          "sfx": [],
+          "tactile_props": [
+            "phone_screen",
+            "tangerine"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C10",
+              "label": "回个橘子表情",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "sent_tangerine_emoji"
+              ],
+              "callback_note": "不打字，一个表情够了"
+            },
+            {
+              "choice_id": "Z10_C11",
+              "label": "先不回，放着",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "left_xiaogu_unread"
+              ],
+              "callback_note": "小顾不会催，明天再说也行"
+            },
+            {
+              "choice_id": "Z10_C12",
+              "label": "打两字：嗯嗯",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "replied_short_en"
+              ],
+              "callback_note": "最低能耗的回应"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_A1_10",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "翻到家里发来的晚饭照片，手指停住又退了出来。",
+          "stage_action": "拇指滑过聊天列表，没点开那个红点，直接锁了屏。",
+          "sfx": [
+            "SFX_PHONE_LOCK_CLICK"
+          ],
+          "tactile_props": [
+            "phone_facedown"
+          ],
+          "hold_sec": 2.5,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": false,
+          "boundary_skip": true,
+          "boundary_alt_text": "翻到上周没拆的快递提醒，手指停住又退了出来。",
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A1_11",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "spoken",
+          "speaker": "深夜电台",
+          "line_text": "下一段路况，晚归的慢慢走。",
+          "thought_text": "",
+          "stage_action": "电视里的夜班栏目换了段吉他前奏，窗外雨声细了一点。",
+          "sfx": [],
+          "tactile_props": [
+            "tv_low_volume"
+          ],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": "night_radio_host",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhen_007",
+          "emotion_tag": "distant",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A1_12",
+          "scene_id": "act1_deep_evening",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "把剥好的一半橘子扣在白瓷碟里留给明早，按灭客厅顶灯，只留床头那盏小灯。",
+          "sfx": [
+            "SFX_CERAMIC_PLATE_SET",
+            "SFX_LIGHT_SWITCH"
+          ],
+          "tactile_props": [
+            "tangerine",
+            "ceramic_dish"
+          ],
+          "hold_sec": 4.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_id": "act2_blackout_encounter",
+      "title": "棚下不叫醒",
+      "time_label": "周六 · 19:50",
+      "stage_id": "scene_03_hallway_outage_awning",
+      "ambience_id": "AMB_AWNING",
+      "beats": [
+        {
+          "beat_id": "Z10_A2_01",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "周六傍晚啪一声整栋楼断电，冰箱停转，屋里只剩窗外雨声和楼梯口一点琥珀应急光。",
+          "sfx": [
+            "SFX_BREAKER_TRIP",
+            "SFX_RAIN_WINDOW"
+          ],
+          "tactile_props": [
+            "emergency_light"
+          ],
+          "hold_sec": 3.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_02",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "speaker": "粤语街坊",
+          "line_text": "要帮手就出声啊，电闸刚跳。",
+          "thought_text": "",
+          "stage_action": "楼道下方传来街坊阿婆的粤语，隔着两层楼梯，回音有点空。",
+          "sfx": [
+            "SFX_HALLWAY_FOOTSTEPS_FAR"
+          ],
+          "tactile_props": [],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": "cantonese_auntie",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhen_008",
+          "emotion_tag": "distant",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_03",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "屋里太闷，下楼透口气，不跟人说话就行。",
+          "stage_action": "抓了把钥匙，踩着棉拖鞋慢吞吞顺着扶手走下楼。",
+          "sfx": [
+            "SFX_STAIRS_SLIPPERS"
+          ],
+          "tactile_props": [
+            "slippers",
+            "house_keys"
+          ],
+          "hold_sec": 2.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_04",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "巷口阿珍的粥摊挂着两盏充电营地灯，暖黄光把红塑料凳照得发亮，棚角风铃裹着一块黄色洗碗海绵。",
+          "sfx": [
+            "SFX_RAIN_TARP",
+            "SFX_SPONGE_DAMP"
+          ],
+          "tactile_props": [
+            "rain_awning",
+            "red_plastic_stool",
+            "sponge_wind_chime"
+          ],
+          "hold_sec": 3.8,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_05",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "海绵裹住了铃舌，风吹过来，一点声也没有。",
+          "stage_action": "抬头看着棚角那团被皮筋勒住的海绵，在风里轻轻晃。",
+          "sfx": [],
+          "tactile_props": [
+            "sponge_wind_chime"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_06",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "阿珍歪在红塑料凳上打盹，围裙兜里露出半截圆珠笔，炉子上大锅盖微微掀着缝冒白气。",
+          "sfx": [
+            "SFX_PORRIDGE_SIMMER"
+          ],
+          "tactile_props": [
+            "red_plastic_stool",
+            "ginger_porridge"
+          ],
+          "hold_sec": 3.2,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_07",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "别把她吵醒。",
+          "stage_action": "放轻脚步，雨点顺着棚沿滴成一条线。",
+          "sfx": [],
+          "tactile_props": [
+            "red_plastic_stool",
+            "sponge_wind_chime"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C13",
+              "label": "坐到最边上凳子",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "sat_edge_stool"
+              ],
+              "callback_note": "悄悄坐下，离炉子远一点"
+            },
+            {
+              "choice_id": "Z10_C14",
+              "label": "把海绵再掖紧点",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "tucked_sponge_chime"
+              ],
+              "callback_note": "海绵角松了，顺手塞回皮筋里"
+            },
+            {
+              "choice_id": "Z10_C15",
+              "label": "站棚外檐下不动",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "stood_outside_tarp"
+              ],
+              "callback_note": "保持距离，只听雨和锅沸"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_A2_08",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "坐吧，凳子我刚擦过。",
+          "thought_text": "",
+          "stage_action": "过了两分钟，阿珍自己睁开眼揉了揉眼角，没问为什么下来，只看了一眼炉火。",
+          "sfx": [
+            "SFX_CLOTH_WIPE"
+          ],
+          "tactile_props": [
+            "red_plastic_stool"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_009",
+          "emotion_tag": "tired",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_09",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "停电用不了微波炉，先垫垫。",
+          "thought_text": "",
+          "stage_action": "她拿木勺盛了半碗姜丝白粥，搁在红塑料凳当桌子的角上，推过来。",
+          "sfx": [
+            "SFX_PORRIDGE_LADLE",
+            "SFX_BOWL_SET_PLASTIC"
+          ],
+          "tactile_props": [
+            "ginger_porridge",
+            "red_plastic_stool"
+          ],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_010",
+          "emotion_tag": "practical",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_10",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "不想说话就别说，我嗓子也哑。",
+          "thought_text": "",
+          "stage_action": "见你没接话，她也没追问，自己端起搪瓷杯抿了口凉白开。",
+          "sfx": [
+            "SFX_ENAMEL_MUG_SIP"
+          ],
+          "tactile_props": [
+            "enamel_mug"
+          ],
+          "hold_sec": 2.6,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_011",
+          "emotion_tag": "warm_short",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_11",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "碗边有点烫，刚好能贴着指腹。",
+          "stage_action": "白气从粗瓷碗口慢慢升起来。",
+          "sfx": [],
+          "tactile_props": [
+            "ginger_porridge",
+            "sponge_wind_chime"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C16",
+              "label": "低头慢慢喝粥",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "drank_porridge_quietly"
+              ],
+              "callback_note": "吹两口热气，安安静静喝完"
+            },
+            {
+              "choice_id": "Z10_C17",
+              "label": "指指海绵风铃",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "pointed_at_sponge"
+              ],
+              "callback_note": "不用开口，阿珍看懂了你在看什么"
+            },
+            {
+              "choice_id": "Z10_C18",
+              "label": "摸出兜里蜜橘",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "gave_azhen_tangerine"
+              ],
+              "callback_note": "放在她手边的塑料凳面上"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_A2_12",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "那风铃太吵，晚上听着头疼。",
+          "thought_text": "",
+          "stage_action": "阿珍顺着棚角看了一眼，嘴角轻轻弯了一下，又低下头拨火。",
+          "sfx": [
+            "SFX_STOVE_ADJUST"
+          ],
+          "tactile_props": [
+            "sponge_wind_chime"
+          ],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_012",
+          "emotion_tag": "amused_light",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_13",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "这边不滴水。慢慢喝，不收摊。",
+          "thought_text": "",
+          "stage_action": "她把红塑料凳往里挪了两指宽，避开棚顶漏水那道缝。",
+          "sfx": [
+            "SFX_WATER_DRIP_TARP"
+          ],
+          "tactile_props": [
+            "red_plastic_stool"
+          ],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_013",
+          "emotion_tag": "warm_short",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_14",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "spoken",
+          "speaker": "粤语阿叔",
+          "line_text": "阿珍，今晚收得迟啊？",
+          "thought_text": "",
+          "stage_action": "巷口撑黑伞路过的阿叔探了下头，阿珍朝他抬了抬手没多话，阿叔便走了。",
+          "sfx": [
+            "SFX_FOOTSTEPS_RAIN_AWAY"
+          ],
+          "tactile_props": [],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": "cantonese_uncle",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhen_014",
+          "emotion_tag": "distant",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A2_15",
+          "scene_id": "act2_blackout_encounter",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "远处变电箱嗡地重新启动，楼上窗户一格一格亮起来，你和阿珍谁也没急着起身，看着碗里最后一点白气散掉。",
+          "sfx": [
+            "SFX_POWER_RESTORE_HUM",
+            "SFX_RAIN_TARP_SOFT"
+          ],
+          "tactile_props": [
+            "ginger_porridge",
+            "red_plastic_stool"
+          ],
+          "hold_sec": 4.2,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_id": "act3_dusk_care",
+      "title": "门把上的半个甜馒头",
+      "time_label": "周日 · 17:55",
+      "stage_id": "scene_04_dusk_doorway_kitchen",
+      "ambience_id": "AMB_DUSK_HALLWAY",
+      "beats": [
+        {
+          "beat_id": "Z10_A3_01",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "周日傍晚拉开防盗门准备扔垃圾，门把手上挂着一个牛皮纸袋，隔着纸摸上去还带点余温。",
+          "sfx": [
+            "SFX_DOOR_HANDLE_LATCH",
+            "SFX_PAPER_BAG_CRINKLE"
+          ],
+          "tactile_props": [
+            "sweet_bun_half",
+            "paper_bag"
+          ],
+          "hold_sec": 3.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_02",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "prop_note",
+          "speaker": "",
+          "line_text": "剩半个，还软。桶别急。",
+          "thought_text": "",
+          "stage_action": "纸袋口折了两道，里面是半个白白胖胖的甜馒头，夹着半张撕下来的旧挂历纸。",
+          "sfx": [
+            "SFX_PAPER_UNFOLD"
+          ],
+          "tactile_props": [
+            "sweet_bun_half",
+            "calendar_note"
+          ],
+          "hold_sec": 3.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_03",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "刚好半个，不会撑，也不用欠一顿完整的饭。",
+          "stage_action": "把纸袋拎进屋放在餐桌边，馒头面皮按下去还会慢慢弹起来。",
+          "sfx": [],
+          "tactile_props": [
+            "sweet_bun_half"
+          ],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_04",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "voice_note",
+          "speaker": "阿珍",
+          "line_text": "门口甜馒头还软……明早再留。",
+          "thought_text": "",
+          "stage_action": "手机亮起阿珍的一条九秒语音，播到三秒处停了一拍吸气声，背景里有微弱的锅盖声。",
+          "sfx": [
+            "SFX_VOICE_NOTE_CLICK"
+          ],
+          "tactile_props": [
+            "phone_screen",
+            "sweet_bun_half"
+          ],
+          "hold_sec": 2.8,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_015",
+          "emotion_tag": "restrained",
+          "mid_pause_at_sec": 3.0,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_05",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "语音条播完了，她没发下一句。",
+          "stage_action": "纸袋口敞着，甜麦香很淡。",
+          "sfx": [],
+          "tactile_props": [
+            "sweet_bun_half",
+            "phone_screen"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C19",
+              "label": "听完不急着回",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "listened_no_reply"
+              ],
+              "callback_note": "不回消息也没关系，阿珍本来就不等回"
+            },
+            {
+              "choice_id": "Z10_C20",
+              "label": "发个双手合十",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "sent_thanks_sticker"
+              ],
+              "callback_note": "简短收下，不用客套"
+            },
+            {
+              "choice_id": "Z10_C21",
+              "label": "掰一小口尝尝",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "tasted_sweet_bun"
+              ],
+              "callback_note": "微甜，不腻，刚好垫胃"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_A3_06",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "工作群和家里都在等回复，可我现在一个字都不想打。",
+          "stage_action": "屏幕顶部横幅一条接一条弹过，手指直接划掉通知栏。",
+          "sfx": [
+            "SFX_PHONE_SWIPE"
+          ],
+          "tactile_props": [
+            "phone_screen"
+          ],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": false,
+          "boundary_skip": true,
+          "boundary_alt_text": "群里和物业都在催，我现在一字都不想打。",
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_07",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "把手机调成飞行模式塞回外衣兜，拎着空保温桶和垃圾袋慢吞吞走下楼梯。",
+          "sfx": [
+            "SFX_STAIRS_FOOTSTEPS",
+            "SFX_TRASH_BIN_LID"
+          ],
+          "tactile_props": [
+            "thermal_bucket",
+            "phone_in_pocket"
+          ],
+          "hold_sec": 3.0,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_08",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "桶放灶边就行，不用洗。",
+          "thought_text": "",
+          "stage_action": "天擦黑，雨棚下刚点亮黄灯泡，阿珍拿抹布擦红塑料凳上的水珠。",
+          "sfx": [
+            "SFX_BUCKET_SET_DOWN"
+          ],
+          "tactile_props": [
+            "thermal_bucket",
+            "red_plastic_stool"
+          ],
+          "hold_sec": 2.0,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_016",
+          "emotion_tag": "practical",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_09",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "今早多蒸了两块南瓜，甜的。",
+          "thought_text": "",
+          "stage_action": "她掀开蒸笼一角，夹出一块软糯的蒸南瓜放进纸碗，推到你面前。",
+          "sfx": [
+            "SFX_STEAMER_LIFT"
+          ],
+          "tactile_props": [
+            "steamed_pumpkin"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_017",
+          "emotion_tag": "warm_short",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_10",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "spoken",
+          "speaker": "彭哥",
+          "line_text": "阿珍，明早留两碗白粥，七点。",
+          "thought_text": "",
+          "stage_action": "拎着两把青菜路过的彭哥在棚口停了半步，冲阿珍扬了扬下巴。",
+          "sfx": [
+            "SFX_VEG_BAG_RUSTLE"
+          ],
+          "tactile_props": [
+            "greens_bag"
+          ],
+          "hold_sec": 2.0,
+          "silence_beat": false,
+          "character_voice_key": "pengge",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhen_018",
+          "emotion_tag": "practical",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_11",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "记下了，老规矩，不放葱。",
+          "thought_text": "",
+          "stage_action": "阿珍头也没抬，拿圆珠笔在灶台边的小纸板上划了一道杠。",
+          "sfx": [
+            "SFX_PEN_SCRATCH"
+          ],
+          "tactile_props": [],
+          "hold_sec": 2.0,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_019",
+          "emotion_tag": "practical",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_12",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "周末过得快，眨眼又周一。",
+          "thought_text": "",
+          "stage_action": "彭哥走远后，雨棚里又静下来，阿珍坐在另一张红塑料凳上剥蒜。",
+          "sfx": [
+            "SFX_GARLIC_PEEL"
+          ],
+          "tactile_props": [
+            "red_plastic_stool",
+            "garlic"
+          ],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_020",
+          "emotion_tag": "tired",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A3_13",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "竹簸箕就放在两张红凳子中间。",
+          "stage_action": "雨丝斜斜打在棚外水洼上。",
+          "sfx": [],
+          "tactile_props": [
+            "garlic",
+            "red_plastic_stool"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C22",
+              "label": "伸手帮剥两瓣蒜",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "peeled_garlic_with_azhen"
+              ],
+              "callback_note": "手上有事做，不用找话聊"
+            },
+            {
+              "choice_id": "Z10_C23",
+              "label": "嗯了一声看雨",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "hummed_watching_rain"
+              ],
+              "callback_note": "只应半声，并排坐到天黑"
+            },
+            {
+              "choice_id": "Z10_C24",
+              "label": "问明早几点出摊",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "asked_opening_time"
+              ],
+              "callback_note": "阿珍说六点半，不赶"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_A3_14",
+          "scene_id": "act3_dusk_care",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "蒜皮落在塑料盆里沙沙作响，棚外路灯在水洼里拉出长长的黄光，谁也没再找话题。",
+          "sfx": [
+            "SFX_GARLIC_SKIN_RUSTLE",
+            "SFX_RAIN_TARP_SOFT"
+          ],
+          "tactile_props": [
+            "garlic",
+            "rain_awning"
+          ],
+          "hold_sec": 4.2,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_id": "act4_morning_gesture",
+      "title": "扶正红凳与早笼甜馒头",
+      "time_label": "周日 · 22:25 → 周一 · 06:35",
+      "stage_id": "scene_05_morning_open_window",
+      "ambience_id": "AMB_MORNING_STREET",
+      "beats": [
+        {
+          "beat_id": "Z10_A4_01",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "周日深夜十点二十五，雨停了，风起得有点急，窗外楼下阿珍的雨棚已经熄了灯。",
+          "sfx": [
+            "SFX_NIGHT_WIND_TARP"
+          ],
+          "tactile_props": [
+            "rain_awning"
+          ],
+          "hold_sec": 3.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A4_02",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "风把棚口红塑料凳吹倒了一张，海绵也松了。",
+          "stage_action": "推开窗缝往下看，街灯照出倒在湿水泥地上的红凳脚。",
+          "sfx": [
+            "SFX_WINDOW_SLIDE_OPEN"
+          ],
+          "tactile_props": [
+            "red_plastic_stool",
+            "sponge_wind_chime"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A4_03",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "楼下没人，下去一分钟就回来。",
+          "stage_action": "玄关拖鞋就摆在门边。",
+          "sfx": [],
+          "tactile_props": [
+            "slippers",
+            "red_plastic_stool"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C25",
+              "label": "下楼扶凳掖海绵",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "fixed_stool_and_sponge"
+              ],
+              "callback_note": "把凳子码齐，洗碗海绵重新塞紧"
+            },
+            {
+              "choice_id": "Z10_C26",
+              "label": "扶完再压张纸条",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "fixed_stool_and_sponge",
+                "left_morning_note"
+              ],
+              "callback_note": "压在扣着的搪瓷杯底下"
+            },
+            {
+              "choice_id": "Z10_C27",
+              "label": "隔窗看看，先睡",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "watched_from_window"
+              ],
+              "callback_note": "不下楼也很好，拉好窗帘休息"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_A4_04",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "红塑料凳四脚稳稳落回湿漉漉的水泥地，风铃被海绵重新卡住，巷口只剩风吹塑料布的闷响。",
+          "sfx": [
+            "SFX_PLASTIC_STOOL_PLACE",
+            "SFX_SPONGE_TUCK"
+          ],
+          "tactile_props": [
+            "red_plastic_stool",
+            "sponge_wind_chime"
+          ],
+          "hold_sec": 3.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "requires_flag": "fixed_stool_and_sponge",
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A4_05",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "prop_note",
+          "speaker": "",
+          "line_text": "凳子摆好了，明早见。",
+          "thought_text": "",
+          "stage_action": "巴掌大的便签压在扣着的搪瓷杯底下，露出半截边角。",
+          "sfx": [
+            "SFX_ENAMEL_MUG_SET"
+          ],
+          "tactile_props": [
+            "enamel_mug",
+            "calendar_note"
+          ],
+          "hold_sec": 2.8,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "requires_flag": "left_morning_note",
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A4_06",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "周一早上六点三十五，天刚蒙蒙亮，楼下传来自行车铃铛和铝锅盖磕碰的清脆声。",
+          "sfx": [
+            "SFX_BICYCLE_BELL_FAR",
+            "SFX_POT_LID_MORNING"
+          ],
+          "tactile_props": [],
+          "hold_sec": 3.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A4_07",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "spoken",
+          "speaker": "楼道小孩",
+          "line_text": "妈，今天不下雨了！",
+          "thought_text": "",
+          "stage_action": "楼道里背书包的小孩蹦下两级台阶，脚步声很快远去。",
+          "sfx": [
+            "SFX_STAIRS_RUN_FAR"
+          ],
+          "tactile_props": [],
+          "hold_sec": 1.8,
+          "silence_beat": false,
+          "character_voice_key": "child_corridor",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhen_021",
+          "emotion_tag": "distant",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A4_08",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "今早红凳子码得真齐。",
+          "thought_text": "",
+          "stage_action": "走到巷口雨棚前，阿珍掀开一笼新出锅的甜馒头，白气扑满半边棚子。",
+          "sfx": [
+            "SFX_STEAMER_OPEN_STEAM"
+          ],
+          "tactile_props": [
+            "red_plastic_stool",
+            "sweet_bun_half"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_022",
+          "emotion_tag": "amused_light",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A4_09",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "拿这个，刚出笼不烫嘴。",
+          "thought_text": "",
+          "stage_action": "她拿油纸包好半个甜馒头塞进牛皮纸袋，另半个留着自己当早饭。",
+          "sfx": [
+            "SFX_PAPER_BAG_CRINKLE"
+          ],
+          "tactile_props": [
+            "sweet_bun_half",
+            "paper_bag"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_023",
+          "emotion_tag": "warm_short",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A4_10",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "今天风小，不用裹海绵了。",
+          "thought_text": "",
+          "stage_action": "她顺手把洗碗海绵取下来搁在灶台边，风铃轻轻晃了一下，没出声。",
+          "sfx": [
+            "SFX_SPONGE_REMOVE"
+          ],
+          "tactile_props": [
+            "sponge_wind_chime"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_024",
+          "emotion_tag": "practical",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_A4_11",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "包里还装着昨晚留好的两颗蜜橘。",
+          "stage_action": "早班车还有六分钟进站。",
+          "sfx": [],
+          "tactile_props": [
+            "tangerine",
+            "sweet_bun_half"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C28",
+              "label": "递去两颗蜜橘",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "gifted_tangerines_morning"
+              ],
+              "callback_note": "放进她灶台边干爽的蓝塑料筐"
+            },
+            {
+              "choice_id": "Z10_C29",
+              "label": "说句：明早再见",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "said_see_you_tomorrow"
+              ],
+              "callback_note": "短句道别，没有负担"
+            },
+            {
+              "choice_id": "Z10_C30",
+              "label": "点头接过就走",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "nodded_and_left"
+              ],
+              "callback_note": "阿珍懂这种省电的默契"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_A4_12",
+          "scene_id": "act4_morning_gesture",
+          "beat_type": "spoken",
+          "speaker": "阿珍",
+          "line_text": "慢走，车快来了。",
+          "thought_text": "",
+          "stage_action": "阿珍顺手把一小包榨菜也塞进纸袋，挥了挥拿勺的手。",
+          "sfx": [
+            "SFX_LADLE_CLINK"
+          ],
+          "tactile_props": [
+            "paper_bag"
+          ],
+          "hold_sec": 2.0,
+          "silence_beat": false,
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_025",
+          "emotion_tag": "warm_short",
+          "family_boundary_safe": true,
+          "choices": []
+        }
+      ]
+    },
+    {
+      "scene_id": "epilogue_afterglow",
+      "title": "车窗与温纸袋",
+      "time_label": "周一 · 07:18",
+      "stage_id": "scene_05_morning_open_window",
+      "ambience_id": "AMB_MORNING_BUS_STOP",
+      "beats": [
+        {
+          "beat_id": "Z10_EP_01",
+          "scene_id": "epilogue_afterglow",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "早高峰的公交站排了七八个人，手里牛皮纸袋透着热，隔着袋子能闻见甜馒头的麦香。",
+          "sfx": [
+            "SFX_MORNING_TRAFFIC_SOFT"
+          ],
+          "tactile_props": [
+            "paper_bag",
+            "sweet_bun_half"
+          ],
+          "hold_sec": 3.5,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_EP_02",
+          "scene_id": "epilogue_afterglow",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "先咬了一口热的，胃里沉甸甸地落了地。",
+          "stage_action": "指尖隔着油纸托住温热的馒头边角。",
+          "sfx": [],
+          "tactile_props": [
+            "sweet_bun_half"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_EP_03",
+          "scene_id": "epilogue_afterglow",
+          "beat_type": "voice_note",
+          "speaker": "小顾",
+          "line_text": "早会推到十点了，不用赶。",
+          "thought_text": "",
+          "stage_action": "解除飞行模式，消息一条条涌出来，点开小顾刚发的短语音。",
+          "sfx": [
+            "SFX_VOICE_NOTE_CLICK"
+          ],
+          "tactile_props": [
+            "phone_screen"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhen_026",
+          "emotion_tag": "practical",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_EP_04",
+          "scene_id": "epilogue_afterglow",
+          "beat_type": "spoken",
+          "speaker": "粤语阿婆",
+          "line_text": "今日凉爽好多啦。",
+          "thought_text": "",
+          "stage_action": "站台边拎着菜篮的阿婆跟旁边街坊搭话，声音被早班车刹车声盖去一半。",
+          "sfx": [
+            "SFX_BUS_AIR_BRAKE"
+          ],
+          "tactile_props": [],
+          "hold_sec": 2.0,
+          "silence_beat": false,
+          "character_voice_key": "cantonese_auntie",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhen_027",
+          "emotion_tag": "distant",
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_EP_05",
+          "scene_id": "epilogue_afterglow",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "工作群还在往上滚，但不急着在站台回。",
+          "stage_action": "拇指按住电源键，屏幕熄灭。",
+          "sfx": [
+            "SFX_PHONE_LOCK_CLICK"
+          ],
+          "tactile_props": [
+            "phone_in_pocket"
+          ],
+          "hold_sec": 2.2,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_EP_06",
+          "scene_id": "epilogue_afterglow",
+          "beat_type": "choice_prompt",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "早班车已经拐过路口。",
+          "stage_action": "从兜里摸出公交卡夹在指缝间。",
+          "sfx": [],
+          "tactile_props": [
+            "bus_card",
+            "sweet_bun_half"
+          ],
+          "hold_sec": 0.0,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "Z10_C31",
+              "label": "剩两口留到公司",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "saved_bun_for_later"
+              ],
+              "callback_note": "把纸袋口折好放进包侧袋"
+            },
+            {
+              "choice_id": "Z10_C32",
+              "label": "回小顾：知道了",
+              "is_quiet_option": false,
+              "sets_flags": [
+                "replied_xiaogu_morning"
+              ],
+              "callback_note": "简短回完就收起手机"
+            },
+            {
+              "choice_id": "Z10_C33",
+              "label": "收起手机看窗外",
+              "is_quiet_option": true,
+              "sets_flags": [
+                "pocketed_phone_quiet"
+              ],
+              "callback_note": "留一段不用回复任何人的车程"
+            }
+          ]
+        },
+        {
+          "beat_id": "Z10_EP_07",
+          "scene_id": "epilogue_afterglow",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "车门滑开，刷卡机滴一声，选了靠窗的干座位坐下，车窗玻璃角还留着一点昨夜的雾气。",
+          "sfx": [
+            "SFX_BUS_DOOR_OPEN",
+            "SFX_BUS_CARD_BEEP"
+          ],
+          "tactile_props": [
+            "bus_card",
+            "window_condensation"
+          ],
+          "hold_sec": 4.0,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_EP_08",
+          "scene_id": "epilogue_afterglow",
+          "beat_type": "inner_monologue",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "晚上回来，阿珍的雨棚应该还亮着。",
+          "stage_action": "公交车缓缓起步，把湿漉漉的街面甩在后面。",
+          "sfx": [
+            "SFX_BUS_ENGINE_PULL"
+          ],
+          "tactile_props": [],
+          "hold_sec": 2.4,
+          "silence_beat": false,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        },
+        {
+          "beat_id": "Z10_EP_09",
+          "scene_id": "epilogue_afterglow",
+          "beat_type": "silence_breath",
+          "speaker": "",
+          "line_text": "",
+          "thought_text": "",
+          "stage_action": "车窗外老巷口一闪而过，蓝白雨棚下的红塑料凳还在原地，掌心里的纸袋还温着。",
+          "sfx": [
+            "SFX_BUS_CRUISE_SOFT"
+          ],
+          "tactile_props": [
+            "paper_bag",
+            "red_plastic_stool"
+          ],
+          "hold_sec": 5.0,
+          "silence_beat": true,
+          "character_voice_key": null,
+          "bus": null,
+          "v10_voice_line_id": null,
+          "emotion_tag": null,
+          "family_boundary_safe": true,
+          "choices": []
+        }
+      ]
+    }
+  ]
+}

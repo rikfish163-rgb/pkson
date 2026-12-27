@@ -1,0 +1,406 @@
+{
+  "schema": "pkson.v10.scene_map.v1",
+  "version": 1,
+  "title": "老楼与街角慢地图",
+  "hubs": [
+    {
+      "hub_id": "hub_prologue_commute",
+      "display_title": "周五雨夜归途",
+      "act_range": ["PROLOGUE"],
+      "scene_ids": [
+        "scene_00_title_warm_window",
+        "scene_01_rain_commute_store"
+      ],
+      "default_scene_id": "scene_01_rain_commute_store"
+    },
+    {
+      "hub_id": "hub_act1_apartment",
+      "display_title": "出租屋的灯下",
+      "act_range": ["ACT1"],
+      "topology": "scene_02 <-> scene_06 <-> scene_08",
+      "scene_ids": [
+        "scene_02_apt_night_desk",
+        "scene_06_rainy_balcony_pothos",
+        "scene_08_midnight_kitchen_corner"
+      ],
+      "default_scene_id": "scene_02_apt_night_desk"
+    },
+    {
+      "hub_id": "hub_act2_3_neighborhood",
+      "display_title": "老楼道与街角",
+      "act_range": ["ACT2", "ACT3"],
+      "topology": "scene_03 <-> scene_07 <-> scene_04",
+      "scene_ids": [
+        "scene_03_hallway_outage_awning",
+        "scene_07_alley_parcel_bench",
+        "scene_04_dusk_doorway_kitchen"
+      ],
+      "default_scene_id": "scene_03_hallway_outage_awning"
+    },
+    {
+      "hub_id": "hub_act4_morning",
+      "display_title": "周一清晨窗边",
+      "act_range": ["ACT4", "EPILOGUE"],
+      "topology": "scene_05 <-> scene_09",
+      "scene_ids": [
+        "scene_05_morning_open_window",
+        "scene_09_keepsake_desk_workbench"
+      ],
+      "default_scene_id": "scene_05_morning_open_window"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_00_title_warm_window",
+      "display_title": "序曲 · 窗边慢停",
+      "short_label": "雨夜窗边",
+      "hub_id": "hub_prologue_commute",
+      "act_unlock": "PROLOGUE",
+      "free_roam_ref": "res://data/v10/explore/scene_00_free_roam.json",
+      "ambience_cue": "amb_rain_night",
+      "music_stem": "bgm_rain_night_felt",
+      "boundary_safe": true
+    },
+    {
+      "scene_id": "scene_01_rain_commute_store",
+      "display_title": "雨夜末班车与便利店",
+      "short_label": "便利店",
+      "hub_id": "hub_prologue_commute",
+      "act_unlock": "PROLOGUE",
+      "free_roam_ref": "res://data/v10/explore/scene_01_free_roam.json",
+      "ambience_cue": "amb_rain_night",
+      "music_stem": "bgm_rain_night_felt",
+      "boundary_safe": true
+    },
+    {
+      "scene_id": "scene_02_apt_night_desk",
+      "display_title": "23:47 暖黄书桌",
+      "short_label": "出租屋书桌",
+      "hub_id": "hub_act1_apartment",
+      "act_unlock": "ACT1",
+      "free_roam_ref": "res://data/v10/explore/scene_02_free_roam.json",
+      "ambience_cue": "amb_room_warm",
+      "music_stem": "bgm_rain_night_felt",
+      "boundary_safe": true
+    },
+    {
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "display_title": "雨后老阳台",
+      "short_label": "雨后老阳台",
+      "hub_id": "hub_act1_apartment",
+      "act_unlock": "ACT1",
+      "free_roam_ref": "res://data/v10/explore/scene_06_free_roam.json",
+      "ambience_cue": "amb_rain_night",
+      "music_stem": "bgm_rain_night_felt",
+      "boundary_safe": true
+    },
+    {
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "display_title": "深夜小厨房",
+      "short_label": "深夜小厨房",
+      "hub_id": "hub_act1_apartment",
+      "act_unlock": "ACT1",
+      "free_roam_ref": "res://data/v10/explore/scene_08_free_roam.json",
+      "ambience_cue": "amb_room_warm",
+      "music_stem": "bgm_outage_warm_hum",
+      "boundary_safe": true
+    },
+    {
+      "scene_id": "scene_03_hallway_outage_awning",
+      "display_title": "停电老楼道与粥摊",
+      "short_label": "停电楼道",
+      "hub_id": "hub_act2_3_neighborhood",
+      "act_unlock": "ACT2",
+      "free_roam_ref": "res://data/v10/explore/scene_03_free_roam.json",
+      "ambience_cue": "amb_rain_night",
+      "music_stem": "bgm_outage_warm_hum",
+      "boundary_safe": true
+    },
+    {
+      "scene_id": "scene_07_alley_parcel_bench",
+      "display_title": "巷口自提柜与长椅",
+      "short_label": "巷口自提柜",
+      "hub_id": "hub_act2_3_neighborhood",
+      "act_unlock": "ACT2",
+      "free_roam_ref": "res://data/v10/explore/scene_07_free_roam.json",
+      "ambience_cue": "amb_rain_night",
+      "music_stem": "bgm_dusk_honey_chord",
+      "boundary_safe": true
+    },
+    {
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "display_title": "周日黄昏·门把与厨房",
+      "short_label": "黄昏门把",
+      "hub_id": "hub_act2_3_neighborhood",
+      "act_unlock": "ACT3",
+      "free_roam_ref": "res://data/v10/explore/scene_04_free_roam.json",
+      "ambience_cue": "amb_room_warm",
+      "music_stem": "bgm_dusk_honey_chord",
+      "boundary_safe": true
+    },
+    {
+      "scene_id": "scene_05_morning_open_window",
+      "display_title": "周一清晨推开的窗",
+      "short_label": "清晨窗边",
+      "hub_id": "hub_act4_morning",
+      "act_unlock": "ACT4",
+      "free_roam_ref": "res://data/v10/explore/scene_05_free_roam.json",
+      "ambience_cue": "amb_morning_breeze",
+      "music_stem": "bgm_morning_sunlight_piano",
+      "boundary_safe": true
+    },
+    {
+      "scene_id": "scene_09_keepsake_desk_workbench",
+      "display_title": "书桌工作台",
+      "short_label": "3D纪念工作台",
+      "hub_id": "hub_act4_morning",
+      "act_unlock": "ACT4",
+      "free_roam_ref": "res://data/v10/explore/scene_09_free_roam.json",
+      "ambience_cue": "amb_morning_breeze",
+      "music_stem": "bgm_morning_sunlight_piano",
+      "boundary_safe": true
+    }
+  ],
+  "transitions": [
+    {
+      "transition_id": "tr_00_to_01",
+      "from_scene_id": "scene_00_title_warm_window",
+      "to_scene_id": "scene_01_rain_commute_store",
+      "hub_id": "hub_prologue_commute",
+      "doorway_label": "下楼赶末班车",
+      "transition_whisper": "雨还没停，先去路口便利店。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_rain_night",
+        "to_ambience": "amb_rain_night",
+        "fade_sec": 1.2,
+        "sfx_id": "sfx_bag_crinkle"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_01_to_02",
+      "from_scene_id": "scene_01_rain_commute_store",
+      "to_scene_id": "scene_02_apt_night_desk",
+      "hub_id": "hub_act1_apartment",
+      "doorway_label": "回屋开台灯",
+      "transition_whisper": "拎着热袋子进门，台灯还温着。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_rain_night",
+        "to_ambience": "amb_room_warm",
+        "fade_sec": 1.5,
+        "sfx_id": "sfx_switch_click"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_02_to_06",
+      "from_scene_id": "scene_02_apt_night_desk",
+      "to_scene_id": "scene_06_rainy_balcony_pothos",
+      "hub_id": "hub_act1_apartment",
+      "doorway_label": "推开阳台门",
+      "transition_whisper": "出去透口气，阳台风还带着潮气。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_room_warm",
+        "to_ambience": "amb_rain_night",
+        "fade_sec": 1.4,
+        "sfx_id": "sfx_glass_wipe"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_06_to_02",
+      "from_scene_id": "scene_06_rainy_balcony_pothos",
+      "to_scene_id": "scene_02_apt_night_desk",
+      "hub_id": "hub_act1_apartment",
+      "doorway_label": "回书桌边",
+      "transition_whisper": "把玻璃门带上，屋里灯色暖些。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_rain_night",
+        "to_ambience": "amb_room_warm",
+        "fade_sec": 1.4,
+        "sfx_id": "sfx_switch_click"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_06_to_08",
+      "from_scene_id": "scene_06_rainy_balcony_pothos",
+      "to_scene_id": "scene_08_midnight_kitchen_corner",
+      "hub_id": "hub_act1_apartment",
+      "doorway_label": "拐进小厨房",
+      "transition_whisper": "手有点凉，进厨房烧壶热水。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_rain_night",
+        "to_ambience": "amb_room_warm",
+        "fade_sec": 1.3,
+        "sfx_id": "sfx_water_pour"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_08_to_06",
+      "from_scene_id": "scene_08_midnight_kitchen_corner",
+      "to_scene_id": "scene_06_rainy_balcony_pothos",
+      "hub_id": "hub_act1_apartment",
+      "doorway_label": "去阳台看看",
+      "transition_whisper": "水壶晾着，去阳台看一眼绿萝。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_room_warm",
+        "to_ambience": "amb_rain_night",
+        "fade_sec": 1.3,
+        "sfx_id": "sfx_glass_wipe"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_02_to_08",
+      "from_scene_id": "scene_02_apt_night_desk",
+      "to_scene_id": "scene_08_midnight_kitchen_corner",
+      "hub_id": "hub_act1_apartment",
+      "doorway_label": "去厨房热口汤",
+      "transition_whisper": "桌上的面快凉了，去厨房顺口水。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_room_warm",
+        "to_ambience": "amb_room_warm",
+        "fade_sec": 1.0,
+        "sfx_id": "sfx_water_pour"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_08_to_02",
+      "from_scene_id": "scene_08_midnight_kitchen_corner",
+      "to_scene_id": "scene_02_apt_night_desk",
+      "hub_id": "hub_act1_apartment",
+      "doorway_label": "端回书桌",
+      "transition_whisper": "端稳杯子回桌边，趁热喝两口。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_room_warm",
+        "to_ambience": "amb_room_warm",
+        "fade_sec": 1.0,
+        "sfx_id": "sfx_switch_click"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_02_to_03",
+      "from_scene_id": "scene_02_apt_night_desk",
+      "to_scene_id": "scene_03_hallway_outage_awning",
+      "hub_id": "hub_act2_3_neighborhood",
+      "doorway_label": "出门下楼道",
+      "transition_whisper": "跳闸了，楼道和楼下粥摊还亮着。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_room_warm",
+        "to_ambience": "amb_rain_night",
+        "fade_sec": 1.5,
+        "sfx_id": "sfx_switch_click"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_03_to_07",
+      "from_scene_id": "scene_03_hallway_outage_awning",
+      "to_scene_id": "scene_07_alley_parcel_bench",
+      "hub_id": "hub_act2_3_neighborhood",
+      "doorway_label": "去巷口自提柜",
+      "transition_whisper": "雨小了些，顺路去巷口柜子拿东西。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_rain_night",
+        "to_ambience": "amb_rain_night",
+        "fade_sec": 1.3,
+        "sfx_id": "sfx_bag_crinkle"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_07_to_03",
+      "from_scene_id": "scene_07_alley_parcel_bench",
+      "to_scene_id": "scene_03_hallway_outage_awning",
+      "hub_id": "hub_act2_3_neighborhood",
+      "doorway_label": "回老楼道",
+      "transition_whisper": "拎着东西回楼下，雨棚还滴着水。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_rain_night",
+        "to_ambience": "amb_rain_night",
+        "fade_sec": 1.3,
+        "sfx_id": "sfx_bag_crinkle"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_07_to_04",
+      "from_scene_id": "scene_07_alley_parcel_bench",
+      "to_scene_id": "scene_04_dusk_doorway_kitchen",
+      "hub_id": "hub_act2_3_neighborhood",
+      "doorway_label": "上楼回门口",
+      "transition_whisper": "黄昏风轻了，门把上好像挂着袋子。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_rain_night",
+        "to_ambience": "amb_room_warm",
+        "fade_sec": 1.4,
+        "sfx_id": "sfx_phone_flip_wood"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_04_to_07",
+      "from_scene_id": "scene_04_dusk_doorway_kitchen",
+      "to_scene_id": "scene_07_alley_parcel_bench",
+      "hub_id": "hub_act2_3_neighborhood",
+      "doorway_label": "下楼走两步",
+      "transition_whisper": "下楼歇会儿，巷口长椅还空着。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_room_warm",
+        "to_ambience": "amb_rain_night",
+        "fade_sec": 1.4,
+        "sfx_id": "sfx_tangerine_peel"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_04_to_05",
+      "from_scene_id": "scene_04_dusk_doorway_kitchen",
+      "to_scene_id": "scene_05_morning_open_window",
+      "hub_id": "hub_act4_morning",
+      "doorway_label": "睡醒推开窗",
+      "transition_whisper": "天亮了，窗外吹进来一阵干净的风。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_room_warm",
+        "to_ambience": "amb_morning_breeze",
+        "fade_sec": 1.6,
+        "sfx_id": "sfx_glass_wipe"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_05_to_09",
+      "from_scene_id": "scene_05_morning_open_window",
+      "to_scene_id": "scene_09_keepsake_desk_workbench",
+      "hub_id": "hub_act4_morning",
+      "doorway_label": "回工作台整理",
+      "transition_whisper": "坐回桌前，把这几天的物件理一理。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_morning_breeze",
+        "to_ambience": "amb_morning_breeze",
+        "fade_sec": 1.2,
+        "sfx_id": "sfx_paper_fold_stamp"
+      },
+      "boundary_safe": true
+    },
+    {
+      "transition_id": "tr_09_to_05",
+      "from_scene_id": "scene_09_keepsake_desk_workbench",
+      "to_scene_id": "scene_05_morning_open_window",
+      "hub_id": "hub_act4_morning",
+      "doorway_label": "站回窗边",
+      "transition_whisper": "折好便签，再站到窗边吹会儿风。",
+      "ambient_crossfade": {
+        "from_ambience": "amb_morning_breeze",
+        "to_ambience": "amb_morning_breeze",
+        "fade_sec": 1.2,
+        "sfx_id": "sfx_paper_fold_stamp"
+      },
+      "boundary_safe": true
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "rituals": [
+    {
+      "ritual_id": "ritual_sensor_light_clap",
+      "title": "拍亮老声控灯",
+      "hotspot_id": "sensor_ceiling_light",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "clap_step_1_pause",
+          "prompt": "扶着墙站稳",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "楼道一下黑了，手心先摸到凉墙皮。",
+          "thought_text": "绿油漆半墙摸着有点潮，还好台阶熟。",
+          "visual_state_after": "hand_resting_on_green_dado_wall",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "clap_step_2_test_clap",
+          "prompt": "轻轻拍两下手",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "啪、啪，头顶灯罩里只闪了一下。",
+          "thought_text": "这老声控开关年纪比我还大。",
+          "visual_state_after": "ceiling_lamp_brief_amber_flicker",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "clap_step_3_step_tap",
+          "prompt": "脚跟轻点台阶",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "水磨石敲出一声闷响，应急灯亮起。",
+          "thought_text": "不算多亮，至少看清下一级在哪儿。",
+          "visual_state_after": "emergency_bulb_soft_warm_glow",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "clap_step_4_check_door",
+          "prompt": "顺眼看门缝光",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "陈阿婆门底也透出一道稳稳的黄光。",
+          "thought_text": "知道里头点着蜡烛，心里跟着落定。",
+          "visual_state_after": "hallway_settled_with_door_underglow",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_chen_apo_garlic_peel",
+      "title": "门边剥两瓣蒜",
+      "hotspot_id": "garlic_mesh_bag",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "garlic_step_1_lift_bag",
+          "prompt": "托起红网兜",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "阿婆挂在门把上的紫皮蒜干爽饱满。",
+          "thought_text": "她刚才塞给我两瓣，说炒菜用得着。",
+          "visual_state_after": "mesh_bag_lifted_from_doorknob",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "garlic_step_2_break_clove",
+          "prompt": "掰下两瓣蒜",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_tangerine_peel",
+          "subtitle": "咔一声脆响，两瓣紧实的蒜落在掌心。",
+          "thought_text": "挑得挺好，没有发软也没有黑点。",
+          "visual_state_after": "two_purple_cloves_in_palm",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "garlic_step_3_peel_skin",
+          "prompt": "剥开紫白外皮",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_tangerine_peel",
+          "subtitle": "干皮窸窣落下来，露出一点淡淡辛香。",
+          "thought_text": "指甲缝沾了点蒜味，倒很烟火气。",
+          "visual_state_after": "peeled_garlic_cloves_gleaming",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "garlic_step_4_rehang_bag",
+          "prompt": "替她挂稳网兜",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "把红网兜往门把内侧套牢，免得滑掉。",
+          "thought_text": "这两瓣装进口袋，明晚煮面顺手拍一瓣。",
+          "visual_state_after": "mesh_bag_securely_hung_cloves_pocketed",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "garlic_step_5_nod_door",
+          "prompt": "隔门应一声",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "“阿婆我拿了两瓣。”“拿去拿去。”",
+          "thought_text": "不用推门，楼道里这样应一句就够。",
+          "visual_state_after": "door_underglow_steady_warm",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_awning_red_stool_rest",
+      "title": "雨棚红凳歇脚",
+      "hotspot_id": "red_plastic_stool",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "stool_step_1_clear_drip",
+          "prompt": "轻点雨棚积水",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "篷布边角哗啦泄下一串水，棚下干了。",
+          "thought_text": "把那兜水倒掉，头顶立马不再滴答。",
+          "visual_state_after": "awning_tarp_drained_dry_zone_clear",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "stool_step_2_pull_stool",
+          "prompt": "往里挪挪红凳",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "红塑料凳脚蹭过水泥地，停在暖灯下。",
+          "thought_text": "离雨线远了半步，裤脚不会再溅湿。",
+          "visual_state_after": "red_stool_positioned_under_warm_bulb",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "stool_step_3_sit_down",
+          "prompt": "坐下歇一口气",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "矮凳不大，坐实之后肩膀先松了下来。",
+          "thought_text": "阿珍没多问，只把筷筒往这边推了推。",
+          "visual_state_after": "seated_view_at_stall_eye_level",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "stool_step_4_warm_hands",
+          "prompt": "捧起热粥碗沿",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "白汽扑在指节上，暖意顺着袖口钻进来。",
+          "thought_text": "外头雨还在下，这一小块干地很踏实。",
+          "visual_state_after": "steaming_porridge_bowl_warming_hands",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "stool_step_5_listen_rain",
+          "prompt": "听一会儿雨声",
+          "gesture": "ROTATE_DIAL",
+          "sfx_id": "sfx_radio_tune",
+          "subtitle": "摊角收音机沙沙响，混着煤气灶火声。",
+          "thought_text": "停电二十分钟，刚好不必赶着干什么。",
+          "visual_state_after": "radio_glow_and_steady_rain_ambience",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

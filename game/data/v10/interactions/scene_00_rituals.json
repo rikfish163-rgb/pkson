@@ -1,0 +1,157 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_00_title_warm_window",
+  "rituals": [
+    {
+      "ritual_id": "ritual_00_desk_lamp_warmth",
+      "title": "拨亮台灯",
+      "prop_id": "prop_desk_lamp",
+      "steps": [
+        {
+          "step_id": "step_01_touch_base",
+          "prompt": "扶稳黄铜灯座",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_ceramic_tap",
+          "subtitle": "底座还是温的，刚刚才熄过一回。",
+          "thought_text": "老台灯的漆面磨光滑了，摸起来不冰手。",
+          "visual_state_after": "lamp_base_steadied",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_02_pull_switch",
+          "prompt": "拉一下拨片开关",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_lamp_click",
+          "subtitle": "嗒的一声，暖黄光罩住半张桌面。",
+          "thought_text": "两千七百K的色温，刚够看清碗沿。",
+          "visual_state_after": "lamp_glow_low_amber",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_03_tilt_shade",
+          "prompt": "把灯罩往下压一寸",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "光收回来一些，玻璃反光也弱了。",
+          "thought_text": "不用照亮整间屋子，只管眼前这一方。",
+          "visual_state_after": "lamp_shade_tilted_inward",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_04_rest_by_light",
+          "prompt": "把手腕搁在光圈边",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_paper_rustle",
+          "subtitle": "灯罩微烫，木头桌面慢慢暖起来。",
+          "thought_text": "外头还在下雨，先在这儿喘口气。",
+          "visual_state_after": "lamp_warm_pool_settled",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_00_window_rain_watch",
+      "title": "窗边看雨",
+      "prop_id": "prop_fog_glass",
+      "steps": [
+        {
+          "step_id": "step_01_wipe_arc",
+          "prompt": "抹开一角白雾",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "玻璃凉丝丝的，水雾化开一道亮窗。",
+          "thought_text": "指腹沾了层细水气，在袖口蹭干。",
+          "visual_state_after": "glass_clear_arc_opened",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_02_check_latch",
+          "prompt": "按一下铝框锁扣",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "窗扣合得严实，雨丝打在铁皮外檐。",
+          "thought_text": "风大了一点，铝框缝里只透进极细的凉意。",
+          "visual_state_after": "window_latch_checked",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_03_trace_bead",
+          "prompt": "跟着水珠往下看",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "两颗水珠并到一块儿，顺着框边滑落。",
+          "thought_text": "对面三楼厨房灯灭了，只剩楼下路灯。",
+          "visual_state_after": "rain_bead_traced_down",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_04_watch_refog",
+          "prompt": "松开手等它起雾",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_paper_rustle",
+          "subtitle": "白雾又慢慢合拢，屋里安静下来。",
+          "thought_text": "隔着这层雾，外头的湿冷进不来。",
+          "visual_state_after": "glass_softly_refogged",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_00_warm_bowl_rest",
+      "title": "碗边歇手",
+      "prop_id": "prop_steaming_bowl",
+      "steps": [
+        {
+          "step_id": "step_01_cup_rim",
+          "prompt": "双掌虚贴住碗沿",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_ceramic_tap",
+          "subtitle": "热气顺着指缝往上钻，手心暖了。",
+          "thought_text": "粗陶碗壁厚实，传出来的温度不烫人。",
+          "visual_state_after": "bowl_hands_warming",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_02_straighten_chopsticks",
+          "prompt": "把竹筷往碗边摆正",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_ceramic_tap",
+          "subtitle": "筷尖搭在瓷沿上，叮地轻响一声。",
+          "thought_text": "葱花和油星还浮在面汤上，没凉透。",
+          "visual_state_after": "chopsticks_aligned",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_03_lift_steam_lid",
+          "prompt": "掀开盖在碗上的碟",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_ceramic_tap",
+          "subtitle": "水汽扑了满脸，清汤里卧着荷包蛋。",
+          "thought_text": "再放一会儿，挂面就要泡胀了。",
+          "visual_state_after": "bowl_lid_lifted_steam",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_04_pour_hot_water",
+          "prompt": "往白瓷杯添半杯水",
+          "gesture": "POUR",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "热水冲进杯底，桌面跟着震了一下。",
+          "thought_text": "先喝一口热的，再决定今晚先做哪件事。",
+          "visual_state_after": "mug_refilled_beside_bowl",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_05_settle_by_bowl",
+          "prompt": "靠着椅背歇半分钟",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_paper_rustle",
+          "subtitle": "汤面晃了晃，映出头顶一圈黄灯。",
+          "thought_text": "没人催着什么时候吃完，先坐稳再说。",
+          "visual_state_after": "bowl_and_mug_settled",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

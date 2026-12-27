@@ -1,0 +1,71 @@
+{
+  "schema": "pkson.v10.companion_album.v1",
+  "companion_id": "pengge",
+  "display_name": "彭哥",
+  "role_tag": "同楼熟人 · 顺路搭手",
+  "voice_key": "anchor_pengge",
+  "signature_prop_glb": "res://assets/models/v10/veggie_tote_3d.glb",
+  "family_boundary_safe": true,
+  "entries": [
+    {
+      "entry_id": "peng_mem_01",
+      "unlock_after_act": "act1",
+      "unlock_flag": "met_pengge_hallway",
+      "title": "旧布菜袋",
+      "text": "楼道里碰到时，他手里总提着一只洗旧的布菜袋。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "peng_mem_02",
+      "unlock_after_act": "act2",
+      "unlock_flag": "a2_pengge_greens",
+      "title": "不放香菜",
+      "text": "买青菜顺手替人挑掉香菜，他记得谁不吃哪一样。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "peng_mem_03",
+      "unlock_after_act": "act2",
+      "unlock_flag": "blackout_stairwell_shared",
+      "title": "半程手电",
+      "text": "停电那晚他下楼倒垃圾，顺便把手电往台阶照了半程。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "peng_mem_04",
+      "unlock_after_act": "act3",
+      "unlock_flag": "qiao_milk_powder_delivered",
+      "title": "顺路送过",
+      "text": "奶粉他早就顺路捎上楼了，没在群里多说一句。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "peng_mem_05",
+      "unlock_after_act": "act3",
+      "unlock_flag": "pengge_eat_first",
+      "title": "先吃饭",
+      "text": "每次叫人先吃饭，他自己也真把保温桶拧开坐下来。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "peng_mem_06",
+      "unlock_after_act": "act4",
+      "unlock_flag": "courtyard_dusk_chat",
+      "title": "周日院子",
+      "text": "周日傍晚在院子里站会儿，只聊明早哪路公交不堵车。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "peng_mem_07",
+      "unlock_after_act": "epilogue",
+      "unlock_flag": "epilogue_morning_reached",
+      "title": "顺不顺路",
+      "text": "他从不问你昨天难不难受，只问袋子重不重、顺不顺路。",
+      "boundary_safe": true
+    }
+  ],
+  "quiet_postscript": {
+    "text": "布袋挂在门把上，里面压着两颗刚擦干的青桔。",
+    "boundary_safe": true
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_01",
+  "stories": [
+    {
+      "model_id": "desk_lamp_3d",
+      "glb_path": "res://assets/models/v10/desk_lamp_3d.glb",
+      "title": "旧台灯",
+      "subtitle": "2700K 暖黄光，只照书桌这一小块。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "底座压手，灯罩带一点温热",
+      "angle_notes": {
+        "front": "米白亚麻灯罩泛着暖光，把冷掉的键盘边角都照软了。",
+        "side": "细铜灯杆微微前倾，像深夜里低头陪你改稿的一盏旧灯。",
+        "back": "底座边缘贴着半块旧防滑垫，电线绕过桌角垂向墙插。"
+      },
+      "carryout_phrase": "先开一盏暖灯，再看今晚的事。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "ceramic_mug_3d",
+      "glb_path": "res://assets/models/v10/ceramic_mug_3d.glb",
+      "title": "青瓷温水杯",
+      "subtitle": "杯壁微烫，刚好能贴着掌心捂一会儿。",
+      "origin_scene": "scene_05_morning_open_window",
+      "tactile_weight": "厚实粗陶，端起时有沉稳的暖意",
+      "angle_notes": {
+        "front": "哑光青灰釉面落着细小铁点，杯口留着一圈浅浅茶痕。",
+        "side": "宽耳杯把刚好穿过三根手指，不烫手也不打滑。",
+        "back": "杯底露胎一圈米白粗陶，在木桌面上落下一道干水印。"
+      },
+      "carryout_phrase": "别的先放放，喝口温水。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "noodle_bowl_3d",
+      "glb_path": "res://assets/models/v10/noodle_bowl_3d.glb",
+      "title": "热汤面碗",
+      "subtitle": "面要坨了，先把这碗热的吃完。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "盛满清汤时的实在分量",
+      "angle_notes": {
+        "front": "白面浸在清亮汤里，荷包蛋边沿微焦，浮着几粒青葱花。",
+        "side": "竹筷斜搭在宽口碗沿，水汽顺着碗壁往上慢慢散开。",
+        "back": "碗身外侧描着一圈淡蓝旧纹，摸上去有点温热发涩。"
+      },
+      "carryout_phrase": "方案明天再看，先吃饭。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "tangerine_peeled_3d",
+      "glb_path": "res://assets/models/v10/tangerine_peeled_3d.glb",
+      "title": "剥开的砂糖橘",
+      "subtitle": "橘皮卷在桌边，香味盖过了外卖油气。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "轻巧多汁，指尖沾一点清苦橘油",
+      "angle_notes": {
+        "front": "橘瓣饱满地敞开，细白橘络还连着一点，像刚随手掰开。",
+        "side": "四瓣橘皮自然向外翻卷，内侧米白绒面还带着水汽。",
+        "back": "绿蒂稳稳留在皮底，放在杯垫边能闻到一整晚清香。"
+      },
+      "carryout_phrase": "门口那袋橘子，还挺甜。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "smartphone_3d",
+      "glb_path": "res://assets/models/v10/smartphone_3d.glb",
+      "title": "扣下的手机",
+      "subtitle": "屏幕朝下放着，今晚先不急着回。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "微凉贴手，反扣之后忽然轻了许多",
+      "angle_notes": {
+        "front": "息屏玻璃映出一点台灯暖黄，没点开的红点暂时安静了。",
+        "side": "静音键拨到了底，边框金属沾着一点刚擦干的雨气。",
+        "back": "磨砂米灰手机壳稳稳贴着木桌，震动也变成很轻的一声闷响。"
+      },
+      "carryout_phrase": "今晚电量见底，明早再回。",
+      "family_boundary_safe": true
+    }
+  ]
+}

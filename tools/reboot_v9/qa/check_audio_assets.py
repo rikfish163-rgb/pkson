@@ -251,6 +251,7 @@ def extract_manifest_entries(manifest: Any, manifest_name: str = "") -> list[dic
         ("items", None),
         ("cues", None),
         ("ambient_assets", "ambient"),
+        ("ambient_loops", "ambient"),
         ("sfx_assets", "sfx"),
         ("music_stems", "music_stem"),
         ("foley_sfx", "foley"),

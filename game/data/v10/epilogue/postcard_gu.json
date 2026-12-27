@@ -1,0 +1,60 @@
+{
+  "schema": "pkson.v10.epilogue_postcard.v1",
+  "postcard_id": "postcard_gu",
+  "route_id": "gu",
+  "route_code": "T5_SUNDAY_EMPTY",
+  "recipient_label": "顾宁",
+  "display_title": "雨窗与备伞",
+  "keepsake_art_ref": "res://assets/keepsakes/keepsake_rainy_bus_window.png",
+  "voice_anchor_key": "xiaogu",
+  "voice_bus": "Voice_Close",
+  "voice_ogg_ref": "res://assets/audio/voices/lines/a3_vo_gu.ogg",
+  "voice_fallback_ref": "res://assets/audio/voices/anchors/xiaogu.ogg",
+  "v10_voice_line_id": "v10_postcard_gu_01",
+  "subtitle": "路过买多了，放楼下柜子。",
+  "thought_text": "不用急着回，留到下个下雨的傍晚再看也行。",
+  "family_boundary_safe": true,
+  "handwritten_lines": [
+    "末班车窗起了雾，街灯糊成一片。",
+    "楼下2号小格还留着一点糖炒栗子香。",
+    "旧伞借你先放门边，晴天也不用急着还。",
+    "下周空着也行，今晚不用演。"
+  ],
+  "wax_seal_dedications": [
+    {
+      "seal_id": "gu_seal_01",
+      "label": "给不急回的人",
+      "stamp_motif": "raindrop_window",
+      "seal_hex": "#B85C4B"
+    },
+    {
+      "seal_id": "gu_seal_02",
+      "label": "晴天再还伞",
+      "stamp_motif": "folded_umbrella",
+      "seal_hex": "#A95242"
+    },
+    {
+      "seal_id": "gu_seal_03",
+      "label": "周日空着也行",
+      "stamp_motif": "chestnut_leaf",
+      "seal_hex": "#9E4D3E"
+    }
+  ],
+  "choices": [
+    {
+      "choice_id": "PC_GU_KEEP",
+      "label": "折好夹进手账",
+      "tone_tag": "quiet"
+    },
+    {
+      "choice_id": "PC_GU_SEND",
+      "label": "拍张照发出去",
+      "tone_tag": "reach_out"
+    },
+    {
+      "choice_id": "PC_GU_LEAVE",
+      "label": "留在桌角就行",
+      "tone_tag": "pause"
+    }
+  ]
+}

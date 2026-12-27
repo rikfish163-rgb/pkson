@@ -1,0 +1,80 @@
+{
+  "schema": "pkson.v10.companion_album.v1",
+  "companion_id": "convenience_clerk",
+  "display_name": "夜班便利店店员",
+  "role_tag": "24小时灯箱与关东煮汤",
+  "signature_prop_glb": "res://assets/models/v10/onigiri_pack_3d.glb",
+  "character_voice_key": "convenience_clerk",
+  "voice_id": "young_male_008",
+  "family_boundary_safe": true,
+  "entries": [
+    {
+      "entry_id": "clerk_mem_01",
+      "unlock_flag": "entered_convenience_store",
+      "scene_id": "scene_01_rain_commute_store",
+      "title": "自动门的风",
+      "text": "玻璃门滑开时，他正低头给关东煮补汤，头也没抬先说了声晚上好。",
+      "char_count": 30,
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "clerk_mem_02",
+      "unlock_flag": "heated_onigiri",
+      "scene_id": "scene_01_rain_commute_store",
+      "title": "微波炉二十秒",
+      "text": "饭团撕开一角才放进去，叮的一声后，纸袋边角还是干爽的。",
+      "char_count": 27,
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "clerk_mem_03",
+      "unlock_flag": "asked_for_extra_soup",
+      "scene_id": "scene_01_rain_commute_store",
+      "title": "多舀半勺汤",
+      "text": "关东煮纸杯盖扣紧前，他又顺手多舀了半勺萝卜汤。",
+      "char_count": 24,
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "clerk_mem_04",
+      "unlock_flag": "shared_umbrella_drip",
+      "scene_id": "scene_01_rain_commute_store",
+      "title": "门外伞桶",
+      "text": "他指了指门边那只装满雨水的塑料桶，省得把伞水拎进柜台。",
+      "char_count": 27,
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "clerk_mem_05",
+      "unlock_flag": "late_night_checkout_quiet",
+      "scene_id": "scene_01_rain_commute_store",
+      "title": "不用凑满减",
+      "text": "扫完码他只问了一句要袋子吗，没有推销任何换购。",
+      "char_count": 23,
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "clerk_mem_06",
+      "unlock_flag": "window_seat_pause",
+      "scene_id": "scene_01_rain_commute_store",
+      "title": "靠窗高脚凳",
+      "text": "临窗那排高脚凳空着两张，他把擦桌子的抹布收到了柜台后。",
+      "char_count": 27,
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "clerk_mem_07",
+      "unlock_flag": "dawn_shift_handover",
+      "scene_id": "scene_05_morning_open_window",
+      "title": "清晨交班前",
+      "text": "早班同事来接手时，他正把最后两盒饭团往前排挪齐。",
+      "char_count": 25,
+      "boundary_safe": true
+    }
+  ],
+  "epilogue_postscript": {
+    "text": "不知道他叫什么名字，只记得半夜那盏白灯一直亮到天明。",
+    "char_count": 26,
+    "boundary_safe": true
+  }
+}

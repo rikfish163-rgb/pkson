@@ -1,0 +1,120 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_06_rainy_balcony_pothos",
+  "display_title": "雨后老阳台",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_06_01",
+      "trigger_state": "entry",
+      "text": "雨刚停，阳台地砖还泛着一层水光",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_02",
+      "trigger_state": "entry",
+      "text": "湿衣服、绿萝和窗台都能顺手碰碰",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_03",
+      "trigger_state": "idle_12s",
+      "text": "竹竿上的湿衬衫还在往檐下滴水",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_04",
+      "trigger_state": "idle_12s",
+      "text": "吊盆绿萝叶尖蓄着一颗水珠",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_05",
+      "trigger_state": "idle_12s",
+      "text": "防盗窗台角的小猫碗积了点雨水",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_06",
+      "trigger_state": "post_inspect",
+      "text": "再多看一眼，物件往往还有别的细节",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_07",
+      "trigger_state": "post_inspect",
+      "text": "推拉门玻璃结了薄雾，可以抹开看看",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_08",
+      "trigger_state": "post_inspect",
+      "text": "墙角蓝洒水壶里还剩着半壶雨水",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_09",
+      "trigger_state": "tray_hint",
+      "text": "兜里手机亮了一下，不看也没关系",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_10",
+      "trigger_state": "tray_hint",
+      "text": "对楼隐约有电台声，拧开收音机听听",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_11",
+      "trigger_state": "tray_hint",
+      "text": "收下的小物件，桌面3D里随时能翻看",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_12",
+      "trigger_state": "doorway_ready",
+      "text": "屋里灯还亮着，想回去随时推门",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_13",
+      "trigger_state": "doorway_ready",
+      "text": "不急着进屋，再吹会儿晚风也行",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_14",
+      "trigger_state": "quiet_pause",
+      "text": "院子里很静，只有雨棚慢慢滴水",
+      "duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_15",
+      "trigger_state": "quiet_pause",
+      "text": "风过槐树梢，带起一阵潮湿土味",
+      "duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_16",
+      "trigger_state": "quiet_pause",
+      "text": "什么都不做，靠在栏杆边站会儿也好",
+      "duration_sec": 4.5,
+      "family_boundary_safe": true
+    }
+  ]
+}

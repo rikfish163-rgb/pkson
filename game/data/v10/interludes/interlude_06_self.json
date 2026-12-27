@@ -1,0 +1,366 @@
+{
+  "schema": "pkson.v10.interlude.v1",
+  "interlude_id": "interlude_06_self",
+  "route_id": "self",
+  "posture_id": "T6_FAMILY_LOCK",
+  "display_title": "清汤面与一盏微灯",
+  "time_label": "周六 · 21:15",
+  "scene_id": "scene_02_apt_night_desk",
+  "ambience_track_id": "AMB_NIGHT_ROOM",
+  "primary_voice_anchor": "pengge",
+  "family_boundary_safe": true,
+  "forbid_voice_keys": [
+    "home_voice_f",
+    "home_voice_m"
+  ],
+  "beats": [
+    {
+      "beat_id": "INT_SELF_01",
+      "beat_type": "silence_hold",
+      "is_silence_beat": true,
+      "hold_sec": 3.5,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "sfx_ids": [
+        "sfx_rain_window_soft",
+        "sfx_lamp_switch_click"
+      ],
+      "prop_callback": "prop_nightlight",
+      "stage_action": "顶灯关着，书桌台灯和踢脚线小夜灯各亮着一团暖黄。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_02",
+      "beat_type": "inner_monologue",
+      "is_silence_beat": false,
+      "hold_sec": 2.4,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "汤面端上桌，还冒着白气。",
+      "thought_text": "碗里漂着两片青菜和紫菜，干干净净，一点香菜碎也没有。",
+      "sfx_ids": [
+        "sfx_ceramic_bowl_set"
+      ],
+      "prop_callback": "prop_noodle_bowl",
+      "stage_action": "粗瓷碗底压在一张旧杯垫上，筷子横放在碗沿。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_03",
+      "beat_type": "spoken",
+      "is_silence_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "彭哥（回想）",
+      "character_voice_key": "pengge",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_int_self_001",
+      "emotion_tag": "practical",
+      "line_text": "退烧后胃虚，吃清汤的稳当。",
+      "thought_text": "",
+      "sfx_ids": [],
+      "prop_callback": "prop_noodle_bowl",
+      "stage_action": "热气漫过灯罩边缘，在空气里慢慢打转。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_04",
+      "beat_type": "ambient_foley",
+      "is_silence_beat": true,
+      "hold_sec": 3.2,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "sfx_ids": [
+        "sfx_chopsticks_pickup",
+        "sfx_soup_sip_gentle"
+      ],
+      "prop_callback": "prop_noodle_bowl",
+      "stage_action": "吹开碗面热气，先喝了两口不烫嘴的清汤。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_05",
+      "beat_type": "choice_gate",
+      "is_silence_beat": false,
+      "hold_sec": 2.0,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "面快吃完了，手机在桌边。",
+      "thought_text": "屋里安静，窗外雨声把整栋楼隔在外面。",
+      "sfx_ids": [],
+      "prop_callback": "prop_noodle_bowl",
+      "stage_action": "瓷勺轻轻靠在碗壁上，台灯暖光落在手背。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": [
+        {
+          "choice_id": "CH_INT_SELF_01",
+          "label": "把汤也喝完",
+          "choice_tone": "quiet_self",
+          "response_line": "捧起碗底喝了两口，胃里暖了。",
+          "sets_flags": [
+            "int_self_finished_broth"
+          ]
+        },
+        {
+          "choice_id": "CH_INT_SELF_02",
+          "label": "放下筷子歇会儿",
+          "choice_tone": "pause_refusal",
+          "response_line": "往椅背靠下去，听了一会儿雨。",
+          "sets_flags": [
+            "int_self_rested_midmeal"
+          ]
+        }
+      ]
+    },
+    {
+      "beat_id": "INT_SELF_06",
+      "beat_type": "spoken",
+      "is_silence_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "深夜电台",
+      "character_voice_key": "night_radio_host",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_int_self_002",
+      "emotion_tag": "distant",
+      "line_text": "雨后路面滑，夜班车慢了十分钟。",
+      "thought_text": "",
+      "sfx_ids": [
+        "sfx_radio_static_low"
+      ],
+      "prop_callback": "prop_radio",
+      "stage_action": "旧电池收音机压得很低，像隔壁房间传来的低语。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_07",
+      "beat_type": "silence_hold",
+      "is_silence_beat": true,
+      "hold_sec": 3.5,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "sfx_ids": [
+        "sfx_faucet_rinse_bowl"
+      ],
+      "prop_callback": "prop_noodle_bowl",
+      "stage_action": "走到小水槽边冲干净瓷碗，倒扣在沥水架上。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_08",
+      "beat_type": "inner_monologue",
+      "is_silence_beat": false,
+      "hold_sec": 2.4,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "冰箱门贴着那张歪便签。",
+      "thought_text": "冷冻室上层还躺着一盒冻馄饨，够下回加班晚归时顶一顿。",
+      "sfx_ids": [
+        "sfx_fridge_hum_steady"
+      ],
+      "prop_callback": "prop_wonton_box",
+      "stage_action": "伸手把翘起来的便签角按回磁铁底下。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_09",
+      "beat_type": "spoken",
+      "is_silence_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "彭哥（语音）",
+      "character_voice_key": "pengge",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_int_self_003",
+      "emotion_tag": "restrained",
+      "line_text": "药按时吃，明天风大别吹着。",
+      "thought_text": "",
+      "sfx_ids": [
+        "sfx_wechat_voice_tap"
+      ],
+      "prop_callback": "prop_phone",
+      "stage_action": "一条四秒短语音，说完就停，后面没有多余叮嘱。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_10",
+      "beat_type": "spoken",
+      "is_silence_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "小顾（语音）",
+      "character_voice_key": "xiaogu",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_int_self_004",
+      "emotion_tag": "warm_short",
+      "line_text": "楼下灯修好了，早点歇着。",
+      "thought_text": "",
+      "sfx_ids": [],
+      "prop_callback": "prop_phone",
+      "stage_action": "屏幕暗下去，桌面只剩一圈暖黄台灯光。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_11",
+      "beat_type": "ambient_foley",
+      "is_silence_beat": true,
+      "hold_sec": 3.0,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "sfx_ids": [
+        "sfx_water_pour_mug",
+        "sfx_mug_lid_close"
+      ],
+      "prop_callback": "prop_morning_mug",
+      "stage_action": "给床头青瓷杯续满半杯温水，盖上杯盖防落灰。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_12",
+      "beat_type": "choice_gate",
+      "is_silence_beat": false,
+      "hold_sec": 2.0,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "桌灯还开着最小一档。",
+      "thought_text": "不用替谁解释，也不用急着证明什么，今晚就到这儿。",
+      "sfx_ids": [],
+      "prop_callback": "prop_nightlight",
+      "stage_action": "手指停在台灯旋钮边，踢脚线小夜灯稳稳亮着。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": [
+        {
+          "choice_id": "CH_INT_SELF_03",
+          "label": "只留小夜灯",
+          "choice_tone": "quiet_self",
+          "response_line": "关掉台灯，墙角留了一片暖光。",
+          "sets_flags": [
+            "int_self_nightlight_only"
+          ]
+        },
+        {
+          "choice_id": "CH_INT_SELF_04",
+          "label": "剥半颗橘子吃",
+          "choice_tone": "quiet_self",
+          "response_line": "指尖沾了点橘皮味，清清爽爽。",
+          "sets_flags": [
+            "int_self_peeled_tangerine"
+          ]
+        },
+        {
+          "choice_id": "CH_INT_SELF_05",
+          "label": "直接关灯躺下",
+          "choice_tone": "pause_refusal",
+          "response_line": "被子拉到肩头，屋里彻底安静。",
+          "sets_flags": [
+            "int_self_lights_out"
+          ]
+        }
+      ]
+    },
+    {
+      "beat_id": "INT_SELF_13",
+      "beat_type": "inner_monologue",
+      "is_silence_beat": false,
+      "hold_sec": 2.4,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "水放好了，药也吃过了。",
+      "thought_text": "明早醒来不会口干，这间屋子今晚只照看我一个人就够了。",
+      "sfx_ids": [],
+      "prop_callback": "prop_nightlight",
+      "stage_action": "窗帘缝隙里透进一点楼下路灯的淡橘色。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    },
+    {
+      "beat_id": "INT_SELF_14",
+      "beat_type": "silence_hold",
+      "is_silence_beat": true,
+      "hold_sec": 4.2,
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "sfx_ids": [
+        "sfx_rain_steady_night"
+      ],
+      "prop_callback": "prop_nightlight",
+      "stage_action": "小夜灯微微亮着，雨声在窗外平稳落下，夜色慢慢过去。",
+      "family_boundary_safe": true,
+      "boundary_skip": false,
+      "boundary_alt_text": "",
+      "choices": []
+    }
+  ]
+}

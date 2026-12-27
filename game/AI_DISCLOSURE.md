@@ -49,3 +49,19 @@
 
 - AI 生成或 AI 辅助生成内容的著作权归属因司法辖区而异；本项目不对纯 AI 生成内容主张超出适用法律允许范围的额外权利。
 - 本项目原创代码遵循同目录 [`LICENSE`](LICENSE)（MIT License，版权归属 `《给明天留一份》 (Save Some for Tomorrow) contributors`）；全部第三方开源引擎、字体、离线语音模型与真人语音语料均保留其原始许可协议与署名信息，详见同目录 [`ASSETS_LICENSES.md`](ASSETS_LICENSES.md)。
+
+<!-- V10_PROVENANCE_START -->
+
+---
+
+## 5. v10 活态世界扩展增量披露（Living-World Expansion）
+
+| v10 新增模块 | 是否使用 AI | 工具 / 来源管线 | 人工审核与离线边界 | 打包内路径 |
+| :--- | :---: | :--- | :--- | :--- |
+| **v10 深夜电台与扩展多龄真人原声（167 条 OGG / 新增 128 条）** | **否（纯真人实录）** | 532 条开源真人源库（AISHELL-3 `Apache-2.0` / Common Voice `CC0 1.0`）+ FFmpeg `-24 LUFS` 滤波归一化 | 覆盖全部 7 个年龄/粤语分组，零运行时推理 | `game/data/audio/v10_radio_voice_manifest.json` |
+| **v10 微信与支线定制台词（36 条 OGG）** | **是（离线 F5-TTS 零样本克隆）** | 本地离线 `SWivid/F5-TTS` + `Vocos`，严格从开源真人参考声预烘焙 | 零运行时 AI；逐条标注 `source_type`、源数据集、许可协议与 SHA-256 | `game/data/audio/v10_hero_lines_manifest.json` |
+| **v10 扩展环境声与微交互拟音（12 条 OGG）** | **否（程序化 DSP）** | Python SciPy/NumPy + FFmpeg 离线程序化合成 | 无生成式 AI 音乐，全量解码校验 | `game/data/audio/v10_foley_manifest.json` |
+| **v10 手工 3D 纪念物工作台模型（53 件 `.glb`，17.48 MiB）** | **否（手工程序化建模）** | Blender 4.5.18 LTS Python 脚本化建模与 PBR 材质烘焙（`tools/v10/blender/`） | 全量人工审阅 512×512 预览图与面数/尺度校验 | `game/assets/models/v10/*.glb` |
+| **v10 扩展 2.5D 场景 / 物件 / 口袋图标** | **是（AI 辅助生成 + 人工精修）** | Gemini / Nano Banana + Python 色彩与 Alpha 去背校验（场景 0 张、物件 24 张、图标 9 张） | 全量通过 `asset_report.py` 尺寸/透明通道校验 | `game/assets/{scenes,props,ui}/v10/` |
+
+<!-- V10_PROVENANCE_END -->

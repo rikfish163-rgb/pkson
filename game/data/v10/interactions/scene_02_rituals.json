@@ -1,0 +1,167 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_02_apt_night_desk",
+  "rituals": [
+    {
+      "ritual_id": "ritual_s02_peel_tangerine",
+      "title": "一瓣一瓣剥橘子",
+      "prop_id": "prop_tangerine",
+      "steps": [
+        {
+          "step_id": "tang_01_press_stem",
+          "prompt": "按开橘子蒂头",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_tangerine_peel",
+          "subtitle": "指腹抵住青蒂，先按出一道小口。",
+          "thought_text": "早市买的小蜜橘，表皮还挺紧。",
+          "visual_state_after": "橘子顶部裂开一条微翘的缝，带出一点果皮油。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "tang_02_peel_spiral",
+          "prompt": "沿着弧度扯下橘皮",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_tangerine_peel",
+          "subtitle": "白丝连着果肉，嘶啦一声揭开半边。",
+          "thought_text": "指尖一下子全是清苦的橘皮味。",
+          "visual_state_after": "橘皮剥开大半，螺旋状垂在木桌面上。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "tang_03_pull_pith",
+          "prompt": "撕掉中间的白络",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_tangerine_peel",
+          "subtitle": "顺手把粗一点的橘络挑下来。",
+          "thought_text": "小时候总嫌这玩意塞牙，现在倒是无所谓。",
+          "visual_state_after": "橘瓣表面露得干净了些，几根白络落在橘皮里。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "tang_04_split_wedge",
+          "prompt": "掰下一瓣送嘴里",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_tangerine_peel",
+          "subtitle": "果肉微凉，咬开有点酸甜。",
+          "thought_text": "刚吃完热面，正好压一压嘴里的油气。",
+          "visual_state_after": "橘子缺了一瓣，剩下八瓣紧挨在一起。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "tang_05_wrap_rest",
+          "prompt": "把剩下的合回皮里",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "剩半个罩进橘皮，明早塞包里。",
+          "thought_text": "明天早高峰嘴干，路上还能吃两瓣。",
+          "visual_state_after": "半个橘子被剥下的橘皮重新裹好，放在灯圈边。",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_s02_flip_phone",
+      "title": "把震动的手机扣下",
+      "prop_id": "prop_phone",
+      "steps": [
+        {
+          "step_id": "phone_01_glare_buzz",
+          "prompt": "看一眼亮起的屏幕",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "工作群又弹出三条，蓝光照在碗边。",
+          "thought_text": "23:49了，还在问第七版什么时候发过去。",
+          "visual_state_after": "手机屏幕微亮，通知栏叠着几条未读红点。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "phone_02_mute_side",
+          "prompt": "按一下侧边静音键",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "拨片推到底，马达震动停了。",
+          "thought_text": "再嗡嗡响下去，面都要吃凉了。",
+          "visual_state_after": "屏幕右上角切出静音图标，机身不再颤动。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "phone_03_turn_face_down",
+          "prompt": "把屏幕朝下扣上",
+          "gesture": "FLIP_FACE",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "磨砂壳贴住木面，蓝光一下子没了。",
+          "thought_text": "眼不见红点，桌面总算全是台灯的颜色。",
+          "visual_state_after": "手机屏幕朝下扣在桌面，只露出深灰磨砂背壳。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "phone_04_push_aside",
+          "prompt": "往桌角推开一掌远",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "挪到笔筒旁边，腾出放筷子的地儿。",
+          "thought_text": "明早九点前不翻过来看，天也塌不下来。",
+          "visual_state_after": "手机停在光圈边缘的阴影里，与面碗隔开半臂。",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_s02_tune_radio",
+      "title": "慢慢拧准旧收音机",
+      "prop_id": "prop_radio",
+      "steps": [
+        {
+          "step_id": "radio_01_power_dial",
+          "prompt": "拧开电源拨轮",
+          "gesture": "ROTATE_DIAL",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "咔哒一声，暖橙色刻度灯亮起来。",
+          "thought_text": "老电池居然还有余电，灯丝虽然暗但稳。",
+          "visual_state_after": "收音机频率窗亮起微弱橙光，扬声器发出轻底噪。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "radio_02_pull_antenna",
+          "prompt": "拉出两节金属天线",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_radio_tune",
+          "subtitle": "细天线抽到半高，沙沙声清楚了些。",
+          "thought_text": "下雨天信号总是飘，靠窗这边会好一点。",
+          "visual_state_after": "银色拉杆天线斜斜支起两节，朝向铝合金雨窗。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "radio_03_sweep_band",
+          "prompt": "慢慢拧动调频旋钮",
+          "gesture": "ROTATE_DIAL",
+          "sfx_id": "sfx_radio_tune",
+          "subtitle": "指针滑过一段电流声，擦过半句天气预报。",
+          "thought_text": "再往右一点，上次那个深夜点歌台就在附近。",
+          "visual_state_after": "红色频率指针缓慢右移，停在93.4兆赫刻度附近。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "radio_04_settle_signal",
+          "prompt": "微调停在清晰处",
+          "gesture": "ROTATE_DIAL",
+          "sfx_id": "sfx_radio_tune",
+          "subtitle": "杂音退下去，飘出一段老萨克斯前奏。",
+          "thought_text": "音质有点糊，正好和窗外的雨声混在一起。",
+          "visual_state_after": "刻度灯稳定亮着，音乐贴着木桌低低地响。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "radio_05_lower_volume",
+          "prompt": "把音量压低一格",
+          "gesture": "ROTATE_DIAL",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "留一点刚够听见的动静，不吵隔壁。",
+          "thought_text": "老楼隔音一般，这样放着刚刚好。",
+          "visual_state_after": "音量滚轮回拨一格，收音机安静陪在窗台内侧。",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

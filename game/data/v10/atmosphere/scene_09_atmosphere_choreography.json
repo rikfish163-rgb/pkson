@@ -1,0 +1,172 @@
+{
+  "schema": "pkson.v10.atmosphere_choreography.v1",
+  "scene_id": "scene_09_keepsake_desk_workbench",
+  "display_title": "书桌工作台",
+  "mood_tag": "warm_morning_desk",
+  "family_boundary_safe": true,
+  "lighting": {
+    "lum_mean": 0.52,
+    "lum_range": [0.46, 0.58],
+    "key_temperature_k": 3200,
+    "palette_hex": {
+      "shadow_cool": "#3A4652",
+      "desk_walnut": "#7A5B44",
+      "linen_midtone": "#C9BCAA",
+      "sunbeam_warm": "#F3CF94",
+      "terracotta_wax": "#B45C42",
+      "steam_rim": "#F7E7C6",
+      "osmanthus_gold": "#D4A34A"
+    }
+  },
+  "shader_uniform_targets": {
+    "rain_window_25d": {
+      "enabled": false,
+      "rain_intensity": 0.0,
+      "glass_mist": 0.04
+    },
+    "warm_steam_rise": {
+      "enabled": true,
+      "steam_density": 0.26,
+      "rise_speed": 0.18,
+      "curl_amplitude": 0.12,
+      "anchor_norm": [0.34, 0.60]
+    },
+    "sunbeam_dust_drift": {
+      "enabled": true,
+      "mote_density": 0.34,
+      "drift_velocity": [-0.012, 0.004],
+      "beam_angle_deg": 28.0,
+      "beam_opacity": 0.28,
+      "anchor_norm": [0.38, 0.26]
+    },
+    "diegetic_warm_rim": {
+      "enabled": true,
+      "pulse_period_sec": 3.6,
+      "rim_strength": 0.22,
+      "rim_tint_hex": "#F3CF94"
+    }
+  },
+  "camera_choreography": {
+    "resting_zoom": 1.0,
+    "max_pan_px": [42.0, 24.0],
+    "subtle_drift": {
+      "enabled": true,
+      "amplitude_px": [5.0, 2.5],
+      "cycle_sec": 18.0
+    },
+    "inspect_zoom_points": [
+      {
+        "hotspot_id": "hs_keepsake_tray",
+        "anchor_norm": [0.76, 0.42],
+        "zoom": 1.09,
+        "transition_sec": 0.45
+      },
+      {
+        "hotspot_id": "hs_linen_journal",
+        "anchor_norm": [0.54, 0.52],
+        "zoom": 1.08,
+        "transition_sec": 0.45
+      },
+      {
+        "hotspot_id": "hs_wax_seal",
+        "anchor_norm": [0.84, 0.56],
+        "zoom": 1.10,
+        "transition_sec": 0.45
+      },
+      {
+        "hotspot_id": "hs_morning_tea_mug",
+        "anchor_norm": [0.34, 0.60],
+        "zoom": 1.08,
+        "transition_sec": 0.42
+      },
+      {
+        "hotspot_id": "hs_vintage_radio",
+        "anchor_norm": [0.24, 0.44],
+        "zoom": 1.08,
+        "transition_sec": 0.45
+      },
+      {
+        "hotspot_id": "hs_silent_phone",
+        "anchor_norm": [0.82, 0.72],
+        "zoom": 1.07,
+        "transition_sec": 0.42
+      }
+    ]
+  },
+  "ambient_sound_cues": [
+    {
+      "cue_id": "amb_09_morning_room_tone",
+      "bus": "Ambience",
+      "sfx_id": "sfx_glass_wipe",
+      "volume_db": -22.0,
+      "interval_sec": [0.0, 0.0],
+      "loop": true,
+      "caption": "九点钟的屋里很安静。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_09_window_breeze_page",
+      "bus": "Ambience",
+      "sfx_id": "sfx_paper_fold_stamp",
+      "volume_db": -18.0,
+      "interval_sec": [14.0, 26.0],
+      "loop": false,
+      "caption": "风轻轻掀动一角纸页。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_09_tea_steam_settle",
+      "bus": "SFX",
+      "sfx_id": "sfx_water_pour",
+      "volume_db": -20.0,
+      "interval_sec": [18.0, 32.0],
+      "loop": false,
+      "caption": "瓷杯里的茶叶慢慢沉底。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_09_radio_low_static",
+      "bus": "Ambience",
+      "sfx_id": "sfx_radio_tune",
+      "volume_db": -24.0,
+      "interval_sec": [22.0, 38.0],
+      "loop": false,
+      "caption": "收音机低低地走着频段。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_09_wood_tray_creak",
+      "bus": "SFX",
+      "sfx_id": "sfx_phone_flip_wood",
+      "volume_db": -21.0,
+      "interval_sec": [28.0, 46.0],
+      "loop": false,
+      "caption": "老木桌晒暖了轻响一声。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_09_tangerine_peel_crisp",
+      "bus": "SFX",
+      "sfx_id": "sfx_bag_crinkle",
+      "volume_db": -23.0,
+      "interval_sec": [30.0, 50.0],
+      "loop": false,
+      "caption": "干橘皮在日影边轻蜷一下。",
+      "family_boundary_safe": true
+    }
+  ],
+  "reduced_motion_fallback": {
+    "freeze_camera_drift": true,
+    "freeze_inspect_zoom_tween": true,
+    "instant_zoom_snap": false,
+    "static_zoom": 1.0,
+    "shader_overrides": {
+      "warm_steam_rise.rise_speed": 0.0,
+      "warm_steam_rise.curl_amplitude": 0.0,
+      "sunbeam_dust_drift.drift_velocity": [0.0, 0.0],
+      "sunbeam_dust_drift.mote_density": 0.14,
+      "diegetic_warm_rim.pulse_period_sec": 0.0,
+      "diegetic_warm_rim.rim_strength": 0.14
+    }
+  }
+}

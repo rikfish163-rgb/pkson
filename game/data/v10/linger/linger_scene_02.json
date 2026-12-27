@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_02_apt_night_desk",
+  "thoughts": [
+    {
+      "thought_id": "linger_s02_01",
+      "trigger_after_sec": 12,
+      "weather_mood": "steady_rain",
+      "line_text": "铝合金窗框积了一道水。",
+      "thought_text": "风一吹就往里渗两滴，明天得拿旧抹布垫一下。",
+      "ambient_cue": "rain_on_aluminum_sill",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_02",
+      "trigger_after_sec": 24,
+      "weather_mood": "steady_rain",
+      "line_text": "台灯罩里飘着两粒细灰。",
+      "thought_text": "只有把顶灯全关掉，才看得见光柱里的这点动静。",
+      "ambient_cue": "desk_lamp_warm_hum",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_03",
+      "trigger_after_sec": 36,
+      "weather_mood": "steady_rain",
+      "line_text": "热汤面的油花散开一圈。",
+      "thought_text": "刚才端上桌还冒着大股白气，这会儿只剩薄薄一层。",
+      "ambient_cue": "warm_steam_fading",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_04",
+      "trigger_after_sec": 50,
+      "weather_mood": "light_rain",
+      "line_text": "对面楼五楼那扇灯灭了。",
+      "thought_text": "刚才还有个人影在阳台收衣服，现在整面楼只剩两户亮着。",
+      "ambient_cue": "distant_window_dark",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_05",
+      "trigger_after_sec": 65,
+      "weather_mood": "light_rain",
+      "line_text": "走廊声控灯闪了一下又暗了。",
+      "thought_text": "大概是三楼的猫跑过去，或者水管回响震了一下。",
+      "ambient_cue": "hallway_muffled_step",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_06",
+      "trigger_after_sec": 80,
+      "weather_mood": "wind_rain",
+      "line_text": "雨点砸在防盗网雨棚上。",
+      "thought_text": "噼里啪啦一阵，倒把屋里那点闷劲儿盖过去了。",
+      "ambient_cue": "awning_rain_patter",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_07",
+      "trigger_after_sec": 96,
+      "weather_mood": "wind_rain",
+      "line_text": "指尖还留着一点橘子皮味。",
+      "thought_text": "凑近鼻尖闻一下，比屋里的潮气好闻多了。",
+      "ambient_cue": "citrus_peel_scent",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_08",
+      "trigger_after_sec": 114,
+      "weather_mood": "steady_rain",
+      "line_text": "电水壶底座咔哒响了一声。",
+      "thought_text": "里头的水凉到一定温度，金属片自己弹了回去。",
+      "ambient_cue": "kettle_cool_click",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_09",
+      "trigger_after_sec": 132,
+      "weather_mood": "steady_rain",
+      "line_text": "桌角木纹有道旧烫印。",
+      "thought_text": "去年冬天直接把砂锅端上来留下的，房东大概没注意。",
+      "ambient_cue": "wood_desk_creak",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_10",
+      "trigger_after_sec": 152,
+      "weather_mood": "light_rain",
+      "line_text": "手机屏幕一直没再亮起来。",
+      "thought_text": "没声音，没红点，整张木桌就这么安静待着。",
+      "ambient_cue": "quiet_room_tone",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_11",
+      "trigger_after_sec": 175,
+      "weather_mood": "rain_easing",
+      "line_text": "楼下铁门吱呀开了一半。",
+      "thought_text": "夜班骑手回来停电瓶车，车锁嘟嘟响了两声就安静了。",
+      "ambient_cue": "distant_ebike_lock",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s02_12",
+      "trigger_after_sec": 200,
+      "weather_mood": "rain_easing",
+      "line_text": "窗玻璃上的水珠滑慢了。",
+      "thought_text": "雨好像小了些，今晚应该能睡个整觉。",
+      "ambient_cue": "rain_drop_slow_trickle",
+      "boundary_safe": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_10",
+  "family_boundary_safe": true,
+  "stories": [
+    {
+      "model_id": "thermos_lunchbox_3d",
+      "title": "双层保温饭桶",
+      "subtitle": "盖子拧开时，米饭还冒着一点白气。",
+      "origin_scene": "scene_04_dusk_doorway_kitchen",
+      "tactile_weight": "压手，不锈钢壁微温",
+      "angle_notes": {
+        "front": "米白漆面靠近底边有一道轻磕，折叠提手收得很贴合。",
+        "side": "上下两层卡扣对齐着，拧紧后能稳稳兜住热汤。",
+        "back": "底座橡胶圈磨平了一圈，放桌面上一点也不打滑。"
+      },
+      "carryout_phrase": "热饭留到下班，也能趁热吃。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "green_soda_bottle_3d",
+      "title": "绿玻璃汽水瓶",
+      "subtitle": "瓶身冰凉，对着灯还能看见细气泡。",
+      "origin_scene": "scene_07_alley_parcel_bench",
+      "tactile_weight": "厚实玻璃，握着发凉",
+      "angle_notes": {
+        "front": "厚重的墨绿玻璃透着一点暖光，瓶颈弧度顺手好握。",
+        "side": "瓶肩一圈细磨痕，是周转箱里碰出来的旧印子。",
+        "back": "铁皮锯齿瓶盖还没撬开，压得严严实实。"
+      },
+      "carryout_phrase": "下班路上买一瓶，先歇两分钟。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "cotton_cloth_shoes_3d",
+      "title": "藏青布鞋",
+      "subtitle": "鞋底纳得密实，踩地几乎没有声音。",
+      "origin_scene": "scene_06_rainy_balcony_pothos",
+      "tactile_weight": "轻软，棉布带着晒过的干爽",
+      "angle_notes": {
+        "front": "藏青粗帆布配米白滚边，鞋头微微翘着自然弧度。",
+        "side": "千层底侧边能看见细密针脚，穿久了会越走越贴脚。",
+        "back": "后跟布耳缝得结实，进门不用弯腰也能蹬上。"
+      },
+      "carryout_phrase": "换下磨脚的鞋，脚底先松快。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "warm_paper_lantern_3d",
+      "title": "折纸床头灯",
+      "subtitle": "宣纸折痕把光滤柔，不刺眼睛。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "极轻，木底座稳稳压住",
+      "angle_notes": {
+        "front": "风琴褶宣纸泛着米黄，亮起来像一小块温热的灯笼。",
+        "side": "原木底座边角打磨过，摸上去有一点细木纹。",
+        "back": "背面藏着一颗小拨钮，半夜伸手一碰就能关灯。"
+      },
+      "carryout_phrase": "留一盏不刺眼的灯，夜里好睡。",
+      "family_boundary_safe": true
+    }
+  ]
+}

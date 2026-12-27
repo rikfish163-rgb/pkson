@@ -46,6 +46,10 @@ const STAGE_NIGHT_DESK: StringName = SceneAtmospherePresets.STAGE_NIGHT_DESK
 const STAGE_HALLWAY_AWNING: StringName = SceneAtmospherePresets.STAGE_HALLWAY_AWNING
 const STAGE_DUSK_KITCHEN: StringName = SceneAtmospherePresets.STAGE_DUSK_KITCHEN
 const STAGE_MORNING_WINDOW: StringName = SceneAtmospherePresets.STAGE_MORNING_WINDOW
+const STAGE_RAINY_BALCONY: StringName = SceneAtmospherePresets.STAGE_RAINY_BALCONY
+const STAGE_ALLEY_PARCEL: StringName = SceneAtmospherePresets.STAGE_ALLEY_PARCEL
+const STAGE_MIDNIGHT_KITCHEN: StringName = SceneAtmospherePresets.STAGE_MIDNIGHT_KITCHEN
+const STAGE_KEEPSAKE_WORKBENCH: StringName = SceneAtmospherePresets.STAGE_KEEPSAKE_WORKBENCH
 
 const CANONICAL_STAGE_IDS: Array[StringName] = [
 	STAGE_TITLE,
@@ -54,6 +58,26 @@ const CANONICAL_STAGE_IDS: Array[StringName] = [
 	STAGE_HALLWAY_AWNING,
 	STAGE_DUSK_KITCHEN,
 	STAGE_MORNING_WINDOW,
+]
+
+const V10_EXTRA_STAGE_IDS: Array[StringName] = [
+	STAGE_RAINY_BALCONY,
+	STAGE_ALLEY_PARCEL,
+	STAGE_MIDNIGHT_KITCHEN,
+	STAGE_KEEPSAKE_WORKBENCH,
+]
+
+const ALL_STAGE_IDS: Array[StringName] = [
+	STAGE_TITLE,
+	STAGE_COMMUTE_STORE,
+	STAGE_NIGHT_DESK,
+	STAGE_HALLWAY_AWNING,
+	STAGE_DUSK_KITCHEN,
+	STAGE_MORNING_WINDOW,
+	STAGE_RAINY_BALCONY,
+	STAGE_ALLEY_PARCEL,
+	STAGE_MIDNIGHT_KITCHEN,
+	STAGE_KEEPSAKE_WORKBENCH,
 ]
 
 @export_range(0.15, 2.0, 0.05) var default_transition_sec: float = 0.85
@@ -1379,6 +1403,7 @@ func _build_prop_hit_polygon(pd: Dictionary, hit_size: Vector2) -> PackedVector2
 func _find_layered_stage_dir(id_str: String) -> String:
 	var candidates: PackedStringArray = PackedStringArray([
 		SCENE_ASSETS_ROOT.path_join(id_str),
+		SCENE_ASSETS_ROOT.path_join("v10").path_join(id_str),
 		CINEMA_ASSETS_ROOT.path_join(id_str),
 	])
 	for dir_path: String in candidates:
@@ -1392,6 +1417,7 @@ func _find_layered_stage_dir(id_str: String) -> String:
 func _find_single_key_plate(id_str: String) -> Texture2D:
 	var candidates: PackedStringArray = PackedStringArray([
 		SCENE_ASSETS_ROOT.path_join(id_str + ".png"),
+		SCENE_ASSETS_ROOT.path_join("v10").path_join(id_str + ".png"),
 		CINEMA_ASSETS_ROOT.path_join(id_str + ".png"),
 	])
 	for path: String in candidates:

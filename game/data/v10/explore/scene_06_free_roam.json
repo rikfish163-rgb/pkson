@@ -1,0 +1,550 @@
+{
+  "schema": "pkson.v10.free_roam_scene.v1",
+  "scene_id": "scene_06_rainy_balcony_pothos",
+  "display_title": "雨后老阳台",
+  "ambient_mood": "rain_afterglow_courtyard_quiet",
+  "entry_whisper": "雨刚停，阳台地砖还留着一层水光。",
+  "guidance_breadcrumb": "湿衣服、绿萝和窗台都能碰碰看",
+  "advance_doorway": {
+    "label": "推门回屋里",
+    "min_inspected": 2,
+    "ready_whisper": "屋里灯还亮着，门一推就开。"
+  },
+  "boundary_safe": true,
+  "hotspots": [
+    {
+      "hotspot_id": "hs_bamboo_clothes_pole",
+      "canonical_prop_id": "v10_prop_bamboo_clothes_pole",
+      "label": "竹竿晾衣架",
+      "hover_whisper": "竹节挂着几滴雨水",
+      "anchor_norm": [0.38, 0.2],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_bamboo_creak",
+      "opens_drawer": null,
+      "glb_model_id": "glb_v10_bamboo_pole",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "老竹竿搭在铁钩上，两头包了黑胶布。",
+          "inner_thought": "风一吹就晃，铁钩磨得发亮。",
+          "state_change": "bamboo_pole_sways_and_drops_two_beads",
+          "profile_signal": {
+            "sensory_grounding": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "中段竹皮泛白，常年挂重衣留下的。",
+          "inner_thought": "冬天的厚棉被也靠它撑着，没断过。",
+          "state_change": "pole_creaks_softly_and_settles",
+          "profile_signal": {
+            "domestic_memory": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "pole_push_in",
+              "label": "往里推一推",
+              "response_subtitle": "竹竿往屋檐里挪了半掌，稳当些。",
+              "response_thought": "夜里要是再落雨，至少少淋半截。",
+              "keepsake_unlock": null,
+              "state_change": "bamboo_pole_shifts_inward"
+            },
+            {
+              "choice_id": "pole_leave_air",
+              "label": "留着透透气",
+              "response_subtitle": "晚风从竹竿底下穿过去，凉丝丝的。",
+              "response_thought": "刚停雨那会儿，风里全是泥土味。",
+              "keepsake_unlock": null,
+              "state_change": "breeze_ripples_pole_droplets"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "屋里灯光斜斜打上来，竹影印在墙边。",
+          "inner_thought": "明天出太阳的话，收起来也快。",
+          "state_change": "warm_doorlight_catches_bamboo_grain",
+          "profile_signal": {
+            "calm_observation": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_hanging_shirts",
+      "canonical_prop_id": "v10_prop_hanging_shirts",
+      "label": "湿衬衫",
+      "hover_whisper": "袖口还在往下滴水",
+      "anchor_norm": [0.3, 0.34],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_fabric_rustle",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "两件洗过的旧衬衫，下摆沉甸甸的。",
+          "inner_thought": "刚甩过水还是潮，摸着冰手。",
+          "state_change": "shirt_hem_swings_and_drips_into_bucket",
+          "profile_signal": {
+            "sensory_grounding": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "左胸口袋里好像还留着半张小票。",
+          "inner_thought": "洗之前忘了掏，字早泡糊了。",
+          "state_change": "damp_pocket_corner_bulges_slightly",
+          "profile_signal": {
+            "everyday_trace": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "shirt_wring_hem",
+              "label": "把下摆拧一下",
+              "response_subtitle": "水珠成串落到地砖上，轻了不少。",
+              "response_thought": "明早穿的时候，领口应该能干透。",
+              "keepsake_unlock": "keepsake_06_laundry_tag",
+              "state_change": "water_stream_squeezes_from_hem"
+            },
+            {
+              "choice_id": "shirt_pull_collar",
+              "label": "扯平衣领边",
+              "response_subtitle": "衣架肩角撑开了些，皱褶松了点。",
+              "response_thought": "省得干了以后还得找熨斗。",
+              "keepsake_unlock": null,
+              "state_change": "collar_straightens_on_hanger"
+            },
+            {
+              "choice_id": "shirt_let_drip",
+              "label": "让它慢慢滴",
+              "response_subtitle": "啪嗒一声，水珠砸进地砖缝里。",
+              "response_thought": "反正阳台地面本来也是湿的。",
+              "keepsake_unlock": null,
+              "state_change": "single_drop_falls_slowly"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "洗衣液的淡香混在潮气里，并不刺鼻。",
+          "inner_thought": "这种便宜皂粉味，闻着倒踏实。",
+          "state_change": "shirts_sway_in_gentle_courtyard_draft",
+          "profile_signal": {
+            "calm_observation": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_dripping_pothos_vine",
+      "canonical_prop_id": "prop_pothos_leaf",
+      "label": "垂盆绿萝",
+      "hover_whisper": "叶尖蓄着一粒水珠",
+      "anchor_norm": [0.16, 0.42],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_water_drip",
+      "opens_drawer": null,
+      "glb_model_id": "glb_v10_pothos_pot",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "藤蔓从塑料吊盆垂下来，叶子洗得发亮。",
+          "inner_thought": "淋过一场雨，比屋里那盆精神多了。",
+          "state_change": "pothos_leaf_bobs_and_sheds_droplet",
+          "profile_signal": {
+            "sensory_grounding": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "最底下两片老叶边缘发黄，卷了一点。",
+          "inner_thought": "上个月忘浇水那阵，就属它先发黄。",
+          "state_change": "lower_vine_oscillates_with_elasticity",
+          "profile_signal": {
+            "domestic_care": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "pothos_pinch_yellow",
+              "label": "掐掉黄叶",
+              "response_subtitle": "枯叶轻轻一折就断，手里留了点青草味。",
+              "response_thought": "新芽就在旁边，剪干净长得快。",
+              "keepsake_unlock": "keepsake_06_pothos_clipping",
+              "state_change": "yellow_leaf_removed_fresh_shoot_visible"
+            },
+            {
+              "choice_id": "pothos_shake_drops",
+              "label": "抖抖叶面水",
+              "response_subtitle": "细水珠簌簌落进下面花盆的土里。",
+              "response_thought": "省得夜里风大把嫩茎压折了。",
+              "keepsake_unlock": null,
+              "state_change": "rain_beads_shake_off_leaves"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "绿叶背面透出一点屋里的暖黄光。",
+          "inner_thought": "剪一截插水瓶里，还能再养一盆。",
+          "state_change": "leaf_edge_catches_2700k_backglow",
+          "profile_signal": {
+            "calm_observation": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_plastic_watering_can",
+      "canonical_prop_id": "v10_prop_plastic_watering_can",
+      "label": "洒水壶",
+      "hover_whisper": "蓝塑料壶里还剩半壶",
+      "anchor_norm": [0.18, 0.68],
+      "gesture": "POUR",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": null,
+      "glb_model_id": "glb_v10_watering_can",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "晒得有点发白的蓝水壶，壶嘴歪了一点。",
+          "inner_thought": "接了半壶雨水，提起来沉甸甸的。",
+          "state_change": "watering_can_tilts_and_sloshes_water",
+          "profile_signal": {
+            "domestic_care": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "壶把手缠着两圈白布条，防滑用的。",
+          "inner_thought": "前年买的，五金店十块钱一个。",
+          "state_change": "handle_cloth_darkens_with_dampness",
+          "profile_signal": {
+            "everyday_trace": 1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "壶底压着地砖上的积水，一圈圈晃。",
+          "inner_thought": "明早不用现接水，直接就能浇花。",
+          "state_change": "puddle_ripples_under_watering_can",
+          "profile_signal": {
+            "calm_observation": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_wet_slipper_pair",
+      "canonical_prop_id": "v10_prop_wet_slipper_pair",
+      "label": "湿拖鞋",
+      "hover_whisper": "鞋底沾着小片落叶",
+      "anchor_norm": [0.36, 0.72],
+      "gesture": "FLIP_FACE",
+      "sfx_id": "sfx_slipper_squish",
+      "opens_drawer": null,
+      "glb_model_id": "glb_v10_slippers",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "一双深灰塑料拖鞋，斜踢在门槛外面。",
+          "inner_thought": "刚刚踩了一脚水，鞋面还亮晶晶的。",
+          "state_change": "slipper_nudges_and_leaves_wet_print",
+          "profile_signal": {
+            "sensory_grounding": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "左脚鞋跟磨斜了一点，脚印印子还在。",
+          "inner_thought": "穿久了的旧拖鞋，脚背倒是不磨。",
+          "state_change": "slipper_flips_upright_against_wall",
+          "profile_signal": {
+            "everyday_trace": 1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "两只鞋尖并齐靠在墙根，水顺着鞋纹往下流。",
+          "inner_thought": "立起来晾着，明天一早穿就不凉脚。",
+          "state_change": "water_drains_from_slipper_treads",
+          "profile_signal": {
+            "domestic_care": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_rusty_ac_unit",
+      "canonical_prop_id": "v10_prop_rusty_ac_unit",
+      "label": "空调外机",
+      "hover_whisper": "铁壳上挂着一排雨珠",
+      "anchor_norm": [0.84, 0.44],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_ac_hum_rattle",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "铁皮顶盖锈出几块黄斑，落着两片槐树叶。",
+          "inner_thought": "这天气不用开空调，外机安安静静的。",
+          "state_change": "ac_casing_gives_hollow_metallic_thud",
+          "profile_signal": {
+            "sensory_grounding": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "排水软管拐弯处滴答响，像没拧紧的水龙头。",
+          "inner_thought": "夏天开整夜的时候，全靠这根管子排水。",
+          "state_change": "drain_hose_trembles_and_drips",
+          "profile_signal": {
+            "everyday_trace": 1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "铁架缝隙里卡着半截干掉的麻绳头。",
+          "inner_thought": "大概是前任租客捆东西留下的。",
+          "state_change": "rain_bead_slides_down_rust_streak",
+          "profile_signal": {
+            "calm_observation": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_neighbor_windows",
+      "canonical_prop_id": "v10_prop_neighbor_windows",
+      "label": "对楼灯窗",
+      "hover_whisper": "对面三楼还亮着灯",
+      "anchor_norm": [0.72, 0.26],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_radio_tune",
+      "opens_drawer": "radio",
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "隔着湿漉漉的院子，对楼零星亮着四五扇窗。",
+          "inner_thought": "三楼厨房白灯亮着，有人在刷碗。",
+          "state_change": "distant_kitchen_silhouette_moves_briefly",
+          "profile_signal": {
+            "solitude_ease": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "四楼阳台也有人在收衣服，防盗网晃了一下。",
+          "inner_thought": "雨停了大家都出来看看，院里倒热闹了点。",
+          "state_change": "opposite_window_curtain_draws_halfway",
+          "profile_signal": {
+            "calm_observation": 1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "远处楼下电动车嘀了一声，车灯扫过水洼。",
+          "inner_thought": "夜还早，这栋楼里亮灯的人不少。",
+          "state_change": "courtyard_puddle_reflects_amber_windows",
+          "profile_signal": {
+            "solitude_ease": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_balcony_door_glass",
+      "canonical_prop_id": "prop_window_glass",
+      "label": "阳台门玻璃",
+      "hover_whisper": "玻璃上结了一层薄雾",
+      "anchor_norm": [0.8, 0.64],
+      "gesture": "WIPE",
+      "sfx_id": "sfx_glass_wipe",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "铝框推拉门半合着，玻璃蒙了一层室内热气。",
+          "inner_thought": "内外温差一出来，玻璃就雾蒙蒙的。",
+          "state_change": "hand_wipes_clear_arc_through_fog",
+          "profile_signal": {
+            "sensory_grounding": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "抹开一块，能看见屋里小桌上的台灯和杯子。",
+          "inner_thought": "屋里比阳台暖和，水壶还插着电。",
+          "state_change": "warm_lamp_glow_sharpens_through_clear_arc",
+          "profile_signal": {
+            "calm_observation": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "glass_wipe_wider",
+              "label": "再擦大一块",
+              "response_subtitle": "指腹蹭过玻璃吱呀响，屋里光影透出来更多。",
+              "response_thought": "顺手把水汽抹匀，看着敞亮些。",
+              "keepsake_unlock": null,
+              "state_change": "clear_arc_widens_on_sliding_door"
+            },
+            {
+              "choice_id": "glass_draw_dot",
+              "label": "点个小圆点",
+              "response_subtitle": "雾面上多了一个透明小圈，慢慢又糊回去。",
+              "response_thought": "小时候冬天坐公交车，总爱这么干。",
+              "keepsake_unlock": null,
+              "state_change": "small_dot_clears_then_softly_refogs"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "擦净的地方很快又结回一圈细雾，边沿毛茸茸的。",
+          "inner_thought": "门缝里漏出来一丝暖风，吹在手背上。",
+          "state_change": "condensation_gradually_feathers_back",
+          "profile_signal": {
+            "solitude_ease": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_stray_cat_bowl",
+      "canonical_prop_id": "v10_prop_stray_cat_bowl",
+      "label": "窗台猫碗",
+      "hover_whisper": "不锈钢小碗积了点雨水",
+      "anchor_norm": [0.66, 0.56],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_ceramic_clink",
+      "opens_drawer": null,
+      "glb_model_id": "glb_v10_cat_bowl",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "墙角防盗窗台上放着一只小铁碗，底还剩几粒粮。",
+          "inner_thought": "刚才被雨斜着扫到，碗里泡胀了两颗。",
+          "state_change": "cat_bowl_clinks_softly_on_concrete_sill",
+          "profile_signal": {
+            "domestic_care": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "楼下那只三花猫常沿着雨棚爬上来讨吃的。",
+          "inner_thought": "下大雨那两天没见影，估计躲车底去了。",
+          "state_change": "wet_kibble_pellets_shift_in_bowl",
+          "profile_signal": {
+            "domestic_care": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "cat_bowl_dump_rain",
+              "label": "倒掉泡烂的粮",
+              "response_subtitle": "把发涨的几粒倒进花盆边，碗底擦干了。",
+              "response_thought": "猫挑嘴，泡软的它闻一闻就走。",
+              "keepsake_unlock": "keepsake_06_cat_whisker_note",
+              "state_change": "bowl_emptied_and_wiped_dry"
+            },
+            {
+              "choice_id": "cat_bowl_tuck_in",
+              "label": "往窗沿里挪挪",
+              "response_subtitle": "小碗挪到雨棚底下，能遮住大半夜风。",
+              "response_thought": "等它半夜巡逻过来，至少有个干处。",
+              "keepsake_unlock": null,
+              "state_change": "bowl_slides_under_eave_shelter"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "窗台铁栏杆上留着两枚浅浅的泥爪印。",
+          "inner_thought": "雨停了，今晚说不定会再上来转一圈。",
+          "state_change": "paw_print_visible_in_sill_dust",
+          "profile_signal": {
+            "calm_observation": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_clipped_socks",
+      "canonical_prop_id": "v10_prop_clipped_socks",
+      "label": "夹着的袜子",
+      "hover_whisper": "蓝塑料夹紧咬着袜口",
+      "anchor_norm": [0.54, 0.3],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_clothespin_snap",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "一排彩色塑料夹子上，五只袜子少了一只配对。",
+          "inner_thought": "每次洗完袜子，总有一只莫名其妙失踪。",
+          "state_change": "clipped_sock_flutters_like_small_flag",
+          "profile_signal": {
+            "everyday_trace": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "最边上那只灰袜子被夹子咬出两道深印。",
+          "inner_thought": "另一只说不定卡在洗衣机橡胶圈里。",
+          "state_change": "plastic_clip_snaps_open_and_reclips",
+          "profile_signal": {
+            "everyday_trace": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "sock_pair_together",
+              "label": "把同色夹一起",
+              "response_subtitle": "两只深灰袜子并排夹到同一个衣架上。",
+              "response_thought": "至少这一双明天不用到处翻。",
+              "keepsake_unlock": null,
+              "state_change": "matching_socks_clipped_side_by_side"
+            },
+            {
+              "choice_id": "sock_feel_dry",
+              "label": "捏捏干了没",
+              "response_subtitle": "袜筒快干了，袜尖还是凉润润的。",
+              "response_thought": "再晾一宿差不多就能收。",
+              "keepsake_unlock": null,
+              "state_change": "sock_toe_bends_softly_in_hand"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "圆盘衣架转了半圈，塑料夹轻轻磕碰。",
+          "inner_thought": "风把湿气带走不少，晚上挺安静。",
+          "state_change": "sock_carousel_rotates_half_turn",
+          "profile_signal": {
+            "calm_observation": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_clothespin_box",
+      "canonical_prop_id": "v10_prop_clothespin_box",
+      "label": "夹子旧铁盒",
+      "hover_whisper": "饼干铁盒里装满木夹",
+      "anchor_norm": [0.5, 0.58],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_paper_fold_stamp",
+      "opens_drawer": "journal",
+      "glb_model_id": "glb_v10_tin_box",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "矮柜上放着一只旧饼干铁盒，盖子没扣严。",
+          "inner_thought": "里头装着杂七杂八的木夹子和备忘纸条。",
+          "state_change": "tin_lid_lifts_with_soft_scrape",
+          "profile_signal": {
+            "domestic_memory": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "夹子底下压着半张折起来的物业水电通知。",
+          "inner_thought": "上个月水费比平时多两块，大概是阳台浇花。",
+          "state_change": "folded_slip_unfolds_inside_tin",
+          "profile_signal": {
+            "everyday_trace": 1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "铁盒边沿有点生锈，摸起来粗粗的。",
+          "inner_thought": "盖上盖子，明天晒被子还能用。",
+          "state_change": "tin_lid_clicks_back_onto_box",
+          "profile_signal": {
+            "calm_observation": 1
+          }
+        }
+      }
+    }
+  ]
+}

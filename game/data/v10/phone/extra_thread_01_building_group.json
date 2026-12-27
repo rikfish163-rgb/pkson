@@ -1,0 +1,129 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "extra_thread_01_building_group",
+  "pack_title": "3号楼邻里互助群",
+  "family_boundary_safe": true,
+  "threads": [
+    {
+      "thread_id": "thread_building_03_mutual_aid",
+      "contact_id": "building_03_group",
+      "contact_name": "3号楼邻里互助群",
+      "is_group": true,
+      "avatar_tag": "group_building_03",
+      "route_ref": "community",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 2,
+      "last_preview": "302周叔：门厅伞架多放了两把伞",
+      "turns": [
+        {
+          "turn_id": "b3_t01",
+          "sender": "group_member",
+          "speaker_id": "property_liu",
+          "speaker_name": "物业老刘",
+          "kind": "text",
+          "text": "3号楼刚才晃了一下电，各家都亮着吗？",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "b3_t02",
+          "sender": "group_member",
+          "speaker_id": "chen_apo",
+          "speaker_name": "201陈阿婆",
+          "kind": "text",
+          "text": "201亮着，就是电饭煲跳了一下。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "b3_t03",
+          "sender": "group_member",
+          "speaker_id": "cantonese_uncle",
+          "speaker_name": "402阿叔",
+          "kind": "voice",
+          "v10_voice_line_id": "a2_cantonese_uncle",
+          "voice_res_path": "res://assets/audio/voices/lines/a2_cantonese_uncle.ogg",
+          "transcript": "落大雨啦，記得帶傘，慢慢行。",
+          "mandarin_gloss": "下大雨了，记得带伞，慢慢走。",
+          "duration_sec": 2.42,
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "b3_t04",
+          "sender": "group_member",
+          "speaker_id": "zhoushu",
+          "speaker_name": "302周叔",
+          "kind": "text",
+          "text": "一楼门厅伞架我多放了两把旧伞。",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "b3_t05",
+          "sender": "group_member",
+          "speaker_id": "zhoushu",
+          "speaker_name": "302周叔",
+          "kind": "voice",
+          "v10_voice_line_id": "a3_vo_zhou",
+          "voice_res_path": "res://assets/audio/voices/lines/a3_vo_zhou.ogg",
+          "transcript": "伞我擦干了，放门边，明早用完再放回。",
+          "duration_sec": 4.70,
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "b3_t06",
+          "sender": "group_member",
+          "speaker_id": "azhen",
+          "speaker_name": "巷口阿珍",
+          "kind": "text",
+          "text": "谁忘带伞也能先来我棚子底下躲会儿。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "b3_t07",
+          "sender": "group_member",
+          "speaker_id": "property_liu",
+          "speaker_name": "物业老刘",
+          "kind": "text",
+          "text": "配电箱查过了，线路稳当，安心睡。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "b3_t08",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "b3_c1_ok",
+              "label": "报一声平安",
+              "is_silent": false,
+              "reply_text": "楼上这边也稳当，谢谢周叔和老刘。",
+              "consequence_note": "群里接连亮起两排大拇指。",
+              "contact_followup": "302周叔：稳当就行。",
+              "sets_flag": "wechat_b3_checked_in"
+            },
+            {
+              "choice_id": "b3_c2_umbrella",
+              "label": "借一把伞用",
+              "is_silent": false,
+              "reply_text": "周叔我明早顺路借一把，晚上下班放回。",
+              "consequence_note": "玄关挂钩上不用再挂滴水的旧伞。",
+              "contact_followup": "302周叔：拿那把黑柄的，结实。",
+              "sets_flag": "wechat_b3_borrowed_umbrella"
+            },
+            {
+              "choice_id": "b3_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "划到群底看了眼，屋里的台灯稳稳亮着。",
+              "contact_followup": null,
+              "sets_flag": "wechat_b3_quiet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

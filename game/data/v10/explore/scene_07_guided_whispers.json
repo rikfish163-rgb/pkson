@@ -1,0 +1,104 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "display_title": "巷口自提柜与长椅",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_07_entry_01",
+      "trigger_state": "entry",
+      "text": "雨刚停，巷口路灯还亮着。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_entry_02",
+      "trigger_state": "entry",
+      "text": "自提柜亮着屏，长椅空着一头。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_entry_03",
+      "trigger_state": "entry",
+      "text": "风里飘着面包房的热气。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_idle_01",
+      "trigger_state": "idle_12s",
+      "text": "可以四处走走，也可以先站着。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_idle_02",
+      "trigger_state": "idle_12s",
+      "text": "台阶边蹲着只剪耳狸花。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_idle_03",
+      "trigger_state": "idle_12s",
+      "text": "水果摊还留着最后半筐橘子。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_post_01",
+      "trigger_state": "post_inspect",
+      "text": "路灯底下还有别处能看看。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_post_02",
+      "trigger_state": "post_inspect",
+      "text": "不急着上楼，多看两眼也行。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_post_03",
+      "trigger_state": "post_inspect",
+      "text": "木长椅右头干爽，能歇会儿。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_tray_01",
+      "trigger_state": "tray_hint",
+      "text": "兜里手机和收音机都带着。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_tray_02",
+      "trigger_state": "tray_hint",
+      "text": "右下角能翻翻旧物件和小记。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_tray_03",
+      "trigger_state": "tray_hint",
+      "text": "想换个地方走走，地图就在手边。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_doorway_01",
+      "trigger_state": "doorway_ready",
+      "text": "提袋拎稳了，随时可以上楼。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_doorway_02",
+      "trigger_state": "doorway_ready",
+      "text": "楼梯灯就在前头，走不走都随你。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_quiet_01",
+      "trigger_state": "quiet_pause",
+      "text": "什么都不点，听会儿晚风也挺好。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_quiet_02",
+      "trigger_state": "quiet_pause",
+      "text": "水坑里的灯影慢慢平下来了。",
+      "family_boundary_safe": true
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "pkson.v10.atmosphere_choreography.v1",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "display_title": "巷口自提柜与长椅",
+  "time_of_day": "post_rain_dusk",
+  "family_boundary_safe": true,
+  "lighting_palette": {
+    "lum_mean": 0.36,
+    "lum_range": [0.24, 0.62],
+    "cool_shadow_hex": "#243446",
+    "wet_asphalt_hex": "#334658",
+    "alley_wall_midtone_hex": "#7D7B6E",
+    "sodium_lamp_pool_hex": "#F0B663",
+    "bakery_vent_glow_hex": "#FFD28E",
+    "locker_screen_cool_hex": "#8EBCE0",
+    "tangerine_accent_hex": "#D97A36",
+    "bench_wood_warm_hex": "#8B6245"
+  },
+  "shader_uniform_targets": {
+    "rain_intensity": 0.14,
+    "rain_streak_speed": 0.42,
+    "puddle_ripple_amp": 0.18,
+    "steam_vent_density": 0.32,
+    "steam_rise_speed": 0.28,
+    "moth_dust_density": 0.36,
+    "lamp_flicker_amp": 0.04,
+    "locker_breath_hz": 0.35,
+    "warm_vignette_strength": 0.22
+  },
+  "camera_choreography": {
+    "base_zoom": 1.0,
+    "subtle_drift_px": [3.5, 2.0],
+    "drift_period_sec": 14.0,
+    "inspect_zoom_default": 1.14,
+    "inspect_transition_sec": 0.55,
+    "inspect_zoom_points": [
+      {
+        "hotspot_id": "parcel_locker_keypad",
+        "anchor_norm": [0.18, 0.42],
+        "zoom": 1.18,
+        "offset_norm": [-0.04, -0.02]
+      },
+      {
+        "hotspot_id": "wooden_alley_bench",
+        "anchor_norm": [0.52, 0.62],
+        "zoom": 1.12,
+        "offset_norm": [0.0, 0.02]
+      },
+      {
+        "hotspot_id": "warm_streetlamp_moths",
+        "anchor_norm": [0.50, 0.20],
+        "zoom": 1.15,
+        "offset_norm": [0.0, -0.04]
+      },
+      {
+        "hotspot_id": "stray_tabby_cat",
+        "anchor_norm": [0.66, 0.71],
+        "zoom": 1.16,
+        "offset_norm": [0.03, 0.03]
+      },
+      {
+        "hotspot_id": "fruit_stall_tangerines",
+        "anchor_norm": [0.84, 0.52],
+        "zoom": 1.16,
+        "offset_norm": [0.05, 0.0]
+      }
+    ]
+  },
+  "ambient_sound_cues": [
+    {
+      "cue_id": "alley_post_rain_bed",
+      "bus": "Ambience",
+      "asset_ref": "res://assets/audio/ambient/rain_night_loop.ogg",
+      "volume_db": -16.0,
+      "loop": true,
+      "interval_sec": 0.0,
+      "caption_whisper": "巷口刚停雨，屋檐还在滴水。"
+    },
+    {
+      "cue_id": "locker_fan_hum",
+      "bus": "Ambience",
+      "asset_ref": "res://assets/audio/ambient/room_warm_loop.ogg",
+      "volume_db": -22.0,
+      "loop": true,
+      "interval_sec": 0.0,
+      "caption_whisper": "自提柜背后低低地嗡着。"
+    },
+    {
+      "cue_id": "curb_puddle_drip",
+      "bus": "SFX",
+      "asset_ref": "res://assets/audio/sfx/sfx_water_pour.ogg",
+      "volume_db": -18.0,
+      "loop": false,
+      "interval_sec": 19.0,
+      "caption_whisper": "雨衣角滴下一串水珠。"
+    },
+    {
+      "cue_id": "sodium_lamp_tick",
+      "bus": "SFX",
+      "asset_ref": "res://assets/audio/sfx/sfx_lamp_click.ogg",
+      "volume_db": -20.0,
+      "loop": false,
+      "interval_sec": 28.0,
+      "caption_whisper": "路灯罩轻微咔哒响了一声。"
+    },
+    {
+      "cue_id": "plastic_bag_breeze",
+      "bus": "SFX",
+      "asset_ref": "res://assets/audio/sfx/sfx_bag_crinkle.ogg",
+      "volume_db": -19.0,
+      "loop": false,
+      "interval_sec": 24.0,
+      "caption_whisper": "晚风吹过提袋，沙沙作响。"
+    },
+    {
+      "cue_id": "felt_piano_dusk_bed",
+      "bus": "MusicDuck",
+      "asset_ref": "res://assets/audio/music/bgm_rain_night_felt.ogg",
+      "volume_db": -21.0,
+      "loop": true,
+      "interval_sec": 0.0,
+      "caption_whisper": "远处的楼道灯慢慢亮起来。"
+    }
+  ],
+  "reduced_motion": {
+    "enabled_fallback": true,
+    "disable_camera_drift": true,
+    "subtle_drift_px": [0.0, 0.0],
+    "inspect_transition_sec": 0.0,
+    "shader_uniform_overrides": {
+      "rain_streak_speed": 0.0,
+      "puddle_ripple_amp": 0.0,
+      "steam_rise_speed": 0.0,
+      "lamp_flicker_amp": 0.0,
+      "locker_breath_hz": 0.0
+    },
+    "static_lighting_lock": true
+  }
+}

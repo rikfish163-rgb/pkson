@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_06_rainy_balcony_pothos",
+  "thoughts": [
+    {
+      "thought_id": "linger_06_01",
+      "trigger_after_sec": 12,
+      "weather_mood": "post_rain",
+      "line_text": "雨棚边沿还在断断续续滴水。",
+      "thought_text": "隔三四秒才掉一滴，砸在铁皮上像走慢了的钟。",
+      "ambient_cue": "awning_slow_drip",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_02",
+      "trigger_after_sec": 26,
+      "weather_mood": "courtyard_breeze",
+      "line_text": "院子里的槐树叶晃了一阵。",
+      "thought_text": "风过的时候，整棵树抖落下来的雨点比刚下那会儿还密。",
+      "ambient_cue": "courtyard_leaves_rustle",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_03",
+      "trigger_after_sec": 40,
+      "weather_mood": "post_rain",
+      "line_text": "潮湿的水泥栏杆摸着发凉。",
+      "thought_text": "手肘靠上去冰了一下，缩回来才闻到袖口有股雨水味。",
+      "ambient_cue": "damp_concrete_chill",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_04",
+      "trigger_after_sec": 56,
+      "weather_mood": "warm_doorlight",
+      "line_text": "对面三楼厨房的灯关了。",
+      "thought_text": "刚才刷碗那家人大概回客厅了，窗帘缝里换成了暖黄光。",
+      "ambient_cue": "distant_switch_soft",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_05",
+      "trigger_after_sec": 72,
+      "weather_mood": "courtyard_breeze",
+      "line_text": "竹竿上的空衣架轻轻碰了一下。",
+      "thought_text": "细铁丝撞出一点脆响，在空院子里传得挺远。",
+      "ambient_cue": "wire_hanger_clink",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_06",
+      "trigger_after_sec": 88,
+      "weather_mood": "post_rain",
+      "line_text": "绿萝最底下那片叶子垂得更低了。",
+      "thought_text": "叶尖那颗水珠悬了半天，终于顺着叶脉滑进花盆托盘里。",
+      "ambient_cue": "pothos_single_drop",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_07",
+      "trigger_after_sec": 104,
+      "weather_mood": "quiet_night",
+      "line_text": "巷口有辆公交车慢慢拐过去。",
+      "thought_text": "轮胎碾过积水的嘶嘶声拉得很长，过完弯就听不见了。",
+      "ambient_cue": "distant_wet_tire_hiss",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_08",
+      "trigger_after_sec": 120,
+      "weather_mood": "warm_doorlight",
+      "line_text": "推拉门缝里漏出一缕屋里的暖气。",
+      "thought_text": "半边肩膀凉，半边肩膀暖，站在这道门槛上倒也不冷。",
+      "ambient_cue": "indoor_warm_draft",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_09",
+      "trigger_after_sec": 138,
+      "weather_mood": "quiet_night",
+      "line_text": "楼下车棚顶上响了两声轻踩。",
+      "thought_text": "多半是那只三花猫出来巡夜了，踩过塑料棚顶没留重音。",
+      "ambient_cue": "soft_paw_on_canopy",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_10",
+      "trigger_after_sec": 156,
+      "weather_mood": "courtyard_breeze",
+      "line_text": "衬衫袖口的水滴得没那么急了。",
+      "thought_text": "夜风带着点干爽气，明天一早说不定真能晒见太阳。",
+      "ambient_cue": "fabric_soft_sway",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_11",
+      "trigger_after_sec": 174,
+      "weather_mood": "post_rain",
+      "line_text": "地砖缝里的水光慢慢退下去。",
+      "thought_text": "靠墙根那块先干出浅灰色，像潮水往地漏那边缩。",
+      "ambient_cue": "drain_trickle_faint",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_06_12",
+      "trigger_after_sec": 190,
+      "weather_mood": "warm_doorlight",
+      "line_text": "玻璃上的雾气把屋里台灯晕成一团。",
+      "thought_text": "外头空气洗干净了，再多吸两口凉气就回屋。",
+      "ambient_cue": "balcony_night_roomtone",
+      "boundary_safe": true
+    }
+  ]
+}

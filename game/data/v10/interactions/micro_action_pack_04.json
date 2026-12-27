@@ -1,0 +1,83 @@
+{
+  "schema": "pkson.v10.micro_actions.v1",
+  "pack_id": "micro_action_pack_04",
+  "title": "拨动老式收音机旋钮",
+  "prop_id": "prop_radio",
+  "model_id": "vintage_radio_3d",
+  "scene_id": "scene_02_apt_night_desk",
+  "family_boundary_safe": true,
+  "micro_actions": [
+    {
+      "step_id": "ma04_01_power_click",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "firm",
+      "sfx_cue": "sfx_switch_soft",
+      "subtitle": "旋钮转过一格，咔嗒一声。",
+      "thought": "刻度盘底下亮起一层淡黄背光。",
+      "family_boundary_safe": true
+    },
+    {
+      "step_id": "ma04_02_first_static",
+      "gesture": "HOLD_WARMTH",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_radio_static",
+      "subtitle": "喇叭里先浮出一层沙沙声。",
+      "thought": "像窗外细雨，又像刚烧起的水壶底。",
+      "family_boundary_safe": true
+    },
+    {
+      "step_id": "ma04_03_pull_antenna",
+      "gesture": "SLIDE_OPEN",
+      "haptic_weight": "medium",
+      "sfx_cue": "sfx_metal_slide",
+      "subtitle": "把拉杆天线抽出一截。",
+      "thought": "银色细管一节节拔高，尖端碰到窗帘边。",
+      "family_boundary_safe": true
+    },
+    {
+      "step_id": "ma04_04_turn_past_88",
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_radio_tune",
+      "subtitle": "红指针慢慢滑过 88.6。",
+      "thought": "齿轮带一点旧阻尼，旋钮纹路贴着指腹。",
+      "family_boundary_safe": true
+    },
+    {
+      "step_id": "ma04_05_static_whistle",
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_radio_static",
+      "subtitle": "掠过半句粤语歌，又散了。",
+      "thought": "多拧了半毫米，声音立刻缩回电流里。",
+      "family_boundary_safe": true
+    },
+    {
+      "step_id": "ma04_06_nudge_back",
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "soft_click",
+      "sfx_cue": "sfx_radio_tune",
+      "subtitle": "往回轻轻带回一点点。",
+      "thought": "指针停在 93.4 旁边，沙沙声退了下去。",
+      "family_boundary_safe": true
+    },
+    {
+      "step_id": "ma04_07_voice_clears",
+      "gesture": "HOLD_WARMTH",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_radio_voice_clear",
+      "subtitle": "夜班主播的声音稳住了。",
+      "thought": "屋里不用开大声，有一点人声垫着就够。",
+      "family_boundary_safe": true
+    },
+    {
+      "step_id": "ma04_08_lower_volume",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "soft_click",
+      "sfx_cue": "sfx_switch_soft",
+      "subtitle": "把音量调到刚能听清。",
+      "thought": "手从木壳边收回，杯子里的茶还冒着微气。",
+      "family_boundary_safe": true
+    }
+  ]
+}

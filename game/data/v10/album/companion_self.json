@@ -1,0 +1,63 @@
+{
+  "schema": "pkson.v10.companion_album.v1",
+  "companion_id": "self",
+  "display_name": "上周日的自己",
+  "role_tag": "留一份热的给明天",
+  "signature_prop_glb": "res://assets/models/v10/ceramic_mug_3d.glb",
+  "family_boundary_safe": true,
+  "entries": [
+    {
+      "entry_id": "alb_self_01",
+      "act_label": "序幕 · 雨夜",
+      "unlock_trigger": "prologue_reheated_meal",
+      "memory_text": "加班回来把冷掉的面倒了，重新烧了半锅水。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "alb_self_02",
+      "act_label": "第一幕 · 书桌",
+      "unlock_trigger": "act1_phone_face_down",
+      "memory_text": "手机扣在桌角那二十分钟，屋里只有热水壶在响。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "alb_self_03",
+      "act_label": "第一幕 · 挂历",
+      "unlock_trigger": "act1_clinic_receipt_tucked",
+      "memory_text": "收据夹在挂历背面，那天去医院没告诉任何人。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "alb_self_04",
+      "act_label": "第二幕 · 停电",
+      "unlock_trigger": "act2_blackout_candle_lit",
+      "memory_text": "停电那晚摸黑找出小蜡烛，手背蹭了一下没吭声。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "alb_self_05",
+      "act_label": "第三幕 · 厨房",
+      "unlock_trigger": "act3_frozen_wontons_packed",
+      "memory_text": "冷冻室最里格，码好了两盒不放香菜的馄饨。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "alb_self_06",
+      "act_label": "第四幕 · 深夜",
+      "unlock_trigger": "act4_quiet_water_lamp",
+      "memory_text": "周日晚上没逼自己回完所有消息，先喝了半杯温水。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "alb_self_07",
+      "act_label": "尾声 · 周一",
+      "unlock_trigger": "epilogue_window_opened",
+      "memory_text": "周一早上推开窗，桌面上的东西都还在原处。",
+      "boundary_safe": true
+    }
+  ],
+  "epilogue_postscript": {
+    "text": "不用替昨晚的自己解释，今天照常出门。",
+    "boundary_safe": true
+  }
+}

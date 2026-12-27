@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_08_midnight_kitchen_corner",
+  "thoughts": [
+    {
+      "thought_id": "linger_08_01",
+      "trigger_after_sec": 12,
+      "weather_mood": "quiet_midnight",
+      "line_text": "冰箱压缩机忽然停了。",
+      "thought_text": "嗡嗡声一停，才发现耳朵刚才一直在听着它。",
+      "ambient_cue": "fridge_hum_stop",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_02",
+      "trigger_after_sec": 24,
+      "weather_mood": "warm_steam",
+      "line_text": "壶里的水开始往下凉。",
+      "thought_text": "不锈钢壳壁轻轻响了一声，像热气退回去。",
+      "ambient_cue": "kettle_cool_click",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_03",
+      "trigger_after_sec": 38,
+      "weather_mood": "rain_night",
+      "line_text": "抽油烟机管外头有雨点。",
+      "thought_text": "风从公共烟道顶上刮过去，铁皮轻敲两下。",
+      "ambient_cue": "rain_on_exhaust_pipe",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_04",
+      "trigger_after_sec": 52,
+      "weather_mood": "warm_steam",
+      "line_text": "那片老姜终于沉底了。",
+      "thought_text": "泡开以后水色发琥珀，凑近闻不那么冲鼻子。",
+      "ambient_cue": "water_settle",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_05",
+      "trigger_after_sec": 68,
+      "weather_mood": "quiet_midnight",
+      "line_text": "水龙头嘴边挂着半颗水。",
+      "thought_text": "悬了好几秒没掉下来，也就懒得再伸手拧。",
+      "ambient_cue": "faucet_hold",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_06",
+      "trigger_after_sec": 84,
+      "weather_mood": "cold_draft",
+      "line_text": "台面瓷砖比手背凉一截。",
+      "thought_text": "只有柜底灯带底下那一小块，被照出点温乎气。",
+      "ambient_cue": "strip_light_hum",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_07",
+      "trigger_after_sec": 100,
+      "weather_mood": "quiet_midnight",
+      "line_text": "碗架上那只蓝边碗干透了。",
+      "thought_text": "早上去楼下买豆浆，还能顺手带回来装。",
+      "ambient_cue": "ceramic_tick",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_08",
+      "trigger_after_sec": 118,
+      "weather_mood": "post_rain",
+      "line_text": "楼下有人拎着袋子走过。",
+      "thought_text": "塑料袋摩擦声隔着纱窗飘上来，很快又远了。",
+      "ambient_cue": "distant_footsteps_bag",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_09",
+      "trigger_after_sec": 136,
+      "weather_mood": "warm_steam",
+      "line_text": "小奶锅盖子边冒出一缕白气。",
+      "thought_text": "葱花和麻油味混在一起，比刚才浓了一点。",
+      "ambient_cue": "simmer_whisper",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_10",
+      "trigger_after_sec": 154,
+      "weather_mood": "quiet_midnight",
+      "line_text": "冰箱门上的便利贴卷了角。",
+      "thought_text": "写了买盐的那张，其实上周早就补齐了。",
+      "ambient_cue": "paper_rustle_soft",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_11",
+      "trigger_after_sec": 172,
+      "weather_mood": "cold_draft",
+      "line_text": "擦手布边角还留着皂味。",
+      "thought_text": "晒干收进来的布料，摸着总比湿巾让人定心。",
+      "ambient_cue": "cloth_sway",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_08_12",
+      "trigger_after_sec": 190,
+      "weather_mood": "quiet_midnight",
+      "line_text": "灶台收净了，只剩一碗热汤。",
+      "thought_text": "不用急着端走，站在这儿再听十秒水声也行。",
+      "ambient_cue": "quiet_kitchen_roomtone",
+      "boundary_safe": true
+    }
+  ]
+}

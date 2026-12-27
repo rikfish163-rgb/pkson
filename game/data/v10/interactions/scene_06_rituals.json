@@ -1,0 +1,181 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_06_rainy_balcony_pothos",
+  "boundary_safe": true,
+  "rituals": [
+    {
+      "ritual_id": "ritual_06_rescue_damp_shirt",
+      "title": "竹竿收挪湿衬衫",
+      "hotspot_id": "hs_hanging_shirts",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "shirt_step_1_lift_pole",
+          "prompt": "托起老竹竿",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_bamboo_creak",
+          "subtitle": "铁钩卡扣咯吱一响，竹竿抬高了半寸。",
+          "thought_text": "风口这边潮气太重，往檐下挪挪。",
+          "visual_state_after": "bamboo_pole_lifted_off_outer_hook",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "shirt_step_2_slide_hanger",
+          "prompt": "把衣架往里滑",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_fabric_rustle",
+          "subtitle": "塑料衣架顺着竹节往屋檐里头滑过去。",
+          "thought_text": "最外面这件袖口最湿，别再淋着。",
+          "visual_state_after": "shirt_hanger_slid_under_eave",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "shirt_step_3_wring_hem",
+          "prompt": "拧干衬衫下摆",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_water_drip",
+          "subtitle": "双手攥住下摆轻轻一拧，水珠啪嗒落下。",
+          "thought_text": "拧掉这点积水，明早领口应该能干。",
+          "visual_state_after": "shirt_hem_wrung_less_dripping",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "shirt_step_4_smooth_collar",
+          "prompt": "扯平衬衫领口",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_fabric_rustle",
+          "subtitle": "把压皱的领角往两边抻开，衣肩撑稳了。",
+          "thought_text": "省得干了以后还得找熨斗烫。",
+          "visual_state_after": "shirt_collar_smoothed_on_hanger",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "shirt_step_5_settle_pole",
+          "prompt": "扣回内侧铁钩",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_bamboo_creak",
+          "subtitle": "竹竿落进内侧铁钩里，晃了两下稳住了。",
+          "thought_text": "夜里就算再飘雨，也打不到袖子。",
+          "visual_state_after": "bamboo_pole_seated_on_inner_hook",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_06_water_balcony_pothos",
+      "title": "伺弄窗台垂盆绿萝",
+      "hotspot_id": "hs_dripping_pothos_vine",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "pothos_step_1_lift_can",
+          "prompt": "提起蓝洒水壶",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "壶里剩着半壶雨水，提起来沉甸甸的。",
+          "thought_text": "雨水比自来水软，浇绿萝正好。",
+          "visual_state_after": "blue_watering_can_raised",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "pothos_step_2_pinch_yellow",
+          "prompt": "掐掉两片黄叶",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "发黄的老叶一折就断，手里留了点青草味。",
+          "thought_text": "底下新芽已经冒尖，别让枯叶抢养分。",
+          "visual_state_after": "yellow_leaves_pinched_clean",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "pothos_step_3_pour_soil",
+          "prompt": "沿着盆边慢浇",
+          "gesture": "POUR",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "细水流顺着花盆边缘渗进黑土里。",
+          "thought_text": "不用浇太满，盆底托盘刚刚润了就行。",
+          "visual_state_after": "potting_soil_darkened_moist",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "pothos_step_4_shake_vine",
+          "prompt": "轻抖垂下来的藤",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_water_drip",
+          "subtitle": "叶尖积着的雨水簌簌落进下层花盆。",
+          "thought_text": "叶子轻了，藤蔓垂着也精神。",
+          "visual_state_after": "pothos_leaves_shed_excess_drops",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "pothos_step_5_set_can",
+          "prompt": "把水壶放回墙角",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_slipper_squish",
+          "subtitle": "蓝水壶贴着墙根放稳，壶底压起一圈水纹。",
+          "thought_text": "明天早上不用现接水了。",
+          "visual_state_after": "watering_can_resting_in_corner",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_06_tabby_warm_bowl",
+      "title": "给窗台三花猫换水",
+      "hotspot_id": "hs_stray_cat_bowl",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "cat_step_1_pick_bowl",
+          "prompt": "端起窗台铁碗",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_ceramic_clink",
+          "subtitle": "小铁碗跟水泥窗台磕出轻轻一声响。",
+          "thought_text": "刚才斜雨扫进来，碗里混了冷水。",
+          "visual_state_after": "cat_bowl_lifted_from_sill",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "cat_step_2_pour_old",
+          "prompt": "倒掉混着雨的水",
+          "gesture": "POUR",
+          "sfx_id": "sfx_water_drip",
+          "subtitle": "把凉掉的雨水倒进阳台地漏旁边。",
+          "thought_text": "泡软的猫粮也顺手清理干净。",
+          "visual_state_after": "stale_rainwater_emptied",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "cat_step_3_wipe_rim",
+          "prompt": "擦干碗沿灰尘",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "用干布转着圈把碗底和边沿擦净。",
+          "thought_text": "那只三花猫挑嘴，碗脏了闻闻就走。",
+          "visual_state_after": "stainless_bowl_wiped_clean",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "cat_step_4_pour_warm",
+          "prompt": "添半碗温水",
+          "gesture": "POUR",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "倒进半碗温水，水面晃着屋里的灯光。",
+          "thought_text": "不烫嘴，夜里喝着正好。",
+          "visual_state_after": "bowl_filled_with_warm_water",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "cat_step_5_tuck_eave",
+          "prompt": "推到雨棚里侧",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_ceramic_clink",
+          "subtitle": "小碗往防盗窗里头挪了半掌，挡住斜风。",
+          "thought_text": "等它半夜顺着雨棚爬上来，随时有水喝。",
+          "visual_state_after": "cat_bowl_tucked_under_shelter",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

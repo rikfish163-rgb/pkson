@@ -1,0 +1,376 @@
+{
+  "schema": "pkson.v10.street_encounter.v1",
+  "encounter_id": "encounter_05_night_delivery_nod",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "title": "夜班快递员的点点头",
+  "boundary_safe": true,
+  "voice_cast": [
+    {
+      "character_voice_key": "04_adult",
+      "voice_id": "adult_male_016",
+      "role_label": "夜班快递员",
+      "bus": "Voice_Diegetic"
+    },
+    {
+      "character_voice_key": "03_young_adult",
+      "voice_id": "young_male_010",
+      "role_label": "路过住户",
+      "bus": "Voice_Close"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "b01_bench_2240",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "22:40，巷口长椅还留着白天的木头凉意。",
+      "sfx_id": "sfx_lamp_click",
+      "hold_sec": 2.5,
+      "boundary_safe": true,
+      "next_beat_id": "b02_scanner_beep"
+    },
+    {
+      "beat_id": "b02_scanner_beep",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "SFX",
+      "subtitle": "",
+      "thought_text": "三轮车停在柜前，车灯照着地面一格瓷砖。",
+      "sfx_id": "sfx_switch_click",
+      "hold_sec": 2.2,
+      "boundary_safe": true,
+      "next_beat_id": "b03_courier_bottom_row"
+    },
+    {
+      "beat_id": "b03_courier_bottom_row",
+      "beat_type": "dialogue",
+      "speaker": "夜班快递员",
+      "character_voice_key": "04_adult",
+      "voice_id": "adult_male_016",
+      "bus": "Voice_Diegetic",
+      "subtitle": "借过一下，放最底下格。",
+      "thought_text": "",
+      "sfx_id": "sfx_paper_rustle",
+      "hold_sec": 2.4,
+      "boundary_safe": true,
+      "next_beat_id": "b04_choice_make_room"
+    },
+    {
+      "beat_id": "b04_choice_make_room",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "他的护膝磨出毛边，手里的箱子不算重。",
+      "hold_sec": 0.0,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_nod_only",
+          "label": "点点头挪脚",
+          "next_beat_id": "b05_quiet_nod"
+        },
+        {
+          "choice_id": "c_say_go_ahead",
+          "label": "说一声没事",
+          "next_beat_id": "b06_short_reply"
+        }
+      ]
+    },
+    {
+      "beat_id": "b05_quiet_nod",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "SFX",
+      "subtitle": "",
+      "thought_text": "你把包往膝盖上收了收，点了一下头。",
+      "sfx_id": "sfx_bag_crinkle",
+      "hold_sec": 2.2,
+      "boundary_safe": true,
+      "next_beat_id": "b07_door_clicks"
+    },
+    {
+      "beat_id": "b06_short_reply",
+      "beat_type": "dialogue",
+      "speaker": "你",
+      "character_voice_key": "03_young_adult",
+      "voice_id": "young_male_010",
+      "bus": "Voice_Close",
+      "subtitle": "没事，你放。",
+      "thought_text": "",
+      "sfx_id": null,
+      "hold_sec": 1.8,
+      "boundary_safe": true,
+      "next_beat_id": "b07_door_clicks"
+    },
+    {
+      "beat_id": "b07_door_clicks",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "SFX",
+      "subtitle": "",
+      "thought_text": "最后两格铁门咔哒关上，屏幕暗回蓝底。",
+      "sfx_id": "sfx_switch_click",
+      "hold_sec": 2.8,
+      "boundary_safe": true,
+      "next_beat_id": "b08_courier_sits_edge"
+    },
+    {
+      "beat_id": "b08_courier_sits_edge",
+      "beat_type": "dialogue",
+      "speaker": "夜班快递员",
+      "character_voice_key": "04_adult",
+      "voice_id": "adult_male_016",
+      "bus": "Voice_Diegetic",
+      "subtitle": "今天风挺凉，还没上楼？",
+      "thought_text": "",
+      "sfx_id": null,
+      "hold_sec": 2.4,
+      "boundary_safe": true,
+      "next_beat_id": "b09_choice_bench_reply"
+    },
+    {
+      "beat_id": "b09_choice_bench_reply",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "他站在车尾没坐下，只是顺手摘了手套。",
+      "hold_sec": 0.0,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_sit_a_while",
+          "label": "坐着吹会儿风",
+          "next_beat_id": "b10_reply_breeze"
+        },
+        {
+          "choice_id": "c_stay_quiet",
+          "label": "先不说话",
+          "next_beat_id": "b11_quiet_breath"
+        },
+        {
+          "choice_id": "c_share_bench",
+          "label": "往旁边挪半步",
+          "next_beat_id": "b12_bench_space"
+        }
+      ]
+    },
+    {
+      "beat_id": "b10_reply_breeze",
+      "beat_type": "dialogue",
+      "speaker": "你",
+      "character_voice_key": "03_young_adult",
+      "voice_id": "young_male_010",
+      "bus": "Voice_Close",
+      "subtitle": "歇两分钟就上去。",
+      "thought_text": "",
+      "sfx_id": null,
+      "hold_sec": 2.0,
+      "boundary_safe": true,
+      "next_beat_id": "b13_courier_water"
+    },
+    {
+      "beat_id": "b11_quiet_breath",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "你只朝楼道口抬了抬下巴，他也没再追问。",
+      "sfx_id": null,
+      "hold_sec": 3.0,
+      "boundary_safe": true,
+      "next_beat_id": "b13_courier_water"
+    },
+    {
+      "beat_id": "b12_bench_space",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "SFX",
+      "subtitle": "",
+      "thought_text": "长椅空出半边，他摆摆手示意不用。",
+      "sfx_id": "sfx_paper_rustle",
+      "hold_sec": 2.6,
+      "boundary_safe": true,
+      "next_beat_id": "b13_courier_water"
+    },
+    {
+      "beat_id": "b13_courier_water",
+      "beat_type": "dialogue",
+      "speaker": "夜班快递员",
+      "character_voice_key": "04_adult",
+      "voice_id": "adult_male_016",
+      "bus": "Voice_Diegetic",
+      "subtitle": "这片就剩这几件，收工了。",
+      "thought_text": "",
+      "sfx_id": "sfx_water_pour",
+      "hold_sec": 2.6,
+      "boundary_safe": true,
+      "next_beat_id": "b14_choice_tangerine"
+    },
+    {
+      "beat_id": "b14_choice_tangerine",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "纸袋里还有两个刚买的砂糖橘，摸着不凉。",
+      "hold_sec": 0.0,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_give_one",
+          "label": "递过去一个橘",
+          "next_beat_id": "b15_take_tangerine"
+        },
+        {
+          "choice_id": "c_keep_in_bag",
+          "label": "把手插回兜里",
+          "next_beat_id": "b16_hands_in_pocket"
+        }
+      ]
+    },
+    {
+      "beat_id": "b15_take_tangerine",
+      "beat_type": "dialogue",
+      "speaker": "夜班快递员",
+      "character_voice_key": "04_adult",
+      "voice_id": "adult_male_016",
+      "bus": "Voice_Diegetic",
+      "subtitle": "谢了，揣兜里明天吃。",
+      "thought_text": "",
+      "sfx_id": "sfx_tangerine_peel",
+      "hold_sec": 2.5,
+      "boundary_safe": true,
+      "next_beat_id": "b17_phone_check"
+    },
+    {
+      "beat_id": "b16_hands_in_pocket",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "风从巷口穿过去，你把手缩回外套袖口。",
+      "sfx_id": "sfx_bag_crinkle",
+      "hold_sec": 2.8,
+      "boundary_safe": true,
+      "next_beat_id": "b17_phone_check"
+    },
+    {
+      "beat_id": "b17_phone_check",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "SFX",
+      "subtitle": "",
+      "thought_text": "他看了一眼手机排单表，合上车厢后门。",
+      "sfx_id": "sfx_phone_flip_wood",
+      "hold_sec": 2.4,
+      "boundary_safe": true,
+      "next_beat_id": "b18_choice_parting"
+    },
+    {
+      "beat_id": "b18_choice_parting",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "三轮车钥匙拧响，车头掉向大路。",
+      "hold_sec": 0.0,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_wave_hand",
+          "label": "摆手点点头",
+          "next_beat_id": "b19_nod_back"
+        },
+        {
+          "choice_id": "c_say_slow",
+          "label": "路上慢点骑",
+          "next_beat_id": "b20_courier_ack"
+        }
+      ]
+    },
+    {
+      "beat_id": "b19_nod_back",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "他隔着车把点了一下头，尾灯拐过墙角。",
+      "sfx_id": null,
+      "hold_sec": 3.0,
+      "boundary_safe": true,
+      "next_beat_id": "b21_alley_quiet"
+    },
+    {
+      "beat_id": "b20_courier_ack",
+      "beat_type": "dialogue",
+      "speaker": "夜班快递员",
+      "character_voice_key": "04_adult",
+      "voice_id": "adult_male_016",
+      "bus": "Voice_Diegetic",
+      "subtitle": "好嘞，早点上去歇。",
+      "thought_text": "",
+      "sfx_id": null,
+      "hold_sec": 2.4,
+      "boundary_safe": true,
+      "next_beat_id": "b21_alley_quiet"
+    },
+    {
+      "beat_id": "b21_alley_quiet",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "巷子里只剩自提柜那点低低的风扇声。",
+      "sfx_id": null,
+      "hold_sec": 3.2,
+      "boundary_safe": true,
+      "next_beat_id": "b22_end"
+    },
+    {
+      "beat_id": "b22_end",
+      "beat_type": "end",
+      "speaker": "",
+      "character_voice_key": null,
+      "voice_id": null,
+      "bus": "Ambience",
+      "subtitle": "",
+      "thought_text": "你拎起纸袋，往楼道灯下走去。",
+      "sfx_id": "sfx_switch_click",
+      "hold_sec": 2.0,
+      "boundary_safe": true,
+      "next_beat_id": null
+    }
+  ]
+}

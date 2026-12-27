@@ -1,0 +1,523 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "wechat_friends_intimacy",
+  "version": "10.0.0",
+  "description": "WeChat Pack 2: 4 low-pressure friend, fellow-caregiver, dependable-peer, and zero-social-battery group threads.",
+  "threads": [
+    {
+      "thread_id": "wc_guning_low_pressure",
+      "title": "顾宁",
+      "is_group": false,
+      "participants": ["顾宁", "我"],
+      "relationship_tag": "low_pressure_intimacy",
+      "mood": "rain_night_warmth",
+      "family_boundary_safe": true,
+      "family_boundary_notes": "Pure peer intimacy; zero parent guilt-tripping, zero forced reconciliation, zero '回家'.",
+      "turns": [
+        {
+          "turn_id": "gn_01",
+          "speaker": "顾宁",
+          "type": "text",
+          "text": "刚下楼倒垃圾，风有点凉",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "gn_02",
+          "speaker": "顾宁",
+          "type": "text",
+          "text": "你那边雨停了没",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "gn_03",
+          "speaker": "顾宁",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_guning_01",
+          "transcript": "路过面包店刚好打折，多拿了两个碱水结",
+          "duration_sec": 4.2,
+          "typing_delay_sec": 1.4
+        },
+        {
+          "turn_id": "gn_04",
+          "speaker": "我",
+          "type": "player_choice",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "gn_c_wet",
+              "label": "还没停，刚到家",
+              "is_silent": false,
+              "reply_text": "还没停，刚到家",
+              "followups": [
+                {
+                  "turn_id": "gn_05a",
+                  "speaker": "顾宁",
+                  "type": "text",
+                  "text": "那就先换身干的",
+                  "typing_delay_sec": 1.0
+                },
+                {
+                  "turn_id": "gn_06a",
+                  "speaker": "顾宁",
+                  "type": "text",
+                  "text": "碱水结明早放你门口",
+                  "typing_delay_sec": 1.3
+                }
+              ],
+              "warm_consequence": "第二天出门时，门把手上挂着一只干净的牛皮纸袋，里面是两个微凉的碱水结。"
+            },
+            {
+              "choice_id": "gn_c_noodle",
+              "label": "停了，在煮面",
+              "is_silent": false,
+              "reply_text": "停了，在煮面",
+              "followups": [
+                {
+                  "turn_id": "gn_05b",
+                  "speaker": "顾宁",
+                  "type": "text",
+                  "text": "少放点辣",
+                  "typing_delay_sec": 0.8
+                },
+                {
+                  "turn_id": "gn_06b",
+                  "speaker": "顾宁",
+                  "type": "text",
+                  "text": "碱水结明早顺路挂门上",
+                  "typing_delay_sec": 1.2
+                }
+              ],
+              "warm_consequence": "你把面盛进碗里，手机屏幕暗下去之前，顾宁发来一张厨房煮水壶的照片。"
+            },
+            {
+              "choice_id": "gn_c_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "followups": [
+                {
+                  "turn_id": "gn_05s",
+                  "speaker": "顾宁",
+                  "type": "text",
+                  "text": "估计在忙或者睡了",
+                  "typing_delay_sec": 2.6
+                },
+                {
+                  "turn_id": "gn_06s",
+                  "speaker": "顾宁",
+                  "type": "text",
+                  "text": "面包我装保鲜盒，明天看情况拿",
+                  "typing_delay_sec": 1.5
+                }
+              ],
+              "warm_consequence": "顾宁没有追问，第二天早上发来一张保鲜盒放在门垫旁的照片，附带一句“不用回”。"
+            }
+          ]
+        },
+        {
+          "turn_id": "gn_07",
+          "speaker": "顾宁",
+          "type": "text",
+          "text": "早点歇",
+          "typing_delay_sec": 1.1
+        }
+      ]
+    },
+    {
+      "thread_id": "wc_qiaoqiao_caregiver",
+      "title": "乔乔",
+      "is_group": false,
+      "participants": ["乔乔", "我"],
+      "relationship_tag": "fellow_caregiver",
+      "mood": "quiet_solidarity",
+      "family_boundary_safe": true,
+      "family_boundary_notes": "Caregiver peer mutual aid; zero parent guilt-tripping, zero forced reconciliation, zero '回家'.",
+      "turns": [
+        {
+          "turn_id": "qq_01",
+          "speaker": "乔乔",
+          "type": "text",
+          "text": "刚从社区医院取完药出来",
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "qq_02",
+          "speaker": "乔乔",
+          "type": "text",
+          "text": "这周降压药换了新包装，差点拿错",
+          "typing_delay_sec": 1.5
+        },
+        {
+          "turn_id": "qq_03",
+          "speaker": "乔乔",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_qiaoqiao_01",
+          "transcript": "药盒分装完了，手腕酸得抬不起来",
+          "duration_sec": 5.1,
+          "typing_delay_sec": 1.6
+        },
+        {
+          "turn_id": "qq_04",
+          "speaker": "乔乔",
+          "type": "text",
+          "text": "你那头这几天还顺吗",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "qq_05",
+          "speaker": "我",
+          "type": "player_choice",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "qq_c_ok",
+              "label": "还行，刚买完菜",
+              "is_silent": false,
+              "reply_text": "还行，刚买完菜",
+              "followups": [
+                {
+                  "turn_id": "qq_06a",
+                  "speaker": "乔乔",
+                  "type": "text",
+                  "text": "能吃上热饭就行",
+                  "typing_delay_sec": 1.1
+                },
+                {
+                  "turn_id": "qq_07a",
+                  "speaker": "乔乔",
+                  "type": "text",
+                  "text": "药单有看不清的随时拍我",
+                  "typing_delay_sec": 1.3
+                }
+              ],
+              "warm_consequence": "乔乔顺手把一张手写的大字版用药时间表发了过来，字体很大，一目了然。"
+            },
+            {
+              "choice_id": "qq_c_tired",
+              "label": "有点累，在歇着",
+              "is_silent": false,
+              "reply_text": "有点累，在歇着",
+              "followups": [
+                {
+                  "turn_id": "qq_06b",
+                  "speaker": "乔乔",
+                  "type": "text",
+                  "text": "那就先躺着，手机放远点",
+                  "typing_delay_sec": 1.2
+                },
+                {
+                  "turn_id": "qq_07b",
+                  "speaker": "乔乔",
+                  "type": "text",
+                  "text": "我也是，今晚啥也不想管了",
+                  "typing_delay_sec": 1.4
+                }
+              ],
+              "warm_consequence": "不用解释为什么累，乔乔发来一张小区门口橘猫打哈欠的糊图，占了半个屏幕。"
+            },
+            {
+              "choice_id": "qq_c_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "followups": [
+                {
+                  "turn_id": "qq_06s",
+                  "speaker": "乔乔",
+                  "type": "text",
+                  "text": "先歇着吧，我也去煮点稀饭",
+                  "typing_delay_sec": 2.4
+                },
+                {
+                  "turn_id": "qq_07s",
+                  "speaker": "乔乔",
+                  "type": "text",
+                  "text": "明早有空再说，别急着回",
+                  "typing_delay_sec": 1.3
+                }
+              ],
+              "warm_consequence": "乔乔顺手把刚发的语音转成了文字，免得你点开费神，聊天框安静地停在晚安前。"
+            }
+          ]
+        },
+        {
+          "turn_id": "qq_08",
+          "speaker": "乔乔",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_qiaoqiao_02",
+          "transcript": "明天记得带伞，天气预报说降温",
+          "duration_sec": 3.4,
+          "typing_delay_sec": 1.2
+        }
+      ]
+    },
+    {
+      "thread_id": "wc_pengge_dependable",
+      "title": "彭哥",
+      "is_group": false,
+      "participants": ["彭哥", "我"],
+      "relationship_tag": "quiet_dependable_friend",
+      "mood": "practical_steady",
+      "family_boundary_safe": true,
+      "family_boundary_notes": "Practical friend; zero parent guilt-tripping, zero forced reconciliation, zero '回家'.",
+      "turns": [
+        {
+          "turn_id": "pg_01",
+          "speaker": "彭哥",
+          "type": "text",
+          "text": "周末有空没",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "pg_02",
+          "speaker": "彭哥",
+          "type": "text",
+          "text": "上次你说台灯一闪一闪的",
+          "typing_delay_sec": 1.3
+        },
+        {
+          "turn_id": "pg_03",
+          "speaker": "彭哥",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_pengge_01",
+          "transcript": "我包里刚好有个备用灯泡，顺路带给你",
+          "duration_sec": 3.8,
+          "typing_delay_sec": 1.4
+        },
+        {
+          "turn_id": "pg_04",
+          "speaker": "我",
+          "type": "player_choice",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "pg_c_sat",
+              "label": "太好了，周六在",
+              "is_silent": false,
+              "reply_text": "太好了，周六在",
+              "followups": [
+                {
+                  "turn_id": "pg_05a",
+                  "speaker": "彭哥",
+                  "type": "text",
+                  "text": "行，周六下午两点左右",
+                  "typing_delay_sec": 1.1
+                },
+                {
+                  "turn_id": "pg_06a",
+                  "speaker": "彭哥",
+                  "type": "text",
+                  "text": "顺便把你那把旧伞捎过来",
+                  "typing_delay_sec": 1.3
+                }
+              ],
+              "warm_consequence": "周六下午彭哥只待了十分钟，换好灯泡顺手把松掉的门把手螺丝也拧紧了。"
+            },
+            {
+              "choice_id": "pg_c_trouble",
+              "label": "不用特地跑一趟",
+              "is_silent": false,
+              "reply_text": "不用特地跑一趟",
+              "followups": [
+                {
+                  "turn_id": "pg_05b",
+                  "speaker": "彭哥",
+                  "type": "text",
+                  "text": "不特地，正好去对面买五金件",
+                  "typing_delay_sec": 1.2
+                },
+                {
+                  "turn_id": "pg_06b",
+                  "speaker": "彭哥",
+                  "type": "text",
+                  "text": "放门卫那儿也行，不用下楼",
+                  "typing_delay_sec": 1.1
+                }
+              ],
+              "warm_consequence": "门卫室多了一个小纸袋，里面是暖白光灯泡，外头用记号笔写着你的门牌号。"
+            },
+            {
+              "choice_id": "pg_c_silent",
+              "label": "已读放着",
+              "is_silent": true,
+              "reply_text": "",
+              "followups": [
+                {
+                  "turn_id": "pg_05s",
+                  "speaker": "彭哥",
+                  "type": "text",
+                  "text": "不急，我先放车后备箱",
+                  "typing_delay_sec": 2.5
+                },
+                {
+                  "turn_id": "pg_06s",
+                  "speaker": "彭哥",
+                  "type": "text",
+                  "text": "什么时候方便发个信就行",
+                  "typing_delay_sec": 1.2
+                }
+              ],
+              "warm_consequence": "彭哥没再发消息。三天后你在楼下碰见他，他从包里掏出灯泡递给你，什么也没多问。"
+            }
+          ]
+        },
+        {
+          "turn_id": "pg_07",
+          "speaker": "彭哥",
+          "type": "text",
+          "text": "忙你的",
+          "typing_delay_sec": 0.9
+        }
+      ]
+    },
+    {
+      "thread_id": "wc_college_dazi_group",
+      "title": "大学搭子群",
+      "is_group": true,
+      "participants": ["阿泽", "小满", "林琳", "我"],
+      "relationship_tag": "social_battery_zero_grace",
+      "mood": "easygoing_group",
+      "family_boundary_safe": true,
+      "family_boundary_notes": "College friends group chat; zero parent guilt-tripping, zero forced reconciliation, zero '回家'.",
+      "turns": [
+        {
+          "turn_id": "dz_01",
+          "speaker": "阿泽",
+          "type": "text",
+          "text": "今晚七点半老地方串串，谁来",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "dz_02",
+          "speaker": "小满",
+          "type": "text",
+          "text": "我六点半下班直接过去",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "dz_03",
+          "speaker": "林琳",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_dazi_01",
+          "transcript": "我刚上二号线，先去占个靠窗的桌",
+          "duration_sec": 3.5,
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "dz_04",
+          "speaker": "阿泽",
+          "type": "text",
+          "text": "@你 来不来，差一双筷子",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "dz_05",
+          "speaker": "我",
+          "type": "player_choice",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "dz_c_skip",
+              "label": "今晚没电了，下次",
+              "is_silent": false,
+              "reply_text": "今晚没电了，下次",
+              "followups": [
+                {
+                  "turn_id": "dz_06a",
+                  "speaker": "林琳",
+                  "type": "text",
+                  "text": "行，早点躺着",
+                  "typing_delay_sec": 0.9
+                },
+                {
+                  "turn_id": "dz_07a",
+                  "speaker": "小满",
+                  "type": "text",
+                  "text": "帮你把红糖糍粑留着，改天补",
+                  "typing_delay_sec": 1.2
+                },
+                {
+                  "turn_id": "dz_08a",
+                  "speaker": "阿泽",
+                  "type": "text",
+                  "text": "那我们先开炫了",
+                  "typing_delay_sec": 0.8
+                }
+              ],
+              "warm_consequence": "没人劝你“出来散散心”，群里很快转去吐槽地铁太挤，你把手机扣在桌上。"
+            },
+            {
+              "choice_id": "dz_c_short",
+              "label": "去坐半小时就撤",
+              "is_silent": false,
+              "reply_text": "去坐半小时就撤",
+              "followups": [
+                {
+                  "turn_id": "dz_06b",
+                  "speaker": "阿泽",
+                  "type": "text",
+                  "text": "成，不喝酒只吃肉",
+                  "typing_delay_sec": 0.9
+                },
+                {
+                  "turn_id": "dz_07b",
+                  "speaker": "林琳",
+                  "type": "text",
+                  "text": "到了在群里喊一声",
+                  "typing_delay_sec": 1.0
+                },
+                {
+                  "turn_id": "dz_08b",
+                  "speaker": "小满",
+                  "type": "text",
+                  "text": "给你留了冰粉",
+                  "typing_delay_sec": 0.8
+                }
+              ],
+              "warm_consequence": "到了店里，没人起哄灌酒，冰粉就摆在你手边，吃完一碗就可以先走。"
+            },
+            {
+              "choice_id": "dz_c_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "followups": [
+                {
+                  "turn_id": "dz_06s",
+                  "speaker": "阿泽",
+                  "type": "text",
+                  "text": "估计还在忙或者睡了",
+                  "typing_delay_sec": 2.2
+                },
+                {
+                  "turn_id": "dz_07s",
+                  "speaker": "林琳",
+                  "type": "text",
+                  "text": "别等了，先点菜吧",
+                  "typing_delay_sec": 1.0
+                },
+                {
+                  "turn_id": "dz_08s",
+                  "speaker": "小满",
+                  "type": "text",
+                  "text": "下次再约，记得吃晚饭",
+                  "typing_delay_sec": 1.1
+                }
+              ],
+              "warm_consequence": "群里很快转去聊哪家冰粉涨价了，没人追问你为什么没回，免打扰图标安安静静亮着。"
+            }
+          ]
+        },
+        {
+          "turn_id": "dz_09",
+          "speaker": "阿泽",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_dazi_02",
+          "transcript": "走了走了，门口排大队呢",
+          "duration_sec": 2.9,
+          "typing_delay_sec": 1.0
+        }
+      ]
+    }
+  ]
+}

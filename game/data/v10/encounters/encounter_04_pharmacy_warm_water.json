@@ -1,0 +1,355 @@
+{
+  "schema": "pkson.v10.street_encounter.v1",
+  "encounter_id": "encounter_04_pharmacy_warm_water",
+  "scene_id": "scene_01_rain_commute_store",
+  "title": "二十四小时药店窗口",
+  "boundary_safe": true,
+  "speaker_cast": [
+    {
+      "speaker_id": "night_pharmacist",
+      "speaker_display": "值班药师",
+      "voice_key": "adult_female_004",
+      "source_wav_rel": "04_adult/adult_female_004.wav",
+      "bus_name": "Voice_Close",
+      "age_group": "04_adult"
+    },
+    {
+      "speaker_id": "rain_passerby",
+      "speaker_display": "路人",
+      "voice_key": "young_male_018",
+      "source_wav_rel": "03_young_adult/young_male_018.wav",
+      "bus_name": "Voice_Diegetic",
+      "age_group": "03_young_adult"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "E04_01",
+      "delivery_mode": "SILENCE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.4,
+      "action_note": "自动门感应不到伞尖的水滴，绿色十字灯牌在湿地面上晃。",
+      "next_beat_id": "E04_02"
+    },
+    {
+      "beat_id": "E04_02",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "喉咙干了一路，其实只是路过。",
+      "thought_text": "喉咙干了一路，其实只是路过。",
+      "silence_beat": false,
+      "duration_sec": 2.0,
+      "next_beat_id": "E04_03"
+    },
+    {
+      "beat_id": "E04_03",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "值班药师",
+      "voice_key": "adult_female_004",
+      "bus_name": "Voice_Close",
+      "subtitle": "外头还下？先别收伞。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 1.4,
+      "next_beat_id": "E04_04"
+    },
+    {
+      "beat_id": "E04_04",
+      "delivery_mode": "CHOICE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": false,
+      "choices": [
+        {
+          "choice_id": "E04_C1_A",
+          "label": "拿一盒润喉糖",
+          "next_beat_id": "E04_05"
+        },
+        {
+          "choice_id": "E04_C1_B",
+          "label": "站门口避雨",
+          "next_beat_id": "E04_06"
+        },
+        {
+          "choice_id": "E04_C1_C",
+          "label": "点点头",
+          "next_beat_id": "E04_06"
+        }
+      ]
+    },
+    {
+      "beat_id": "E04_05",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "值班药师",
+      "voice_key": "adult_female_004",
+      "bus_name": "Voice_Close",
+      "subtitle": "就这盒薄荷的，扫完放台上了。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 1.2,
+      "next_beat_id": "E04_07"
+    },
+    {
+      "beat_id": "E04_06",
+      "delivery_mode": "SILENCE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.6,
+      "action_note": "她把夜班窗口的玻璃推开半掌，饮水机咔嗒响了一声。",
+      "next_beat_id": "E04_07"
+    },
+    {
+      "beat_id": "E04_07",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "值班药师",
+      "voice_key": "adult_female_004",
+      "bus_name": "Voice_Close",
+      "subtitle": "饮水机刚烧过，兑了半杯凉的。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 1.6,
+      "next_beat_id": "E04_08"
+    },
+    {
+      "beat_id": "E04_08",
+      "delivery_mode": "SILENCE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.8,
+      "action_note": "一次性的小纸杯落在不锈钢托盘上，杯沿冒着一点白气。",
+      "next_beat_id": "E04_09"
+    },
+    {
+      "beat_id": "E04_09",
+      "delivery_mode": "CHOICE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": false,
+      "choices": [
+        {
+          "choice_id": "E04_C2_A",
+          "label": "接过来喝一口",
+          "next_beat_id": "E04_10"
+        },
+        {
+          "choice_id": "E04_C2_B",
+          "label": "先捧在手里",
+          "next_beat_id": "E04_11"
+        },
+        {
+          "choice_id": "E04_C2_C",
+          "label": "摆摆手算了",
+          "next_beat_id": "E04_12"
+        }
+      ]
+    },
+    {
+      "beat_id": "E04_10",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "水温刚好不烫舌头。",
+      "thought_text": "水温刚好不烫舌头，纸杯边有点软。",
+      "silence_beat": false,
+      "duration_sec": 2.2,
+      "next_beat_id": "E04_13"
+    },
+    {
+      "beat_id": "E04_11",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "指节总算缓过来一点。",
+      "thought_text": "杯壁那点热气隔着纸传到指节上。",
+      "silence_beat": false,
+      "duration_sec": 2.2,
+      "next_beat_id": "E04_13"
+    },
+    {
+      "beat_id": "E04_12",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "值班药师",
+      "voice_key": "adult_female_004",
+      "bus_name": "Voice_Close",
+      "subtitle": "放那儿吧，想喝再拿。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 1.4,
+      "next_beat_id": "E04_13"
+    },
+    {
+      "beat_id": "E04_13",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "路人",
+      "voice_key": "young_male_018",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "老板，创可贴放哪排了？",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.5,
+      "post_hold_sec": 1.0,
+      "next_beat_id": "E04_14"
+    },
+    {
+      "beat_id": "E04_14",
+      "delivery_mode": "SILENCE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.5,
+      "action_note": "药师转身指了指第三排货架，雨棚上的水滴慢了一拍。",
+      "next_beat_id": "E04_15"
+    },
+    {
+      "beat_id": "E04_15",
+      "delivery_mode": "CHOICE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": false,
+      "choices": [
+        {
+          "choice_id": "E04_C3_A",
+          "label": "把纸杯丢进桶",
+          "next_beat_id": "E04_16"
+        },
+        {
+          "choice_id": "E04_C3_B",
+          "label": "再等两分钟雨",
+          "next_beat_id": "E04_17"
+        }
+      ]
+    },
+    {
+      "beat_id": "E04_16",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "门框边的伞还在滴水。",
+      "thought_text": "门框边的伞还在滴水，地面印出一圈湿痕。",
+      "silence_beat": false,
+      "duration_sec": 2.0,
+      "next_beat_id": "E04_18"
+    },
+    {
+      "beat_id": "E04_17",
+      "delivery_mode": "SILENCE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 3.0,
+      "action_note": "隔壁便利店的微波炉又叮了一声，风把雨丝往斜里吹。",
+      "next_beat_id": "E04_18"
+    },
+    {
+      "beat_id": "E04_18",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "值班药师",
+      "voice_key": "adult_female_004",
+      "bus_name": "Voice_Close",
+      "subtitle": "小票塞袋里了，门口台阶滑。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.4,
+      "post_hold_sec": 1.5,
+      "next_beat_id": "E04_19"
+    },
+    {
+      "beat_id": "E04_19",
+      "delivery_mode": "CHOICE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": false,
+      "choices": [
+        {
+          "choice_id": "E04_C4_A",
+          "label": "说声谢谢",
+          "next_beat_id": "E04_20"
+        },
+        {
+          "choice_id": "E04_C4_B",
+          "label": "撑开伞往外走",
+          "next_beat_id": "E04_21"
+        }
+      ]
+    },
+    {
+      "beat_id": "E04_20",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "值班药师",
+      "voice_key": "adult_female_004",
+      "bus_name": "Voice_Close",
+      "subtitle": "慢走啊。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 1.6,
+      "next_beat_id": "E04_22"
+    },
+    {
+      "beat_id": "E04_21",
+      "delivery_mode": "SILENCE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.4,
+      "action_note": "伞面撑开时抖落一串水珠，绿灯牌在身后退远。",
+      "next_beat_id": "E04_22"
+    },
+    {
+      "beat_id": "E04_22",
+      "delivery_mode": "SILENCE",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.0,
+      "action_note": "掌心还留着一点温纸杯的余热。",
+      "next_beat_id": null
+    }
+  ]
+}

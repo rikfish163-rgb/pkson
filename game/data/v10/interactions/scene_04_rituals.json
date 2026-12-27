@@ -1,0 +1,170 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_04_dusk_doorway_kitchen",
+  "rituals": [
+    {
+      "ritual_id": "ritual_04_untying_porridge_bag",
+      "title": "解开热粥袋",
+      "target_prop_id": "prop_porridge_bag",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "r04_bag_01",
+          "prompt": "托住袋底拎下来",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "米白塑料袋离了门把，手心还挺暖。",
+          "thought_text": "陈阿婆系了两个活结，扯一头就能松开。",
+          "visual_state_after": "bag_lifted_from_handle",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_bag_02",
+          "prompt": "扯开第一道活结",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "提手松开半截，里头垫着块硬纸板。",
+          "thought_text": "底下垫着纸板，汤盒才不会在袋里晃歪。",
+          "visual_state_after": "bag_knot_loosened",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_bag_03",
+          "prompt": "端出保温粥盒",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "圆桶和半个甜馒头一起摆上了台面。",
+          "thought_text": "塑料盖边凝了一圈水珠，还没凉。",
+          "visual_state_after": "porridge_box_on_counter",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_bag_04",
+          "prompt": "旋开密封桶盖",
+          "gesture": "ROTATE_DIAL",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "白汽漫出来，带着一点熟米和姜味。",
+          "thought_text": "先放着透透气，顺手把塑料袋折起来。",
+          "visual_state_after": "porridge_lid_opened_steam",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_bag_05",
+          "prompt": "折好袋子放门边",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "袋子叠成个小方块，压在鞋柜边上。",
+          "thought_text": "明早下楼顺手挂回信箱旁，省得再拿新的。",
+          "visual_state_after": "bag_folded_by_door",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_04_ladle_simmering_soup",
+      "title": "盛一碗热汤",
+      "target_prop_id": "prop_steaming_bowl",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "r04_soup_01",
+          "prompt": "拧开油烟机小灯",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "暖黄灯光照住灶台，砂锅盖正轻轻顶动。",
+          "thought_text": "黄昏天暗得快，开这盏小灯刚好够用。",
+          "visual_state_after": "hood_bulb_on",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_soup_02",
+          "prompt": "把陶盖移开半寸",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "白雾顺着锅沿散开，米汤滚得细密。",
+          "thought_text": "灶火压在最小一档，没糊底。",
+          "visual_state_after": "pot_lid_ajar",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_soup_03",
+          "prompt": "用瓷勺搅匀锅底",
+          "gesture": "ROTATE_DIAL",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "勺背擦过粗陶壁，带起几片姜和米花。",
+          "thought_text": "先搅匀了，底下那层才最稠。",
+          "visual_state_after": "soup_stirred",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_soup_04",
+          "prompt": "舀进白瓷碗里",
+          "gesture": "POUR",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "热汤落进碗里，刚好盛到七分满。",
+          "thought_text": "留一点边沿不烫手，端去桌边正好。",
+          "visual_state_after": "bowl_filled_steaming",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_soup_05",
+          "prompt": "撒一撮切好的葱",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "绿葱花浮在汤面上，关掉灶火静下来。",
+          "thought_text": "砂锅还余着热，等下添半碗也还是温的。",
+          "visual_state_after": "soup_topped_stove_off",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_04_wipe_counter_steam",
+      "title": "擦净灶台水汽",
+      "target_prop_id": "prop_kitchen_tiles_v10",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "r04_wipe_01",
+          "prompt": "抹开瓷砖上的雾",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "白砖露出干爽的釉面，映出一点橘色光。",
+          "thought_text": "水雾散了，窗外的晚霞才照得进来。",
+          "visual_state_after": "tiles_wiped_clear",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_wipe_02",
+          "prompt": "擦干酱油瓶瓶肩",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "玻璃瓶身上的深色挂痕擦净了。",
+          "thought_text": "瓶盖拧紧放回左边，省得黏手。",
+          "visual_state_after": "bottles_wiped_clean",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_wipe_03",
+          "prompt": "把砧板立回墙角",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "柳木砧板靠墙立好，台面空出一大片。",
+          "thought_text": "木板透气晾着，明早切菜不发潮。",
+          "visual_state_after": "board_standing_dry",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r04_wipe_04",
+          "prompt": "拨一下门槛橘子",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_tangerine_peel",
+          "subtitle": "小蜜橘滚过门槛一寸，停在木框边。",
+          "thought_text": "先留这儿，吃完饭再剥来压压味。",
+          "visual_state_after": "tangerine_nudged",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

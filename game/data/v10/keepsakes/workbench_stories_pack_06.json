@@ -1,0 +1,77 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_06",
+  "family_boundary_safe": true,
+  "stories": [
+    {
+      "model_id": "house_keys_tag_3d",
+      "title": "布标老钥匙",
+      "subtitle": "两把铜钥匙，缝着一块棉麻布标。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "轻沉，晃动时有细碎铜响",
+      "angle_notes": {
+        "front": "两把钥匙齿口磨得发亮，进门时闭着眼也能摸出哪把开防盗门。",
+        "side": "棉麻布标边缘起了毛球，是天天塞进外套口袋蹭出来的痕迹。",
+        "back": "黄铜钥匙圈略微发暗，雨夜摸黑插进锁孔时最先碰到这点凉。"
+      },
+      "carryout_phrase": "门锁轻转一下，灯就亮了。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "nightlight_plug_3d",
+      "title": "插电小夜灯",
+      "subtitle": "2700K 的暖黄，只照亮床边半步。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "轻巧，磨砂塑料微带余温",
+      "angle_notes": {
+        "front": "磨砂灯罩正中有一颗小小光敏孔，天色暗下来就自己亮起微光。",
+        "side": "侧边拨动开关手感很轻，夜里起身喝水不用开刺眼的顶灯。",
+        "back": "两脚扁插头紧贴墙面，插在书桌下方的插座里刚好不占地方。"
+      },
+      "carryout_phrase": "留一盏微灯，夜里好找水杯。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "bus_transit_card_3d",
+      "title": "末班公交卡",
+      "subtitle": "焦糖皮套里，装着发旧的青白卡片。",
+      "origin_scene": "scene_01_rain_commute_store",
+      "tactile_weight": "薄实，编织挂绳带一点韧劲",
+      "angle_notes": {
+        "front": "卡片边角被刷卡机蹭白了，坐末班车时滴一声就省去掏手机。",
+        "side": "焦糖色皮套缝线还整整齐齐，挂绳刚好能套在手腕上腾出手撑伞。",
+        "back": "背面皮面被掌心焐得温润，雨天站在站牌下总习惯捏着它等车。"
+      },
+      "carryout_phrase": "下一班车，五分钟就到。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "soy_milk_cup_3d",
+      "title": "早点热豆浆",
+      "subtitle": "套着瓦楞纸圈，隔着杯壁还烫手。",
+      "origin_scene": "scene_07_alley_parcel_bench",
+      "tactile_weight": "温热压手，摇晃时有细微水声",
+      "angle_notes": {
+        "front": "米白色纸杯腰身绕着瓦楞隔热圈，早点摊老板顺手多套了一层。",
+        "side": "斜插着一根细木搅拌棒，喝前轻搅两圈，杯底还沉着一点糖。",
+        "back": "凸起杯盖扣得很严实，拎着走过巷口石阶也不会洒在袖口上。"
+      },
+      "carryout_phrase": "趁热喝两口，再去赶地铁。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "outage_lantern_3d",
+      "title": "停电手提灯",
+      "subtitle": "老楼停电夜，铁丝网罩里的一团暖光。",
+      "origin_scene": "scene_03_hallway_outage_awning",
+      "tactile_weight": "扎实稳重，提手略带金属凉意",
+      "angle_notes": {
+        "front": "细钢丝护罩护着磨砂灯球，停电时往楼梯转角一放就照亮三阶。",
+        "side": "机身侧边留着两孔充电口和翘板开关，按下时有干脆的咔哒声。",
+        "back": "奶白拼青灰的旧式外壳带着划痕，提梁可以折平稳稳立在桌上。"
+      },
+      "carryout_phrase": "楼道灯没来前，先拎着它。",
+      "family_boundary_safe": true
+    }
+  ]
+}

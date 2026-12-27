@@ -1,0 +1,553 @@
+{
+  "schema": "pkson.v10.free_roam_scene.v1",
+  "scene_id": "scene_08_midnight_kitchen_corner",
+  "display_title": "深夜小厨房",
+  "ambient_mood": "quiet_midnight_warmth",
+  "entry_whisper": "水刚烧开，灶台还留着点热气。",
+  "guidance_breadcrumb": "灶台边还热着",
+  "advance_doorway": {
+    "label": "端碗回屋",
+    "min_inspected": 2,
+    "ready_whisper": "汤热好了，端过去趁热喝吧。"
+  },
+  "hotspots": [
+    {
+      "hotspot_id": "hs_electric_kettle",
+      "canonical_prop_id": "prop_v10_electric_kettle",
+      "label": "电热水壶",
+      "hover_whisper": "开关刚跳上去。",
+      "anchor_norm": [0.58, 0.50],
+      "gesture": "POUR",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": null,
+      "glb_model_id": "glb_v10_electric_kettle",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "壶嘴还冒着一点白气。",
+          "inner_thought": "刚跳闸没两分钟，水还是滚的。",
+          "state_change": "壶身指示灯熄灭，壶嘴白气微微散开。",
+          "profile_signal": {
+            "warmth": 1,
+            "pace": "steady"
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "壶底积了薄薄一层水碱。",
+          "inner_thought": "上次买柠檬酸回来，拆都没拆。",
+          "state_change": "提起水壶时底座发出轻微塑料摩擦声。",
+          "profile_signal": {
+            "observant": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "kettle_pour_half",
+              "label": "先倒半杯",
+              "response_subtitle": "热水冲进杯底，姜片浮起来。",
+              "response_thought": "先暖暖手，剩下的留着等会儿冲面。",
+              "keepsake_unlock": null
+            },
+            {
+              "choice_id": "kettle_leave_lid",
+              "label": "盖子先合上",
+              "response_subtitle": "啪嗒一声，热气闷回壶里。",
+              "response_thought": "别散太快，半夜还要再喝一口。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "不锈钢外壳摸着刚好烫手心。",
+          "inner_thought": "十二点半的水，比白天烧的响。",
+          "state_change": "壶壁余温稳定，周围瓷砖映出一点暖光。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_ginger_mug",
+      "canonical_prop_id": "prop_hot_mug",
+      "label": "姜片瓷杯",
+      "hover_whisper": "两片老姜浮在水面。",
+      "anchor_norm": [0.31, 0.72],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": "workbench_3d",
+      "glb_model_id": "glb_v10_ginger_mug",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "白瓷杯沿磕掉过一小块釉。",
+          "inner_thought": "切姜的时候没刮皮，水色有点黄。",
+          "state_change": "杯口升起细白热气，姜片随水流轻轻打转。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "杯壁温热，辛味扑到鼻尖。",
+          "inner_thought": "吹两口再抿，喉咙里一下就松快了。",
+          "state_change": "手指贴住杯壁，桌面水渍被杯底吸住。",
+          "profile_signal": {
+            "care": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "mug_sip_hot",
+              "label": "趁热抿一口",
+              "response_subtitle": "有点辣，从胃里往上暖。",
+              "response_thought": "晚上吹了风，喝这个比喝凉白开强。",
+              "keepsake_unlock": "keepsake_v10_ginger_slice"
+            },
+            {
+              "choice_id": "mug_let_steep",
+              "label": "再焖一会儿",
+              "response_subtitle": "姜片沉回杯底，热气慢慢小了。",
+              "response_thought": "等下完馄饨再喝，刚好不烫嘴。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "杯底沉着几粒没化开的红糖。",
+          "inner_thought": "最后一口总是最甜，也最辣。",
+          "state_change": "杯身在柜底灯下留下一小圈暖影。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_fridge_notes",
+      "canonical_prop_id": "prop_calendar_note",
+      "label": "冰箱磁贴",
+      "hover_whisper": "压着一张旧超市小票。",
+      "anchor_norm": [0.15, 0.34],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_paper_fold_stamp",
+      "opens_drawer": "journal",
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "黄色便利贴边角已经卷起来。",
+          "inner_thought": "上面只写了四个字：记得买盐。",
+          "state_change": "磁贴轻微挪动，纸角摩擦冰箱漆面。",
+          "profile_signal": {
+            "observant": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "小票背面记着两串电话号码。",
+          "inner_thought": "一个是修水管的，另一个划掉了。",
+          "state_change": "揭开半张小票，露出下面压着的买菜清单。",
+          "profile_signal": {
+            "memory": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "notes_peel_receipt",
+              "label": "掀开小票看",
+              "response_subtitle": "日期是上个月初，字迹被水洇淡了。",
+              "response_thought": "那天下大雨，拎着菜回来顺手吸上去的。",
+              "keepsake_unlock": "keepsake_v10_fridge_magnet"
+            },
+            {
+              "choice_id": "notes_press_back",
+              "label": "重新吸回去",
+              "response_subtitle": "磁铁咔哒吸住门板，纸角压平了。",
+              "response_thought": "留着吧，省得明天出门又忘。",
+              "keepsake_unlock": null
+            },
+            {
+              "choice_id": "notes_fold_corner",
+              "label": "把折角抚平",
+              "response_subtitle": "指腹压过去，纸面发出一声轻响。",
+              "response_thought": "盐其实上周已经买回来了。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "冰箱压缩机低低地嗡了一声。",
+          "inner_thought": "旧便签贴久了，倒像门上长出来的。",
+          "state_change": "冰箱门灯缝透出微冷的白光，很快稳定。",
+          "profile_signal": {
+            "pace": "slow"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_frozen_wonton",
+      "canonical_prop_id": "prop_v10_frozen_wonton",
+      "label": "冻馄饨盒",
+      "hover_whisper": "盒盖上结了层白霜。",
+      "anchor_norm": [0.18, 0.62],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_bag_crinkle",
+      "opens_drawer": null,
+      "glb_model_id": "glb_v10_frozen_wonton",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "透明塑料格里还剩十来个。",
+          "inner_thought": "鲜肉虾仁的，冻得硬邦邦。",
+          "state_change": "手指轻敲盒盖，塑料膜发出脆响。",
+          "profile_signal": {
+            "care": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "霜化成水珠，顺着盒角往下滑。",
+          "inner_thought": "上次煮还是上周三，算好一次吃八个。",
+          "state_change": "盒底凝出一小滩冷水印。",
+          "profile_signal": {
+            "observant": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "wonton_count_eight",
+              "label": "数八个下锅",
+              "response_subtitle": "指尖拎起冰凉的皮边，剩的盖严实。",
+              "response_thought": "八个刚好够垫垫肚子，不用硬撑。",
+              "keepsake_unlock": "keepsake_v10_wonton_ticket"
+            },
+            {
+              "choice_id": "wonton_save_rest",
+              "label": "先放回冷冻",
+              "response_subtitle": "塑料盒推回冷气里，手背凉了一下。",
+              "response_thought": "夜里吃太饱睡不着，留着明天当午饭。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "盒角贴着超市称重标签，字没糊。",
+          "inner_thought": "冷冻室里总存着一盒，心里踏实。",
+          "state_change": "盒面薄霜化净，透出里面整齐的小格子。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_ceramic_saucepan",
+      "canonical_prop_id": "prop_steaming_bowl",
+      "label": "小奶锅",
+      "hover_whisper": "锅底冒起细小水泡。",
+      "anchor_norm": [0.42, 0.58],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": "workbench_3d",
+      "glb_model_id": "glb_v10_ceramic_saucepan",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "木柄有点松，得顺手扶着。",
+          "inner_thought": "小火慢慢咕嘟着，刚好一人份。",
+          "state_change": "锅内水面泛起细密鱼眼泡，微弱热气上涌。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "汤面漂着两滴麻油和几段葱花。",
+          "inner_thought": "就差这一口热的，外头冷风吹得头疼。",
+          "state_change": "汤水轻滚，木柄传来一点温热振动。",
+          "profile_signal": {
+            "care": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "pan_simmer_more",
+              "label": "再焖两分钟",
+              "response_subtitle": "调小一圈火苗，白气稳稳往上升。",
+              "response_thought": "皮再煮透一点，喝汤才不发硬。",
+              "keepsake_unlock": null
+            },
+            {
+              "choice_id": "pan_turn_off",
+              "label": "先关火盛出",
+              "response_subtitle": "旋钮咔哒归零，锅里余沸慢慢停了。",
+              "response_thought": "关火再闷半分钟，刚好不烂。",
+              "keepsake_unlock": "keepsake_v10_soup_spoon"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "白瓷锅沿挂着一圈浅浅汤印。",
+          "inner_thought": "洗起来不费事，明早顺手冲掉就行。",
+          "state_change": "灶台火圈余红褪去，锅身保持余温。",
+          "profile_signal": {
+            "pace": "slow"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_stacked_bowls",
+      "canonical_prop_id": "prop_v10_stacked_bowls",
+      "label": "碗架叠碗",
+      "hover_whisper": "两只粗瓷碗扣在一起。",
+      "anchor_norm": [0.76, 0.38],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_ceramic_clink",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "上面的小碟子还留着几颗水珠。",
+          "inner_thought": "晚饭洗完扣上去的，还没干透。",
+          "state_change": "轻碰碗架，瓷碗发出清脆一响。",
+          "profile_signal": {
+            "observant": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "最底下那只蓝边大碗，拿得最顺手。",
+          "inner_thought": "装汤面刚好不溢，端着也不烫手。",
+          "state_change": "抽出上层小碟，露出蓝边瓷碗。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "不锈钢沥水盘里干干净净。",
+          "inner_thought": "一个人用两只碗，倒也够轮换。",
+          "state_change": "碗底水珠滑落进沥水盘，声音很轻。",
+          "profile_signal": {
+            "pace": "steady"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_cabinet_strip_light",
+      "canonical_prop_id": "prop_desk_lamp",
+      "label": "柜底灯带",
+      "hover_whisper": "暖黄灯光照着台面。",
+      "anchor_norm": [0.46, 0.19],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_switch_click",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "没开吸顶大灯，只留了这一条。",
+          "inner_thought": "半夜进厨房，太亮了反而晃眼。",
+          "state_change": "轻触灯带感应端，暖光微弱闪烁后稳定。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "光晕正好罩住灶台和水壶。",
+          "inner_thought": "去年自己贴的灯条，胶边有点翘。",
+          "state_change": "灯光在瓷砖上投出一片柔和的琥珀色。",
+          "profile_signal": {
+            "care": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "light_dim_step",
+              "label": "调暗一格光",
+              "response_subtitle": "亮度退了一半，角落安静下来。",
+              "response_thought": "这样刚好能看清锅边，又不刺眼。",
+              "keepsake_unlock": null
+            },
+            {
+              "choice_id": "light_keep_warm",
+              "label": "就这么亮着",
+              "response_subtitle": "暖黄光稳稳铺在料理台上。",
+              "response_thought": "等端走碗再按掉，不急这一会儿。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "灯带边上停着一只极小的飞蛾。",
+          "inner_thought": "窗户关着，也不知从哪儿钻进来的。",
+          "state_change": "暖光边缘柔和，台面影子拉得很短。",
+          "profile_signal": {
+            "pace": "slow"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_faucet_drip",
+      "canonical_prop_id": "prop_v10_faucet_drip",
+      "label": "滴水龙头",
+      "hover_whisper": "隔几秒滴下一颗水。",
+      "anchor_norm": [0.84, 0.54],
+      "gesture": "ROTATE_DIAL",
+      "sfx_id": "sfx_faucet_drip",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "嗒、嗒，敲在不锈钢槽底。",
+          "inner_thought": "阀芯垫片有点老了，得使点劲拧。",
+          "state_change": "水滴落下，水槽底部溅起一圈小波纹。",
+          "profile_signal": {
+            "observant": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "手柄拧紧半圈，水声停了。",
+          "inner_thought": "夜深了，一滴水听着也像敲鼓。",
+          "state_change": "金属阀柄转动到位，水滴彻底收住。",
+          "profile_signal": {
+            "care": 1
+          },
+          "optional_choices": [
+            {
+              "choice_id": "faucet_tighten",
+              "label": "再拧紧一点",
+              "response_subtitle": "最后一颗水珠挂在嘴边没掉。",
+              "response_thought": "周末买个垫片换上，两块钱的事。",
+              "keepsake_unlock": null
+            },
+            {
+              "choice_id": "faucet_rinse_hands",
+              "label": "顺手冲冲手",
+              "response_subtitle": "冷水过了一遍指尖，马上又关上。",
+              "response_thought": "水挺凉，搓搓手就暖回来了。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "水口映着对面灯带的一点黄。",
+          "inner_thought": "厨房彻底静下来，只剩锅里小响。",
+          "state_change": "不锈钢槽壁渐渐收干，不再有回声。",
+          "profile_signal": {
+            "pace": "slow"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_chopsticks_jar",
+      "canonical_prop_id": "prop_v10_chopsticks_jar",
+      "label": "木筷筒",
+      "hover_whisper": "插着几双深浅不一的筷子。",
+      "anchor_norm": [0.66, 0.68],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_wood_tap",
+      "opens_drawer": null,
+      "glb_model_id": "glb_v10_chopsticks_jar",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "竹筒边沿磨得发亮。",
+          "inner_thought": "挑一双顺手的红漆木筷。",
+          "state_change": "筷子互相轻磕，发出干燥的木头响声。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "最里边还插着一把短柄瓷勺。",
+          "inner_thought": "喝馄饨汤少不了它，总比塑料勺强。",
+          "state_change": "抽出木筷和瓷勺，筒底露出几个透气孔。",
+          "profile_signal": {
+            "care": 1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "筷尾有两道浅浅的烫痕。",
+          "inner_thought": "用顺手的东西，换新的反而别扭。",
+          "state_change": "筷勺摆在碗边，木纹在灯下泛着温色。",
+          "profile_signal": {
+            "pace": "steady"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_tiled_backsplash",
+      "canonical_prop_id": "prop_fog_glass",
+      "label": "白瓷砖墙",
+      "hover_whisper": "砖面上蒙了一层薄水汽。",
+      "anchor_norm": [0.38, 0.36],
+      "gesture": "WIPE",
+      "sfx_id": "sfx_glass_wipe",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "灶台正后方的瓷砖被热气熏雾了。",
+          "inner_thought": "抹一把，瓷砖缝还是白的。",
+          "state_change": "手背擦过一块瓷砖，雾气散开一小片。",
+          "profile_signal": {
+            "observant": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "右上角有一小块以前留下的油点。",
+          "inner_thought": "炒菜溅上去的，明天再拿洗洁精擦。",
+          "state_change": "指尖划过砖缝，水汽很快又慢慢蒙回来。",
+          "profile_signal": {
+            "pace": "slow"
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "刚擦净的地方映出半个水壶影。",
+          "inner_thought": "白瓷砖冷，热气上去才显得屋里暖。",
+          "state_change": "瓷砖面微微反光，水汽沿边缘收拢。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_worn_dishcloth",
+      "canonical_prop_id": "prop_v10_dishcloth",
+      "label": "擦手布",
+      "hover_whisper": "挂在槽边小钩上，半干。",
+      "anchor_norm": [0.86, 0.73],
+      "gesture": "WIPE",
+      "sfx_id": "sfx_bag_crinkle",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "格子棉布洗得发软，边线有点毛。",
+          "inner_thought": "擦干手再端碗，省得打滑。",
+          "state_change": "棉布被扯动晃了晃，挂钩轻轻磕在砖上。",
+          "profile_signal": {
+            "care": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "掌心揉上去，还带点洗衣皂味。",
+          "inner_thought": "前天阳台上晒过，干爽着呢。",
+          "state_change": "擦干手指水渍，棉布重新垂回原位。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "布角折回来，盖住台面一点水痕。",
+          "inner_thought": "收拾利索了，今晚就到这儿。",
+          "state_change": "棉布垂落静止，台面边缘干爽。",
+          "profile_signal": {
+            "pace": "steady"
+          }
+        }
+      }
+    }
+  ]
+}

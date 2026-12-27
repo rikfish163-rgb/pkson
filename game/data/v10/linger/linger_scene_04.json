@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_04_dusk_doorway_kitchen",
+  "thoughts": [
+    {
+      "thought_id": "linger_04_01",
+      "trigger_after_sec": 8,
+      "weather_mood": "tangerine_dusk_clear",
+      "line_text": "门把上的塑料袋轻轻晃了一下。",
+      "thought_text": "走廊穿堂风一过，袋角就碰着门板沙沙响。",
+      "ambient_cue": "sfx_bag_crinkle",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_02",
+      "trigger_after_sec": 16,
+      "weather_mood": "tangerine_dusk_clear",
+      "line_text": "夕阳斜进半扇窗，瓷砖泛出橘色。",
+      "thought_text": "这个钟点不用开吸顶灯，只留油烟机小灯就够。",
+      "ambient_cue": "amb_room_warm",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_03",
+      "trigger_after_sec": 24,
+      "weather_mood": "dusk_after_rain",
+      "line_text": "砂锅盖沿噗噗响，水汽顶开一点缝。",
+      "thought_text": "火压得很小，米汤自己慢吞吞翻着花。",
+      "ambient_cue": "sfx_water_pour",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_04",
+      "trigger_after_sec": 32,
+      "weather_mood": "tangerine_dusk_clear",
+      "line_text": "门槛边那颗小蜜橘还带着青叶。",
+      "thought_text": "刚进门没注意，鞋尖差点把它滚到门缝去。",
+      "ambient_cue": "sfx_tangerine_peel",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_05",
+      "trigger_after_sec": 40,
+      "weather_mood": "dusk_cool_breeze",
+      "line_text": "楼下有人收衣架，铁钩叮当一响。",
+      "thought_text": "老楼隔音一般，听见邻居家炒菜倒也不吵。",
+      "ambient_cue": "amb_room_warm",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_06",
+      "trigger_after_sec": 48,
+      "weather_mood": "tangerine_dusk_clear",
+      "line_text": "红底碎花暖壶的软木塞微潮。",
+      "thought_text": "拎起来沉甸甸的，够晚上泡茶也够明早冲麦片。",
+      "ambient_cue": "sfx_water_pour",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_07",
+      "trigger_after_sec": 56,
+      "weather_mood": "dusk_after_rain",
+      "line_text": "砧板角上拢着一小撮切碎的绿葱。",
+      "thought_text": "指尖还留着点葱汁味，等盛汤前抓进碗里。",
+      "ambient_cue": "sfx_paper_fold_stamp",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_08",
+      "trigger_after_sec": 64,
+      "weather_mood": "tangerine_dusk_clear",
+      "line_text": "深蓝折伞靠在门角，伞布全干了。",
+      "thought_text": "搭扣粘得齐齐整整，周叔擦水时连伞骨都顺过。",
+      "ambient_cue": "sfx_bag_crinkle",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_09",
+      "trigger_after_sec": 72,
+      "weather_mood": "dusk_cool_breeze",
+      "line_text": "生抽和陈醋瓶排在灶台左手边。",
+      "thought_text": "夕阳穿过玻璃瓶身，在白瓷砖上落出一块琥珀色。",
+      "ambient_cue": "sfx_glass_wipe",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_10",
+      "trigger_after_sec": 80,
+      "weather_mood": "tangerine_dusk_clear",
+      "line_text": "旧木门框齐腰的位置磨白了一块。",
+      "thought_text": "每次拎着菜侧身进屋，胳膊肘总爱蹭到这儿。",
+      "ambient_cue": "sfx_switch_click",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_11",
+      "trigger_after_sec": 88,
+      "weather_mood": "dusk_after_rain",
+      "line_text": "搁架上的手机屏幕暗了下去。",
+      "thought_text": "两条语音写着不用回，反倒让人不急着点开。",
+      "ambient_cue": "sfx_phone_flip_wood",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_04_12",
+      "trigger_after_sec": 96,
+      "weather_mood": "tangerine_dusk_clear",
+      "line_text": "天色快暗透了，屋里还是温吞的。",
+      "thought_text": "先喝口热粥垫垫胃，明天再说别的事。",
+      "ambient_cue": "amb_room_warm",
+      "boundary_safe": true
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "pkson.v10.atmosphere_choreography.v1",
+  "scene_id": "scene_04_dusk_doorway_kitchen",
+  "display_title": "周日黄昏·门把与厨房",
+  "time_of_day": "sunday_tangerine_dusk",
+  "family_boundary_safe": true,
+  "lighting": {
+    "lum_mean": 0.44,
+    "dark_pixel_ratio_max": 0.12,
+    "oversat_pixel_ratio_max": 0.025,
+    "key_light_kelvin": 2900,
+    "window_dusk_kelvin": 3100,
+    "palette_hex": {
+      "dusk_shadow": "#4A5560",
+      "cool_tile_shadow": "#707C74",
+      "tile_base": "#DAD5C8",
+      "tangerine_window_light": "#F5C77D",
+      "warm_wall_patch": "#E8A558",
+      "range_hood_bulb": "#FFD18A",
+      "thermos_red": "#B23E32",
+      "tangerine_peel_accent": "#C77E2D"
+    },
+    "practical_lights": [
+      {
+        "light_id": "range_hood_bulb_2900k",
+        "anchor_norm": [0.34, 0.23],
+        "color_hex": "#FFD18A",
+        "intensity": 0.85,
+        "radius_norm": 0.34,
+        "flicker_amp": 0.015
+      },
+      {
+        "light_id": "dusk_window_shaft",
+        "anchor_norm": [0.16, 0.32],
+        "color_hex": "#F5C77D",
+        "intensity": 0.62,
+        "radius_norm": 0.48,
+        "flicker_amp": 0.0
+      }
+    ]
+  },
+  "shader_uniforms": {
+    "rain_intensity": 0.0,
+    "window_condensation": 0.14,
+    "steam_density": 0.58,
+    "steam_rise_speed": 0.26,
+    "steam_emitter_anchors": [
+      [0.34, 0.47],
+      [0.55, 0.52],
+      [0.73, 0.61]
+    ],
+    "dust_mote_density": 0.22,
+    "dust_drift_speed": 0.12,
+    "warm_bloom_strength": 0.18,
+    "paper_grain_alpha": 0.08
+  },
+  "camera_choreography": {
+    "resting_offset_px": [0.0, 0.0],
+    "resting_zoom": 1.0,
+    "idle_drift": {
+      "enabled": true,
+      "amp_x_px": 14.0,
+      "amp_y_px": 7.0,
+      "period_x_sec": 24.0,
+      "period_y_sec": 18.0,
+      "max_pan_x_px": 48.0,
+      "max_pan_y_px": 28.0
+    },
+    "inspect_zoom_points": [
+      {
+        "point_id": "zoom_doorknob_bag",
+        "hotspot_id": "hs_doorknob_porridge_bag",
+        "anchor_norm": [0.73, 0.61],
+        "zoom": 1.08,
+        "settle_rate": 4.2,
+        "caption_whisper": "米白保温袋挂在旧门把上"
+      },
+      {
+        "point_id": "zoom_clay_pot",
+        "hotspot_id": "hs_clay_soup_pot",
+        "anchor_norm": [0.34, 0.47],
+        "zoom": 1.1,
+        "settle_rate": 4.0,
+        "caption_whisper": "粗陶砂锅盖沿冒着细汽"
+      },
+      {
+        "point_id": "zoom_floral_thermos",
+        "hotspot_id": "hs_floral_thermos",
+        "anchor_norm": [0.55, 0.52],
+        "zoom": 1.07,
+        "settle_rate": 4.2,
+        "caption_whisper": "红底碎花暖壶立在灶台边"
+      },
+      {
+        "point_id": "zoom_doorstep_tangerine",
+        "hotspot_id": "hs_doorstep_tangerine",
+        "anchor_norm": [0.81, 0.69],
+        "zoom": 1.09,
+        "settle_rate": 4.5,
+        "caption_whisper": "门槛内侧躺着一颗小蜜橘"
+      },
+      {
+        "point_id": "zoom_scallion_board",
+        "hotspot_id": "hs_scallion_board",
+        "anchor_norm": [0.45, 0.66],
+        "zoom": 1.08,
+        "settle_rate": 4.2,
+        "caption_whisper": "柳木砧板角拢着绿葱花"
+      }
+    ]
+  },
+  "ambient_sound_cues": [
+    {
+      "cue_id": "amb_cue_04_room_bed",
+      "bus": "Ambience",
+      "asset_id": "amb_room_warm",
+      "volume_db": -16.0,
+      "loop": true,
+      "interval_sec_range": [0.0, 0.0],
+      "description": "黄昏老厨房底噪与远处楼道轻风",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_cue_04_pot_simmer",
+      "bus": "SFX",
+      "asset_id": "sfx_water_pour",
+      "volume_db": -22.0,
+      "loop": false,
+      "interval_sec_range": [14.0, 26.0],
+      "description": "砂锅小火慢滚的细微水汽声",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_cue_04_bag_rustle",
+      "bus": "SFX",
+      "asset_id": "sfx_bag_crinkle",
+      "volume_db": -24.0,
+      "loop": false,
+      "interval_sec_range": [20.0, 38.0],
+      "description": "穿堂风拂过门把保温袋的轻响",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_cue_04_switch_settle",
+      "bus": "SFX",
+      "asset_id": "sfx_switch_click",
+      "volume_db": -25.0,
+      "loop": false,
+      "interval_sec_range": [28.0, 46.0],
+      "description": "老楼楼道远处灯开关的轻微咔哒",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_cue_04_tile_wipe",
+      "bus": "SFX",
+      "asset_id": "sfx_glass_wipe",
+      "volume_db": -26.0,
+      "loop": false,
+      "interval_sec_range": [30.0, 50.0],
+      "description": "水汽凝在白瓷砖上的极轻滴落",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_cue_04_dusk_felt_bed",
+      "bus": "MusicDuck",
+      "asset_id": "bgm_dusk_kitchen_felt",
+      "volume_db": -23.0,
+      "loop": true,
+      "interval_sec_range": [0.0, 0.0],
+      "description": "克制温暖的黄昏毛毡钢琴铺底",
+      "boundary_safe": true
+    }
+  ],
+  "reduced_motion_fallback": {
+    "idle_drift_enabled": false,
+    "resting_offset_px": [0.0, 0.0],
+    "resting_zoom": 1.0,
+    "steam_rise_speed": 0.0,
+    "dust_drift_speed": 0.0,
+    "flicker_amp": 0.0,
+    "instant_camera_cut": true,
+    "pause_shader_time": true
+  }
+}

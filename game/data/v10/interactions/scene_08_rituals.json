@@ -1,0 +1,167 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_08_midnight_kitchen_corner",
+  "rituals": [
+    {
+      "ritual_id": "ritual_01_kettle_ginger_tea",
+      "title": "烧水泡姜茶",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "r1_s1_press_switch",
+          "prompt": "按下烧水开关",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "指示灯亮起，壶底开始嗡嗡响。",
+          "thought_text": "先烧点热水，外头风透进袖口有点凉。",
+          "visual_state_after": "kettle_lamp_amber_on",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r1_s2_wait_boil",
+          "prompt": "等水壶跳闸",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "啪嗒一声，水声慢慢歇下来。",
+          "thought_text": "半夜烧水声音格外响，好在没吵着谁。",
+          "visual_state_after": "kettle_steam_rising",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r1_s3_drop_ginger",
+          "prompt": "把姜片拨进杯里",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_ceramic_clink",
+          "subtitle": "两片带皮老姜落进白瓷杯底。",
+          "thought_text": "切得厚了点，不过出味快。",
+          "visual_state_after": "mug_ginger_placed",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r1_s4_pour_water",
+          "prompt": "往瓷杯倒半杯水",
+          "gesture": "POUR",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "热水冲开姜片，辛味一下飘上来。",
+          "thought_text": "剩下的留壶里，一会儿还能续一次。",
+          "visual_state_after": "mug_half_full_steaming",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r1_s5_warm_hands",
+          "prompt": "捧住杯壁暖手",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "瓷杯刚好烫手心，指节松快些。",
+          "thought_text": "吹两口再抿，别急着烫着嘴。",
+          "visual_state_after": "mug_held_warm_glow",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_02_pack_frozen_wontons",
+      "title": "分装冻馄饨",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "r2_s1_peel_lid",
+          "prompt": "掀开冷冻盒盖",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "盒角白霜碎掉，塑料盖发出脆响。",
+          "thought_text": "上周三包完冻上的，还剩十来个。",
+          "visual_state_after": "wonton_box_opened",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r2_s2_count_eight",
+          "prompt": "数八个放进小碗",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_ceramic_clink",
+          "subtitle": "指尖拎起冰凉皮边，八个刚好。",
+          "thought_text": "夜里吃八个垫垫肚子，不会太撑。",
+          "visual_state_after": "wonton_eight_portioned",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r2_s3_seal_box",
+          "prompt": "把剩的压实盖好",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "四边按严实，免得串了冰箱味。",
+          "thought_text": "留着明晚下班回来煮，省得再点外卖。",
+          "visual_state_after": "wonton_box_sealed",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r2_s4_wipe_counter",
+          "prompt": "擦净台面霜水",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "融化的冷水印子被抹布收干净。",
+          "thought_text": "顺手擦掉，省得等会儿沾湿袖口。",
+          "visual_state_after": "counter_dry_clean",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r2_s5_store_freezer",
+          "prompt": "把盒推回冷冻室",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "盒身滑进冷气里，冰箱门轻轻合上。",
+          "thought_text": "冻格里总存着一份，心里踏实。",
+          "visual_state_after": "freezer_door_closed",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_03_stack_clean_bowls",
+      "title": "归置碗架灶台",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "r3_s1_tighten_faucet",
+          "prompt": "拧紧滴水龙头",
+          "gesture": "ROTATE_DIAL",
+          "sfx_id": "sfx_faucet_drip",
+          "subtitle": "阀柄拧到底，敲槽底的水声停了。",
+          "thought_text": "垫片有点老了，周末去五金店买一个。",
+          "visual_state_after": "faucet_drip_stopped",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r3_s2_dry_hands",
+          "prompt": "抽擦手布揩干手",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "格子棉布吸走水汽，带点洗衣皂味。",
+          "thought_text": "擦干再碰瓷碗，免得手滑磕掉边。",
+          "visual_state_after": "dishcloth_used_hung",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r3_s3_stack_bowls",
+          "prompt": "把粗瓷碗扣上碗架",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_ceramic_clink",
+          "subtitle": "两只蓝边碗一上一下扣稳，清脆一响。",
+          "thought_text": "沥水盘干干净净，明早直接拿来盛粥。",
+          "visual_state_after": "bowls_neatly_stacked",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "r3_s4_align_chopsticks",
+          "prompt": "顺手把筷子插正",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_wood_tap",
+          "subtitle": "红漆木筷和瓷勺靠在竹筒内壁。",
+          "thought_text": "收拾利索了，端着热碗回屋去。",
+          "visual_state_after": "chopsticks_aligned",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

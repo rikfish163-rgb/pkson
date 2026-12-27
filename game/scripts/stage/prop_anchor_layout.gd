@@ -3,6 +3,7 @@ extends RefCounted
 
 const DESIGN_SIZE: Vector2 = Vector2(1280.0, 720.0)
 const SUBTITLE_SAFE_Y_MAX: float = 0.84
+const V10_SUBTITLE_SAFE_Y_MAX: float = 0.78
 const UTILITY_CORNER_X_MIN: float = 0.90
 const UTILITY_CORNER_Y_MAX: float = 0.12
 
@@ -12,6 +13,27 @@ const SCENE_02_APT_NIGHT_DESK: String = "scene_02_apt_night_desk"
 const SCENE_03_HALLWAY_OUTAGE_AWNING: String = "scene_03_hallway_outage_awning"
 const SCENE_04_DUSK_DOORWAY_KITCHEN: String = "scene_04_dusk_doorway_kitchen"
 const SCENE_05_MORNING_OPEN_WINDOW: String = "scene_05_morning_open_window"
+const SCENE_06_RAINY_BALCONY_POTHOS: String = "scene_06_rainy_balcony_pothos"
+const SCENE_07_ALLEY_PARCEL_BENCH: String = "scene_07_alley_parcel_bench"
+const SCENE_08_MIDNIGHT_KITCHEN_CORNER: String = "scene_08_midnight_kitchen_corner"
+const SCENE_09_KEEPSAKE_DESK_WORKBENCH: String = "scene_09_keepsake_desk_workbench"
+
+const PROP_BUS_CARD: String = "prop_bus_card"
+const PROP_CLOTHES_POLE: String = "prop_clothes_pole"
+const PROP_GARLIC_CLOVES: String = "prop_garlic_cloves"
+const PROP_GINGER_MUG: String = "prop_ginger_mug"
+const PROP_HOUSE_KEYS: String = "prop_house_keys"
+const PROP_KETTLE: String = "prop_kettle"
+const PROP_NIGHTLIGHT: String = "prop_nightlight"
+const PROP_OSMANTHUS_BOOKMARK: String = "prop_osmanthus_bookmark"
+const PROP_PARCEL_BOX: String = "prop_parcel_box"
+const PROP_POTHOS_POT: String = "prop_pothos_pot"
+const PROP_SLIPPERS: String = "prop_slippers"
+const PROP_STEAMED_BUN: String = "prop_steamed_bun"
+const PROP_STRAY_CAT: String = "prop_stray_cat"
+const PROP_WATERING_CAN: String = "prop_watering_can"
+const PROP_WAX_STAMP_TOOL: String = "prop_wax_stamp_tool"
+const PROP_WONTON_BOX: String = "prop_wonton_box"
 
 const PROP_TISSUE_PACK: String = "prop_tissue_pack"
 const PROP_VEG_BAG: String = "prop_veg_bag"
@@ -52,10 +74,48 @@ class PropAnchorSpec extends RefCounted:
 		pivot_ratio = p_pivot_ratio
 
 var _scene_specs: Dictionary[String, Array] = {}
+var _v10_scene_specs: Dictionary[String, Array] = {}
 
 
 func _init() -> void:
 	_scene_specs = _build_canonical_scene_specs()
+	_v10_scene_specs = _build_v10_scene_specs()
+
+
+static func get_v10_scene_ids() -> PackedStringArray:
+	return PackedStringArray([
+		SCENE_00_TITLE_WARM_WINDOW,
+		SCENE_01_RAIN_COMMUTE_STORE,
+		SCENE_02_APT_NIGHT_DESK,
+		SCENE_03_HALLWAY_OUTAGE_AWNING,
+		SCENE_04_DUSK_DOORWAY_KITCHEN,
+		SCENE_05_MORNING_OPEN_WINDOW,
+		SCENE_06_RAINY_BALCONY_POTHOS,
+		SCENE_07_ALLEY_PARCEL_BENCH,
+		SCENE_08_MIDNIGHT_KITCHEN_CORNER,
+		SCENE_09_KEEPSAKE_DESK_WORKBENCH,
+	])
+
+
+static func get_v10_prop_ids() -> PackedStringArray:
+	return PackedStringArray([
+		PROP_BUS_CARD,
+		PROP_CLOTHES_POLE,
+		PROP_GARLIC_CLOVES,
+		PROP_GINGER_MUG,
+		PROP_HOUSE_KEYS,
+		PROP_KETTLE,
+		PROP_NIGHTLIGHT,
+		PROP_OSMANTHUS_BOOKMARK,
+		PROP_PARCEL_BOX,
+		PROP_POTHOS_POT,
+		PROP_SLIPPERS,
+		PROP_STEAMED_BUN,
+		PROP_STRAY_CAT,
+		PROP_WATERING_CAN,
+		PROP_WAX_STAMP_TOOL,
+		PROP_WONTON_BOX,
+	])
 
 
 static func get_canonical_scene_ids() -> PackedStringArray:
@@ -137,15 +197,65 @@ func get_scenes_for_prop(prop_id: String) -> PackedStringArray:
 	return scenes
 
 
+func get_v10_anchors_for_scene(scene_id: String, viewport_size: Vector2) -> Dictionary:
+	var normalized_id: String = scene_id.strip_edges()
+	var safe_viewport: Vector2 = viewport_size
+	if safe_viewport.x <= 0.0 or safe_viewport.y <= 0.0:
+		safe_viewport = DESIGN_SIZE
+
+	var result: Dictionary = {}
+	var combined_specs: Array = []
+	if _scene_specs.has(normalized_id):
+		for item: Variant in _scene_specs[normalized_id]:
+			combined_specs.append(item)
+	if _v10_scene_specs.has(normalized_id):
+		for item: Variant in _v10_scene_specs[normalized_id]:
+			combined_specs.append(item)
+
+	for item: Variant in combined_specs:
+		if not (item is PropAnchorSpec):
+			continue
+		var spec: PropAnchorSpec = item
+		var clamped_norm: Rect2 = clamp_normalized_rect_with_y(
+			spec.anchor_norm,
+			spec.hitbox_norm,
+			V10_SUBTITLE_SAFE_Y_MAX
+		)
+		var pivot_norm: Vector2 = Vector2(
+			clamped_norm.position.x + clamped_norm.size.x * clampf(spec.pivot_ratio.x, 0.0, 1.0),
+			clamped_norm.position.y + clamped_norm.size.y * clampf(spec.pivot_ratio.y, 0.0, 1.0)
+		)
+		var pixel_rect: Rect2 = _norm_rect_to_pixel_rect(clamped_norm, safe_viewport)
+		var pixel_pivot: Vector2 = _norm_point_to_pixel_point(pivot_norm, pixel_rect, safe_viewport)
+		result[spec.prop_id] = {
+			"prop_id": spec.prop_id,
+			"rect": pixel_rect,
+			"pivot": pixel_pivot,
+			"z_order": spec.z_order,
+			"anchor_norm": pivot_norm,
+			"hitbox_norm": clamped_norm.size,
+			"rect_norm": clamped_norm,
+		}
+	return result
+
+
 static func clamp_normalized_rect(anchor_norm: Vector2, hitbox_norm: Vector2) -> Rect2:
+	return clamp_normalized_rect_with_y(anchor_norm, hitbox_norm, SUBTITLE_SAFE_Y_MAX)
+
+
+static func clamp_normalized_rect_with_y(
+	anchor_norm: Vector2,
+	hitbox_norm: Vector2,
+	max_y_norm: float
+) -> Rect2:
 	var width: float = clampf(hitbox_norm.x, 0.01, 1.0)
-	var height: float = clampf(hitbox_norm.y, 0.01, SUBTITLE_SAFE_Y_MAX)
+	var height: float = clampf(hitbox_norm.y, 0.01, max_y_norm)
 	var pos_x: float = clampf(anchor_norm.x - width * 0.5, 0.0, 1.0 - width)
-	var pos_y: float = clampf(anchor_norm.y - height * 0.5, 0.0, SUBTITLE_SAFE_Y_MAX - height)
+	var pos_y: float = clampf(anchor_norm.y - height * 0.5, 0.0, max_y_norm - height)
 
 	if pos_x + width > UTILITY_CORNER_X_MIN and pos_y < UTILITY_CORNER_Y_MAX:
 		var can_shift_left: bool = UTILITY_CORNER_X_MIN - width >= 0.0
-		var can_shift_down: bool = UTILITY_CORNER_Y_MAX + height <= SUBTITLE_SAFE_Y_MAX
+		var can_shift_down: bool = UTILITY_CORNER_Y_MAX + height <= max_y_norm
 		var shift_left_cost: float = (pos_x + width) - UTILITY_CORNER_X_MIN
 		var shift_down_cost: float = UTILITY_CORNER_Y_MAX - pos_y
 		if can_shift_left and (not can_shift_down or shift_left_cost <= shift_down_cost):
@@ -157,6 +267,33 @@ static func clamp_normalized_rect(anchor_norm: Vector2, hitbox_norm: Vector2) ->
 			pos_x = UTILITY_CORNER_X_MIN - width
 
 	return Rect2(Vector2(pos_x, pos_y), Vector2(width, height))
+
+
+func validate_all_v10_layouts() -> Array[String]:
+	var errors: Array[String] = []
+	var covered_v10: Dictionary[String, bool] = {}
+	for scene_id: String in get_v10_scene_ids():
+		var anchors: Dictionary = get_v10_anchors_for_scene(scene_id, DESIGN_SIZE)
+		if anchors.is_empty():
+			errors.append("Empty v10 anchor set for scene: %s" % scene_id)
+			continue
+		for prop_key: Variant in anchors.keys():
+			var prop_id: String = String(prop_key)
+			covered_v10[prop_id] = true
+			var raw_entry: Variant = anchors[prop_key]
+			if raw_entry is Dictionary:
+				var entry: Dictionary = raw_entry
+				var raw_rect: Variant = entry.get("rect_norm", Rect2())
+				if raw_rect is Rect2:
+					var rect_norm: Rect2 = raw_rect
+					if rect_norm.end.y > V10_SUBTITLE_SAFE_Y_MAX + SAFE_EPSILON:
+						errors.append("v10 y<=0.78 violation for %s in %s: %s" % [prop_id, scene_id, str(rect_norm)])
+					if not is_rect_in_safe_zone(rect_norm):
+						errors.append("v10 safe-zone violation for %s in %s: %s" % [prop_id, scene_id, str(rect_norm)])
+	for v10_prop: String in get_v10_prop_ids():
+		if not covered_v10.has(v10_prop):
+			errors.append("Missing v10 prop across all 10 scenes: %s" % v10_prop)
+	return errors
 
 
 static func is_rect_in_safe_zone(rect_norm: Rect2) -> bool:
@@ -282,6 +419,56 @@ static func _build_canonical_scene_specs() -> Dictionary[String, Array]:
 			PropAnchorSpec.new(PROP_HOT_CUP, Vector2(0.48, 0.60), _size_from_design(106.0, 114.0), 22),
 			PropAnchorSpec.new(PROP_CALENDAR_NOTE, Vector2(0.57, 0.61), _size_from_design(118.0, 96.0), 26),
 			PropAnchorSpec.new(PROP_FOLD_SEAL, Vector2(0.65, 0.55), _size_from_design(138.0, 124.0), 30),
+		],
+	}
+	return specs
+
+
+## v10 supplemental domestic RGBA prop anchors (all 16 new props across scenes 00..09, clamped y <= 0.78).
+static func _build_v10_scene_specs() -> Dictionary[String, Array]:
+	var specs: Dictionary[String, Array] = {
+		SCENE_00_TITLE_WARM_WINDOW: [
+			PropAnchorSpec.new(PROP_POTHOS_POT, Vector2(0.24, 0.50), _size_from_design(108.0, 118.0), 18),
+		],
+		SCENE_01_RAIN_COMMUTE_STORE: [
+			PropAnchorSpec.new(PROP_BUS_CARD, Vector2(0.27, 0.64), _size_from_design(92.0, 74.0), 34),
+			PropAnchorSpec.new(PROP_STEAMED_BUN, Vector2(0.58, 0.56), _size_from_design(98.0, 86.0), 29),
+		],
+		SCENE_02_APT_NIGHT_DESK: [
+			PropAnchorSpec.new(PROP_NIGHTLIGHT, Vector2(0.14, 0.64), _size_from_design(88.0, 92.0), 16),
+			PropAnchorSpec.new(PROP_HOUSE_KEYS, Vector2(0.84, 0.66), _size_from_design(92.0, 76.0), 33),
+		],
+		SCENE_03_HALLWAY_OUTAGE_AWNING: [
+			PropAnchorSpec.new(PROP_STRAY_CAT, Vector2(0.82, 0.66), _size_from_design(112.0, 102.0), 31),
+			PropAnchorSpec.new(PROP_SLIPPERS, Vector2(0.22, 0.68), _size_from_design(110.0, 82.0), 20),
+		],
+		SCENE_04_DUSK_DOORWAY_KITCHEN: [
+			PropAnchorSpec.new(PROP_GARLIC_CLOVES, Vector2(0.28, 0.54), _size_from_design(94.0, 84.0), 19),
+			PropAnchorSpec.new(PROP_GINGER_MUG, Vector2(0.62, 0.64), _size_from_design(98.0, 108.0), 25),
+		],
+		SCENE_05_MORNING_OPEN_WINDOW: [
+			PropAnchorSpec.new(PROP_OSMANTHUS_BOOKMARK, Vector2(0.75, 0.62), _size_from_design(84.0, 102.0), 31),
+		],
+		SCENE_06_RAINY_BALCONY_POTHOS: [
+			PropAnchorSpec.new(PROP_POTHOS_POT, Vector2(0.32, 0.54), _size_from_design(116.0, 124.0), 20),
+			PropAnchorSpec.new(PROP_WATERING_CAN, Vector2(0.52, 0.62), _size_from_design(124.0, 114.0), 24),
+			PropAnchorSpec.new(PROP_CLOTHES_POLE, Vector2(0.72, 0.34), _size_from_design(148.0, 96.0), 18),
+		],
+		SCENE_07_ALLEY_PARCEL_BENCH: [
+			PropAnchorSpec.new(PROP_PARCEL_BOX, Vector2(0.38, 0.60), _size_from_design(126.0, 112.0), 22),
+			PropAnchorSpec.new(PROP_STRAY_CAT, Vector2(0.66, 0.64), _size_from_design(114.0, 102.0), 26),
+			PropAnchorSpec.new(PROP_BUS_CARD, Vector2(0.22, 0.64), _size_from_design(92.0, 74.0), 28),
+		],
+		SCENE_08_MIDNIGHT_KITCHEN_CORNER: [
+			PropAnchorSpec.new(PROP_KETTLE, Vector2(0.34, 0.54), _size_from_design(118.0, 134.0), 20),
+			PropAnchorSpec.new(PROP_WONTON_BOX, Vector2(0.54, 0.62), _size_from_design(124.0, 102.0), 24),
+			PropAnchorSpec.new(PROP_GINGER_MUG, Vector2(0.70, 0.60), _size_from_design(100.0, 110.0), 26),
+			PropAnchorSpec.new(PROP_STEAMED_BUN, Vector2(0.44, 0.50), _size_from_design(100.0, 88.0), 22),
+		],
+		SCENE_09_KEEPSAKE_DESK_WORKBENCH: [
+			PropAnchorSpec.new(PROP_WAX_STAMP_TOOL, Vector2(0.46, 0.56), _size_from_design(110.0, 110.0), 28),
+			PropAnchorSpec.new(PROP_OSMANTHUS_BOOKMARK, Vector2(0.64, 0.58), _size_from_design(88.0, 104.0), 26),
+			PropAnchorSpec.new(PROP_HOUSE_KEYS, Vector2(0.28, 0.60), _size_from_design(96.0, 80.0), 24),
 		],
 	}
 	return specs

@@ -1,0 +1,404 @@
+{
+  "schema": "pkson.v10.side_vignette.v1",
+  "vignette_id": "vignette_04_parcel_locker_rain",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "title": "雨夜快递柜",
+  "unlock_condition": {
+    "after_act": "act1",
+    "any_flags": [
+      "alley_evening_entered",
+      "parcel_locker_glow_seen"
+    ],
+    "family_boundary_safe": true
+  },
+  "family_boundary_safe": true,
+  "estimated_duration_sec": 95,
+  "voice_cast": [
+    {
+      "character_voice_key": "03_young_adult",
+      "voice_id": "young_male_037",
+      "role_label": "晚班骑手",
+      "bus": "Voice_Diegetic"
+    },
+    {
+      "character_voice_key": "cantonese_uncle",
+      "voice_id": "yue_male_004",
+      "role_label": "巷口阿叔",
+      "bus": "Voice_Close"
+    },
+    {
+      "character_voice_key": "xiaogu",
+      "voice_id": "adult_male_027",
+      "role_label": "小顾",
+      "bus": "Voice_Close"
+    }
+  ],
+  "keepsake_reward": {
+    "keepsake_id": "keepsake_v10_locker_barley_slip",
+    "title": "牛皮纸茶包与取件条",
+    "subtitle": "纸条背面写着：明天泡着喝。",
+    "description": "雨夜从C14格取出的小纸盒里，两包焙炒大麦茶和一张折成方块的取件码纸条，边角还干爽。",
+    "scene_id": "scene_07_alley_parcel_bench",
+    "model_hint": "parcel_barley_tea_pack"
+  },
+  "beats": [
+    {
+      "beat_id": "b01_rain_awning_screen",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "Ambience",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "铁皮棚顶接住细雨，21:14的柜屏亮着蓝光。",
+      "sfx": "sfx_locker_hum_rain_awning",
+      "hold_sec": 2.6,
+      "family_boundary_safe": true,
+      "next_beat_id": "b02_rider_arrives"
+    },
+    {
+      "beat_id": "b02_rider_arrives",
+      "beat_type": "dialogue",
+      "speaker": "晚班骑手",
+      "character_voice_key": "03_young_adult",
+      "voice_id": "young_male_037",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_vig04_b02_rider",
+      "subtitle": "借过一下，扫个C区码。",
+      "thought_text": "",
+      "sfx": "sfx_raincoat_rustle",
+      "hold_sec": 0.8,
+      "family_boundary_safe": true,
+      "next_beat_id": "b03_choice_step_aside"
+    },
+    {
+      "beat_id": "b03_choice_step_aside",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "他雨衣下摆正往下滴水。",
+      "hold_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c03_step_aside",
+          "label": "往旁边让半步",
+          "next_beat_id": "b04_rider_scans",
+          "sets_flag": "vig04_made_room_for_rider"
+        },
+        {
+          "choice_id": "c03_hold_umbrella",
+          "label": "把伞往外挪挪",
+          "next_beat_id": "b04_rider_scans",
+          "sets_flag": "vig04_shared_awning_edge"
+        },
+        {
+          "choice_id": "c03_stand_quiet",
+          "label": "先站着听雨",
+          "next_beat_id": "b04_rider_scans",
+          "sets_flag": "vig04_quiet_stand"
+        }
+      ]
+    },
+    {
+      "beat_id": "b04_rider_scans",
+      "beat_type": "action",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "他甩掉手套上的水，连着扫了三格。",
+      "sfx": "sfx_barcode_beep_triple",
+      "hold_sec": 2.2,
+      "family_boundary_safe": true,
+      "next_beat_id": "b05_rider_thanks"
+    },
+    {
+      "beat_id": "b05_rider_thanks",
+      "beat_type": "dialogue",
+      "speaker": "晚班骑手",
+      "character_voice_key": "03_young_adult",
+      "voice_id": "young_male_037",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_vig04_b05_rider",
+      "subtitle": "谢了，最下面那格有点紧。",
+      "thought_text": "",
+      "sfx": "sfx_locker_door_pop",
+      "hold_sec": 1.0,
+      "family_boundary_safe": true,
+      "next_beat_id": "b06_scooter_leaves"
+    },
+    {
+      "beat_id": "b06_scooter_leaves",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "Ambience",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "电瓶车尾灯拐出巷口，积水又平了。",
+      "sfx": "sfx_ebike_distant_fade",
+      "hold_sec": 2.5,
+      "family_boundary_safe": true,
+      "next_beat_id": "b07_choice_enter_code"
+    },
+    {
+      "beat_id": "b07_choice_enter_code",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "手机还停在小顾发来的四位取件码。",
+      "hold_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c07_type_code",
+          "label": "输取件码开柜",
+          "next_beat_id": "b09_locker_c14_opens",
+          "sets_flag": "vig04_typed_code"
+        },
+        {
+          "choice_id": "c07_listen_voice_first",
+          "label": "先点开语音",
+          "next_beat_id": "b08_xiaogu_voice_note",
+          "sets_flag": "vig04_played_xiaogu_voice"
+        }
+      ]
+    },
+    {
+      "beat_id": "b08_xiaogu_voice_note",
+      "beat_type": "dialogue",
+      "speaker": "小顾",
+      "character_voice_key": "xiaogu",
+      "voice_id": "adult_male_027",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_vig04_b08_xiaogu",
+      "subtitle": "放最下面那格，别淋着。",
+      "thought_text": "",
+      "sfx": "sfx_wechat_voice_click",
+      "hold_sec": 1.6,
+      "family_boundary_safe": true,
+      "next_beat_id": "b09_locker_c14_opens"
+    },
+    {
+      "beat_id": "b09_locker_c14_opens",
+      "beat_type": "action",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "咔哒一声，C14格弹开一条缝。",
+      "sfx": "sfx_locker_c14_pop",
+      "hold_sec": 2.0,
+      "family_boundary_safe": true,
+      "next_beat_id": "b10_take_dry_box"
+    },
+    {
+      "beat_id": "b10_take_dry_box",
+      "beat_type": "thought",
+      "speaker": "内心",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "纸盒不大，四角贴着透明胶，还是干的。",
+      "sfx": "sfx_cardboard_pickup",
+      "hold_sec": 2.2,
+      "family_boundary_safe": true,
+      "next_beat_id": "b11_bench_lamp_drizzle"
+    },
+    {
+      "beat_id": "b11_bench_lamp_drizzle",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "Ambience",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "旁边木长椅靠墙那半截没沾雨。",
+      "sfx": "sfx_rain_alley_steady",
+      "hold_sec": 2.0,
+      "family_boundary_safe": true,
+      "next_beat_id": "b12_choice_bench_pause"
+    },
+    {
+      "beat_id": "b12_choice_bench_pause",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "离上楼还有十来步台阶。",
+      "hold_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c12_sit_dry_end",
+          "label": "坐靠墙那头",
+          "next_beat_id": "b13_uncle_passes",
+          "sets_flag": "vig04_sat_on_bench"
+        },
+        {
+          "choice_id": "c12_lean_locker",
+          "label": "靠柜边站会儿",
+          "next_beat_id": "b13_uncle_passes",
+          "sets_flag": "vig04_stood_by_locker"
+        }
+      ]
+    },
+    {
+      "beat_id": "b13_uncle_passes",
+      "beat_type": "dialogue",
+      "speaker": "巷口阿叔",
+      "character_voice_key": "cantonese_uncle",
+      "voice_id": "yue_male_004",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_vig04_b13_uncle",
+      "subtitle": "凳头湿咗，垫张袋坐啦。",
+      "thought_text": "",
+      "sfx": "sfx_plastic_bag_rustle",
+      "hold_sec": 1.2,
+      "family_boundary_safe": true,
+      "next_beat_id": "b14_uncle_hands_bag"
+    },
+    {
+      "beat_id": "b14_uncle_hands_bag",
+      "beat_type": "dialogue",
+      "speaker": "巷口阿叔",
+      "character_voice_key": "cantonese_uncle",
+      "voice_id": "yue_male_004",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_vig04_b14_uncle",
+      "subtitle": "雨唔算细，早啲上楼。",
+      "thought_text": "",
+      "sfx": "sfx_footsteps_wet_slow",
+      "hold_sec": 1.5,
+      "family_boundary_safe": true,
+      "next_beat_id": "b15_choice_reply_uncle"
+    },
+    {
+      "beat_id": "b15_choice_reply_uncle",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "阿叔伞沿低低斜着，没停步等客套。",
+      "hold_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c15_thank_uncle",
+          "label": "嗯，谢谢阿叔",
+          "next_beat_id": "b16_open_box_corner",
+          "sets_flag": "vig04_thanked_uncle"
+        },
+        {
+          "choice_id": "c15_nod_quietly",
+          "label": "点点头就行",
+          "next_beat_id": "b16_open_box_corner",
+          "sets_flag": "vig04_nodded_quietly"
+        }
+      ]
+    },
+    {
+      "beat_id": "b16_open_box_corner",
+      "beat_type": "action",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "用钥匙划开胶带，里面有股淡淡的麦香。",
+      "sfx": "sfx_tape_tear_soft",
+      "hold_sec": 2.3,
+      "family_boundary_safe": true,
+      "next_beat_id": "b17_see_barley_and_note"
+    },
+    {
+      "beat_id": "b17_see_barley_and_note",
+      "beat_type": "thought",
+      "speaker": "内心",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "两包大麦茶，压着折好的取件条。",
+      "sfx": "sfx_paper_unfold",
+      "hold_sec": 2.6,
+      "family_boundary_safe": true,
+      "next_beat_id": "b18_choice_parcel_handling"
+    },
+    {
+      "beat_id": "b18_choice_parcel_handling",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "纸条背面用圆珠笔写着：明天泡着喝。",
+      "hold_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c18_tuck_in_pocket",
+          "label": "塞进外套内袋",
+          "next_beat_id": "b19_keepsake_unlock",
+          "sets_flag": "vig04_tucked_into_pocket"
+        },
+        {
+          "choice_id": "c18_put_in_bag",
+          "label": "连盒放进包里",
+          "next_beat_id": "b19_keepsake_unlock",
+          "sets_flag": "vig04_kept_in_box"
+        },
+        {
+          "choice_id": "c18_sit_a_minute",
+          "label": "坐一会儿再走",
+          "next_beat_id": "b19_keepsake_unlock",
+          "sets_flag": "vig04_lingered_bench"
+        }
+      ]
+    },
+    {
+      "beat_id": "b19_keepsake_unlock",
+      "beat_type": "keepsake",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "把拉链拉到顶，包带重新背好。",
+      "keepsake_id": "keepsake_v10_locker_barley_slip",
+      "sfx": "sfx_zipper_close_warm",
+      "hold_sec": 2.4,
+      "family_boundary_safe": true,
+      "next_beat_id": "b20_head_upstairs"
+    },
+    {
+      "beat_id": "b20_head_upstairs",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "Ambience",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "快递柜屏暗下去，楼道声控灯还亮着。",
+      "sfx": "sfx_umbrella_open_rain",
+      "hold_sec": 2.5,
+      "family_boundary_safe": true,
+      "next_beat_id": null
+    }
+  ]
+}

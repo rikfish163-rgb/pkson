@@ -1,0 +1,119 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "extra_thread_02_store_clerk",
+  "pack_title": "24小时便利店小陈",
+  "family_boundary_safe": true,
+  "threads": [
+    {
+      "thread_id": "extra_thread_02_store_clerk",
+      "contact_id": "convenience_clerk",
+      "contact_name": "24小时便利店小陈",
+      "is_group": false,
+      "avatar_tag": "convenience_clerk",
+      "route_ref": "self",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 2,
+      "last_preview": "[语音] 这杯烫，慢点拿。",
+      "turns": [
+        {
+          "turn_id": "clerk_t01",
+          "sender": "contact",
+          "speaker_id": "convenience_clerk",
+          "speaker_name": "24小时便利店小陈",
+          "kind": "text",
+          "text": "刚换班，蒸箱里新出了一屉鲜肉包。",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "clerk_t02",
+          "sender": "contact",
+          "speaker_id": "convenience_clerk",
+          "speaker_name": "24小时便利店小陈",
+          "kind": "text",
+          "text": "热豆浆也刚打好，无糖的那壶满着。",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "clerk_t03",
+          "sender": "contact",
+          "speaker_id": "convenience_clerk",
+          "speaker_name": "24小时便利店小陈",
+          "kind": "voice",
+          "v10_voice_line_id": "p0_clerk_heat",
+          "voice_res_path": "res://assets/audio/voices/lines/p0_clerk_heat.ogg",
+          "transcript": "饭团要加热吗？",
+          "duration_sec": 1.27,
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "clerk_t04",
+          "sender": "contact",
+          "speaker_id": "convenience_clerk",
+          "speaker_name": "24小时便利店小陈",
+          "kind": "text",
+          "text": "昨晚看你加班晚，顺手给你留两个位。",
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "clerk_t05",
+          "sender": "contact",
+          "speaker_id": "convenience_clerk",
+          "speaker_name": "24小时便利店小陈",
+          "kind": "voice",
+          "v10_voice_line_id": "p0_clerk_cup",
+          "voice_res_path": "res://assets/audio/voices/lines/p0_clerk_cup.ogg",
+          "transcript": "这杯烫，慢点拿。",
+          "duration_sec": 1.53,
+          "typing_delay_sec": 1.3
+        },
+        {
+          "turn_id": "clerk_t06",
+          "sender": "contact",
+          "speaker_id": "convenience_clerk",
+          "speaker_name": "24小时便利店小陈",
+          "kind": "text",
+          "text": "路过再拿就行，不用特地跑。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "clerk_t07",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "clerk_c1_keep",
+              "label": "留一杯热豆浆",
+              "is_silent": false,
+              "reply_text": "留一杯无糖豆浆，十分钟到。",
+              "consequence_note": "你顺手把伞从门后拿了起来。",
+              "contact_followup": "好嘞，放收银台边温着。",
+              "sets_flag": "wechat_clerk_replied"
+            },
+            {
+              "choice_id": "clerk_c2_buns",
+              "label": "两个鲜肉包",
+              "is_silent": false,
+              "reply_text": "帮留两个肉包，谢谢小陈。",
+              "consequence_note": "蒸箱里的白雾好像隔着屏幕冒出来。",
+              "contact_followup": "装纸袋放暖柜了，慢点走。",
+              "sets_flag": "wechat_clerk_replied"
+            },
+            {
+              "choice_id": "clerk_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "把手机扣回桌边，知道楼下一直有热气。",
+              "contact_followup": null,
+              "sets_flag": "wechat_clerk_silent_kept"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

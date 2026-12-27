@@ -1,0 +1,1200 @@
+{
+  "schema_version": "10.0",
+  "route_id": "zhou",
+  "internal_posture": "T3_SLOW_SPEAK",
+  "route_title": "老阳台慢说话",
+  "mirror_character": "zhoushu",
+  "mirror_display_name": "隔壁周叔",
+  "time_span": "周五 22:05 → 周一 07:55",
+  "family_boundary_policy": {
+    "strict_lock_supported": true,
+    "forbid_reconcile_prompts": true,
+    "forbid_voice_keys_when_locked": [
+      "home_voice_f",
+      "home_voice_m"
+    ],
+    "fallback_mode": "boundary_alt_text_or_skip",
+    "zero_home_pressure": true
+  },
+  "locked_voice_anchors_used": [
+    "zhoushu",
+    "azhen",
+    "chen_apo",
+    "xiaogu",
+    "pengge",
+    "convenience_clerk",
+    "night_radio_host",
+    "cantonese_auntie",
+    "cantonese_uncle",
+    "teen_corridor",
+    "home_voice_m"
+  ],
+  "tactile_callbacks": [
+    "damp_bus_card",
+    "unsent_draft",
+    "bamboo_pole",
+    "fallen_hanger",
+    "old_calendar_note",
+    "dried_folded_umbrella",
+    "wobbly_terracotta_pot",
+    "tangerine_pair"
+  ],
+  "chapters": [
+    {
+      "chapter_id": "prologue_extension",
+      "display_title": "雨棚下与旧楼道",
+      "time_label": "周五 · 22:05",
+      "scene_id": "scene_01_rain_commute_store",
+      "ambience_cue": "AMB_RAIN_STREET_LIGHT",
+      "beats": [
+        {
+          "beat_id": "ZHOU_P0_01",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "末班车门合上，塑料袋勒在指节上发凉。",
+          "foley_cue": "FOLEY_BUS_DOOR_HISS_RAIN",
+          "tactile_prop": "damp_bus_card",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_P0_02",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.2,
+          "speaker_display": "便利店员",
+          "character_voice_key": "convenience_clerk",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_p0_01",
+          "emotion_tag": "practical",
+          "line_text": "饭团热好了，小心烫手。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_MICROWAVE_BEEP_BAG",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_P0_03",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.4,
+          "speaker_display": "便利店员",
+          "character_voice_key": "convenience_clerk",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_p0_02",
+          "emotion_tag": "practical",
+          "line_text": "多放了两张纸，擦擦袖口。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_NAPKIN_RUSTLE",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_P0_04",
+          "beat_type": "choice",
+          "is_breathing_beat": false,
+          "hold_sec": 1.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "收银台玻璃起着雾，手背还沾着雨水。",
+          "tactile_prop": "damp_bus_card",
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "ZHOU_C01_A",
+              "label": "道句谢谢",
+              "tone": "quiet_warm",
+              "sets_flags": ["p0_thanked_clerk"]
+            },
+            {
+              "choice_id": "ZHOU_C01_B",
+              "label": "点点头走",
+              "tone": "silent_dignity",
+              "sets_flags": ["p0_nodded_only"]
+            }
+          ]
+        },
+        {
+          "beat_id": "ZHOU_P0_05",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.5,
+          "speaker_display": "粤语阿叔",
+          "character_voice_key": "cantonese_uncle",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_p0_03",
+          "emotion_tag": "distant",
+          "line_text": "落雨路滑，楼梯慢啲行。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_UMBRELLA_SHAKE_STAIRS",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_P0_06",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "三楼声控灯亮了一半，灯罩里积着几只小飞虫。",
+          "foley_cue": "FOLEY_SENSOR_LIGHT_CLICK",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_P0_07",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "手机屏幕亮了一下，置顶那条语音停在十二秒。",
+          "tactile_prop": "unsent_draft",
+          "family_boundary_safe": false,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "boundary_alt_thought": "手机屏幕亮了一下，工作群里新弹了两条未读。"
+        },
+        {
+          "beat_id": "ZHOU_P0_08",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "家里来电留言",
+          "character_voice_key": "home_voice_m",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_p0_04",
+          "emotion_tag": "restrained",
+          "line_text": "降温了，外套记得穿厚点。",
+          "thought_text": "",
+          "family_boundary_safe": false,
+          "boundary_skip": true,
+          "boundary_alt_voice_key": "night_radio_host",
+          "boundary_alt_bus": "Voice_Diegetic",
+          "boundary_alt_text": "今晚东南风转大，记得关窗。",
+          "boundary_alt_thought": "楼下保安亭的收音机飘出半句天气预报。"
+        },
+        {
+          "beat_id": "ZHOU_P0_09",
+          "beat_type": "choice",
+          "is_breathing_beat": false,
+          "hold_sec": 1.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "输入框里打了两个字，光标一闪一闪。",
+          "tactile_prop": "unsent_draft",
+          "family_boundary_safe": false,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "boundary_alt_thought": "门口脚垫有点湿，黑伞还在往下滴水。",
+          "choices": [
+            {
+              "choice_id": "ZHOU_C02_A",
+              "label": "先扣下手机",
+              "tone": "boundary_respect",
+              "sets_flags": ["p0_phone_facedown"]
+            },
+            {
+              "choice_id": "ZHOU_C02_B",
+              "label": "删掉半句话",
+              "tone": "hesitant",
+              "sets_flags": ["p0_deleted_draft"]
+            },
+            {
+              "choice_id": "ZHOU_C02_C",
+              "label": "靠门放湿伞",
+              "tone": "practical",
+              "sets_flags": ["p0_left_wet_umbrella"]
+            }
+          ]
+        },
+        {
+          "beat_id": "ZHOU_P0_10",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.6,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_p0_05",
+          "emotion_tag": "practical",
+          "line_text": "楼道灯又闪，脚下留神。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_SLIPPERS_DOOR_CRACK",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_P0_11",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.5,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_p0_06",
+          "emotion_tag": "restrained",
+          "line_text": "伞放门边就行，别淋湿屋里。",
+          "thought_text": "",
+          "tactile_prop": "dried_folded_umbrella",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_P0_12",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 4.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "隔壁防盗门轻轻带上了，门锁咔哒一声。",
+          "foley_cue": "FOLEY_METAL_DOOR_LATCH_SOFT",
+          "family_boundary_safe": true
+        }
+      ]
+    },
+    {
+      "chapter_id": "act1_deep_evening",
+      "display_title": "窗台、半句草稿与隔窗短话",
+      "time_label": "周五 · 23:47",
+      "scene_id": "scene_02_apt_night_desk",
+      "ambience_cue": "AMB_ROOM_RAIN_WINDOW",
+      "beats": [
+        {
+          "beat_id": "ZHOU_A1_01",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "电水壶跳闸，桌面温粥升起一点白气。",
+          "foley_cue": "FOLEY_KETTLE_CLICK_STEAM",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A1_02",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "工作群未读停在十四条，标题写着第七版。",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A1_03",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "手指悬在输入框上，那句“我到了”没按下去。",
+          "tactile_prop": "unsent_draft",
+          "callback_on_flag": "p0_deleted_draft",
+          "family_boundary_safe": false,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "boundary_alt_thought": "手指悬在键盘上，那句“收到”懒得再敲。"
+        },
+        {
+          "beat_id": "ZHOU_A1_04",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.2,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "剥开半只橘子，指甲缝沾了一点清苦的汁水。",
+          "foley_cue": "FOLEY_TANGERINE_PEEL",
+          "tactile_prop": "tangerine_pair",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A1_05",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.6,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_a1_01",
+          "emotion_tag": "practical",
+          "line_text": "窗关严实点。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_ALUMINUM_WINDOW_RATTLE",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A1_06",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.6,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_a1_02",
+          "emotion_tag": "practical",
+          "line_text": "风往西边拐了，雨会往里灌。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A1_07",
+          "beat_type": "choice",
+          "is_breathing_beat": false,
+          "hold_sec": 1.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "隔着一道阳台隔墙，只能听见他搬花盆的闷响。",
+          "tactile_prop": "wobbly_terracotta_pot",
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "ZHOU_C03_A",
+              "label": "隔窗应一声",
+              "tone": "warm_short",
+              "sets_flags": ["a1_replied_window"]
+            },
+            {
+              "choice_id": "ZHOU_C03_B",
+              "label": "直接扣窗锁",
+              "tone": "quiet_action",
+              "sets_flags": ["a1_latched_silently"]
+            },
+            {
+              "choice_id": "ZHOU_C03_C",
+              "label": "问他收衣没",
+              "tone": "practical_care",
+              "sets_flags": ["a1_asked_laundry"]
+            }
+          ]
+        },
+        {
+          "beat_id": "ZHOU_A1_08",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.5,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_a1_03",
+          "emotion_tag": "warm_short",
+          "line_text": "我的收了，你晾的也往里挪挪。",
+          "thought_text": "",
+          "callback_on_flag": "a1_asked_laundry",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A1_09",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_a1_04",
+          "emotion_tag": "restrained",
+          "line_text": "行，早点歇着吧。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A1_10",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "窗扣落下去，雨声一下子闷了半截。",
+          "foley_cue": "FOLEY_WINDOW_LATCH_SHUT",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A1_11",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "有些长辈话总说不软，开口先问窗和衣裳。",
+          "family_boundary_safe": false,
+          "boundary_skip": true,
+          "boundary_alt_text": "",
+          "boundary_alt_thought": "老楼隔音不好，但风声一闷，屋里倒稳了。"
+        },
+        {
+          "beat_id": "ZHOU_A1_12",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 4.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "剩半碗姜粥放进冰箱，明天热一下还能吃。",
+          "foley_cue": "FOLEY_FRIDGE_DOOR_SOFT",
+          "family_boundary_safe": true
+        }
+      ]
+    },
+    {
+      "chapter_id": "act2_blackout_encounter",
+      "display_title": "停电二十分钟：雨中竹竿与旧挂历纸",
+      "time_label": "周六 · 19:42",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "ambience_cue": "AMB_BLACKOUT_RAIN_AWNING",
+      "beats": [
+        {
+          "beat_id": "ZHOU_A2_01",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.2,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "啪嗒一声，冰箱低鸣停了，屋里只剩窗外雨声。",
+          "foley_cue": "FOLEY_POWER_OUTAGE_DROP",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A2_02",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.6,
+          "speaker_display": "楼下少年",
+          "character_voice_key": "teen_corridor",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_a2_01",
+          "emotion_tag": "distant",
+          "line_text": "整栋楼都跳闸了，电梯没亮。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_HALLWAY_ECHO_STEPS",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A2_03",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "陈阿婆",
+          "character_voice_key": "chen_apo",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_a2_02",
+          "emotion_tag": "practical",
+          "line_text": "别急着下楼，物业去合闸了。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A2_04",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "深夜电台",
+          "character_voice_key": "night_radio_host",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_a2_03",
+          "emotion_tag": "distant",
+          "line_text": "这场阵雨大概半小时后转小。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_RADIO_STATIC_LOW",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A2_05",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "一阵横风掠过，蓝衣架连着衬衫滑到下层雨棚。",
+          "foley_cue": "FOLEY_HANGER_DROP_AWNING",
+          "tactile_prop": "fallen_hanger",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A2_06",
+          "beat_type": "choice",
+          "is_breathing_beat": false,
+          "hold_sec": 1.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "雨棚湿滑，手里只有一把够不着边的短扫帚。",
+          "tactile_prop": "fallen_hanger",
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "ZHOU_C04_A",
+              "label": "探身试着够",
+              "tone": "practical",
+              "sets_flags": ["a2_tried_reach"]
+            },
+            {
+              "choice_id": "ZHOU_C04_B",
+              "label": "等雨小再说",
+              "tone": "pause",
+              "sets_flags": ["a2_waited_rain"]
+            }
+          ]
+        },
+        {
+          "beat_id": "ZHOU_A2_07",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 4.5,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "一根缠着胶布的老竹竿，从隔壁阳台稳稳伸出。",
+          "foley_cue": "FOLEY_BAMBOO_POLE_TAP_HOOK",
+          "tactile_prop": "bamboo_pole",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A2_08",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "铁钩拨了两下，衣架稳稳挂回内侧晒衣杆。",
+          "foley_cue": "FOLEY_HANGER_CLICK_RAIL",
+          "tactile_prop": "bamboo_pole",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A2_09",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "没敲门，门缝底下沙沙滑进半张旧挂历纸。",
+          "foley_cue": "FOLEY_PAPER_SLIDE_UNDER_DOOR",
+          "tactile_prop": "old_calendar_note",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A2_10",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.8,
+          "speaker_display": "",
+          "line_text": "风大，衣服往里收。",
+          "thought_text": "圆珠笔迹有点歪，背面还印着去年的立秋。",
+          "tactile_prop": "old_calendar_note",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A2_11",
+          "beat_type": "choice",
+          "is_breathing_beat": false,
+          "hold_sec": 1.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "门外鞋底停了两秒，没急着走。",
+          "tactile_prop": "old_calendar_note",
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "ZHOU_C05_A",
+              "label": "写句风小了",
+              "tone": "quiet_reply",
+              "sets_flags": ["a2_wrote_back_wind"]
+            },
+            {
+              "choice_id": "ZHOU_C05_B",
+              "label": "写衣架收好",
+              "tone": "practical_reply",
+              "sets_flags": ["a2_wrote_back_hanger"]
+            },
+            {
+              "choice_id": "ZHOU_C05_C",
+              "label": "先收进抽屉",
+              "tone": "silent_keep",
+              "sets_flags": ["a2_kept_note_quietly"]
+            }
+          ]
+        },
+        {
+          "beat_id": "ZHOU_A2_12",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 3.2,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_a2_04",
+          "emotion_tag": "restrained",
+          "line_text": "嗯。",
+          "thought_text": "门外拖鞋声慢慢往隔壁退开，走廊灯亮了。",
+          "foley_cue": "FOLEY_POWER_RESTORE_HUM",
+          "family_boundary_safe": true
+        }
+      ]
+    },
+    {
+      "chapter_id": "act3_dusk_care",
+      "display_title": "门边干伞与三秒停顿",
+      "time_label": "周日 · 17:42",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "ambience_cue": "AMB_DUSK_HALLWAY_MIST",
+      "beats": [
+        {
+          "beat_id": "ZHOU_A3_01",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.8,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "开门倒垃圾，那把黑伞已经擦干折好靠在门边。",
+          "foley_cue": "FOLEY_DOOR_OPEN_UMBRELLA_TAP",
+          "tactile_prop": "dried_folded_umbrella",
+          "callback_on_flag": "p0_left_wet_umbrella",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A3_02",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "伞绳绕了两圈扣严实，伞尖一点水渍都没留。",
+          "tactile_prop": "dried_folded_umbrella",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A3_03",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 3.0,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a3_01",
+          "emotion_tag": "practical",
+          "mid_pause_at_sec": 3.0,
+          "line_text": "伞擦干了，放你门边。",
+          "thought_text": "语音在第三秒顿了一下，听见他顺手关水龙头。",
+          "tactile_prop": "dried_folded_umbrella",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A3_04",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a3_02",
+          "emotion_tag": "warm_short",
+          "line_text": "明早路滑，出门慢点走。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A3_05",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a3_03",
+          "emotion_tag": "restrained",
+          "line_text": "顺手的事，不用回我。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A3_06",
+          "beat_type": "choice",
+          "is_breathing_beat": false,
+          "hold_sec": 1.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "语音条播完，红点消了，手边还拎着垃圾袋。",
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "ZHOU_C06_A",
+              "label": "回个收到",
+              "tone": "practical",
+              "sets_flags": ["a3_replied_received"]
+            },
+            {
+              "choice_id": "ZHOU_C06_B",
+              "label": "重听一遍",
+              "tone": "quiet_linger",
+              "sets_flags": ["a3_replayed_voice"]
+            },
+            {
+              "choice_id": "ZHOU_C06_C",
+              "label": "先不回消息",
+              "tone": "silent_dignity",
+              "sets_flags": ["a3_silent_accept"]
+            }
+          ]
+        },
+        {
+          "beat_id": "ZHOU_A3_07",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.6,
+          "speaker_display": "阿珍",
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a3_04",
+          "emotion_tag": "practical",
+          "line_text": "老周刚下楼买完面条回去。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_LADLE_POT_STEAM",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A3_08",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.7,
+          "speaker_display": "阿珍",
+          "character_voice_key": "azhen",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a3_05",
+          "emotion_tag": "amused_light",
+          "line_text": "他门后常挂块干布，专擦湿伞。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A3_09",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "小顾",
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a3_06",
+          "emotion_tag": "restrained",
+          "line_text": "路过楼下，顺便捎了盒热粥。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A3_10",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "小顾",
+          "character_voice_key": "xiaogu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a3_07",
+          "emotion_tag": "warm_short",
+          "line_text": "不想说话也行，坐着喘口气。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A3_11",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.6,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "没说出口的话常落在擦干的伞和热饭里。",
+          "family_boundary_safe": false,
+          "boundary_skip": true,
+          "boundary_alt_text": "",
+          "boundary_alt_thought": "雨棚滴水慢了下来，手里的粥盒隔着袋子烫手。"
+        },
+        {
+          "beat_id": "ZHOU_A3_12",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 4.2,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "把干伞拎进玄关立好，瓷砖上没有水痕。",
+          "foley_cue": "FOLEY_UMBRELLA_SET_TILE",
+          "tactile_prop": "dried_folded_umbrella",
+          "family_boundary_safe": true
+        }
+      ]
+    },
+    {
+      "chapter_id": "act4_morning_gesture",
+      "display_title": "老阳台垫稳花盆与慢说话",
+      "time_label": "周日 22:14 → 周一 07:15",
+      "scene_id": "scene_05_morning_open_window",
+      "ambience_cue": "AMB_MORNING_BALCONY_BREEZE",
+      "beats": [
+        {
+          "beat_id": "ZHOU_A4_01",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "阳台地砖还潮，隔墙边那只陶土花盆有点晃。",
+          "foley_cue": "FOLEY_POT_WOBBLE_TILE",
+          "tactile_prop": "wobbly_terracotta_pot",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A4_02",
+          "beat_type": "choice",
+          "is_breathing_beat": false,
+          "hold_sec": 1.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "手边有块折好的厚纸板，隔壁窗帘已经拉上。",
+          "tactile_prop": "wobbly_terracotta_pot",
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "ZHOU_C07_A",
+              "label": "垫稳花盆底",
+              "tone": "practical_return",
+              "sets_flags": ["a4_wedged_pot"]
+            },
+            {
+              "choice_id": "ZHOU_C07_B",
+              "label": "往里挪半寸",
+              "tone": "quiet_care",
+              "sets_flags": ["a4_nudged_pot"]
+            },
+            {
+              "choice_id": "ZHOU_C07_C",
+              "label": "先回屋歇着",
+              "tone": "silent_dignity",
+              "sets_flags": ["a4_rested_inside"]
+            }
+          ]
+        },
+        {
+          "beat_id": "ZHOU_A4_03",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.6,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "次日七点，雨停了，铁栏杆上挂着细水珠。",
+          "foley_cue": "FOLEY_MORNING_BIRD_DISTANT",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A4_04",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.6,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a4_01",
+          "emotion_tag": "practical",
+          "line_text": "今早起这么早？",
+          "thought_text": "",
+          "foley_cue": "FOLEY_BALCONY_DOOR_SLIDE",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A4_05",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a4_02",
+          "emotion_tag": "amused_light",
+          "line_text": "花盆底下那纸板，你垫的？",
+          "thought_text": "",
+          "callback_on_flag": "a4_wedged_pot",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A4_06",
+          "beat_type": "choice",
+          "is_breathing_beat": false,
+          "hold_sec": 1.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "周叔手里拎着空菜篮，站在栏杆那头看着花盆。",
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "ZHOU_C08_A",
+              "label": "顺手垫的",
+              "tone": "practical",
+              "sets_flags": ["a4_said_casual"]
+            },
+            {
+              "choice_id": "ZHOU_C08_B",
+              "label": "怕风吹倒了",
+              "tone": "warm_short",
+              "sets_flags": ["a4_said_wind"]
+            },
+            {
+              "choice_id": "ZHOU_C08_C",
+              "label": "轻嗯了一声",
+              "tone": "slow_speak",
+              "sets_flags": ["a4_hummed_yes"]
+            }
+          ]
+        },
+        {
+          "beat_id": "ZHOU_A4_07",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a4_03",
+          "emotion_tag": "warm_short",
+          "line_text": "谢了，稳当多了。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A4_08",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a4_04",
+          "emotion_tag": "practical",
+          "line_text": "这俩橘子不酸，放窗台了。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_TANGERINE_SET_LEDGE",
+          "tactile_prop": "tangerine_pair",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A4_09",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_a4_05",
+          "emotion_tag": "restrained",
+          "line_text": "我下楼买点早饭，你忙。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A4_10",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.4,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "窗台石沿上并排放着两只带叶的青皮橘子。",
+          "tactile_prop": "tangerine_pair",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A4_11",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.5,
+          "speaker_display": "彭哥",
+          "character_voice_key": "pengge",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_a4_06",
+          "emotion_tag": "practical",
+          "line_text": "早，楼下路面差不多干了。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_STAIRS_FOOTSTEPS_MORNING",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_A4_12",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "不必把每句关心都说满，垫稳一盆花就够了。",
+          "family_boundary_safe": false,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "boundary_alt_thought": "风停之后的早晨很轻，手边刚好有两只橘子。"
+        }
+      ]
+    },
+    {
+      "chapter_id": "epilogue_afterglow",
+      "display_title": "晨风、公交卡与留一份",
+      "time_label": "周一 · 07:35",
+      "scene_id": "scene_05_morning_open_window",
+      "ambience_cue": "AMB_MORNING_OPEN_WINDOW",
+      "beats": [
+        {
+          "beat_id": "ZHOU_EP_01",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "窗完全推开，风把窗帘角吹起一点。",
+          "foley_cue": "FOLEY_CURTAIN_BREEZE",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_EP_02",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "粤语阿婆",
+          "character_voice_key": "cantonese_auntie",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_ep_01",
+          "emotion_tag": "distant",
+          "line_text": "今日唔落雨，晒得出被啦。",
+          "thought_text": "",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_EP_03",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "那张旧挂历纸压在杯垫下，折痕已经摊平。",
+          "tactile_prop": "old_calendar_note",
+          "callback_on_flag": "a2_kept_note_quietly",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_EP_04",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.2,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "黑伞塞进背包侧袋，干爽得像没淋过雨。",
+          "tactile_prop": "dried_folded_umbrella",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_EP_05",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "公交卡拍在掌心，边角被周五的雨泡白了一点。",
+          "tactile_prop": "damp_bus_card",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_EP_06",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 1.8,
+          "speaker_display": "阿珍",
+          "character_voice_key": "azhen",
+          "bus": "Voice_Diegetic",
+          "v10_voice_line_id": "v10_zhou_ep_02",
+          "emotion_tag": "warm_short",
+          "line_text": "豆浆刚磨好，无糖的留着呢。",
+          "thought_text": "",
+          "foley_cue": "FOLEY_STREET_BREAKFAST_STEAM",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_EP_07",
+          "beat_type": "choice",
+          "is_breathing_beat": false,
+          "hold_sec": 1.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "出门前，手机亮着，草稿框还空着一行。",
+          "tactile_prop": "unsent_draft",
+          "family_boundary_safe": true,
+          "choices": [
+            {
+              "choice_id": "ZHOU_C09_A",
+              "label": "发句风小了",
+              "tone": "quiet_warm",
+              "sets_flags": ["ep_sent_wind_note"]
+            },
+            {
+              "choice_id": "ZHOU_C09_B",
+              "label": "带走一只橘",
+              "tone": "tactile_carry",
+              "sets_flags": ["ep_took_tangerine"]
+            },
+            {
+              "choice_id": "ZHOU_C09_C",
+              "label": "留屋坐会儿",
+              "tone": "silent_dignity",
+              "sets_flags": ["ep_stayed_quiet"]
+            }
+          ]
+        },
+        {
+          "beat_id": "ZHOU_EP_08",
+          "beat_type": "dialogue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.0,
+          "speaker_display": "隔壁周叔",
+          "character_voice_key": "zhoushu",
+          "bus": "Voice_Close",
+          "v10_voice_line_id": "v10_zhou_ep_03",
+          "emotion_tag": "warm_short",
+          "line_text": "风小了，出门顺当。",
+          "thought_text": "",
+          "callback_on_flag": "ep_sent_wind_note",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_EP_09",
+          "beat_type": "monologue",
+          "is_breathing_beat": false,
+          "hold_sec": 2.4,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "手机没再催促谁，那些没说完的话就放着吧。",
+          "family_boundary_safe": false,
+          "boundary_skip": false,
+          "boundary_alt_text": "",
+          "boundary_alt_thought": "手机调回响铃，早高峰的车流声刚从路口漫上来。"
+        },
+        {
+          "beat_id": "ZHOU_EP_10",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 3.5,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "一只橘子揣进外套口袋，另一只留在桌上。",
+          "foley_cue": "FOLEY_COAT_POCKET_RUSTLE",
+          "tactile_prop": "tangerine_pair",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_EP_11",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 4.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "窗台照进一道浅光，刚好落在没撕完的旧挂历上。",
+          "foley_cue": "FOLEY_MORNING_ROOM_TONE",
+          "family_boundary_safe": true
+        },
+        {
+          "beat_id": "ZHOU_EP_12",
+          "beat_type": "breathing",
+          "is_breathing_beat": true,
+          "hold_sec": 5.0,
+          "speaker_display": "",
+          "line_text": "",
+          "thought_text": "门轻合上，屋里给明天留着一份。",
+          "foley_cue": "FOLEY_DOOR_CLOSE_MORNING_AIR",
+          "family_boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

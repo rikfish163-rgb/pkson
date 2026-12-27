@@ -1,0 +1,68 @@
+{
+  "schema": "pkson.v10.companion_album.v1",
+  "companion_id": "zhen",
+  "speaker_branch_id": "azhen",
+  "display_name": "阿珍",
+  "role_tag": "巷口夜粥摊店主",
+  "signature_prop_glb": "res://assets/models/v10/red_plastic_stool_3d.glb",
+  "family_boundary_safe": true,
+  "entries": [
+    {
+      "entry_id": "album_zhen_01_rain_tarp",
+      "unlock_act": "prologue",
+      "unlock_trigger": "prologue_porridge_steam",
+      "title": "塑料雨棚下的白气",
+      "memory_text": "深夜十一点收摊前，她留了最后半勺稠米汤。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "album_zhen_02_muted_group",
+      "unlock_act": "act1",
+      "unlock_trigger": "wechat_azhen_unread_ok",
+      "title": "不催回复的语音",
+      "memory_text": "她发完语音就去洗锅，没问怎么还没回。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "album_zhen_03_red_stool",
+      "unlock_act": "act2",
+      "unlock_trigger": "act2_outage_red_stool",
+      "title": "擦干的红塑料凳",
+      "memory_text": "停电时她把干凳子往棚里推了推，只说坐着等雨小。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "album_zhen_04_wind_chime",
+      "unlock_act": "act2",
+      "unlock_trigger": "act2_wind_chime_sponge",
+      "title": "包着海绵的旧风铃",
+      "memory_text": "她用洗碗海绵把檐角风铃裹住，夜里风大也不叮当响。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "album_zhen_05_quiet_nod",
+      "unlock_act": "act3",
+      "unlock_trigger": "act3_zhen_quiet_visit",
+      "title": "不用开口的招呼",
+      "memory_text": "隔着热气点个头就算打过招呼，谁也不勉强谁多说。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "album_zhen_06_sweet_bun",
+      "unlock_act": "act4",
+      "unlock_trigger": "act4_zhen_morning_bun",
+      "title": "刚出锅的豆沙甜包",
+      "memory_text": "周一早上她挑了个大的装进纸袋，说中午热了吃。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "album_zhen_07_drying_cloth",
+      "unlock_act": "epilogue",
+      "unlock_trigger": "epilogue_zhen_morning_sun",
+      "title": "凳脚旁晒干的抹布",
+      "memory_text": "雨停后她把抹布搭在铝锅边晒着，摊位又亮堂了。",
+      "boundary_safe": true
+    }
+  ],
+  "epilogue_postscript": "她从不打听你昨晚为什么没睡好，只记得你喜欢甜的，也记得你不爱吵。"
+}

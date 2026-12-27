@@ -1,0 +1,119 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_05_morning_open_window",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_05_entry_01",
+      "trigger_state": "entry",
+      "text": "风从窗缝挤进来，先在屋里走走。",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_entry_02",
+      "trigger_state": "entry",
+      "text": "早上不急着出门，窗台刚晒暖。",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_entry_03",
+      "trigger_state": "entry",
+      "text": "屋里亮了一截，桌边东西都在。",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_idle_01",
+      "trigger_state": "idle_12s",
+      "text": "铝窗插销还留着一点昨夜潮气。",
+      "duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_idle_02",
+      "trigger_state": "idle_12s",
+      "text": "青釉杯口还冒着细细的白气。",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_idle_03",
+      "trigger_state": "idle_12s",
+      "text": "晾衣杆上的白布被风鼓起一角。",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_post_01",
+      "trigger_state": "post_inspect",
+      "text": "手边还有别的小物件，慢慢看。",
+      "duration_sec": 3.8,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_post_02",
+      "trigger_state": "post_inspect",
+      "text": "多停一会儿，太阳正往桌角挪。",
+      "duration_sec": 3.8,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_post_03",
+      "trigger_state": "post_inspect",
+      "text": "绿萝那片新叶，凑近看卷着边。",
+      "duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_tray_01",
+      "trigger_state": "tray_hint",
+      "text": "收音机里正念着早间转晴天气。",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_tray_02",
+      "trigger_state": "tray_hint",
+      "text": "折角信封和蜡印，可以拿近看看。",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_tray_03",
+      "trigger_state": "tray_hint",
+      "text": "想翻翻旧消息或手账，随时都行。",
+      "duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_doorway_01",
+      "trigger_state": "doorway_ready",
+      "text": "包拎在手里了，想出门随时走。",
+      "duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_doorway_02",
+      "trigger_state": "doorway_ready",
+      "text": "水还有半杯，再站会儿也不迟。",
+      "duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_pause_01",
+      "trigger_state": "quiet_pause",
+      "text": "什么都不做，听一会儿风也挺好。",
+      "duration_sec": 4.8,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_pause_02",
+      "trigger_state": "quiet_pause",
+      "text": "灰尘在光柱里慢吞吞地打着转。",
+      "duration_sec": 4.8,
+      "family_boundary_safe": true
+    }
+  ]
+}

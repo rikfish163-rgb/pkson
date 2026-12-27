@@ -1,0 +1,342 @@
+{
+  "schema": "pkson.v10.diary_reflections.v1",
+  "pack_id": "diary_reflections_pack_b",
+  "act_scope": [
+    "act2",
+    "act3",
+    "act4"
+  ],
+  "description": "30 intimate first-person journal reflection entries unlocked by Act II-IV actions (blackout warmth, accepting care without debt, boundary dignity, Monday morning calm).",
+  "entries": [
+    {
+      "entry_id": "diary_b_01",
+      "act_id": "act2",
+      "theme": "blackout_warmth",
+      "unlock_flag": "blackout_light_phone",
+      "time_label": "周六 · 19:45",
+      "title": "灯灭那一下",
+      "subtitle": "整栋楼突然静了半拍。",
+      "thought_text": "冰箱停转以后，才听见雨点打在雨棚上这么密。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_02",
+      "act_id": "act2",
+      "theme": "blackout_warmth",
+      "unlock_flag": "balcony_fog_wiped",
+      "time_label": "周六 · 19:48",
+      "title": "窗上的巴掌印",
+      "subtitle": "擦开一块，刚好看见对面。",
+      "thought_text": "玻璃上很快又蒙起白汽，但那盏小应急灯还在亮。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_03",
+      "act_id": "act2",
+      "theme": "blackout_warmth",
+      "unlock_flag": "balcony_fog_untouched",
+      "time_label": "周六 · 19:48",
+      "title": "没擦的那面窗",
+      "subtitle": "水汽把黄灯晕成一团。",
+      "thought_text": "看不清对面是谁在晾衣服，只听见竹竿轻轻碰了两下。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_04",
+      "act_id": "act2",
+      "theme": "blackout_warmth",
+      "unlock_flag": "chen_garlic_taken",
+      "time_label": "周六 · 19:52",
+      "title": "门缝边的两瓣蒜",
+      "subtitle": "陈阿婆手脚比我还麻利。",
+      "thought_text": "没留什么话，红网袋在楼梯灯亮起前就放稳了。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_05",
+      "act_id": "act2",
+      "theme": "blackout_warmth",
+      "unlock_flag": "zhou_note_kept",
+      "time_label": "周六 · 19:54",
+      "title": "旧挂历背面",
+      "subtitle": "铅笔字写得很大，不难认。",
+      "thought_text": "风大，衣服往里收。压在杯底时纸边还有点潮。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_06",
+      "act_id": "act2",
+      "theme": "blackout_warmth",
+      "unlock_flag": "zhou_note_returned",
+      "time_label": "周六 · 19:56",
+      "title": "塞回去的纸条",
+      "subtitle": "翻面写了三个字：风小了。",
+      "thought_text": "不用敲门也不用寒暄，纸角露在门缝外头就够了。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_07",
+      "act_id": "act2",
+      "theme": "blackout_warmth",
+      "unlock_flag": "peng_shook_umbrella",
+      "time_label": "周六 · 19:58",
+      "title": "楼道口的甩伞声",
+      "subtitle": "收音机里正报晚间路况。",
+      "thought_text": "彭哥甩干雨水往里走，顺手把楼梯口那盏坏灯拍亮。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_08",
+      "act_id": "act2",
+      "theme": "blackout_warmth",
+      "unlock_flag": "power_back",
+      "time_label": "周六 · 20:02",
+      "title": "跳闸声之后",
+      "subtitle": "空调滴水声重新接上了。",
+      "thought_text": "灯全亮的一瞬间有点晃眼，反而怀念刚才那二十分钟。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_09",
+      "act_id": "act3",
+      "theme": "care_without_debt",
+      "unlock_flag": "door_umbrella_seen",
+      "time_label": "周日 · 17:40",
+      "title": "擦干的伞",
+      "subtitle": "伞柄朝外，扣带系得紧。",
+      "thought_text": "昨晚靠在门框滴水的伞，今天被谁顺手擦了一遍。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_10",
+      "act_id": "act3",
+      "theme": "care_without_debt",
+      "unlock_flag": "door_tin_seen",
+      "time_label": "周日 · 17:45",
+      "title": "门把上的甜馒头",
+      "subtitle": "塑料袋系了个活结，还好解。",
+      "thought_text": "阿珍没问我吃没吃晚饭，只说面发多了，放着别坏。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_11",
+      "act_id": "act3",
+      "theme": "care_without_debt",
+      "unlock_flag": "door_bowl_qiao_seen",
+      "time_label": "周日 · 17:52",
+      "title": "粗瓷碗还烫手",
+      "subtitle": "碗底垫了张折起来的餐巾纸。",
+      "thought_text": "乔乔说顺手盛的，不用急着洗碗送回去，明天再说。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_12",
+      "act_id": "act3",
+      "theme": "care_without_debt",
+      "unlock_flag": "pickup_slip_seen",
+      "time_label": "周日 · 18:05",
+      "title": "快递柜取件码",
+      "subtitle": "小顾多买了一盒热敷贴。",
+      "thought_text": "留言写着放一楼柜子，不用下楼碰面，顺路拿就行。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_13",
+      "act_id": "act3",
+      "theme": "care_without_debt",
+      "unlock_flag": "voice_finished",
+      "time_label": "周日 · 18:12",
+      "title": "听完的那几秒",
+      "subtitle": "语音末尾只有一点风声。",
+      "thought_text": "以前总想立刻回一句谢谢，今天先把它放进心里吃口饭。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_14",
+      "act_id": "act3",
+      "theme": "care_without_debt",
+      "unlock_flag": "voice_paused",
+      "time_label": "周日 · 18:18",
+      "title": "停在第六秒",
+      "subtitle": "没听完也没关系，明天还在。",
+      "thought_text": "指腹松开屏幕，声音停在刚好够我喘口气的那个地方。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_15",
+      "act_id": "act3",
+      "theme": "care_without_debt",
+      "unlock_flag": "door_bowl_self_seen",
+      "time_label": "周日 · 18:25",
+      "title": "留给明天的半份",
+      "subtitle": "保鲜盒盖子按出咔哒一声。",
+      "thought_text": "不用证明自己多能扛，先让明早的胃少挨十分钟饿。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_16",
+      "act_id": "act2",
+      "theme": "boundary_dignity",
+      "unlock_flag": "stair_kept_quiet",
+      "time_label": "周六 · 20:00",
+      "title": "楼梯间坐一会儿",
+      "subtitle": "不说话也能算在一起。",
+      "thought_text": "小顾坐在下面两级台阶，各自看各自的鞋尖，没人催。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_17",
+      "act_id": "act2",
+      "theme": "boundary_dignity",
+      "unlock_flag": "family_boundary_locked",
+      "time_label": "周六 · 20:10",
+      "title": "门锁转了两圈",
+      "subtitle": "屋里只留这一盏台灯。",
+      "thought_text": "今晚不想接的语音一条也没点开，安静得刚刚好。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_18",
+      "act_id": "act3",
+      "theme": "boundary_dignity",
+      "unlock_flag": "phone_face_down",
+      "time_label": "周日 · 18:40",
+      "title": "扣在桌角的手机",
+      "subtitle": "屏幕朝下，震动听着闷闷的。",
+      "thought_text": "未读红点在背面亮了又暗，我先把这碗热汤喝完。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_19",
+      "act_id": "act3",
+      "theme": "boundary_dignity",
+      "unlock_flag": "gu_lock_voice_heard",
+      "time_label": "周日 · 18:55",
+      "title": "一楼的灯还亮着",
+      "subtitle": "不想说话也行，我在一楼。",
+      "thought_text": "没追问为什么不回消息，只留了一个随时能下楼的台阶。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_20",
+      "act_id": "act4",
+      "theme": "boundary_dignity",
+      "unlock_flag": "qiao_boundary_kept",
+      "time_label": "周日 · 21:30",
+      "title": "送到电梯口",
+      "subtitle": "我送到这儿，剩下的你来。",
+      "thought_text": "门合上之前没再多客套，手里的婴儿车刚好推进电梯。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_21",
+      "act_id": "act4",
+      "theme": "boundary_dignity",
+      "unlock_flag": "a4_remember_quiet",
+      "time_label": "周日 · 22:15",
+      "title": "站在门边没敲",
+      "subtitle": "有些关心不用当面递出去。",
+      "thought_text": "把东西放在门外矮凳上，转身回屋时脚步反而轻了。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_22",
+      "act_id": "act4",
+      "theme": "boundary_dignity",
+      "unlock_flag": "fold_note_silent",
+      "time_label": "周日 · 22:40",
+      "title": "不署名的便签",
+      "subtitle": "写完折好，压在花盆边。",
+      "thought_text": "对方知道也好，不知道也罢，风吹不走这句谢谢就行。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_23",
+      "act_id": "act4",
+      "theme": "monday_morning_calm",
+      "unlock_flag": "gesture_flowerpot_note",
+      "time_label": "周一 · 07:12",
+      "title": "阳台绿萝的新叶",
+      "subtitle": "雨停以后，叶尖还挂着水。",
+      "thought_text": "白塑料盆底垫着碎瓷片，稳稳当当挨过了一夜大风。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_24",
+      "act_id": "act4",
+      "theme": "monday_morning_calm",
+      "unlock_flag": "warm_water_poured_lamp_on",
+      "time_label": "周一 · 07:20",
+      "title": "早上的第一杯水",
+      "subtitle": "水壶刚跳闸，杯壁温温的。",
+      "thought_text": "不用等工作消息催醒，自己先喝一口热的再开电脑。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_25",
+      "act_id": "act4",
+      "theme": "monday_morning_calm",
+      "unlock_flag": "sunset_photo_sent_quietly",
+      "time_label": "周一 · 07:28",
+      "title": "没修图的晚霞",
+      "subtitle": "发出去时没加任何表情。",
+      "thought_text": "天边那条橘红刚好落在楼顶天线旁，拍下来算作交代。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_26",
+      "act_id": "act4",
+      "theme": "monday_morning_calm",
+      "unlock_flag": "stool_righted_windchime_wrapped",
+      "time_label": "周一 · 07:35",
+      "title": "裹着海绵的风铃",
+      "subtitle": "风再大也只是闷闷响一声。",
+      "thought_text": "小板凳扶正放回门边，楼道里一下子干净了许多。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_27",
+      "act_id": "act4",
+      "theme": "monday_morning_calm",
+      "unlock_flag": "paper_folded_and_stamped",
+      "time_label": "周一 · 07:42",
+      "title": "盖好章的折纸",
+      "subtitle": "字不多，叠成方块装进口袋。",
+      "thought_text": "周末留下的零碎事全夹在里面，出门摸得到厚度。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_28",
+      "act_id": "act4",
+      "theme": "monday_morning_calm",
+      "unlock_flag": "montage_02_rain_to_morning_window",
+      "time_label": "周一 · 07:48",
+      "title": "推开朝东那扇窗",
+      "subtitle": "楼下早点摊已经掀开蒸笼。",
+      "thought_text": "空气里有潮湿的树叶味，周五晚上那场雨终于算过去了。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_29",
+      "act_id": "act4",
+      "theme": "monday_morning_calm",
+      "unlock_flag": "keepsake_morning_cup_fallback",
+      "time_label": "周一 · 07:55",
+      "title": "空桌面上的水杯",
+      "subtitle": "哪怕什么也没留，水还是热的。",
+      "thought_text": "没收任何纸条和回礼，但周一早上的胃口比周五好一些。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "diary_b_30",
+      "act_id": "act4",
+      "theme": "monday_morning_calm",
+      "unlock_flag": "finale_free_stay_ready",
+      "time_label": "周一 · 08:00",
+      "title": "拿上钥匙出门",
+      "subtitle": "门锁合上的声音很轻。",
+      "thought_text": "不用急着把所有事一次想明白，先把今天过到下班。",
+      "family_boundary_safe": true
+    }
+  ]
+}

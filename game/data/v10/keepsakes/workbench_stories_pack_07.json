@@ -1,0 +1,81 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_07",
+  "stories": [
+    {
+      "model_id": "folded_towels_3d",
+      "glb_path": "res://assets/models/v10/folded_towels_3d.glb",
+      "title": "晒干的棉毛巾",
+      "subtitle": "叠好放在床尾，带着阳台的太阳味",
+      "origin_scene": "scene_06_rainy_balcony_pothos",
+      "tactile_weight": "轻而蓬松，棉线里还留着晒后的暖气",
+      "angle_notes": {
+        "front": "米白和淡青两层叠得齐整，边上织着一道砖红细纹。",
+        "side": "折角处微微鼓起，是刚从竹竿上收下来还没压实的样子。",
+        "back": "最下层露出一小截棉绳挂环，洗得有些发软。"
+      },
+      "carryout_phrase": "洗完澡不用摸黑找干毛巾了。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "enamel_teacup_set_3d",
+      "glb_path": "res://assets/models/v10/enamel_teacup_set_3d.glb",
+      "title": "红边搪瓷茶杯",
+      "subtitle": "老式奶白瓷釉，倒进乌龙茶不烫嘴",
+      "origin_scene": "scene_04_dusk_doorway_kitchen",
+      "tactile_weight": "薄铁胎压手轻，杯壁很快透出温热",
+      "angle_notes": {
+        "front": "卷边一圈暗红釉色，茶面浮着浅浅的琥珀光。",
+        "side": "扁弯的杯耳贴合食指，端起来刚好留出散热缝。",
+        "back": "底碟边缘有圈细细的红线，搁在木桌上不会留水印。"
+      },
+      "carryout_phrase": "先泡半杯热的，放温再喝。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "bamboo_clothes_pole_3d",
+      "glb_path": "res://assets/models/v10/bamboo_clothes_pole_3d.glb",
+      "title": "老阳台撑衣杆",
+      "subtitle": "下雨前挑回衣架，靠在防盗窗角",
+      "origin_scene": "scene_06_rainy_balcony_pothos",
+      "tactile_weight": "细长借力，竹节磨得滑手不扎人",
+      "angle_notes": {
+        "front": "顶端两只小竹叉张开，挂衣架铁钩刚好卡稳。",
+        "side": "中段竹节泛着淡蜜色，是被雨水淋过又晒干的旧痕。",
+        "back": "握柄一头绕过细麻绳，靠在墙边时不会滑倒。"
+      },
+      "carryout_phrase": "起风了，先把外面的衣服收进来。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "home_slippers_3d",
+      "glb_path": "res://assets/models/v10/home_slippers_3d.glb",
+      "title": "棉线居家拖鞋",
+      "subtitle": "进门换掉湿鞋，脚底终于踩实",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "软底贴脚，踩在瓷砖上几乎没有声响",
+      "angle_notes": {
+        "front": "燕麦色针织鞋面微微敞着，一左一右偏出自然的步角。",
+        "side": "焦糖色软底厚实防滑，鞋口卷边挡住夜里的凉风。",
+        "back": "后跟缝着小小的砖红布标，穿久了已经贴合脚型。"
+      },
+      "carryout_phrase": "脱掉湿鞋，屋里这一步慢一点。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "osmanthus_jar_3d",
+      "glb_path": "res://assets/models/v10/osmanthus_jar_3d.glb",
+      "title": "干桂花玻璃罐",
+      "subtitle": "拧开软木塞，秋天留了一小勺香",
+      "origin_scene": "scene_08_midnight_kitchen_corner",
+      "tactile_weight": "厚玻璃瓶身冰凉，晃动时有细碎沙沙声",
+      "angle_notes": {
+        "front": "透亮玻璃里堆满金黄干桂花，细碎花蒂看得清清楚楚。",
+        "side": "瓶口绕着两圈麻绳，垂着一张没写字的牛皮小吊牌。",
+        "back": "锥形软木塞按得紧实，留住了去年十月的甜味。"
+      },
+      "carryout_phrase": "煮水时捏一点，屋里就暖了。",
+      "family_boundary_safe": true
+    }
+  ]
+}

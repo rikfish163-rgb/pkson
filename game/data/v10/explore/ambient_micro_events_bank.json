@@ -1,0 +1,487 @@
+{
+  "schema": "pkson.v10.ambient_micro_events.v1",
+  "bank_id": "ambient_micro_events_bank",
+  "description": "48 gentle non-intrusive living-world micro-events across scene_00..scene_09",
+  "events": [
+    {
+      "event_id": "me_01",
+      "scene_id": "scene_00_title_warm_window",
+      "sfx_id": "sfx_glass_wipe",
+      "whisper_text": "窗玻璃上浮起一层薄雾",
+      "boundary_safe": true,
+      "min_idle_sec": 14.0,
+      "cooldown_sec": 60.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_02",
+      "scene_id": "scene_00_title_warm_window",
+      "sfx_id": "sfx_water_pour",
+      "whisper_text": "热水壶自己跳了保温",
+      "boundary_safe": true,
+      "min_idle_sec": 18.0,
+      "cooldown_sec": 75.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_03",
+      "scene_id": "scene_00_title_warm_window",
+      "sfx_id": "sfx_paper_rustle",
+      "whisper_text": "窗台那张车票轻轻翻面",
+      "boundary_safe": true,
+      "min_idle_sec": 22.0,
+      "cooldown_sec": 80.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_04",
+      "scene_id": "scene_00_title_warm_window",
+      "sfx_id": "sfx_ceramic_tap",
+      "whisper_text": "晾凉的杯壁轻轻缩响",
+      "boundary_safe": true,
+      "min_idle_sec": 20.0,
+      "cooldown_sec": 70.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_05",
+      "scene_id": "scene_00_title_warm_window",
+      "sfx_id": "sfx_phone_flip_wood",
+      "whisper_text": "桌角手机屏幕亮了一瞬",
+      "boundary_safe": true,
+      "min_idle_sec": 26.0,
+      "cooldown_sec": 90.0,
+      "unread_wechat_trigger": "wc_guning_low_pressure"
+    },
+    {
+      "event_id": "me_06",
+      "scene_id": "scene_01_rain_commute_store",
+      "sfx_id": "sfx_bag_crinkle",
+      "whisper_text": "塑料袋被门口风带响",
+      "boundary_safe": true,
+      "min_idle_sec": 14.0,
+      "cooldown_sec": 55.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_07",
+      "scene_id": "scene_01_rain_commute_store",
+      "sfx_id": "sfx_ceramic_tap",
+      "whisper_text": "关东煮纸杯碰了一下",
+      "boundary_safe": true,
+      "min_idle_sec": 18.0,
+      "cooldown_sec": 65.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_08",
+      "scene_id": "scene_01_rain_commute_store",
+      "sfx_id": "sfx_switch_click",
+      "whisper_text": "冰柜压缩机停了下来",
+      "boundary_safe": true,
+      "min_idle_sec": 20.0,
+      "cooldown_sec": 75.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_09",
+      "scene_id": "scene_01_rain_commute_store",
+      "sfx_id": "sfx_paper_rustle",
+      "whisper_text": "小票从打印口滑出来",
+      "boundary_safe": true,
+      "min_idle_sec": 16.0,
+      "cooldown_sec": 60.0,
+      "unread_wechat_trigger": "thread_convenience_store_receipt"
+    },
+    {
+      "event_id": "me_10",
+      "scene_id": "scene_01_rain_commute_store",
+      "sfx_id": "sfx_glass_wipe",
+      "whisper_text": "雨滴顺着橱窗玻璃滑落",
+      "boundary_safe": true,
+      "min_idle_sec": 24.0,
+      "cooldown_sec": 85.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_11",
+      "scene_id": "scene_02_apt_night_desk",
+      "sfx_id": "sfx_lamp_click",
+      "whisper_text": "老台灯灯丝轻嗡一声",
+      "boundary_safe": true,
+      "min_idle_sec": 15.0,
+      "cooldown_sec": 65.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_12",
+      "scene_id": "scene_02_apt_night_desk",
+      "sfx_id": "sfx_paper_rustle",
+      "whisper_text": "便签角被穿堂风掀起",
+      "boundary_safe": true,
+      "min_idle_sec": 18.0,
+      "cooldown_sec": 70.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_13",
+      "scene_id": "scene_02_apt_night_desk",
+      "sfx_id": "sfx_radio_tune",
+      "whisper_text": "收音机飘过半句夜话",
+      "boundary_safe": true,
+      "min_idle_sec": 22.0,
+      "cooldown_sec": 80.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_14",
+      "scene_id": "scene_02_apt_night_desk",
+      "sfx_id": "sfx_phone_flip_wood",
+      "whisper_text": "手机在木桌轻震了一下",
+      "boundary_safe": true,
+      "min_idle_sec": 25.0,
+      "cooldown_sec": 90.0,
+      "unread_wechat_trigger": "thread_project_late_revision"
+    },
+    {
+      "event_id": "me_15",
+      "scene_id": "scene_02_apt_night_desk",
+      "sfx_id": "sfx_tangerine_peel",
+      "whisper_text": "桌上橘子散开一点清味",
+      "boundary_safe": true,
+      "min_idle_sec": 20.0,
+      "cooldown_sec": 75.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_16",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "sfx_id": "sfx_switch_click",
+      "whisper_text": "声控灯隔了半拍亮起",
+      "boundary_safe": true,
+      "min_idle_sec": 14.0,
+      "cooldown_sec": 55.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_17",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "sfx_id": "sfx_bag_crinkle",
+      "whisper_text": "楼上邻居拎菜上楼去",
+      "boundary_safe": true,
+      "min_idle_sec": 19.0,
+      "cooldown_sec": 70.0,
+      "unread_wechat_trigger": "thread_zhoushu_upstairs"
+    },
+    {
+      "event_id": "me_18",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "sfx_id": "sfx_water_pour",
+      "whisper_text": "雨棚积水顺着铁皮滴落",
+      "boundary_safe": true,
+      "min_idle_sec": 16.0,
+      "cooldown_sec": 60.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_19",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "sfx_id": "sfx_paper_rustle",
+      "whisper_text": "门缝塞进一张水电通知",
+      "boundary_safe": true,
+      "min_idle_sec": 24.0,
+      "cooldown_sec": 85.0,
+      "unread_wechat_trigger": "thread_old_building_group"
+    },
+    {
+      "event_id": "me_20",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "sfx_id": "sfx_lamp_click",
+      "whisper_text": "应急灯电池稳稳亮着",
+      "boundary_safe": true,
+      "min_idle_sec": 21.0,
+      "cooldown_sec": 75.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_21",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "sfx_id": "sfx_water_pour",
+      "whisper_text": "锅里白粥咕嘟冒了个泡",
+      "boundary_safe": true,
+      "min_idle_sec": 15.0,
+      "cooldown_sec": 60.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_22",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "sfx_id": "sfx_ceramic_tap",
+      "whisper_text": "粗陶碗摞放时轻响一声",
+      "boundary_safe": true,
+      "min_idle_sec": 18.0,
+      "cooldown_sec": 65.0,
+      "unread_wechat_trigger": "thread_azhen_porridge"
+    },
+    {
+      "event_id": "me_23",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "sfx_id": "sfx_bag_crinkle",
+      "whisper_text": "刚买的青菜袋落到台面",
+      "boundary_safe": true,
+      "min_idle_sec": 20.0,
+      "cooldown_sec": 75.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_24",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "sfx_id": "sfx_switch_click",
+      "whisper_text": "灶台火苗拧小了一格",
+      "boundary_safe": true,
+      "min_idle_sec": 22.0,
+      "cooldown_sec": 80.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_25",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "sfx_id": "sfx_tangerine_peel",
+      "whisper_text": "姜片切开飘出一点辛香",
+      "boundary_safe": true,
+      "min_idle_sec": 25.0,
+      "cooldown_sec": 85.0,
+      "unread_wechat_trigger": "wc_qiaoqiao_caregiver"
+    },
+    {
+      "event_id": "me_26",
+      "scene_id": "scene_05_morning_open_window",
+      "sfx_id": "sfx_glass_wipe",
+      "whisper_text": "推开半扇窗，早风进来",
+      "boundary_safe": true,
+      "min_idle_sec": 14.0,
+      "cooldown_sec": 60.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_27",
+      "scene_id": "scene_05_morning_open_window",
+      "sfx_id": "sfx_ceramic_tap",
+      "whisper_text": "豆浆杯沿还有点烫手",
+      "boundary_safe": true,
+      "min_idle_sec": 18.0,
+      "cooldown_sec": 70.0,
+      "unread_wechat_trigger": "wechat_soy_milk_regulars"
+    },
+    {
+      "event_id": "me_28",
+      "scene_id": "scene_05_morning_open_window",
+      "sfx_id": "sfx_radio_tune",
+      "whisper_text": "楼下老人收音机正报时",
+      "boundary_safe": true,
+      "min_idle_sec": 21.0,
+      "cooldown_sec": 75.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_29",
+      "scene_id": "scene_05_morning_open_window",
+      "sfx_id": "sfx_paper_rustle",
+      "whisper_text": "日历翻过去露出一角白",
+      "boundary_safe": true,
+      "min_idle_sec": 24.0,
+      "cooldown_sec": 85.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_30",
+      "scene_id": "scene_05_morning_open_window",
+      "sfx_id": "sfx_phone_flip_wood",
+      "whisper_text": "清晨群里跳出一条语音",
+      "boundary_safe": true,
+      "min_idle_sec": 27.0,
+      "cooldown_sec": 90.0,
+      "unread_wechat_trigger": "thread_chen_apo"
+    },
+    {
+      "event_id": "me_31",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "sfx_id": "sfx_water_pour",
+      "whisper_text": "绿萝叶尖滴下一颗水珠",
+      "boundary_safe": true,
+      "min_idle_sec": 15.0,
+      "cooldown_sec": 60.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_32",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "sfx_id": "sfx_bag_crinkle",
+      "whisper_text": "晾着的衬衫袖口晃了晃",
+      "boundary_safe": true,
+      "min_idle_sec": 19.0,
+      "cooldown_sec": 70.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_33",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "sfx_id": "sfx_ceramic_tap",
+      "whisper_text": "花盆托盘接满了一小圈",
+      "boundary_safe": true,
+      "min_idle_sec": 22.0,
+      "cooldown_sec": 75.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_34",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "sfx_id": "sfx_tangerine_peel",
+      "whisper_text": "湿气里混着泥土与橘味",
+      "boundary_safe": true,
+      "min_idle_sec": 24.0,
+      "cooldown_sec": 85.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_35",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "sfx_id": "sfx_phone_flip_wood",
+      "whisper_text": "阳台小桌手机屏亮起",
+      "boundary_safe": true,
+      "min_idle_sec": 26.0,
+      "cooldown_sec": 90.0,
+      "unread_wechat_trigger": "wc_college_dazi_group"
+    },
+    {
+      "event_id": "me_36",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "sfx_id": "sfx_switch_click",
+      "whisper_text": "自提柜格门咔哒弹开了",
+      "boundary_safe": true,
+      "min_idle_sec": 15.0,
+      "cooldown_sec": 60.0,
+      "unread_wechat_trigger": "thread_delivery_and_locker"
+    },
+    {
+      "event_id": "me_37",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "sfx_id": "sfx_paper_rustle",
+      "whisper_text": "快递单边角被风吹响",
+      "boundary_safe": true,
+      "min_idle_sec": 18.0,
+      "cooldown_sec": 65.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_38",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "sfx_id": "sfx_bag_crinkle",
+      "whisper_text": "长椅旁落叶被踩过一声",
+      "boundary_safe": true,
+      "min_idle_sec": 21.0,
+      "cooldown_sec": 75.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_39",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "sfx_id": "sfx_lamp_click",
+      "whisper_text": "巷口路灯闪了一下稳住",
+      "boundary_safe": true,
+      "min_idle_sec": 24.0,
+      "cooldown_sec": 85.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_40",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "sfx_id": "sfx_phone_flip_wood",
+      "whisper_text": "取件码后面跟着新消息",
+      "boundary_safe": true,
+      "min_idle_sec": 27.0,
+      "cooldown_sec": 90.0,
+      "unread_wechat_trigger": "wc_pengge_dependable"
+    },
+    {
+      "event_id": "me_41",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "sfx_id": "sfx_water_pour",
+      "whisper_text": "小锅边缘冒出细密水泡",
+      "boundary_safe": true,
+      "min_idle_sec": 16.0,
+      "cooldown_sec": 65.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_42",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "sfx_id": "sfx_ceramic_tap",
+      "whisper_text": "瓷勺靠在碗沿轻碰一声",
+      "boundary_safe": true,
+      "min_idle_sec": 19.0,
+      "cooldown_sec": 70.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_43",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "sfx_id": "sfx_switch_click",
+      "whisper_text": "冰箱门灯暗下去又亮起",
+      "boundary_safe": true,
+      "min_idle_sec": 22.0,
+      "cooldown_sec": 80.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_44",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "sfx_id": "sfx_bag_crinkle",
+      "whisper_text": "冷冻室馄饨袋轻轻一响",
+      "boundary_safe": true,
+      "min_idle_sec": 25.0,
+      "cooldown_sec": 85.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_45",
+      "scene_id": "scene_09_keepsake_desk_workbench",
+      "sfx_id": "sfx_paper_fold_stamp",
+      "whisper_text": "信封折痕被压平了一点",
+      "boundary_safe": true,
+      "min_idle_sec": 15.0,
+      "cooldown_sec": 65.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_46",
+      "scene_id": "scene_09_keepsake_desk_workbench",
+      "sfx_id": "sfx_lamp_click",
+      "whisper_text": "暖黄工作灯稳稳照着桌面",
+      "boundary_safe": true,
+      "min_idle_sec": 19.0,
+      "cooldown_sec": 75.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_47",
+      "scene_id": "scene_09_keepsake_desk_workbench",
+      "sfx_id": "sfx_paper_rustle",
+      "whisper_text": "明信片边角在光下发暖",
+      "boundary_safe": true,
+      "min_idle_sec": 22.0,
+      "cooldown_sec": 80.0,
+      "unread_wechat_trigger": null
+    },
+    {
+      "event_id": "me_48",
+      "scene_id": "scene_09_keepsake_desk_workbench",
+      "sfx_id": "sfx_phone_flip_wood",
+      "whisper_text": "文件传输助手留着备忘",
+      "boundary_safe": true,
+      "min_idle_sec": 26.0,
+      "cooldown_sec": 90.0,
+      "unread_wechat_trigger": "thread_file_helper_self"
+    }
+  ]
+}

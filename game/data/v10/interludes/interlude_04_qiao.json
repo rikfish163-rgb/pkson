@@ -1,0 +1,326 @@
+{
+  "schema": "pkson.v10.interlude.v1",
+  "interlude_id": "interlude_04_qiao",
+  "route_id": "qiao",
+  "display_title": "粗瓷碗的余温",
+  "bridge_between": [
+    "act2_blackout_encounter",
+    "act3_dusk_care"
+  ],
+  "time_label": "周日 · 17:18",
+  "stage_id": "scene_04_dusk_doorway_kitchen",
+  "lighting_mood": "DUSK_AMBER",
+  "ambience_track_id": "AMB_DUSK_HALLWAY",
+  "family_boundary_safe": true,
+  "beats": [
+    {
+      "beat_id": "INT_QIAO_01",
+      "beat_type": "silence_foley",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "hold_sec": 3.5,
+      "is_silence_beat": true,
+      "stage_action": "傍晚五点刚过，楼道里的声控灯还没亮，斜阳从走廊尽头的纱窗漏进来，落在灰蓝色门垫上。",
+      "tactile_prop": "hallway_doormat",
+      "foley_sfx": [
+        "hallway_breeze_soft"
+      ],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_02",
+      "beat_type": "inner_thought",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "楼梯间飘着南瓜熬软以后的甜味，很淡，贴着墙根散开。",
+      "hold_sec": 2.4,
+      "is_silence_beat": false,
+      "stage_action": "钥匙在指尖转了半圈，还没插进锁孔。",
+      "tactile_prop": "house_keys",
+      "foley_sfx": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_03",
+      "beat_type": "silence_foley",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "hold_sec": 3.0,
+      "is_silence_beat": true,
+      "stage_action": "一只厚壁粗瓷碗稳稳搁在门垫右角，碗盖缝里正冒出细白的热气，底下垫着叠成方块的格子棉布。",
+      "tactile_prop": "coarse_ceramic_bowl",
+      "foley_sfx": [
+        "steam_hiss_subtle"
+      ],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_04",
+      "beat_type": "spoken",
+      "speaker_display": "乔乔",
+      "character_voice_key": "qiaoqiao",
+      "bus": "Voice_Close",
+      "voice_ogg_path": "res://assets/audio/voices/lines/a3_vo_qiao.ogg",
+      "v10_voice_line_id": "v10_int_qiao_01",
+      "emotion_tag": "warm_short",
+      "line_text": "刚盛出来的，趁热端进去。",
+      "thought_text": "",
+      "hold_sec": 2.4,
+      "is_silence_beat": false,
+      "stage_action": "手机屏幕微亮，乔乔几分钟前发来的短语音停在置顶。",
+      "tactile_prop": "phone_voice_bar",
+      "foley_sfx": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_05",
+      "beat_type": "choice",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "hold_sec": 1.5,
+      "is_silence_beat": false,
+      "stage_action": "粗瓷碗沿有点烫，格子棉布折得很厚，刚好能托住两手。",
+      "tactile_prop": "coarse_ceramic_bowl",
+      "foley_sfx": [],
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "INT_QIAO_C01",
+          "label": "双手端进屋",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "int_qiao_carried_in"
+          ]
+        },
+        {
+          "choice_id": "INT_QIAO_C02",
+          "label": "先暖暖指尖",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "int_qiao_warmed_hands"
+          ]
+        },
+        {
+          "choice_id": "INT_QIAO_C03",
+          "label": "门口站会儿",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "int_qiao_paused_door"
+          ]
+        }
+      ]
+    },
+    {
+      "beat_id": "INT_QIAO_06",
+      "beat_type": "silence_foley",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "hold_sec": 3.2,
+      "is_silence_beat": true,
+      "stage_action": "托着棉布把粗瓷碗端上餐桌。屋里还没开灯，碗口的热气顺着傍晚的斜光往上卷。",
+      "tactile_prop": "coarse_ceramic_bowl",
+      "foley_sfx": [
+        "ceramic_set_on_wood",
+        "door_latch_soft"
+      ],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_07",
+      "beat_type": "inner_thought",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "昨晚停电时，阿珍也是这样把热粥直接按到我手里的。",
+      "hold_sec": 2.4,
+      "is_silence_beat": false,
+      "stage_action": "指腹蹭过粗陶碗壁的釉面，粗糙却不扎手。",
+      "tactile_prop": "ceramic_glaze_rim",
+      "foley_sfx": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_08",
+      "beat_type": "spoken",
+      "speaker_display": "阿珍",
+      "character_voice_key": "azhen",
+      "bus": "Voice_Diegetic",
+      "voice_ogg_path": "res://assets/audio/voices/lines/a2_azhen_porridge.ogg",
+      "v10_voice_line_id": "v10_int_qiao_02",
+      "emotion_tag": "practical",
+      "line_text": "凉了就不好喝了，先顾嘴。",
+      "thought_text": "",
+      "hold_sec": 2.4,
+      "is_silence_beat": false,
+      "stage_action": "窗外楼下雨棚边隐约传来阿珍招呼晚归熟客的声音。",
+      "tactile_prop": "open_dusk_window",
+      "foley_sfx": [
+        "distant_pot_ladle"
+      ],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_09",
+      "beat_type": "silence_foley",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "hold_sec": 3.0,
+      "is_silence_beat": true,
+      "stage_action": "拉开餐椅坐下，掀开粗瓷碗盖。金黄的南瓜小米粥表层微微泛光，没有结皮。",
+      "tactile_prop": "ceramic_lid",
+      "foley_sfx": [
+        "ceramic_lid_lift",
+        "chair_scrape_soft"
+      ],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_10",
+      "beat_type": "spoken",
+      "speaker_display": "乔乔",
+      "character_voice_key": "qiaoqiao",
+      "bus": "Voice_Close",
+      "voice_ogg_path": "res://assets/audio/voices/lines/a2_qiaoqiao_bottle.ogg",
+      "v10_voice_line_id": "v10_int_qiao_03",
+      "emotion_tag": "amused_light",
+      "line_text": "不用洗得太急，明天见。",
+      "thought_text": "",
+      "hold_sec": 2.4,
+      "is_silence_beat": false,
+      "stage_action": "短语音尾音轻了一点，像怕吵醒屋里刚睡着的宝宝。",
+      "tactile_prop": "phone_voice_bar",
+      "foley_sfx": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_11",
+      "beat_type": "inner_thought",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "水槽今天是空的，不用先替谁腾出沥水架。",
+      "hold_sec": 2.4,
+      "is_silence_beat": false,
+      "stage_action": "回头看了一眼厨房方向，不锈钢池壁干爽反光。",
+      "tactile_prop": "empty_sink",
+      "foley_sfx": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_12",
+      "beat_type": "silence_foley",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "hold_sec": 3.5,
+      "is_silence_beat": true,
+      "stage_action": "舀起一勺吹了吹，温热顺着喉咙滑下去。手机安静地扣在桌角，没有急着去碰。",
+      "tactile_prop": "ceramic_spoon",
+      "foley_sfx": [
+        "porridge_sip_warm"
+      ],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_13",
+      "beat_type": "inner_thought",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "原来收下一碗热粥，真的可以什么都不用先回。",
+      "hold_sec": 2.6,
+      "is_silence_beat": false,
+      "stage_action": "天色又暗下去一点，桌边暖黄小台灯轻轻亮起。",
+      "tactile_prop": "warm_desk_lamp",
+      "foley_sfx": [
+        "lamp_switch_soft"
+      ],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "INT_QIAO_14",
+      "beat_type": "silence_foley",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "bus": null,
+      "voice_ogg_path": null,
+      "v10_voice_line_id": null,
+      "emotion_tag": null,
+      "line_text": "",
+      "thought_text": "",
+      "hold_sec": 4.0,
+      "is_silence_beat": true,
+      "stage_action": "暖黄灯光照在粗瓷碗沿，格子棉布边角压平在木桌上，傍晚的风从窗缝轻轻吹进来。",
+      "tactile_prop": "folded_plaid_cloth",
+      "foley_sfx": [
+        "dusk_window_breeze"
+      ],
+      "family_boundary_safe": true,
+      "choices": []
+    }
+  ]
+}

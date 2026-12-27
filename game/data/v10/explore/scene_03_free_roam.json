@@ -1,0 +1,524 @@
+{
+  "schema": "pkson.v10.free_roam_scene.v1",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "display_title": "停电老楼道与粥摊",
+  "ambient_mood": "saturday_outage_rain_warm_stall",
+  "entry_whisper": "19:42，楼道声控灯暗了一半。",
+  "guidance_breadcrumb": "摸一摸手边和楼下的动静",
+  "advance_doorway": {
+    "label": "去楼下坐会儿",
+    "min_inspected": 2,
+    "ready_whisper": "雨棚底下还亮着一盏暖白灯。"
+  },
+  "boundary_safe": true,
+  "hotspots": [
+    {
+      "hotspot_id": "sensor_ceiling_light",
+      "canonical_prop_id": "prop_hall_switch",
+      "label": "声控吸顶灯",
+      "hover_whisper": "灯罩里积着去年的飞虫",
+      "anchor_norm": [0.38, 0.18],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_switch_click",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "应急灯亮着，光只够照见台阶。",
+          "inner_thought": "老楼一检修，声控灯总慢半拍。",
+          "state_change": "塑料灯罩闪了一下淡黄余光，随后恢复微亮。",
+          "profile_signal": {
+            "attentive": 0.1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "平时跺两脚才亮，今晚干脆歇了。",
+          "inner_thought": "楼下谁家拉了插线板，嗡嗡响。",
+          "state_change": "远处传来一声微弱的继电器跳闸声。",
+          "profile_signal": {
+            "sensory": 0.1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "暗下来之后，门缝那点光反而清楚。",
+          "inner_thought": "眼睛适应了，墙皮和扶手都能看清。",
+          "state_change": "楼道顶部的冷蓝余晖微微柔化。",
+          "profile_signal": {
+            "settled": 0.15
+          }
+        }
+      },
+      "optional_choices": [
+        {
+          "label": "轻跺一下脚",
+          "response_subtitle": "灯没亮，三楼先应了一声。",
+          "response_thought": "鞋底在水磨石上响得太实诚了。",
+          "unlocks_keepsake": null
+        },
+        {
+          "label": "由它自己暗",
+          "response_subtitle": "摸着墙往下走，也稳当。",
+          "response_thought": "省得惊动刚哄睡孩子的邻居。",
+          "unlocks_keepsake": null
+        }
+      ]
+    },
+    {
+      "hotspot_id": "terrazzo_steps",
+      "canonical_prop_id": "prop_terrazzo_steps",
+      "label": "水磨石台阶",
+      "hover_whisper": "中间那块踩得发亮",
+      "anchor_norm": [0.22, 0.64],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_phone_flip_wood",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "台阶边角磨圆了，沾着一点湿泥。",
+          "inner_thought": "九十年代的水磨石，雨天有点滑。",
+          "state_change": "鞋底试探着蹭过石面，发出轻沙声。",
+          "profile_signal": {
+            "grounded": 0.1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "二楼转角那级最矮，走惯了不用看。",
+          "inner_thought": "以前拎重东西上来，总在这喘口气。",
+          "state_change": "台阶微小的反光随视角微微移动。",
+          "profile_signal": {
+            "memory": 0.1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "楼下飘上来的米汤味停在脚边。",
+          "inner_thought": "冷石头上居然也不觉得那么凉了。",
+          "state_change": "一缕白汽从楼梯井下方轻轻飘上来。",
+          "profile_signal": {
+            "warmth": 0.1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "chen_apo_door",
+      "canonical_prop_id": "prop_chen_apo_door",
+      "label": "陈阿婆木门",
+      "hover_whisper": "门缝底下透出黄光",
+      "anchor_norm": [0.30, 0.69],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_switch_click",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "门虚掩着半寸，里头点了应急蜡烛。",
+          "inner_thought": "陈阿婆怕黑，停电时总把门留条缝。",
+          "state_change": "门底那道暖黄光带轻轻晃了晃。",
+          "profile_signal": {
+            "neighbor_care": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "里头传出收音机和摇蒲扇的声音。",
+          "inner_thought": "她耳背，电视和广播都开得偏大。",
+          "state_change": "木门内侧传来一声极轻的木椅挪动声。",
+          "profile_signal": {
+            "neighbor_care": 0.15
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "“慢点走啊，扶着墙。”",
+          "inner_thought": "不用进门，知道里头有人应着就够了。",
+          "state_change": "门缝里的蜡烛光稳稳定住，不再摇晃。",
+          "profile_signal": {
+            "warmth": 0.15
+          }
+        }
+      },
+      "optional_choices": [
+        {
+          "label": "敲两下门板",
+          "response_subtitle": "“电筒借你？”里头立马问。",
+          "response_thought": "她连手电都一直摆在玄关鞋柜上。",
+          "unlocks_keepsake": "keepsake_act2_apo_flashlight"
+        },
+        {
+          "label": "隔门应一声",
+          "response_subtitle": "“阿婆我下楼转转。”“早点上来。”",
+          "response_thought": "老邻居之间，这样打个招呼刚刚好。",
+          "unlocks_keepsake": null
+        }
+      ]
+    },
+    {
+      "hotspot_id": "green_dado_utility_box",
+      "canonical_prop_id": "prop_utility_box",
+      "label": "绿墙皮电箱",
+      "hover_whisper": "铁皮门扣松了半截",
+      "anchor_norm": [0.14, 0.34],
+      "gesture": "FLIP_FACE",
+      "sfx_id": "sfx_switch_click",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "半截绿油漆墙裙边上，电箱贴着检修条。",
+          "inner_thought": "物业写着今晚八点前抢修完，字都晕了。",
+          "state_change": "铁皮小门轻轻磕回原位，发出清脆一响。",
+          "profile_signal": {
+            "observant": 0.1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "箱底压着一张泛黄的十年前催费单。",
+          "inner_thought": "那会儿电费还是手写复写纸，两毛几一度。",
+          "state_change": "纸角被穿堂风掀动了一下。",
+          "profile_signal": {
+            "memory": 0.1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "绿墙皮虽然掉了漆，摸着倒是干爽。",
+          "inner_thought": "老房子就是这样，毛病多，但也扛得住。",
+          "state_change": "电箱指示灯微弱地闪了一次暗红。",
+          "profile_signal": {
+            "grounded": 0.1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "dripping_umbrella",
+      "canonical_prop_id": "prop_dripping_umbrella",
+      "label": "滴水折叠伞",
+      "hover_whisper": "伞尖正往地上洇水",
+      "anchor_norm": [0.16, 0.50],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_bag_crinkle",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "深蓝折叠伞靠在墙角，往下滴着水珠。",
+          "inner_thought": "刚才上楼忘甩两下，水全积在伞套里。",
+          "state_change": "伞布轻轻一抖，几滴雨水落进地面积水。",
+          "profile_signal": {
+            "tactile": 0.1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "伞骨歪了一根，撑起来总是斜的。",
+          "inner_thought": "去年台风天吹翻过一回，将就用到现在。",
+          "state_change": "伞骨发出极轻的金属回弹声。",
+          "profile_signal": {
+            "grounded": 0.1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "伞柄上还留着刚才握出来的那点体温。",
+          "inner_thought": "等会儿下去买碗热的，伞也不用撑太远。",
+          "state_change": "伞面水迹反出一点楼下摊位的暖光。",
+          "profile_signal": {
+            "warmth": 0.1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "aluminum_stairwell_window",
+      "canonical_prop_id": "prop_rain_window",
+      "label": "铝合金窗",
+      "hover_whisper": "玻璃上挂着一层水雾",
+      "anchor_norm": [0.48, 0.30],
+      "gesture": "WIPE",
+      "sfx_id": "sfx_glass_wipe",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "老式推拉窗卡在半开，雨丝斜着飘进来。",
+          "inner_thought": "外头整片楼都黑着，只有巷口还亮。",
+          "state_change": "玻璃上的水雾被抹开一小道透亮月牙。",
+          "profile_signal": {
+            "sensory": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "窗框铝槽里积了半槽雨水，倒映着白灯。",
+          "inner_thought": "楼下阿珍把摊子往屋檐里又挪了半米。",
+          "state_change": "窗外雨声略微清晰了一瞬。",
+          "profile_signal": {
+            "observant": 0.1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "擦净的那块玻璃，正对着楼下的粥摊。",
+          "inner_thought": "隔着一层雨，看着竟然比楼道里还踏实。",
+          "state_change": "水雾慢慢重新合拢，暖白光晕柔和地散开。",
+          "profile_signal": {
+            "settled": 0.15
+          }
+        }
+      },
+      "optional_choices": [
+        {
+          "label": "擦出一条缝",
+          "response_subtitle": "雨棚底下的红凳子正好落在眼底。",
+          "response_thought": "这会儿去，刚好不用排队。",
+          "unlocks_keepsake": null
+        },
+        {
+          "label": "留着这层雾",
+          "response_subtitle": "雾气里那团暖光晕得更大了。",
+          "response_thought": "模糊一点，反倒不觉得夜太深。",
+          "unlocks_keepsake": null
+        }
+      ]
+    },
+    {
+      "hotspot_id": "azhen_porridge_pot",
+      "canonical_prop_id": "prop_steaming_bowl",
+      "label": "阿珍粥锅",
+      "hover_whisper": "铝锅盖边噗噗冒白气",
+      "anchor_norm": [0.72, 0.49],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "大铝锅坐着煤气灶，米香顺着雨气飘。",
+          "inner_thought": "停电不耽误明火，阿珍的锅一直没凉。",
+          "state_change": "锅盖被挪开两寸，一团浓白蒸汽涌出。",
+          "profile_signal": {
+            "warmth": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "锅边搁着一碟菜脯和半碗切碎的葱花。",
+          "inner_thought": "她记得整条巷子谁不吃香菜，谁要多加姜。",
+          "state_change": "勺子搅动锅底，发出厚实的米浆翻滚声。",
+          "profile_signal": {
+            "neighbor_care": 0.15
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "“停电了？先喝碗热的垫垫。”",
+          "inner_thought": "碗沿烫手，吹两口就能顺顺当当喝下去。",
+          "state_change": "暖白灯泡照亮蒸汽边缘，形成一圈柔光。",
+          "profile_signal": {
+            "warmth": 0.2
+          }
+        }
+      },
+      "optional_choices": [
+        {
+          "label": "盛一碗白粥",
+          "response_subtitle": "“配点菜脯，今天熬得稠。”",
+          "response_thought": "热米汤下肚，整个人一下子就松了。",
+          "unlocks_keepsake": "keepsake_act2_porridge_warmth"
+        },
+        {
+          "label": "只要点热汤",
+          "response_subtitle": "她顺手多舀了半勺米油。",
+          "response_thought": "不占肚子，刚好够暖一暖手心。",
+          "unlocks_keepsake": null
+        },
+        {
+          "label": "站着暖暖手",
+          "response_subtitle": "“随便烤会儿，不买也行。”",
+          "response_thought": "炉火边烘出来的热气比空调舒服得多。",
+          "unlocks_keepsake": null
+        }
+      ]
+    },
+    {
+      "hotspot_id": "red_plastic_stool",
+      "canonical_prop_id": "prop_red_stool",
+      "label": "红塑料矮凳",
+      "hover_whisper": "凳面擦得干干净净",
+      "anchor_norm": [0.60, 0.69],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_phone_flip_wood",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "四条腿踩在湿水泥地上，稳稳当当。",
+          "inner_thought": "大排档同款红矮凳，坐上去膝盖刚好平。",
+          "state_change": "矮凳在雨棚干区挪动了几厘米，发出轻叩声。",
+          "profile_signal": {
+            "grounded": 0.1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "凳面中央有个圆孔，边缘磨出淡淡白痕。",
+          "inner_thought": "前几年夏夜总坐这儿剥毛豆，一坐半宿。",
+          "state_change": "塑料凳腿与水泥地轻轻碰出一声闷响。",
+          "profile_signal": {
+            "memory": 0.1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "坐下来之后，雨声好像退到了棚布外面。",
+          "inner_thought": "不用赶时间，也不用跟谁解释怎么下来了。",
+          "state_change": "雨棚下的暖光圈把凳脚的影子拉得软软的。",
+          "profile_signal": {
+            "settled": 0.15
+          }
+        }
+      },
+      "optional_choices": [
+        {
+          "label": "坐下来歇脚",
+          "response_subtitle": "阿珍把抹布收起来，递过一双筷子。",
+          "response_thought": "矮凳虽低，坐定之后肩膀却先放下来了。",
+          "unlocks_keepsake": null
+        },
+        {
+          "label": "往里挪半步",
+          "response_subtitle": "避开棚边飘进来的细雨丝。",
+          "response_thought": "裤脚总算保住，没再往里洇湿。",
+          "unlocks_keepsake": null
+        }
+      ]
+    },
+    {
+      "hotspot_id": "garlic_mesh_bag",
+      "canonical_prop_id": "prop_veggie_bag",
+      "label": "网兜大蒜",
+      "hover_whisper": "阿婆顺手挂在门把上",
+      "anchor_norm": [0.41, 0.56],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_tangerine_peel",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "红网兜里装了半袋紫皮蒜，干爽饱满。",
+          "inner_thought": "陈阿婆刚才说买多了，让我顺手拿两头。",
+          "state_change": "红网兜轻轻晃动，干蒜皮发出窸窣声。",
+          "profile_signal": {
+            "neighbor_care": 0.1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "有两瓣冒了半厘米绿芽，还挺精神。",
+          "inner_thought": "放窗台水碟里能长出一小撮蒜苗。",
+          "state_change": "指尖剥落一小片紫白色外皮。",
+          "profile_signal": {
+            "tactile": 0.15
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "“蒜你拿两瓣，炒青菜用得着。”",
+          "inner_thought": "手心攥着两瓣蒜，辛香里带着点踏实劲儿。",
+          "state_change": "网兜绳结收紧，贴回木门边沿。",
+          "profile_signal": {
+            "warmth": 0.1
+          }
+        }
+      },
+      "optional_choices": [
+        {
+          "label": "挑两瓣好的",
+          "response_subtitle": "挑了两瓣硬实的，揣进外套口袋。",
+          "response_thought": "明晚煮面顺手拍一瓣，能省不少事。",
+          "unlocks_keepsake": "keepsake_act2_purple_garlic"
+        },
+        {
+          "label": "原样放回去",
+          "response_subtitle": "“阿婆留着自己炒菜吧。”",
+          "response_thought": "顺手替她把网兜往门内侧挂稳了些。",
+          "unlocks_keepsake": null
+        }
+      ]
+    },
+    {
+      "hotspot_id": "awning_rain_tarp",
+      "canonical_prop_id": "prop_awning_tarp",
+      "label": "雨棚边角",
+      "hover_whisper": "积水坠得篷布往下沉",
+      "anchor_norm": [0.86, 0.72],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "蓝白条塑料篷布接住夜雨，边角挂着水帘。",
+          "inner_thought": "雨点砸在篷布上啪啪响，听着倒很安静。",
+          "state_change": "轻点篷布边缘，一串积水顺势滑落地面。",
+          "profile_signal": {
+            "sensory": 0.1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "地上的小水洼碎开一圈圈涟漪，映出暖光。",
+          "inner_thought": "棚里棚外隔着半米，一边湿冷，一边滚烫。",
+          "state_change": "积水坑荡开一圈细密的水纹。",
+          "profile_signal": {
+            "observant": 0.1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "积水倒干净了，篷布一下子轻快起来。",
+          "inner_thought": "头顶不漏水，这一小块干地能撑到雨停。",
+          "state_change": "篷布弹性回弹，滴水声变得稀疏平稳。",
+          "profile_signal": {
+            "settled": 0.1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "stall_transistor_radio",
+      "canonical_prop_id": "prop_radio",
+      "label": "摊角收音机",
+      "hover_whisper": "广播里正报着夜雨",
+      "anchor_norm": [0.82, 0.38],
+      "gesture": "ROTATE_DIAL",
+      "sfx_id": "sfx_radio_tune",
+      "opens_drawer": "radio",
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "塑料壳子有些发黄，拉杆天线斜斜支着。",
+          "inner_thought": "停电时手机信号弱，这种干电池老机子最管用。",
+          "state_change": "调频旋钮拨动半格，沙沙电流声里透出人声。",
+          "profile_signal": {
+            "sensory": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "“城南几条老街区预计二十点零五分复电。”",
+          "inner_thought": "还有不到二十分钟，倒也不算久。",
+          "state_change": "刻度盘背光微弱地亮着一点橙黄。",
+          "profile_signal": {
+            "settled": 0.1
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "主持人放了一首老歌，混着油烟和雨声。",
+          "inner_thought": "这二十分钟没信号，反倒没人催着回消息。",
+          "state_change": "电流底噪变得温润平稳。",
+          "profile_signal": {
+            "warmth": 0.15
+          }
+        }
+      }
+    }
+  ]
+}

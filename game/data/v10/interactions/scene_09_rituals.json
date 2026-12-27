@@ -1,0 +1,183 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_09_keepsake_desk_workbench",
+  "rituals": [
+    {
+      "ritual_id": "ritual_09_arrange_keepsake_tray",
+      "title": "理顺木盘旧物",
+      "target_hotspot_id": "hs_keepsake_tray",
+      "glb_model_id": "glb_keepsake_wooden_tray",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "step_tray_clear_dust",
+          "prompt": "拂去木盘浮灰",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "指腹顺着木盘内壁抹过一圈。",
+          "thought_text": "窗台飘进来的细灰，擦掉就亮堂了。",
+          "visual_state_after": "tray_dusted_clean",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_tray_flatten_ticket",
+          "prompt": "抚平旧票根折角",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "把卷边的电影票根压在左手边。",
+          "thought_text": "去年的场次早忘了，纸角倒还硬挺。",
+          "visual_state_after": "ticket_flattened_left",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_tray_sort_coins",
+          "prompt": "拢齐零碎硬币",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "三枚硬币叮当叠进左上角小槽。",
+          "thought_text": "坐公交剩下的钢镚，放一块儿好找。",
+          "visual_state_after": "coins_stacked_corner",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_tray_place_hairpin",
+          "prompt": "放稳黑色发卡",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "发卡卡进木纹凹槽，不再晃动。",
+          "thought_text": "小东西收进盘里，明天出门顺手拿。",
+          "visual_state_after": "hairpin_seated_groove",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_tray_set_center",
+          "prompt": "把木盘推正",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_phone_flip_wood",
+          "subtitle": "浅木盘端端正正留在台灯边。",
+          "thought_text": "桌面腾出巴掌大一块地方，看着舒坦。",
+          "visual_state_after": "tray_arranged_complete",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_09_press_osmanthus_journal",
+      "title": "手账压花桂枝",
+      "target_hotspot_id": "hs_linen_journal",
+      "glb_model_id": "glb_open_linen_journal",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "step_journal_open_flat",
+          "prompt": "摊平亚麻手账",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "手掌沿着中缝把纸页压平。",
+          "thought_text": "棉麻封面有些毛边，翻开倒是服帖。",
+          "visual_state_after": "journal_spread_flat",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_journal_pick_osmanthus",
+          "prompt": "拈起风干桂枝",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "几朵金黄小花还带着一点秋燥味。",
+          "thought_text": "花梗细得发脆，得捏着中间才不断。",
+          "visual_state_after": "osmanthus_held_ready",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_journal_place_on_page",
+          "prompt": "摆进空白页角",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "把花枝斜着放进右下角的留白里。",
+          "thought_text": "不写字的那半页，正好留给它待着。",
+          "visual_state_after": "osmanthus_positioned",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_journal_cover_tissue",
+          "prompt": "覆上吸油薄纸",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "半透明薄纸盖住花瓣，免得粘页。",
+          "thought_text": "顺便把旁边那句买菜清单也隔开。",
+          "visual_state_after": "tissue_laid_over",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_journal_press_close",
+          "prompt": "合页按实半晌",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "掌心压住封面，纸张悄悄吃住分量。",
+          "thought_text": "等过几天再翻开，就成了一张书签。",
+          "visual_state_after": "journal_pressed_closed",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_09_wax_seal_note",
+      "title": "火漆封缄纸条",
+      "target_hotspot_id": "hs_wax_seal",
+      "glb_model_id": "glb_wax_seal_kit",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "step_seal_fold_note",
+          "prompt": "折好留给明天的信",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "方格纸对折两道，边角对齐。",
+          "thought_text": "写给明早的几句话，折起来不占地方。",
+          "visual_state_after": "note_folded_crisp",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_seal_melt_beads",
+          "prompt": "烘化两粒陶红蜡",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "黄铜勺底渐渐暖热，蜡粒塌成稠浆。",
+          "thought_text": "两粒就够用了，多一粒容易淌出边。",
+          "visual_state_after": "wax_melted_in_spoon",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_seal_pour_wax",
+          "prompt": "往折口滴下热蜡",
+          "gesture": "POUR",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "砖红蜡液慢慢淌成一个小圆泊。",
+          "thought_text": "一股淡淡的松香散在日光里。",
+          "visual_state_after": "wax_puddle_on_fold",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_seal_press_stamp",
+          "prompt": "压下黄铜印章",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "印头沉沉落下去，蜡边微微挤出。",
+          "thought_text": "手别晃，稳稳压住十秒就行。",
+          "visual_state_after": "stamp_resting_in_wax",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "step_seal_lift_stamp",
+          "prompt": "凉透后起印",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "树枝纹清晰留在砖红火漆上。",
+          "thought_text": "封好了，放在纪念盘边上等明天拆。",
+          "visual_state_after": "terracotta_seal_finished",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

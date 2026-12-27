@@ -1,0 +1,60 @@
+{
+  "schema": "pkson.v10.companion_album.v1",
+  "companion_id": "gu",
+  "display_name": "顾宁",
+  "role_tag": "老同学 · 住两条街外",
+  "signature_prop_glb": "res://assets/models/v10/wooden_photo_frame_3d.glb",
+  "family_boundary_safe": true,
+  "entries": [
+    {
+      "entry_id": "gu_mem_01",
+      "unlock_flag": "prologue_phone_checked",
+      "title": "四秒语音",
+      "memory_text": "他在雨声里只录了四秒，说路口积水，别穿白鞋。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "gu_mem_02",
+      "unlock_flag": "act1_photo_frame_seen",
+      "title": "日落相框",
+      "memory_text": "木框里夹着前年秋天的合影，边角虚了，谁都没修图。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "gu_mem_03",
+      "unlock_flag": "act2_parcel_locker_opened",
+      "title": "快递柜小票",
+      "memory_text": "他顺路帮取了大箱子，只放在门外地垫上，没敲门。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "gu_mem_04",
+      "unlock_flag": "act3_alley_bench_sat",
+      "title": "巷口长椅",
+      "memory_text": "雨刚停那晚，两个人在潮湿的长椅上坐了三分钟，没怎么说话。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "gu_mem_05",
+      "unlock_flag": "act3_no_performance_night",
+      "title": "不用撑着的晚上",
+      "memory_text": "他说今晚不用找话题，累了就各看各的手机。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "gu_mem_06",
+      "unlock_flag": "wechat_gu_replied_or_paused",
+      "title": "已读之后",
+      "memory_text": "哪怕隔天早上才回他一个嗯字，他也只回一句刚醒。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "gu_mem_07",
+      "unlock_flag": "epilogue_gu_walk_reached",
+      "title": "周一热豆浆",
+      "memory_text": "周一早上他在巷口等了五分钟，手里拎着两杯少糖热豆浆。",
+      "boundary_safe": true
+    }
+  ],
+  "epilogue_postscript": "认识十年了，还是站在同一边避雨最省力。"
+}

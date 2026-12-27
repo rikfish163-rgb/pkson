@@ -1,0 +1,120 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_00_title_warm_window",
+  "display_title": "序曲 · 窗边慢停",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_00_01_entry_lamp",
+      "trigger_state": "entry",
+      "text": "外头还在下，先在灯下坐会儿。",
+      "max_duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_02_entry_desk",
+      "trigger_state": "entry",
+      "text": "桌上的物件，都可以随手碰碰。",
+      "max_duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_03_idle_bowl",
+      "trigger_state": "idle_12s",
+      "text": "热汤面碗还冒着一点细气。",
+      "max_duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_04_idle_glass",
+      "trigger_state": "idle_12s",
+      "text": "玻璃起了层白雾，能抹开看看。",
+      "max_duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_05_idle_note",
+      "trigger_state": "idle_12s",
+      "text": "杯垫底下压着半张折角便签。",
+      "max_duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_06_post_inspect_1",
+      "trigger_state": "post_inspect",
+      "text": "再多看一眼，兴许有新发现。",
+      "max_duration_sec": 3.8,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_07_post_inspect_2",
+      "trigger_state": "post_inspect",
+      "text": "台灯的光把桌角烘得暖暖的。",
+      "max_duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_08_post_inspect_3",
+      "trigger_state": "post_inspect",
+      "text": "指尖沾了点温热，不用急着走。",
+      "max_duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_09_tray_phone",
+      "trigger_state": "tray_hint",
+      "text": "桌边手机静音着，想看再翻开。",
+      "max_duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_10_tray_radio",
+      "trigger_state": "tray_hint",
+      "text": "旧收音机拧开旋钮，能听夜台。",
+      "max_duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_11_tray_desk3d",
+      "trigger_state": "tray_hint",
+      "text": "角落托盘里，能细看手边小物。",
+      "max_duration_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_12_doorway_1",
+      "trigger_state": "doorway_ready",
+      "text": "雨好像小了点，随时能推门走。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_13_doorway_2",
+      "trigger_state": "doorway_ready",
+      "text": "伞靠在门边，想多留会儿也行。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_14_pause_1",
+      "trigger_state": "quiet_pause",
+      "text": "什么都不做，听会儿雨也很好。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_15_pause_2",
+      "trigger_state": "quiet_pause",
+      "text": "窗外水珠顺着铝框慢慢往下滑。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_00_16_pause_3",
+      "trigger_state": "quiet_pause",
+      "text": "这一盏暖黄灯，只照眼前半张桌。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "schema": "pkson.v10.side_vignette.v1",
+  "vignette_id": "vignette_02_convenience_night_shift",
+  "scene_id": "scene_01_rain_commute_store",
+  "title": "热柜旁边",
+  "subtitle": "夜班关东煮与热饭团",
+  "unlock_condition": {
+    "after_event_id": "P0_STORE",
+    "scene_id": "scene_01_rain_commute_store",
+    "required_flags": [],
+    "forbidden_flags": [],
+    "optional": true,
+    "family_boundary_safe": true
+  },
+  "speaker_cast": [
+    {
+      "speaker_id": "convenience_clerk",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "age_group": "03_young_adult"
+    },
+    {
+      "speaker_id": "night_radio_host",
+      "speaker_display": "广播",
+      "voice_key": "anchor_night_radio_host",
+      "bus_name": "Voice_Diegetic",
+      "age_group": "04_adult"
+    }
+  ],
+  "keepsake_reward": {
+    "memento_id": "memento_v02_oden_cup_sleeve",
+    "title": "多折了一圈的餐巾纸",
+    "description": "热杯外多裹的那两张干纸巾，折痕压得很实，边角还沾着一点热气。",
+    "prop_id": "prop_hot_cup",
+    "family_boundary_safe": true
+  },
+  "beats": [
+    {
+      "beat_id": "V02_01",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "line_text": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.2,
+      "sfx_ids": [],
+      "ambience_ids": [
+        "amb_rain_night"
+      ],
+      "action_note": "雨点敲在便利店遮雨棚上，微波炉在柜台里低声嗡响。"
+    },
+    {
+      "beat_id": "V02_02",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "line_text": "玻璃门内侧又起了一层雾。",
+      "thought_text": "玻璃门内侧又起了一层雾。",
+      "silence_beat": false,
+      "duration_sec": 1.8,
+      "sfx_ids": [
+        "sfx_glass_wipe"
+      ],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_03",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "外头雨又大了？",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 1.1,
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_04",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "关东煮刚补了汤，要捎一份吗？",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.2,
+      "post_hold_sec": 0.9,
+      "choices": [
+        {
+          "choice_id": "V02_C01_RADISH",
+          "label_text": "要一块萝卜",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "v02_picked_radish"
+          ]
+        },
+        {
+          "choice_id": "V02_C01_WATCH",
+          "label_text": "先看会儿",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "v02_just_watching"
+          ]
+        },
+        {
+          "choice_id": "V02_C01_DECLINE",
+          "label_text": "摇摇头",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "v02_declined_oden"
+          ]
+        }
+      ],
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_05",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "line_text": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.0,
+      "sfx_ids": [],
+      "ambience_ids": [],
+      "action_note": "店员揭开木盖，白汽顺着灯管往上散。"
+    },
+    {
+      "beat_id": "V02_06",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "萝卜炖透了，筷子容易戳碎。",
+      "flag_variants": {
+        "v02_just_watching": "没事，站着烤会儿暖气也行。",
+        "v02_declined_oden": "那先把饭团给你盯着。"
+      },
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.2,
+      "post_hold_sec": 1.2,
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_07",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker_display": "广播",
+      "voice_key": "anchor_night_radio_host",
+      "bus_name": "Voice_Diegetic",
+      "line_text": "十一点二十，末班车刚过。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.3,
+      "post_hold_sec": 1.4,
+      "sfx_ids": [
+        "sfx_radio_tune"
+      ],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_08",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "line_text": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.4,
+      "sfx_ids": [
+        "sfx_bag_crinkle"
+      ],
+      "ambience_ids": [],
+      "action_note": "微波炉响了一声，店员用指尖试了试饭团外袋温度。"
+    },
+    {
+      "beat_id": "V02_09",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "这批饭团海苔软得快。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.2,
+      "post_hold_sec": 1.0,
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_10",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "刚热好，现在吃还是装袋？",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.2,
+      "post_hold_sec": 0.9,
+      "choices": [
+        {
+          "choice_id": "V02_C02_NOW",
+          "label_text": "现在拆开",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "v02_eat_now"
+          ]
+        },
+        {
+          "choice_id": "V02_C02_BAG",
+          "label_text": "装袋里吧",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "v02_bag_it"
+          ]
+        },
+        {
+          "choice_id": "V02_C02_COUNTER",
+          "label_text": "放柜台边",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "v02_set_on_counter"
+          ]
+        }
+      ],
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_11",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "line_text": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.5,
+      "sfx_ids": [],
+      "ambience_ids": [],
+      "action_note": "店员扯了两张干纸巾，顺着台面推过来。"
+    },
+    {
+      "beat_id": "V02_12",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "line_text": "他指节上贴着一片防水创可贴。",
+      "thought_text": "他指节上贴着一片防水创可贴。",
+      "silence_beat": false,
+      "duration_sec": 2.0,
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_13",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "我也刚吃过，站着扒拉了两口。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.25,
+      "post_hold_sec": 1.3,
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_14",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "雨一时半会停不了，还赶时间？",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.2,
+      "post_hold_sec": 0.9,
+      "choices": [
+        {
+          "choice_id": "V02_C03_WAIT",
+          "label_text": "不急，等雨小",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "v02_wait_rain"
+          ]
+        },
+        {
+          "choice_id": "V02_C03_GO",
+          "label_text": "拿完就走",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "v02_leave_soon"
+          ]
+        },
+        {
+          "choice_id": "V02_C03_LOOK",
+          "label_text": "看一眼雨",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "v02_look_rain"
+          ]
+        }
+      ],
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_15",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "line_text": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 3.2,
+      "sfx_ids": [],
+      "ambience_ids": [
+        "amb_rain_night"
+      ],
+      "action_note": "两人往自动门外看了一眼，湿路面上映着红蓝灯牌。"
+    },
+    {
+      "beat_id": "V02_16",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "夜里两点才换班，不差这几分钟。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.25,
+      "post_hold_sec": 1.3,
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_17",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "热汤还要不要再续半勺？",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.2,
+      "post_hold_sec": 0.9,
+      "choices": [
+        {
+          "choice_id": "V02_C04_BROTH",
+          "label_text": "加半勺汤",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "v02_extra_broth"
+          ]
+        },
+        {
+          "choice_id": "V02_C04_ENOUGH",
+          "label_text": "够了，谢谢",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "v02_enough_thanks"
+          ]
+        },
+        {
+          "choice_id": "V02_C04_NOD",
+          "label_text": "点点头",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "v02_nod_quiet"
+          ]
+        }
+      ],
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_18",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "line_text": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 2.6,
+      "sfx_ids": [
+        "sfx_water_pour"
+      ],
+      "ambience_ids": [],
+      "action_note": "店员往纸杯里添了半勺清汤，扣上盖子，外头又绕了一圈纸巾。"
+    },
+    {
+      "beat_id": "V02_19",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "店员",
+      "voice_key": "anchor_convenience_clerk",
+      "bus_name": "Voice_Close",
+      "line_text": "慢走，台阶滑。",
+      "thought_text": "",
+      "silence_beat": false,
+      "pre_hold_sec": 0.2,
+      "post_hold_sec": 1.2,
+      "sfx_ids": [],
+      "ambience_ids": []
+    },
+    {
+      "beat_id": "V02_20",
+      "scene_id": "scene_01_rain_commute_store",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "voice_key": null,
+      "bus_name": null,
+      "line_text": "",
+      "thought_text": "",
+      "silence_beat": true,
+      "duration_sec": 3.8,
+      "sfx_ids": [
+        "sfx_switch_click"
+      ],
+      "ambience_ids": [
+        "amb_rain_night"
+      ],
+      "grants_memento_id": "memento_v02_oden_cup_sleeve",
+      "action_note": "自动门叮一声滑开，手里热杯隔着纸巾刚好不烫。"
+    }
+  ]
+}

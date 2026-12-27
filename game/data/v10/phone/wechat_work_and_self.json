@@ -1,0 +1,596 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "wechat_work_and_self",
+  "title": "深夜工作与留给明天的小事",
+  "threads": [
+    {
+      "thread_id": "thread_project_late_revision",
+      "topic": "项目群/深夜改稿",
+      "chat_name": "方案二组（14）",
+      "chat_type": "group",
+      "time_label": "23:14",
+      "family_boundary_safe": true,
+      "family_boundary_note": "Work-only thread; no family contact or guilt-tripping.",
+      "turns": [
+        {
+          "turn_id": "t1_m1",
+          "sender": "周姐（PM）",
+          "role": "colleague",
+          "type": "text",
+          "text": "刚客户又发了一版意见",
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "t1_m2",
+          "sender": "周姐（PM）",
+          "role": "colleague",
+          "type": "text",
+          "text": "第三页主视觉太暗了",
+          "typing_delay_sec": 1.5
+        },
+        {
+          "turn_id": "t1_m3",
+          "sender": "周姐（PM）",
+          "role": "colleague",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_work_zhou_01",
+          "transcript": "大家辛苦，明早九点前给一版",
+          "duration_sec": 5.4,
+          "typing_delay_sec": 1.8
+        },
+        {
+          "turn_id": "t1_m4",
+          "sender": "小陈",
+          "role": "colleague",
+          "type": "text",
+          "text": "收到，我改文案",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "t1_m5",
+          "sender": "周姐（PM）",
+          "role": "colleague",
+          "type": "text",
+          "text": "@林默 字体再放大两号",
+          "typing_delay_sec": 1.4
+        },
+        {
+          "turn_id": "t1_m6",
+          "sender": "周姐（PM）",
+          "role": "colleague",
+          "type": "text",
+          "text": "这版改完就能过",
+          "typing_delay_sec": 1.6
+        },
+        {
+          "turn_id": "t1_choice",
+          "type": "player_choice",
+          "typing_delay_sec": 0.0,
+          "choices": [
+            {
+              "choice_id": "c_tomorrow_nine",
+              "label": "明天九点前给",
+              "is_silent_option": false,
+              "followup_turns": [
+                {
+                  "turn_id": "t1_m7_a",
+                  "sender": "我",
+                  "role": "player",
+                  "type": "text",
+                  "text": "明天九点前给",
+                  "typing_delay_sec": 0.9
+                },
+                {
+                  "turn_id": "t1_m8_a",
+                  "sender": "周姐（PM）",
+                  "role": "colleague",
+                  "type": "text",
+                  "text": "行，早点休息",
+                  "typing_delay_sec": 1.3
+                }
+              ],
+              "consequence": {
+                "mute_thread": true,
+                "warm_note": "合上电脑盖子，今晚剩下的时间归自己。",
+                "state_delta": {
+                  "work_boundary_set": true,
+                  "rest_preserved": true
+                }
+              }
+            },
+            {
+              "choice_id": "c_just_ack",
+              "label": "发个收到算了",
+              "is_silent_option": false,
+              "followup_turns": [
+                {
+                  "turn_id": "t1_m7_b",
+                  "sender": "我",
+                  "role": "player",
+                  "type": "text",
+                  "text": "收到",
+                  "typing_delay_sec": 0.7
+                },
+                {
+                  "turn_id": "t1_m8_b",
+                  "sender": "系统",
+                  "role": "system",
+                  "type": "text",
+                  "text": "已开启群消息免打扰",
+                  "typing_delay_sec": 0.4
+                }
+              ],
+              "consequence": {
+                "mute_thread": true,
+                "warm_note": "手机扣在桌面上，红点不再跳了。",
+                "state_delta": {
+                  "work_boundary_set": true,
+                  "rest_preserved": true
+                }
+              }
+            },
+            {
+              "choice_id": "c_silent_no_reply",
+              "label": "先不回",
+              "is_silent_option": true,
+              "followup_turns": [
+                {
+                  "turn_id": "t1_m7_c",
+                  "sender": "系统",
+                  "role": "system",
+                  "type": "text",
+                  "text": "已将「方案二组」设为免打扰",
+                  "typing_delay_sec": 0.5
+                },
+                {
+                  "turn_id": "t1_m8_c",
+                  "sender": "备忘",
+                  "role": "self_note",
+                  "type": "text",
+                  "text": "先把台灯关了，明天再看。",
+                  "typing_delay_sec": 1.0
+                }
+              ],
+              "consequence": {
+                "mute_thread": true,
+                "warm_note": "未读数字变成灰色，肩膀慢慢松下来。",
+                "state_delta": {
+                  "work_boundary_set": true,
+                  "rest_preserved": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_file_helper_self",
+      "topic": "文件传输助手",
+      "chat_name": "文件传输助手",
+      "chat_type": "self_memo",
+      "time_label": "23:28",
+      "family_boundary_safe": true,
+      "family_boundary_note": "Self-to-future-self grocery and wonton reminder.",
+      "turns": [
+        {
+          "turn_id": "t2_m1",
+          "sender": "我（昨天）",
+          "role": "player_past",
+          "type": "text",
+          "text": "冰箱里还有半棵娃娃菜",
+          "typing_delay_sec": 0.4
+        },
+        {
+          "turn_id": "t2_m2",
+          "sender": "我（昨天）",
+          "role": "player_past",
+          "type": "text",
+          "text": "明天记得买紫菜和虾皮",
+          "typing_delay_sec": 0.4
+        },
+        {
+          "turn_id": "t2_m3",
+          "sender": "我",
+          "role": "player",
+          "type": "text",
+          "text": "冷冻室第二格，鲜肉小馄饨",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "t2_m4",
+          "sender": "我",
+          "role": "player",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_self_wonton_01",
+          "transcript": "明晚别点外卖了，煮馄饨",
+          "duration_sec": 3.8,
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "t2_m5",
+          "sender": "我",
+          "role": "player",
+          "type": "text",
+          "text": "葱花切好了放保鲜盒",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "t2_m6",
+          "sender": "我",
+          "role": "player",
+          "type": "text",
+          "text": "水开下锅，四分钟就好",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "t2_choice",
+          "type": "player_choice",
+          "typing_delay_sec": 0.0,
+          "choices": [
+            {
+              "choice_id": "c_add_egg",
+              "label": "再加个鸡蛋",
+              "is_silent_option": false,
+              "followup_turns": [
+                {
+                  "turn_id": "t2_m7_a",
+                  "sender": "我",
+                  "role": "player",
+                  "type": "text",
+                  "text": "明晚再加个荷包蛋",
+                  "typing_delay_sec": 0.8
+                },
+                {
+                  "turn_id": "t2_m8_a",
+                  "sender": "备忘",
+                  "role": "self_note",
+                  "type": "text",
+                  "text": "明天的晚饭已经排好队了。",
+                  "typing_delay_sec": 1.0
+                }
+              ],
+              "consequence": {
+                "pin_thread": false,
+                "warm_note": "明晚推门就有热汤喝，不用再划半天外卖。",
+                "state_delta": {
+                  "tomorrow_wonton_planned": true
+                }
+              }
+            },
+            {
+              "choice_id": "c_pin_chat",
+              "label": "设为置顶",
+              "is_silent_option": false,
+              "followup_turns": [
+                {
+                  "turn_id": "t2_m7_b",
+                  "sender": "系统",
+                  "role": "system",
+                  "type": "text",
+                  "text": "已置顶「文件传输助手」",
+                  "typing_delay_sec": 0.4
+                },
+                {
+                  "turn_id": "t2_m8_b",
+                  "sender": "备忘",
+                  "role": "self_note",
+                  "type": "text",
+                  "text": "明早打开手机第一眼就能看到。",
+                  "typing_delay_sec": 0.9
+                }
+              ],
+              "consequence": {
+                "pin_thread": true,
+                "warm_note": "置顶栏多了一条给自己留的小纸条。",
+                "state_delta": {
+                  "tomorrow_wonton_planned": true
+                }
+              }
+            },
+            {
+              "choice_id": "c_silent_leave",
+              "label": "已读放着",
+              "is_silent_option": true,
+              "followup_turns": [
+                {
+                  "turn_id": "t2_m7_c",
+                  "sender": "备忘",
+                  "role": "self_note",
+                  "type": "text",
+                  "text": "语音条就留在这儿，明天听。",
+                  "typing_delay_sec": 1.0
+                }
+              ],
+              "consequence": {
+                "pin_thread": false,
+                "warm_note": "不用多打字，冰箱里的东西不会跑。",
+                "state_delta": {
+                  "tomorrow_wonton_planned": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_delivery_and_locker",
+      "topic": "外卖骑手/自提柜通知",
+      "chat_name": "李师傅（外卖）",
+      "chat_type": "delivery",
+      "time_label": "23:41",
+      "family_boundary_safe": true,
+      "family_boundary_note": "Late-night delivery and parcel locker pickup.",
+      "turns": [
+        {
+          "turn_id": "t3_m1",
+          "sender": "李师傅",
+          "role": "delivery_rider",
+          "type": "text",
+          "text": "你好，到小区东门了",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "t3_m2",
+          "sender": "李师傅",
+          "role": "delivery_rider",
+          "type": "text",
+          "text": "门卫不让进，我放自提柜？",
+          "typing_delay_sec": 1.3
+        },
+        {
+          "turn_id": "t3_m3",
+          "sender": "我",
+          "role": "player",
+          "type": "text",
+          "text": "放丰巢旁边的保温柜就行",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "t3_m4",
+          "sender": "李师傅",
+          "role": "delivery_rider",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_rider_li_01",
+          "transcript": "放二号格了，取件码发你",
+          "duration_sec": 4.2,
+          "typing_delay_sec": 1.5
+        },
+        {
+          "turn_id": "t3_m5",
+          "sender": "系统通知",
+          "role": "system",
+          "type": "text",
+          "text": "【外卖柜】取件码 4829，2号格",
+          "typing_delay_sec": 0.5
+        },
+        {
+          "turn_id": "t3_m6",
+          "sender": "李师傅",
+          "role": "delivery_rider",
+          "type": "text",
+          "text": "汤单独装了，拿的时候小心",
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "t3_choice",
+          "type": "player_choice",
+          "typing_delay_sec": 0.0,
+          "choices": [
+            {
+              "choice_id": "c_thank_rider",
+              "label": "谢谢师傅",
+              "is_silent_option": false,
+              "followup_turns": [
+                {
+                  "turn_id": "t3_m7_a",
+                  "sender": "我",
+                  "role": "player",
+                  "type": "text",
+                  "text": "谢谢，骑车慢点",
+                  "typing_delay_sec": 0.8
+                },
+                {
+                  "turn_id": "t3_m8_a",
+                  "sender": "李师傅",
+                  "role": "delivery_rider",
+                  "type": "text",
+                  "text": "不客气，你也早点吃",
+                  "typing_delay_sec": 1.1
+                }
+              ],
+              "consequence": {
+                "warm_note": "套上外套下楼，热汤还在保温柜里等着。",
+                "state_delta": {
+                  "late_meal_ready": true
+                }
+              }
+            },
+            {
+              "choice_id": "c_five_stars",
+              "label": "顺手给个好评",
+              "is_silent_option": false,
+              "followup_turns": [
+                {
+                  "turn_id": "t3_m7_b",
+                  "sender": "系统",
+                  "role": "system",
+                  "type": "text",
+                  "text": "已提交五星评价",
+                  "typing_delay_sec": 0.5
+                },
+                {
+                  "turn_id": "t3_m8_b",
+                  "sender": "备忘",
+                  "role": "self_note",
+                  "type": "text",
+                  "text": "拿上钥匙下楼，2号格还热着。",
+                  "typing_delay_sec": 0.9
+                }
+              ],
+              "consequence": {
+                "warm_note": "点完好评把门钥匙揣进兜里。",
+                "state_delta": {
+                  "late_meal_ready": true
+                }
+              }
+            },
+            {
+              "choice_id": "c_silent_pickup",
+              "label": "先不回",
+              "is_silent_option": true,
+              "followup_turns": [
+                {
+                  "turn_id": "t3_m7_c",
+                  "sender": "备忘",
+                  "role": "self_note",
+                  "type": "text",
+                  "text": "直接下楼取，晚风吹着挺清醒。",
+                  "typing_delay_sec": 1.0
+                }
+              ],
+              "consequence": {
+                "warm_note": "记住 4829，先去把热饭拎回来。",
+                "state_delta": {
+                  "late_meal_ready": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_convenience_store_receipt",
+      "topic": "深夜便利店小票备忘",
+      "chat_name": "便签 · 7-11 小票",
+      "chat_type": "self_memo",
+      "time_label": "00:12",
+      "family_boundary_safe": true,
+      "family_boundary_note": "Late-night convenience store receipt and breakfast memo.",
+      "turns": [
+        {
+          "turn_id": "t4_m1",
+          "sender": "小票记录",
+          "role": "receipt",
+          "type": "text",
+          "text": "关东煮萝卜 ×2  8.00",
+          "typing_delay_sec": 0.4
+        },
+        {
+          "turn_id": "t4_m2",
+          "sender": "小票记录",
+          "role": "receipt",
+          "type": "text",
+          "text": "热豆浆无糖 ×1  4.50",
+          "typing_delay_sec": 0.4
+        },
+        {
+          "turn_id": "t4_m3",
+          "sender": "小票记录",
+          "role": "receipt",
+          "type": "text",
+          "text": "金枪鱼饭团 ×1  7.50",
+          "typing_delay_sec": 0.4
+        },
+        {
+          "turn_id": "t4_m4",
+          "sender": "我（路边语音）",
+          "role": "player",
+          "type": "voice",
+          "v10_voice_line_id": "v10_wc_store_memo_01",
+          "transcript": "豆浆还烫手，正好暖暖手",
+          "duration_sec": 3.5,
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "t4_m5",
+          "sender": "小票记录",
+          "role": "receipt",
+          "type": "text",
+          "text": "第二件半价减 2.20",
+          "typing_delay_sec": 0.5
+        },
+        {
+          "turn_id": "t4_m6",
+          "sender": "我",
+          "role": "player",
+          "type": "text",
+          "text": "饭团留着明早当早饭",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "t4_choice",
+          "type": "player_choice",
+          "typing_delay_sec": 0.0,
+          "choices": [
+            {
+              "choice_id": "c_save_photo",
+              "label": "拍张小票存着",
+              "is_silent_option": false,
+              "followup_turns": [
+                {
+                  "turn_id": "t4_m7_a",
+                  "sender": "备忘",
+                  "role": "self_note",
+                  "type": "text",
+                  "text": "一共十七块八，早饭也有着落。",
+                  "typing_delay_sec": 0.9
+                }
+              ],
+              "consequence": {
+                "warm_note": "明早出门不用在地铁口排队买包子了。",
+                "state_delta": {
+                  "tomorrow_breakfast_ready": true
+                }
+              }
+            },
+            {
+              "choice_id": "c_eat_radish",
+              "label": "先把萝卜吃了",
+              "is_silent_option": false,
+              "followup_turns": [
+                {
+                  "turn_id": "t4_m7_b",
+                  "sender": "备忘",
+                  "role": "self_note",
+                  "type": "text",
+                  "text": "萝卜汤喝了一半，胃里暖了。",
+                  "typing_delay_sec": 0.9
+                }
+              ],
+              "consequence": {
+                "warm_note": "纸杯还温着，进门前胃先垫了一口。",
+                "state_delta": {
+                  "tomorrow_breakfast_ready": true
+                }
+              }
+            },
+            {
+              "choice_id": "c_silent_pocket",
+              "label": "已读放着",
+              "is_silent_option": true,
+              "followup_turns": [
+                {
+                  "turn_id": "t4_m7_c",
+                  "sender": "备忘",
+                  "role": "self_note",
+                  "type": "text",
+                  "text": "小票折好塞进外衣兜里。",
+                  "typing_delay_sec": 0.8
+                }
+              ],
+              "consequence": {
+                "warm_note": "塑料袋提在手里轻飘飘的，明早再拆。",
+                "state_delta": {
+                  "tomorrow_breakfast_ready": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

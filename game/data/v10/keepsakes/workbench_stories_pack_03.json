@@ -1,0 +1,76 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_03",
+  "entries": [
+    {
+      "model_id": "folded_umbrella_3d",
+      "title": "收拢的折伞",
+      "subtitle": "伞扣系紧了，布面已经干透。",
+      "origin_scene": "scene_04_dusk_doorway_kitchen",
+      "tactile_weight": "趁手，握柄略凉",
+      "angle_notes": {
+        "front": "魔术贴拉得很平，伞套边角还留着一点浅水渍。",
+        "side": "细钢骨合在布褶里，晃一下没有松动的响声。",
+        "back": "弯木柄磨得发亮，挂腕绳顺着底端垂下来。"
+      },
+      "carryout_phrase": "伞擦干了，明早路滑。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "red_plastic_stool_3d",
+      "title": "红塑料圆凳",
+      "subtitle": "粥摊边最常见，落脚很稳。",
+      "origin_scene": "scene_03_hallway_outage_awning",
+      "tactile_weight": "轻，单手能拎",
+      "angle_notes": {
+        "front": "凳面中央那个指孔磨圆了，边缘泛着一点白。",
+        "side": "四条凳腿微微外撇，下沿还沾着雨夜地砖的潮气。",
+        "back": "内侧加强筋压得规整，叠放多年没裂过一条缝。"
+      },
+      "carryout_phrase": "坐着等，先别急。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "veggie_tote_3d",
+      "title": "买菜帆布袋",
+      "subtitle": "提手软塌塌的，装着晚市余温。",
+      "origin_scene": "scene_01_rain_commute_store",
+      "tactile_weight": "软，拎起来发轻",
+      "angle_notes": {
+        "front": "粗棉布洗过很多回，折痕里还带一点青菜叶的清气。",
+        "side": "侧袋缝线密实，刚好塞得下一张地铁卡和两枚硬币。",
+        "back": "袋底微微发灰，放过半价小油菜，也放过热豆浆。"
+      },
+      "carryout_phrase": "顺路买的，先放着。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "calendar_notebook_3d",
+      "title": "旧挂历纸本",
+      "subtitle": "撕下来的背面，还能写很多行。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "薄，纸页微糙",
+      "angle_notes": {
+        "front": "正面印着褪色的红字日期，翻过来全是铅笔短句。",
+        "side": "纸角被茶杯压平过，齐齐整整贴在木桌面上。",
+        "back": "背面那句风小了字迹偏淡，像写完就随手合上的。"
+      },
+      "carryout_phrase": "风小了，谢谢。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "keepsake_wooden_tray_3d",
+      "title": "浅木托盘",
+      "subtitle": "一整个周末的小东西都放这儿。",
+      "origin_scene": "scene_09_keepsake_desk_workbench",
+      "tactile_weight": "实沉，木纹偏暖",
+      "angle_notes": {
+        "front": "盘底留着一圈淡淡的水杯印，摸上去比别处光滑。",
+        "side": "四边木框做了倒角，端起来不硌手掌。",
+        "back": "底面贴了四片小软木垫，落在书桌上没有声响。"
+      },
+      "carryout_phrase": "零碎事都收好了。",
+      "family_boundary_safe": true
+    }
+  ]
+}

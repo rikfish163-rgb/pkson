@@ -1,0 +1,62 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_09",
+  "entries": [
+    {
+      "model_id": "cassette_tape_3d",
+      "title": "旧磁带盒",
+      "subtitle": "透明壳边磨出几道浅白划痕。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "轻飘飘的塑料壳，摇起来磁带轴轻晃",
+      "angle_notes": {
+        "front": "米黄贴纸空着半行，铅笔字早蹭淡了。",
+        "side": "透明盒脊裂了一小道，扣上还能听见轻响。",
+        "back": "背面齿孔积着细灰，拿铅笔还能慢慢倒带。"
+      },
+      "carryout_phrase": "没写歌名，倒进机子才知道。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "bicycle_bell_3d",
+      "title": "铜壳车铃",
+      "subtitle": "指腹拨一下，余音在雨巷里散开。",
+      "origin_scene": "scene_07_alley_parcel_bench",
+      "tactile_weight": "沉手的一小块金属，冰凉且有弹性",
+      "angle_notes": {
+        "front": "黄铜铃盖磨得发亮，映出窗台一角天光。",
+        "side": "弧形拨片回弹利落，边缘留着指肚抛痕。",
+        "back": "底环卡扣拧紧过许多回，带一点旧机油味。"
+      },
+      "carryout_phrase": "叮铃一声，巷口行人让出半步。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "folded_raincoat_3d",
+      "title": "叠好的雨衣",
+      "subtitle": "折痕压得平整，还留着一点潮气。",
+      "origin_scene": "scene_01_rain_commute_store",
+      "tactile_weight": "软韧微凉的磨砂膜，握在手里发闷",
+      "angle_notes": {
+        "front": "灰绿半透布面叠成方块，按扣一排对齐。",
+        "side": "袖口折进最里层，边角还沾着半颗水珠。",
+        "back": "背面折痕发白，是塞进通勤包压出来的。"
+      },
+      "carryout_phrase": "明早要是还落雨，拎起就出门。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "mosquito_coil_tin_3d",
+      "title": "铁皮蚊香盒",
+      "subtitle": "盒盖虚掩着，透出一点艾草微苦。",
+      "origin_scene": "scene_06_rainy_balcony_pothos",
+      "tactile_weight": "薄铁皮轻响，捏着盒身有轻微凹弹",
+      "angle_notes": {
+        "front": "豆绿漆面磨露了银边，盒盖斜搭着留缝。",
+        "side": "卷边卡口略紧，指甲顺着缝转一圈才开。",
+        "back": "盒底印着一圈浅锈，是阳台潮砖蹭上的。"
+      },
+      "carryout_phrase": "夏夜闷热时，点半盘就够睡着。",
+      "family_boundary_safe": true
+    }
+  ]
+}

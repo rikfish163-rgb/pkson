@@ -1,0 +1,82 @@
+{
+  "schema": "pkson.v10.micro_actions.v1",
+  "pack_id": "micro_action_pack_01",
+  "title": "煮一杯热姜茶",
+  "scene_id": "scene_08_midnight_kitchen_corner",
+  "prop_id": "prop_ginger_mug",
+  "family_boundary_safe": true,
+  "micro_actions": [
+    {
+      "micro_action_id": "ma_ginger_01",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "light_crisp",
+      "sfx_cue": "SFX_KETTLE_SWITCH",
+      "subtitle": "按下电水壶开关，咔哒一声。",
+      "thought": "橘红色指示灯亮起来，小厨房里先有了一点动静。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma_ginger_02",
+      "gesture": "PEEL",
+      "haptic_weight": "soft_fibrous",
+      "sfx_cue": "SFX_KNIFE_SLICE_SOFT",
+      "subtitle": "顺着纹理切下三片薄老姜。",
+      "thought": "辛辣气味刚散到指尖，比冷风先一步把人叫醒。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma_ginger_03",
+      "gesture": "PLACE",
+      "haptic_weight": "light_ceramic",
+      "sfx_cue": "SFX_MUG_SET_DOWN",
+      "subtitle": "把姜片放进厚底玻璃杯里。",
+      "thought": "不用称分量，看着顺眼就够今晚喝这一回。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma_ginger_04",
+      "gesture": "HOLD",
+      "haptic_weight": "gentle_rumble",
+      "sfx_cue": "SFX_KETTLE_BOIL",
+      "subtitle": "听壶底细泡慢慢滚成白声。",
+      "thought": "等水开的这一分钟，什么群消息都先不急着看。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma_ginger_05",
+      "gesture": "POUR",
+      "haptic_weight": "steady_warm",
+      "sfx_cue": "SFX_POUR_HOT_WATER",
+      "subtitle": "沿着杯壁慢慢冲入沸水。",
+      "thought": "白雾一下子糊住窗玻璃，杯底的姜片打着转浮起来。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma_ginger_06",
+      "gesture": "PLACE",
+      "haptic_weight": "soft_drop",
+      "sfx_cue": "SFX_SPOON_CLINK",
+      "subtitle": "丢进半块红糖，轻轻搅两圈。",
+      "thought": "水色很快化开成琥珀，甜味不重，刚好压住姜辣。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma_ginger_07",
+      "gesture": "HOLD",
+      "haptic_weight": "deep_warmth",
+      "sfx_cue": "AMB_STEAM_SOFT",
+      "subtitle": "双手拢住杯身，先不急着喝。",
+      "thought": "淋过雨冻僵的指节，隔着玻璃一点点回过温来。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma_ginger_08",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "calm_settle",
+      "sfx_cue": "SFX_SIP_WARM",
+      "subtitle": "吹开热气，慢慢抿下一口。",
+      "thought": "喉咙里暖下去那一刻，肩膀才算真正松了下来。",
+      "family_boundary_safe": true
+    }
+  ]
+}

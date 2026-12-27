@@ -1,0 +1,90 @@
+{
+  "schema": "pkson.v10.micro_actions.v1",
+  "pack_id": "micro_action_pack_05",
+  "title": "叠好晒暖的棉毛巾",
+  "scene_id": "scene_05_morning_open_window",
+  "prop_model_id": "folded_towels_3d",
+  "family_boundary_safe": true,
+  "micro_actions": [
+    {
+      "beat_id": "ma_05_01",
+      "order": 1,
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "light_soft",
+      "sfx_cue": "sfx_cloth_lift",
+      "subtitle": "从晾衣杆上取下晒干的毛巾。",
+      "thought": "棉布晒了一上午，蓬松得比刚洗完厚了半圈。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma_05_02",
+      "order": 2,
+      "gesture": "HOLD_WARMTH",
+      "haptic_weight": "warm_settle",
+      "sfx_cue": "sfx_cloth_rustle_soft",
+      "subtitle": "掌心按上去，还留着太阳温度。",
+      "thought": "没什么洗衣液浓香，只有干爽的棉线气味。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma_05_03",
+      "order": 3,
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "light_smooth",
+      "sfx_cue": "sfx_cloth_shake",
+      "subtitle": "拎住两角轻轻抖开边沿。",
+      "thought": "晾衣夹留下的两道浅印，抖一下就淡了。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma_05_04",
+      "order": 4,
+      "gesture": "FLIP",
+      "haptic_weight": "medium_soft",
+      "sfx_cue": "sfx_cloth_fold_01",
+      "subtitle": "长边对齐，先折成平整一半。",
+      "thought": "米白和浅豆绿两道织纹刚好叠在一起。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma_05_05",
+      "order": 5,
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "light_smooth",
+      "sfx_cue": "sfx_cloth_smooth",
+      "subtitle": "手背顺着折痕轻轻抹平。",
+      "thought": "棉圈磨过指节，粗糙里带着一点软和。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma_05_06",
+      "order": 6,
+      "gesture": "FLIP",
+      "haptic_weight": "medium_soft",
+      "sfx_cue": "sfx_cloth_fold_02",
+      "subtitle": "再对折一次，收进露出的挂绳。",
+      "thought": "叠得不算极方正，但拿在手里很服帖。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma_05_07",
+      "order": 7,
+      "gesture": "PLACE",
+      "haptic_weight": "medium_settle",
+      "sfx_cue": "sfx_cloth_stack_wood",
+      "subtitle": "把第二条也叠好，摞在最上头。",
+      "thought": "两层软布落到木桌面上，几乎没有声音。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma_05_08",
+      "order": 8,
+      "gesture": "HOLD_WARMTH",
+      "haptic_weight": "warm_settle",
+      "sfx_cue": "sfx_cloth_pat",
+      "subtitle": "顺手轻拍一下，留给今晚洗脸。",
+      "thought": "不用等大事办完，叠好两条毛巾也算清爽。",
+      "family_boundary_safe": true
+    }
+  ]
+}

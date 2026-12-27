@@ -1,0 +1,329 @@
+{
+  "schema": "pkson.v10.guidance_bank.v1",
+  "bank_id": "guidance_whispers_and_tips",
+  "description": "40 gentle, zero-tutorial-wall diegetic guidance whispers (<= 18 chars) across all 10 scenes and corner-tray discoveries.",
+  "max_whisper_chars": 18,
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_01_s00_entry",
+      "category": "scene_state",
+      "scene_id": "scene_00_title_warm_window",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "窗台有盏小灯，先看看桌边。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_02_s00_settled",
+      "category": "scene_state",
+      "scene_id": "scene_00_title_warm_window",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "手边每件东西都还能再摸摸。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_03_s01_entry",
+      "category": "scene_state",
+      "scene_id": "scene_01_rain_commute_store",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "雨还没停，先在檐下躲会儿。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_04_s01_settled",
+      "category": "scene_state",
+      "scene_id": "scene_01_rain_commute_store",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "关东煮热气正往玻璃上扑。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_05_s02_entry",
+      "category": "scene_state",
+      "scene_id": "scene_02_apt_night_desk",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "台灯亮着，桌上还留着包。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_06_s02_settled",
+      "category": "scene_state",
+      "scene_id": "scene_02_apt_night_desk",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "不想立刻做事，坐着也行。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_07_s03_entry",
+      "category": "scene_state",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "楼道声控灯暗了，听见雨声。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_s03_settled",
+      "category": "scene_state",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "门把上的塑料袋还挂在那儿。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_s04_entry",
+      "category": "scene_state",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "晚风从门缝吹进来，带点饭香。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_10_s04_settled",
+      "category": "scene_state",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "汤锅还温着，不急着端走。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_11_s05_entry",
+      "category": "scene_state",
+      "scene_id": "scene_05_morning_open_window",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "天亮了，风把窗帘吹起一角。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_12_s05_settled",
+      "category": "scene_state",
+      "scene_id": "scene_05_morning_open_window",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "街对面早餐摊已经支起棚了。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_13_s06_entry",
+      "category": "scene_state",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "绿萝叶子上还挂着两颗水珠。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_14_s06_settled",
+      "category": "scene_state",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "湿雨伞靠在墙角滴着水。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_15_s07_entry",
+      "category": "scene_state",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "自提柜屏幕在巷口一闪一闪。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_16_s07_settled",
+      "category": "scene_state",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "木长椅半边干着，能坐一会儿。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_17_s08_entry",
+      "category": "scene_state",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "冰箱嗡嗡响着，壶里还有水。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_18_s08_settled",
+      "category": "scene_state",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "冷冻室里还留着半袋馄饨。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_19_s09_entry",
+      "category": "scene_state",
+      "scene_id": "scene_09_keepsake_desk_workbench",
+      "trigger_state": "scene_entry_idle",
+      "whisper_text": "这几天留下的小物都在桌上。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_20_s09_settled",
+      "category": "scene_state",
+      "scene_id": "scene_09_keepsake_desk_workbench",
+      "trigger_state": "after_first_inspect",
+      "whisper_text": "挑张信纸，慢点写完也行。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_21_phone_first_glow",
+      "category": "phone_unread_glow",
+      "scene_id": "any",
+      "trigger_state": "first_unread_glow",
+      "whisper_text": "角上手机亮了，有条新消息。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_22_phone_voice_bar",
+      "category": "phone_unread_glow",
+      "scene_id": "any",
+      "trigger_state": "unread_voice_note",
+      "whisper_text": "有段短语音，点开就能听。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_23_phone_quiet_reply",
+      "category": "phone_unread_glow",
+      "scene_id": "any",
+      "trigger_state": "reply_optional",
+      "whisper_text": "不想回的时候，放着也行。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_24_phone_late_ping",
+      "category": "phone_unread_glow",
+      "scene_id": "any",
+      "trigger_state": "late_night_unread",
+      "whisper_text": "屏幕微亮了一下，是邻居群。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_25_phone_boundary_safe",
+      "category": "phone_unread_glow",
+      "scene_id": "any",
+      "trigger_state": "boundary_muted_chat",
+      "whisper_text": "那个群已经静音，不响了。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_26_radio_discover",
+      "category": "radio_discovery",
+      "scene_id": "any",
+      "trigger_state": "radio_first_hover",
+      "whisper_text": "角上那台小收音机还能调台。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_27_radio_static",
+      "category": "radio_discovery",
+      "scene_id": "any",
+      "trigger_state": "radio_tuning",
+      "whisper_text": "慢慢拧旋钮，能听见夜里电台。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_28_radio_cantonese",
+      "category": "radio_discovery",
+      "scene_id": "any",
+      "trigger_state": "radio_channel_cantonese",
+      "whisper_text": "这个频道正放着粤语老街声。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_29_radio_rain_bg",
+      "category": "radio_discovery",
+      "scene_id": "any",
+      "trigger_state": "radio_playing_idle",
+      "whisper_text": "开着电台当背景，屋里没那么静。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_30_radio_off",
+      "category": "radio_discovery",
+      "scene_id": "any",
+      "trigger_state": "radio_muted",
+      "whisper_text": "想听雨声的时候，随时关掉。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_31_desk3d_discover",
+      "category": "desk_3d_discovery",
+      "scene_id": "any",
+      "trigger_state": "first_keepsake_unlocked",
+      "whisper_text": "刚才收下的小物，摆上桌面了。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_32_desk3d_orbit",
+      "category": "desk_3d_discovery",
+      "scene_id": "any",
+      "trigger_state": "desk_opened_first_time",
+      "whisper_text": "拨动看看，碗沿还留着缺口。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_33_desk3d_light",
+      "category": "desk_3d_discovery",
+      "scene_id": "any",
+      "trigger_state": "desk_warm_lamp",
+      "whisper_text": "暖黄灯下，每件旧物都看得清。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_34_desk3d_note",
+      "category": "desk_3d_discovery",
+      "scene_id": "any",
+      "trigger_state": "desk_inspect_note",
+      "whisper_text": "翻到背面，还有两行铅笔字。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_35_desk3d_seal",
+      "category": "desk_3d_discovery",
+      "scene_id": "scene_09_keepsake_desk_workbench",
+      "trigger_state": "wax_seal_ready",
+      "whisper_text": "蜡印热好了，盖上去就收尾。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_36_advance_unhurried",
+      "category": "scene_advance",
+      "scene_id": "any",
+      "trigger_state": "doorway_ready",
+      "whisper_text": "门口灯亮了，看够了再过去。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_37_advance_stay",
+      "category": "scene_advance",
+      "scene_id": "any",
+      "trigger_state": "doorway_hover",
+      "whisper_text": "屋里还没转完，多待会儿也行。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_38_advance_map",
+      "category": "scene_advance",
+      "scene_id": "any",
+      "trigger_state": "map_drawer_ready",
+      "whisper_text": "老楼几间屋子，顺着门都能去。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_39_advance_night",
+      "category": "scene_advance",
+      "scene_id": "any",
+      "trigger_state": "late_scene_ready",
+      "whisper_text": "夜深了，去厨房烧点热水吗？",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_40_advance_morning",
+      "category": "scene_advance",
+      "scene_id": "any",
+      "trigger_state": "morning_scene_ready",
+      "whisper_text": "外头天亮了，推开窗透透气。",
+      "family_boundary_safe": true
+    }
+  ]
+}

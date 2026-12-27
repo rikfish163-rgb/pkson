@@ -1,0 +1,128 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "extra_thread_04_old_classmate",
+  "pack_title": "大学老同学阿明",
+  "family_boundary_safe": true,
+  "threads": [
+    {
+      "thread_id": "thread_old_classmate_aming",
+      "contact_id": "classmate_aming",
+      "contact_name": "大学老同学·阿明",
+      "is_group": false,
+      "avatar_tag": "classmate_aming",
+      "route_ref": "gu",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 2,
+      "last_preview": "[语音] 下次路过这边喊我",
+      "turns": [
+        {
+          "turn_id": "aming_t01",
+          "sender": "contact",
+          "speaker_id": "classmate_aming",
+          "speaker_name": "阿明",
+          "kind": "text",
+          "text": "刚路过南门那家旧书店，还在开。",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "aming_t02",
+          "sender": "contact",
+          "speaker_id": "classmate_aming",
+          "speaker_name": "阿明",
+          "kind": "text",
+          "text": "门口那张掉漆的木凳都没换。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "aming_t03",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "居然还在，以前老在那躲雨。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "aming_t04",
+          "sender": "contact",
+          "speaker_id": "classmate_aming",
+          "speaker_name": "阿明",
+          "kind": "voice",
+          "v10_voice_line_id": "v10_extra04_aming_01",
+          "voice_res_path": "res://assets/audio/voices/radio_and_life/young_male_010.ogg",
+          "transcript": "早上没什么客人，老板还认得我。",
+          "duration_sec": 2.46,
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "aming_t05",
+          "sender": "contact",
+          "speaker_id": "classmate_aming",
+          "speaker_name": "阿明",
+          "kind": "text",
+          "text": "最近忙不忙？不用急着回。",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "aming_t06",
+          "sender": "contact",
+          "speaker_id": "classmate_aming",
+          "speaker_name": "阿明",
+          "kind": "voice",
+          "v10_voice_line_id": "v10_extra04_aming_02",
+          "voice_res_path": "res://assets/audio/voices/radio_and_life/young_male_002.ogg",
+          "transcript": "下次路过这边，楼上空房可以借你住。",
+          "duration_sec": 3.53,
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "aming_t07",
+          "sender": "contact",
+          "speaker_id": "classmate_aming",
+          "speaker_name": "阿明",
+          "kind": "text",
+          "text": "我也准备睡了，明早还要早起。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "aming_t08",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "aming_c1_noodle",
+              "label": "改天请你吃面",
+              "is_silent": false,
+              "reply_text": "行，改天有空请你吃碗面。",
+              "consequence_note": "手机屏幕暗下去前，对话框停在一条轻快的约定上。",
+              "contact_followup": "好嘞，提前说一声就行。",
+              "sets_flag": "wechat_aming_replied"
+            },
+            {
+              "choice_id": "aming_c2_sleep",
+              "label": "早点睡晚安",
+              "is_silent": false,
+              "reply_text": "嗯，你也早点睡，晚安。",
+              "consequence_note": "老朋友之间不用多解释，一句晚安就够了。",
+              "contact_followup": "晚安。",
+              "sets_flag": "wechat_aming_replied"
+            },
+            {
+              "choice_id": "aming_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "听完语音把手机轻轻扣在桌上，明天醒来再回也一样。",
+              "contact_followup": null,
+              "sets_flag": "wechat_aming_quiet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

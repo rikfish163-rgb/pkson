@@ -14,6 +14,8 @@ extends Node
 signal shutdown_completed()
 signal stage_ready(stage_id: StringName)
 signal keepsake_card_exported(output_path: String, err: Error)
+signal v10_free_roam_changed(active: bool, scene_id: StringName)
+signal v10_drawer_state_changed(drawer_id: StringName, is_open: bool)
 
 const TITLE_STAGE_ID: StringName = &"scene_00_title_warm_window"
 const FINALE_STAGE_ID: StringName = &"scene_05_morning_open_window"
@@ -30,6 +32,18 @@ const OPTIONAL_ANCHOR_PATHS: PackedStringArray = [
 ]
 const OPTIONAL_EXPORTER_PATHS: PackedStringArray = [
 	"res://scripts/ui/keepsake_card_exporter.gd",
+]
+const V10_REGISTRY_PATHS: PackedStringArray = [
+	"res://scripts/v10/v10_content_registry.gd",
+]
+const V10_PROP_CATALOG_PATHS: PackedStringArray = [
+	"res://scripts/v10/v10_prop_workbench_catalog.gd",
+]
+const V10_EXTRA_STAGE_PREFIXES: PackedStringArray = [
+	"scene_06",
+	"scene_07",
+	"scene_08",
+	"scene_09",
 ]
 
 var _stage_host: Node2D = null
@@ -53,6 +67,30 @@ var _voice_whisper_prompt: Control = null
 var _implicit_tracker: Variant = null
 var _prop_anchor_layout: Variant = null
 var _keepsake_exporter: Variant = null
+
+## v10 Interactive Narrative & Tactile Expansion Modules (all 15 mounted cleanly).
+var _v10_content_registry: Variant = null
+var _v10_prop_catalog: Variant = null
+var _v10_free_roam_director: Node = null
+var _v10_guidance_overlay: Control = null
+var _v10_corner_tray: Control = null
+var _v10_wechat_phone: Control = null
+var _v10_radio_panel: Control = null
+var _v10_workbench_3d: Control = null
+var _v10_gesture_ribbon: Control = null
+var _v10_rich_dialogue: Control = null
+var _v10_audio_bridge: Node = null
+var _v10_scene_map_drawer: Control = null
+var _v10_epilogue_composer: Control = null
+var _v10_camera_rig: Node = null
+var _v10_ambient_events: Node = null
+
+var _v10_in_free_roam: bool = false
+var _v10_active_drawer: StringName = &""
+var _v10_unlocked_scenes: Array[StringName] = []
+var _v10_family_boundary_locked: bool = false
+var _v10_pending_epilogue_wax_phrase: String = ""
+var _v10_hovered_hotspot_id: StringName = &""
 
 var _bootstrapped: bool = false
 var _shutting_down: bool = false
@@ -93,18 +131,34 @@ func _process(delta: float) -> void:
 		_prop_controller.step_idle(delta)
 	if _mic_hold_key_down and not in_title_now and not in_finale_now:
 		_drive_mic_hold_fallback(delta, true)
+	if _v10_in_free_roam and not in_title_now and not transitioning_now:
+		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("step_timers"):
+			_v10_free_roam_director.call("step_timers", delta)
+		if _v10_ambient_events != null and _v10_ambient_events.has_method("step_timer"):
+			_v10_ambient_events.call("step_timer", delta)
+		if _v10_camera_rig != null and _v10_camera_rig.has_method("step_camera"):
+			_v10_camera_rig.call("step_camera", delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _shutting_down:
 		return
 
-	if _is_in_title() or _is_in_finale():
+	if _is_in_title():
 		return
 	if _pause_menu != null and _pause_menu.is_menu_open():
 		return
 	if _journal != null and _journal.is_journal_open():
 		return
+	if is_any_v10_drawer_open():
+		return
+	if _is_in_finale():
+		return
+
+	if _v10_in_free_roam and not _is_transitioning():
+		if _handle_v10_free_roam_input(event):
+			get_viewport().set_input_as_handled()
+			return
 
 	if _prop_controller != null and not _is_transitioning():
 		if _prop_controller.handle_pointer_event(event):
@@ -122,7 +176,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-	if not _is_roaming_morning() and not _is_transitioning():
+	if not _is_roaming_morning() and not _v10_in_free_roam and not _is_transitioning():
 		var sr: Node = _story_runtime()
 		var advance_pressed: bool = (InputMap.has_action(&"interact") and event.is_action_pressed(&"interact", false)) or event.is_action_pressed(&"ui_accept")
 		if sr != null and advance_pressed:
@@ -140,8 +194,10 @@ func bootstrap() -> void:
 	_bootstrapped = true
 	_resolve_scene_nodes()
 	_resolve_stage3_modules()
+	_resolve_v10_modules()
 	_parse_cmdline_args()
 	_wire_transition_bridge_and_signals()
+	_wire_v10_signals()
 	_configure_localized_ui_strings()
 	_ensure_voice_bindings_loaded()
 	_apply_settings_to_all(_get_settings_snapshot())
@@ -156,6 +212,11 @@ func prepare_shutdown() -> void:
 		return
 	_shutting_down = true
 	_mic_hold_key_down = false
+	_v10_in_free_roam = false
+	_v10_active_drawer = &""
+	_v10_hovered_hotspot_id = &""
+
+	_shutdown_v10_modules()
 
 	if _transition_bridge != null and is_instance_valid(_transition_bridge) and _transition_bridge.has_method("prepare_shutdown"):
 		_transition_bridge.call("prepare_shutdown")
@@ -307,6 +368,316 @@ func get_keepsake_exporter() -> Variant:
 	return _keepsake_exporter
 
 
+func get_v10_content_registry() -> Variant:
+	return _v10_content_registry
+
+
+func get_v10_prop_workbench_catalog() -> Variant:
+	return _v10_prop_catalog
+
+
+func get_free_roam_director() -> Node:
+	return _v10_free_roam_director
+
+
+func get_diegetic_guidance_overlay() -> Control:
+	return _v10_guidance_overlay
+
+
+func get_free_roam_corner_tray() -> Control:
+	return _v10_corner_tray
+
+
+func get_wechat_phone_panel() -> Control:
+	return _v10_wechat_phone
+
+
+func get_late_night_radio_panel() -> Control:
+	return _v10_radio_panel
+
+
+func get_keepsake_3d_workbench() -> Control:
+	return _v10_workbench_3d
+
+
+func get_gesture_memory_ribbon() -> Control:
+	return _v10_gesture_ribbon
+
+
+func get_rich_dialogue_presenter() -> Control:
+	return _v10_rich_dialogue
+
+
+func get_v10_audio_bridge() -> Node:
+	return _v10_audio_bridge
+
+
+func get_v10_scene_map_drawer() -> Control:
+	return _v10_scene_map_drawer
+
+
+func get_v10_epilogue_letter_composer() -> Control:
+	return _v10_epilogue_composer
+
+
+func get_v10_free_roam_camera_rig() -> Node:
+	return _v10_camera_rig
+
+
+func get_ambient_micro_events() -> Node:
+	return _v10_ambient_events
+
+
+func get_v10_module_audit() -> Dictionary:
+	return {
+		"V10ContentRegistry": _v10_content_registry != null,
+		"FreeRoamDirector": _v10_free_roam_director != null,
+		"DiegeticGuidanceOverlay": _v10_guidance_overlay != null,
+		"FreeRoamCornerTray": _v10_corner_tray != null,
+		"WeChatPhonePanel": _v10_wechat_phone != null,
+		"LateNightRadioPanel": _v10_radio_panel != null,
+		"Keepsake3DWorkbench": _v10_workbench_3d != null,
+		"GestureMemoryRibbon": _v10_gesture_ribbon != null,
+		"RichDialoguePresenter": _v10_rich_dialogue != null,
+		"V10AudioBridge": _v10_audio_bridge != null,
+		"V10SceneMapDrawer": _v10_scene_map_drawer != null,
+		"V10EpilogueLetterComposer": _v10_epilogue_composer != null,
+		"V10FreeRoamCameraRig": _v10_camera_rig != null,
+		"AmbientMicroEvents": _v10_ambient_events != null,
+		"V10PropWorkbenchCatalog": _v10_prop_catalog != null,
+	}
+
+
+func is_in_v10_free_roam() -> bool:
+	return _v10_in_free_roam
+
+
+func is_any_v10_drawer_open() -> bool:
+	if _v10_wechat_phone != null and _v10_wechat_phone.has_method("is_phone_open") and bool(_v10_wechat_phone.call("is_phone_open")):
+		return true
+	if _v10_radio_panel != null and _v10_radio_panel.has_method("is_radio_open") and bool(_v10_radio_panel.call("is_radio_open")):
+		return true
+	if _v10_workbench_3d != null and _v10_workbench_3d.has_method("is_workbench_open") and bool(_v10_workbench_3d.call("is_workbench_open")):
+		return true
+	if _v10_scene_map_drawer != null and _v10_scene_map_drawer.has_method("is_drawer_open") and bool(_v10_scene_map_drawer.call("is_drawer_open")):
+		return true
+	if _v10_epilogue_composer != null and _v10_epilogue_composer.has_method("is_composer_open") and bool(_v10_epilogue_composer.call("is_composer_open")):
+		return true
+	return false
+
+
+func enter_v10_free_roam(scene_id: StringName = &"") -> bool:
+	if _shutting_down or _is_in_title():
+		return false
+	var target_stage: StringName = scene_id
+	if target_stage == &"" and _stage != null:
+		target_stage = _stage.get_current_stage_id()
+	if target_stage == &"":
+		target_stage = &"scene_02_apt_night_desk"
+
+	close_all_v10_drawers(true)
+	_v10_in_free_roam = true
+	_v10_hovered_hotspot_id = &""
+	_v10_unlock_scene(target_stage)
+
+	var reduced: bool = _is_reduced_motion()
+	var scene_data: Dictionary = _v10_fetch_free_roam_scene(target_stage)
+	var sr: Node = _story_runtime()
+	if sr != null and sr.has_method("enter_free_roam_window"):
+		sr.call("enter_free_roam_window", String(target_stage))
+
+	_v10_sync_route_context_and_callbacks()
+
+	if _v10_free_roam_director != null and _v10_free_roam_director.has_method("enter_free_roam"):
+		_v10_free_roam_director.call("enter_free_roam", target_stage, scene_data)
+	if _v10_guidance_overlay != null:
+		if not scene_data.is_empty() and _v10_guidance_overlay.has_method("load_free_roam_scene"):
+			_v10_guidance_overlay.call("load_free_roam_scene", scene_data, reduced)
+		elif _v10_guidance_overlay.has_method("set_scene_location"):
+			_v10_guidance_overlay.call("set_scene_location", target_stage, "", reduced)
+		if _v10_guidance_overlay.has_method("set_free_roam_active"):
+			_v10_guidance_overlay.call("set_free_roam_active", true, reduced)
+		_v10_guidance_overlay.visible = true
+		_v10_guidance_overlay.call("show_guidance_whisper_for_state", "entry", "", reduced)
+	if _v10_corner_tray != null:
+		if _v10_corner_tray.has_method("set_story_beat_active"):
+			_v10_corner_tray.call("set_story_beat_active", false, reduced)
+		if _v10_corner_tray.has_method("set_silence_hold_active"):
+			_v10_corner_tray.call("set_silence_hold_active", false, reduced)
+		if _v10_corner_tray.has_method("set_modal_active"):
+			_v10_corner_tray.call("set_modal_active", false, reduced)
+		if _v10_corner_tray.has_method("set_free_roam_active"):
+			_v10_corner_tray.call("set_free_roam_active", true, reduced)
+		if _v10_corner_tray.has_method("show_tray"):
+			_v10_corner_tray.call("show_tray", reduced)
+	if _v10_camera_rig != null:
+		if _v10_camera_rig.has_method("load_atmosphere_preset"):
+			_v10_camera_rig.call("load_atmosphere_preset", String(target_stage))
+		if _v10_camera_rig.has_method("set_free_roam_active"):
+			_v10_camera_rig.call("set_free_roam_active", true, reduced)
+	if _v10_ambient_events != null:
+		if _v10_ambient_events.has_method("configure_scene"):
+			_v10_ambient_events.call("configure_scene", target_stage)
+		if _v10_ambient_events.has_method("set_dialogue_active"):
+			_v10_ambient_events.call("set_dialogue_active", false)
+		if _v10_ambient_events.has_method("set_silence_hold_active"):
+			_v10_ambient_events.call("set_silence_hold_active", false)
+		if _v10_ambient_events.has_method("clear_modals"):
+			_v10_ambient_events.call("clear_modals")
+		if _v10_ambient_events.has_method("set_free_roam_active"):
+			_v10_ambient_events.call("set_free_roam_active", true)
+	if _v10_scene_map_drawer != null and _v10_scene_map_drawer.has_method("set_current_scene"):
+		_v10_scene_map_drawer.call("set_current_scene", target_stage)
+	if _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("apply_scene_preset_luminance"):
+		_v10_rich_dialogue.call("apply_scene_preset_luminance", target_stage)
+	if _stage != null:
+		_stage.set_interaction_enabled(true)
+	if _prop_controller != null:
+		_prop_controller.set_enabled(true)
+
+	v10_free_roam_changed.emit(true, target_stage)
+	return true
+
+
+func exit_v10_free_roam(resume_story: bool = false) -> void:
+	var was_active: bool = _v10_in_free_roam
+	_v10_in_free_roam = false
+	_v10_hovered_hotspot_id = &""
+	var reduced: bool = _is_reduced_motion()
+	close_all_v10_drawers(true)
+
+	if _v10_free_roam_director != null and _v10_free_roam_director.has_method("enter_story_beat"):
+		_v10_free_roam_director.call("enter_story_beat")
+	if _v10_guidance_overlay != null:
+		if _v10_guidance_overlay.has_method("clear_whisper"):
+			_v10_guidance_overlay.call("clear_whisper", true)
+		if _v10_guidance_overlay.has_method("set_free_roam_active"):
+			_v10_guidance_overlay.call("set_free_roam_active", false, true)
+		_v10_guidance_overlay.visible = false
+	if _v10_corner_tray != null:
+		if _v10_corner_tray.has_method("set_free_roam_active"):
+			_v10_corner_tray.call("set_free_roam_active", false, true)
+		if _v10_corner_tray.has_method("hide_tray"):
+			_v10_corner_tray.call("hide_tray", true)
+	if _v10_camera_rig != null:
+		if _v10_camera_rig.has_method("return_to_resting_frame"):
+			_v10_camera_rig.call("return_to_resting_frame", reduced)
+		if _v10_camera_rig.has_method("set_free_roam_active"):
+			_v10_camera_rig.call("set_free_roam_active", false, reduced)
+	if _v10_ambient_events != null and _v10_ambient_events.has_method("set_free_roam_active"):
+		_v10_ambient_events.call("set_free_roam_active", false)
+
+	var sr: Node = _story_runtime()
+	if sr != null and sr.has_method("exit_free_roam_window"):
+		sr.call("exit_free_roam_window")
+	if was_active:
+		var stage_now: StringName = _stage.get_current_stage_id() if _stage != null else &""
+		v10_free_roam_changed.emit(false, stage_now)
+	if resume_story and sr != null and not _is_roaming_morning() and not _is_in_title() and not _is_in_finale():
+		sr.call("advance_beat")
+
+
+func open_v10_drawer(drawer_id: StringName, context: Dictionary = {}) -> bool:
+	if _shutting_down or _is_in_title():
+		return false
+	var canonical_drawer: StringName = StringName(String(drawer_id).to_lower().strip_edges())
+	if canonical_drawer == &"journal":
+		close_all_v10_drawers(true)
+		_on_open_journal_requested()
+		return _journal != null
+	if canonical_drawer == &"continue" or canonical_drawer == &"advance":
+		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("request_advance"):
+			_v10_free_roam_director.call("request_advance", true)
+		else:
+			exit_v10_free_roam(true)
+		return true
+
+	close_all_v10_drawers(true)
+	var opened: bool = false
+	var reduced: bool = _is_reduced_motion()
+
+	match canonical_drawer:
+		&"phone", &"wechat", &"wechat_phone":
+			if _v10_wechat_phone != null and _v10_wechat_phone.has_method("open_phone"):
+				var tid: StringName = StringName(String(context.get("thread_id", "")))
+				var centered: bool = bool(context.get("centered", false))
+				_v10_wechat_phone.call("open_phone", tid, centered)
+				opened = true
+				canonical_drawer = &"phone"
+		&"radio", &"late_night_radio":
+			if _v10_radio_panel != null and _v10_radio_panel.has_method("open_radio"):
+				var sid: String = String(context.get("station_id", ""))
+				_v10_radio_panel.call("open_radio", sid)
+				opened = true
+				canonical_drawer = &"radio"
+		&"workbench_3d", &"workbench", &"keepsake_3d", &"wax_seal":
+			if _v10_workbench_3d != null and _v10_workbench_3d.has_method("open_workbench"):
+				var wax_mode: bool = (canonical_drawer == &"wax_seal") or bool(context.get("wax_seal_mode", false))
+				var mid: String = String(context.get("model_id", "heart_wax_seal_3d" if wax_mode else ""))
+				_v10_workbench_3d.call("open_workbench", mid, wax_mode)
+				if wax_mode and _v10_workbench_3d.has_method("enter_wax_seal_ritual"):
+					var phrase: String = String(context.get("inscription", _v10_pending_epilogue_wax_phrase))
+					_v10_workbench_3d.call("enter_wax_seal_ritual", phrase)
+				opened = true
+				canonical_drawer = &"workbench_3d"
+		&"map", &"scene_map":
+			if _v10_scene_map_drawer != null and _v10_scene_map_drawer.has_method("open_drawer"):
+				var cur_stage: StringName = _stage.get_current_stage_id() if _stage != null else &"scene_02_apt_night_desk"
+				_v10_unlock_scene(cur_stage)
+				_v10_scene_map_drawer.call("open_drawer", cur_stage, _v10_unlocked_scenes, reduced)
+				opened = true
+				canonical_drawer = &"map"
+		&"epilogue", &"epilogue_composer", &"letter":
+			if _v10_epilogue_composer != null and _v10_epilogue_composer.has_method("open_composer"):
+				var ledger: WarmthLedgerState = _get_ledger_snapshot()
+				var primary_phrase: String = String(context.get("primary_phrase", ""))
+				var phrase_options: Array[String] = []
+				var sr: Node = _story_runtime()
+				if primary_phrase.is_empty() and sr != null and sr.has_method("get_route_carryout_phrase"):
+					primary_phrase = String(sr.call("get_route_carryout_phrase"))
+				if sr != null and sr.has_method("get_carryout_phrase_options"):
+					var raw_opts: Variant = sr.call("get_carryout_phrase_options")
+					if raw_opts is Array:
+						for item: Variant in (raw_opts as Array):
+							phrase_options.append(String(item))
+				_v10_epilogue_composer.call("open_composer", ledger, primary_phrase, phrase_options)
+				opened = true
+				canonical_drawer = &"epilogue"
+
+	if opened:
+		_v10_active_drawer = canonical_drawer
+		_v10_sync_modal_suppression(true, canonical_drawer)
+		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("open_drawer"):
+			_v10_free_roam_director.call("open_drawer", canonical_drawer, context)
+		v10_drawer_state_changed.emit(canonical_drawer, true)
+	return opened
+
+
+func close_all_v10_drawers(immediate: bool = false) -> void:
+	var prev: StringName = _v10_active_drawer
+	_v10_active_drawer = &""
+	var reduced: bool = immediate or _is_reduced_motion()
+	if _v10_wechat_phone != null and _v10_wechat_phone.has_method("is_phone_open") and bool(_v10_wechat_phone.call("is_phone_open")):
+		_v10_wechat_phone.call("close_phone", &"host_close")
+	if _v10_radio_panel != null and _v10_radio_panel.has_method("is_radio_open") and bool(_v10_radio_panel.call("is_radio_open")):
+		_v10_radio_panel.call("close_radio")
+	if _v10_workbench_3d != null and _v10_workbench_3d.has_method("is_workbench_open") and bool(_v10_workbench_3d.call("is_workbench_open")):
+		_v10_workbench_3d.call("close_workbench")
+	if _v10_scene_map_drawer != null and _v10_scene_map_drawer.has_method("is_drawer_open") and bool(_v10_scene_map_drawer.call("is_drawer_open")):
+		_v10_scene_map_drawer.call("close_drawer", reduced)
+	if _v10_epilogue_composer != null and _v10_epilogue_composer.has_method("is_composer_open") and bool(_v10_epilogue_composer.call("is_composer_open")):
+		_v10_epilogue_composer.call("close_composer")
+	_v10_sync_modal_suppression(false, prev)
+	if prev != &"":
+		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("close_drawer"):
+			_v10_free_roam_director.call("close_drawer")
+		v10_drawer_state_changed.emit(prev, false)
+
+
+func open_v10_epilogue_ritual() -> void:
+	open_v10_drawer(&"epilogue", {})
+
+
 func _app_settings() -> Node:
 	return get_node_or_null("/root/AppSettings") if is_inside_tree() else null
 
@@ -439,11 +810,16 @@ func _connect_stage3_observer_hooks() -> void:
 		_connect_if_present(sr, &"beat_started", _on_stage3_beat_started)
 		_connect_if_present(sr, &"beat_silence_started", _on_stage3_silence_started)
 		_connect_if_present(sr, &"tactile_resolved", _on_stage3_tactile_resolved)
+		_connect_if_present(sr, &"ledger_updated", _on_v10_ledger_updated)
+		_connect_if_present(sr, &"journey_ended", _on_v10_journey_ended)
+		_connect_if_present(sr, &"free_roam_window_requested", _on_v10_story_free_roam_requested)
 	if _stage != null:
 		_connect_if_present(_stage, &"stage_loaded", _on_stage3_stage_loaded)
 	var settings: Node = _app_settings()
 	if settings != null:
 		_connect_if_present(settings, &"settings_updated", _on_stage3_settings_updated)
+	if _finale_view != null:
+		_connect_if_present(_finale_view, &"stay_here_requested", _on_v10_finale_stay_here_observer)
 
 
 func _wire_direct_stage2_bindings() -> void:
@@ -555,6 +931,7 @@ func _enter_title_screen() -> void:
 
 	if _voice_whisper_prompt != null and _voice_whisper_prompt.has_method("dismiss"):
 		_voice_whisper_prompt.call("dismiss", true)
+	_v10_reset_for_title_screen()
 
 	if _title_screen != null:
 		var title_zh: String = _resolve_story_text(&"title.game_name", "给明天留一份")
@@ -645,6 +1022,7 @@ func _apply_stage3_settings(settings: Dictionary) -> void:
 			_window_weather_rig.call("apply_settings", settings)
 		elif _window_weather_rig.has_method("set_reduced_motion"):
 			_window_weather_rig.call("set_reduced_motion", reduced)
+	_apply_v10_settings(settings)
 
 
 func _apply_stage_anchors_and_weather(stage_id: StringName, lighting_mood: int = -1) -> void:
@@ -682,6 +1060,7 @@ func _on_stage3_event_entered(event: SceneEventDef) -> void:
 	if _foley_director != null and _foley_director.has_method("crossfade_scene_music"):
 		var fade_sec: float = 0.0 if _is_reduced_motion() else 1.6
 		_foley_director.call("crossfade_scene_music", event.stage_id, fade_sec, event.music_stem_level)
+	_v10_on_event_entered(event)
 
 
 func _on_stage3_beat_started(beat: DialogueBeat) -> void:
@@ -692,6 +1071,7 @@ func _on_stage3_beat_started(beat: DialogueBeat) -> void:
 			_voice_whisper_prompt.call("present", _is_reduced_motion(), beat.mic_fallback_label)
 		elif not beat.allow_mic_voice_response and _voice_whisper_prompt.has_method("dismiss"):
 			_voice_whisper_prompt.call("dismiss", _is_reduced_motion())
+	_v10_on_beat_started(beat)
 
 
 func _on_stage3_silence_started(_beat_id: StringName, _phase: StringName, duration_sec: float) -> void:
@@ -699,6 +1079,7 @@ func _on_stage3_silence_started(_beat_id: StringName, _phase: StringName, durati
 		_voice_whisper_prompt.call("dismiss", _is_reduced_motion())
 	if _cinema_hud != null and _cinema_hud.has_method("begin_silence_hold") and duration_sec >= 2.5:
 		_cinema_hud.call("begin_silence_hold", clampf(duration_sec, 2.5, 5.0))
+	_v10_on_silence_started(duration_sec)
 
 
 func _on_stage3_tactile_resolved(action: TactilePropAction) -> void:
@@ -712,6 +1093,7 @@ func _on_stage3_tactile_resolved(action: TactilePropAction) -> void:
 			var state: WarmthLedgerState = _get_ledger_snapshot()
 			if state != null and state.profile != null:
 				tracker_obj.call("record_signal", state.profile, action.action_id)
+	_v10_on_tactile_resolved(action)
 
 
 func _on_bridge_transition_completed(stage_id: StringName) -> void:
@@ -951,6 +1333,7 @@ func _on_story_ledger_updated(state: WarmthLedgerState) -> void:
 			_journal.render(state)
 	if _finale_view != null:
 		_finale_view.set_family_boundary_locked(locked)
+	_v10_propagate_family_boundary_locked(locked)
 
 
 func _on_story_prop_state_reverted(stage_id: StringName, prop_id: StringName) -> void:
@@ -997,6 +1380,7 @@ func _on_story_journey_ended(state: WarmthLedgerState) -> void:
 				for item: Variant in (raw_opts as Array):
 					phrase_options.append(String(item))
 		_finale_view.start_montage(state, primary_phrase, phrase_options)
+	_on_v10_journey_ended(state)
 
 
 func _on_audio_voice_state_changed(view_state: VoiceNoteViewState) -> void:
@@ -1127,6 +1511,7 @@ func _on_finale_stay_here_requested() -> void:
 		_stage.set_interaction_enabled(true)
 	if _prop_controller != null:
 		_prop_controller.set_enabled(true)
+	enter_v10_free_roam(FINALE_STAGE_ID)
 
 
 func _on_finale_exit_chosen(exit_id: StringName, _carried_phrase: String) -> void:
@@ -1298,3 +1683,619 @@ func _play_ui_sfx(sfx_id: StringName) -> void:
 	var audio: Node = _audio_stage()
 	if audio != null and audio.has_method("play_ui"):
 		audio.call("play_ui", sfx_id)
+
+
+# ------------------------------------------------------------------------------
+# v10 Module Resolution, Wiring, Free-Roam Loop & Clean Shutdown
+# ------------------------------------------------------------------------------
+
+func _resolve_v10_modules() -> void:
+	_v10_free_roam_director = get_node_or_null("FreeRoamDirector")
+	_v10_audio_bridge = get_node_or_null("V10AudioBridge")
+	_v10_ambient_events = get_node_or_null("AmbientMicroEvents")
+	_v10_camera_rig = get_node_or_null("StageHost/SceneStage25D/V10FreeRoamCameraRig")
+	_v10_guidance_overlay = get_node_or_null("CinemaHUD/DiegeticGuidanceOverlay") as Control
+	_v10_corner_tray = get_node_or_null("CinemaHUD/FreeRoamCornerTray") as Control
+	_v10_wechat_phone = get_node_or_null("CinemaHUD/WeChatPhonePanel") as Control
+	_v10_radio_panel = get_node_or_null("CinemaHUD/LateNightRadioPanel") as Control
+	_v10_workbench_3d = get_node_or_null("CinemaHUD/Keepsake3DWorkbench") as Control
+	_v10_gesture_ribbon = get_node_or_null("CinemaHUD/GestureMemoryRibbon") as Control
+	_v10_rich_dialogue = get_node_or_null("CinemaHUD/RichDialoguePresenter") as Control
+	_v10_scene_map_drawer = get_node_or_null("CinemaHUD/V10SceneMapDrawer") as Control
+	_v10_epilogue_composer = get_node_or_null("CinemaHUD/V10EpilogueLetterComposer") as Control
+
+	var sr: Node = _story_runtime()
+	if sr != null and sr.has_method("get_v10_registry"):
+		var shared_reg: Variant = sr.call("get_v10_registry")
+		if shared_reg != null:
+			_v10_content_registry = shared_reg
+	if _v10_content_registry == null:
+		_v10_content_registry = _try_instantiate_optional(V10_REGISTRY_PATHS)
+	if _v10_content_registry is Object:
+		var reg_obj: Object = _v10_content_registry as Object
+		if reg_obj.has_method("is_loaded") and not bool(reg_obj.call("is_loaded")) and reg_obj.has_method("load_all"):
+			reg_obj.call("load_all")
+
+	_v10_prop_catalog = _try_instantiate_optional(V10_PROP_CATALOG_PATHS)
+
+	if _v10_free_roam_director != null and _v10_content_registry is Object and _v10_free_roam_director.has_method("set_content_provider"):
+		_v10_free_roam_director.call("set_content_provider", _v10_content_registry as Object)
+
+	if _v10_camera_rig != null and _stage != null:
+		if _v10_camera_rig.has_method("bind_stage"):
+			_v10_camera_rig.call("bind_stage", _stage)
+		if _v10_camera_rig.has_method("bind_camera") and _stage.has_method("get_parallax_camera"):
+			var cam: ParallaxCamera25D = _stage.get_parallax_camera()
+			if cam != null:
+				_v10_camera_rig.call("bind_camera", cam)
+
+	var settings: Node = _app_settings()
+	if _v10_rich_dialogue != null:
+		if _v10_rich_dialogue.has_method("bind_hud_anchors"):
+			_v10_rich_dialogue.call("bind_hud_anchors", _subtitle_bar, _choice_pills, _voice_bar)
+		if _v10_rich_dialogue.has_method("bind_app_settings"):
+			_v10_rich_dialogue.call("bind_app_settings", settings)
+	if _v10_guidance_overlay != null and _v10_guidance_overlay.has_method("bind_app_settings"):
+		_v10_guidance_overlay.call("bind_app_settings", settings)
+	if _v10_corner_tray != null and _v10_corner_tray.has_method("bind_app_settings"):
+		_v10_corner_tray.call("bind_app_settings", settings)
+	if _v10_gesture_ribbon != null and _v10_gesture_ribbon.has_method("bind_app_settings"):
+		_v10_gesture_ribbon.call("bind_app_settings", settings)
+	if _v10_scene_map_drawer != null:
+		if _v10_scene_map_drawer.has_method("bind_app_settings"):
+			_v10_scene_map_drawer.call("bind_app_settings", settings)
+		if _v10_scene_map_drawer.has_method("load_map_config"):
+			_v10_scene_map_drawer.call("load_map_config")
+
+	if _v10_audio_bridge != null:
+		if _v10_audio_bridge.has_method("load_all_manifests"):
+			_v10_audio_bridge.call("load_all_manifests")
+		if _v10_radio_panel != null and _v10_audio_bridge.has_method("bind_radio_panel"):
+			_v10_audio_bridge.call("bind_radio_panel", _v10_radio_panel)
+		if _v10_wechat_phone != null and _v10_audio_bridge.has_method("bind_wechat_panel"):
+			_v10_audio_bridge.call("bind_wechat_panel", _v10_wechat_phone)
+		if _v10_ambient_events != null and _v10_audio_bridge.has_method("bind_ambient_micro_events"):
+			_v10_audio_bridge.call("bind_ambient_micro_events", _v10_ambient_events)
+
+	if _v10_wechat_phone != null and _v10_wechat_phone.has_method("load_threads_from_disk"):
+		_v10_wechat_phone.call("load_threads_from_disk")
+	if _v10_radio_panel != null and _v10_radio_panel.has_method("get_station_count") and int(_v10_radio_panel.call("get_station_count")) == 0:
+		if _v10_radio_panel.has_method("load_channels_from_directory"):
+			_v10_radio_panel.call("load_channels_from_directory")
+	if _v10_workbench_3d != null and _v10_prop_catalog is Object:
+		var cat_obj: Object = _v10_prop_catalog as Object
+		if cat_obj.has_method("get_all_3d_keepsakes") and _v10_workbench_3d.has_method("set_keepsakes"):
+			var raw_keepsakes: Variant = cat_obj.call("get_all_3d_keepsakes")
+			if raw_keepsakes is Array and not (raw_keepsakes as Array).is_empty():
+				var typed_keepsakes: Array[Dictionary] = []
+				for item: Variant in (raw_keepsakes as Array):
+					if item is Dictionary:
+						typed_keepsakes.append(item as Dictionary)
+				if not typed_keepsakes.is_empty():
+					_v10_workbench_3d.call("set_keepsakes", typed_keepsakes)
+
+	if _v10_wechat_phone != null and _v10_corner_tray != null and _v10_wechat_phone.has_method("get_total_unread_count") and _v10_corner_tray.has_method("set_phone_unread_count"):
+		_v10_corner_tray.call("set_phone_unread_count", int(_v10_wechat_phone.call("get_total_unread_count")))
+
+
+func _wire_v10_signals() -> void:
+	if _v10_free_roam_director != null:
+		_connect_if_present(_v10_free_roam_director, &"hotspot_inspected", _on_v10_hotspot_inspected)
+		_connect_if_present(_v10_free_roam_director, &"whisper_requested", _on_v10_roam_whisper_requested)
+		_connect_if_present(_v10_free_roam_director, &"drawer_requested", _on_v10_drawer_requested)
+		_connect_if_present(_v10_free_roam_director, &"advance_ready_changed", _on_v10_advance_ready_changed)
+		_connect_if_present(_v10_free_roam_director, &"advance_requested", _on_v10_director_advance_requested)
+
+	if _v10_guidance_overlay != null:
+		_connect_if_present(_v10_guidance_overlay, &"advance_requested", _on_v10_doorway_advance_requested)
+
+	if _v10_corner_tray != null:
+		_connect_if_present(_v10_corner_tray, &"action_requested", _on_v10_tray_action_requested)
+		_connect_if_present(_v10_corner_tray, &"map_requested", _on_v10_tray_map_requested)
+
+	if _v10_wechat_phone != null:
+		_connect_if_present(_v10_wechat_phone, &"phone_closed", _on_v10_phone_closed)
+		_connect_if_present(_v10_wechat_phone, &"unread_count_changed", _on_v10_phone_unread_changed)
+		_connect_if_present(_v10_wechat_phone, &"voice_note_clicked", _on_v10_phone_voice_note_clicked)
+
+	if _v10_radio_panel != null:
+		_connect_if_present(_v10_radio_panel, &"radio_closed", _on_v10_radio_closed)
+		_connect_if_present(_v10_radio_panel, &"playback_toggled", _on_v10_radio_playback_toggled)
+		_connect_if_present(_v10_radio_panel, &"segment_playback_requested", _on_v10_radio_segment_requested)
+
+	if _v10_workbench_3d != null:
+		_connect_if_present(_v10_workbench_3d, &"close_requested", _on_v10_workbench_closed)
+		_connect_if_present(_v10_workbench_3d, &"wax_seal_ritual_completed", _on_v10_wax_seal_completed)
+
+	if _v10_scene_map_drawer != null:
+		_connect_if_present(_v10_scene_map_drawer, &"drawer_closed", _on_v10_map_closed)
+		_connect_if_present(_v10_scene_map_drawer, &"scene_hop_requested", _on_v10_scene_hop_requested)
+
+	if _v10_epilogue_composer != null:
+		_connect_if_present(_v10_epilogue_composer, &"close_requested", _on_v10_epilogue_closed)
+		_connect_if_present(_v10_epilogue_composer, &"seal_requested", _on_v10_epilogue_seal_requested)
+		_connect_if_present(_v10_epilogue_composer, &"phrase_copied", _on_finale_phrase_copied)
+		_connect_if_present(_v10_epilogue_composer, &"card_exported", _on_v10_epilogue_card_exported)
+
+	if _v10_ambient_events != null:
+		_connect_if_present(_v10_ambient_events, &"whisper_requested", _on_v10_ambient_whisper_requested)
+		_connect_if_present(_v10_ambient_events, &"wechat_unread_pinged", _on_v10_ambient_wechat_pinged)
+
+
+func _shutdown_v10_modules() -> void:
+	if _v10_audio_bridge != null and is_instance_valid(_v10_audio_bridge):
+		if _v10_audio_bridge.has_method("unbind_all"):
+			_v10_audio_bridge.call("unbind_all")
+		if _v10_audio_bridge.has_method("prepare_shutdown"):
+			_v10_audio_bridge.call("prepare_shutdown")
+	if _v10_rich_dialogue != null and is_instance_valid(_v10_rich_dialogue):
+		if _v10_rich_dialogue.has_method("unbind_hud_anchors"):
+			_v10_rich_dialogue.call("unbind_hud_anchors")
+		if _v10_rich_dialogue.has_method("unbind_app_settings"):
+			_v10_rich_dialogue.call("unbind_app_settings")
+		if _v10_rich_dialogue.has_method("prepare_shutdown"):
+			_v10_rich_dialogue.call("prepare_shutdown")
+	var nodes_to_close: Array[Node] = [
+		_v10_guidance_overlay,
+		_v10_corner_tray,
+		_v10_wechat_phone,
+		_v10_radio_panel,
+		_v10_workbench_3d,
+		_v10_gesture_ribbon,
+		_v10_scene_map_drawer,
+		_v10_epilogue_composer,
+		_v10_camera_rig,
+		_v10_free_roam_director,
+		_v10_ambient_events,
+	]
+	for mod: Node in nodes_to_close:
+		if mod != null and is_instance_valid(mod):
+			if mod.has_method("unbind_app_settings"):
+				mod.call("unbind_app_settings")
+			if mod.has_method("prepare_shutdown"):
+				mod.call("prepare_shutdown")
+	_v10_content_registry = null
+	_v10_prop_catalog = null
+
+
+func _v10_reset_for_title_screen() -> void:
+	exit_v10_free_roam(false)
+	if _v10_gesture_ribbon != null:
+		if _v10_gesture_ribbon.has_method("stop_morning_replay"):
+			_v10_gesture_ribbon.call("stop_morning_replay", true)
+		_v10_gesture_ribbon.visible = false
+	if _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("clear_all"):
+		_v10_rich_dialogue.call("clear_all", true)
+	if _v10_audio_bridge != null:
+		if _v10_audio_bridge.has_method("stop_radio"):
+			_v10_audio_bridge.call("stop_radio")
+		if _v10_audio_bridge.has_method("stop_wechat_voice"):
+			_v10_audio_bridge.call("stop_wechat_voice")
+	if _v10_ambient_events != null:
+		if _v10_ambient_events.has_method("set_dialogue_active"):
+			_v10_ambient_events.call("set_dialogue_active", false)
+		if _v10_ambient_events.has_method("set_free_roam_active"):
+			_v10_ambient_events.call("set_free_roam_active", false)
+
+
+func _apply_v10_settings(settings: Dictionary) -> void:
+	var targets: Array[Node] = [
+		_v10_guidance_overlay,
+		_v10_corner_tray,
+		_v10_wechat_phone,
+		_v10_radio_panel,
+		_v10_workbench_3d,
+		_v10_gesture_ribbon,
+		_v10_rich_dialogue,
+		_v10_scene_map_drawer,
+		_v10_epilogue_composer,
+		_v10_camera_rig,
+		_v10_ambient_events,
+	]
+	for mod: Node in targets:
+		if mod != null and is_instance_valid(mod) and mod.has_method("apply_settings"):
+			mod.call("apply_settings", settings)
+	if _v10_free_roam_director != null and _v10_free_roam_director.has_method("apply_settings_snapshot"):
+		_v10_free_roam_director.call("apply_settings_snapshot", settings)
+
+
+func _v10_propagate_family_boundary_locked(locked: bool) -> void:
+	if not locked:
+		return
+	_v10_family_boundary_locked = true
+	var targets: Array[Node] = [
+		_v10_free_roam_director,
+		_v10_guidance_overlay,
+		_v10_corner_tray,
+		_v10_wechat_phone,
+		_v10_radio_panel,
+		_v10_workbench_3d,
+		_v10_gesture_ribbon,
+		_v10_rich_dialogue,
+		_v10_audio_bridge,
+		_v10_epilogue_composer,
+		_v10_ambient_events,
+	]
+	for mod: Node in targets:
+		if mod != null and is_instance_valid(mod) and mod.has_method("set_family_boundary_locked"):
+			mod.call("set_family_boundary_locked", true)
+
+
+func _v10_on_event_entered(event: SceneEventDef) -> void:
+	if event == null:
+		return
+	var reduced: bool = _is_reduced_motion()
+	if _v10_in_free_roam:
+		exit_v10_free_roam(false)
+	else:
+		close_all_v10_drawers(true)
+	_v10_unlock_scene(event.stage_id)
+	if _v10_scene_map_drawer != null and _v10_scene_map_drawer.has_method("set_current_scene"):
+		_v10_scene_map_drawer.call("set_current_scene", event.stage_id)
+	if _v10_corner_tray != null and _v10_corner_tray.has_method("set_story_beat_active"):
+		_v10_corner_tray.call("set_story_beat_active", true, reduced)
+	if _v10_ambient_events != null:
+		if _v10_ambient_events.has_method("configure_scene"):
+			_v10_ambient_events.call("configure_scene", event.stage_id)
+		if _v10_ambient_events.has_method("set_dialogue_active"):
+			_v10_ambient_events.call("set_dialogue_active", true)
+	if _v10_camera_rig != null:
+		if _v10_camera_rig.has_method("load_atmosphere_preset"):
+			_v10_camera_rig.call("load_atmosphere_preset", String(event.stage_id))
+		if _v10_camera_rig.has_method("set_free_roam_active"):
+			_v10_camera_rig.call("set_free_roam_active", false, reduced)
+	if _v10_rich_dialogue != null:
+		if _v10_rich_dialogue.has_method("apply_scene_preset_luminance"):
+			_v10_rich_dialogue.call("apply_scene_preset_luminance", event.stage_id)
+		if _v10_rich_dialogue.has_method("clear_thought"):
+			_v10_rich_dialogue.call("clear_thought", reduced)
+		if _v10_rich_dialogue.has_method("clear_speaker_role"):
+			_v10_rich_dialogue.call("clear_speaker_role", reduced)
+	if _v10_audio_bridge != null and _v10_is_extra_stage(event.stage_id) and _v10_audio_bridge.has_method("set_scene_ambience"):
+		_v10_audio_bridge.call("set_scene_ambience", event.stage_id)
+	_v10_sync_route_context_and_callbacks()
+
+
+func _v10_on_beat_started(beat: DialogueBeat) -> void:
+	if beat == null or _v10_rich_dialogue == null:
+		return
+	var reduced: bool = _is_reduced_motion()
+	if _v10_ambient_events != null and _v10_ambient_events.has_method("set_silence_hold_active"):
+		_v10_ambient_events.call("set_silence_hold_active", false)
+	if beat.has_meta(&"thought_text"):
+		var thought: String = String(beat.get_meta(&"thought_text")).strip_edges()
+		if not thought.is_empty() and _v10_rich_dialogue.has_method("show_thought"):
+			_v10_rich_dialogue.call("show_thought", thought, 0.0, reduced, not _v10_family_boundary_locked)
+	elif _v10_rich_dialogue.has_method("clear_thought"):
+		_v10_rich_dialogue.call("clear_thought", reduced)
+	var speaker: String = beat.speaker_display.strip_edges()
+	if not speaker.is_empty() and _v10_rich_dialogue.has_method("show_speaker_role_preset"):
+		_v10_rich_dialogue.call("show_speaker_role_preset", speaker, reduced, not _v10_family_boundary_locked)
+	elif _v10_rich_dialogue.has_method("clear_speaker_role"):
+		_v10_rich_dialogue.call("clear_speaker_role", reduced)
+
+
+func _v10_on_silence_started(_duration_sec: float) -> void:
+	var reduced: bool = _is_reduced_motion()
+	if _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("enter_silence_hold"):
+		_v10_rich_dialogue.call("enter_silence_hold", reduced)
+	if _v10_corner_tray != null and _v10_corner_tray.has_method("set_silence_hold_active"):
+		_v10_corner_tray.call("set_silence_hold_active", true, reduced)
+	if _v10_ambient_events != null and _v10_ambient_events.has_method("set_silence_hold_active"):
+		_v10_ambient_events.call("set_silence_hold_active", true)
+
+
+func _v10_on_tactile_resolved(action: TactilePropAction) -> void:
+	if action == null or _v10_gesture_ribbon == null:
+		return
+	var norm_anchor: Vector2 = Vector2(0.5, 0.52)
+	if _stage != null and _stage.has_method("get_prop_anchor_positions"):
+		var anchors: Dictionary = _stage.call("get_prop_anchor_positions", true)
+		if anchors.has(action.prop_node_id) and anchors[action.prop_node_id] is Vector2:
+			norm_anchor = anchors[action.prop_node_id] as Vector2
+	if _v10_gesture_ribbon.has_method("record_tap_gesture"):
+		_v10_gesture_ribbon.call("record_tap_gesture", norm_anchor, &"tactile_prop", action.prop_node_id)
+
+
+func _on_v10_ledger_updated(state: WarmthLedgerState) -> void:
+	var locked: bool = state != null and state.profile != null and state.profile.family_boundary_locked
+	_v10_propagate_family_boundary_locked(locked)
+
+
+func _on_v10_journey_ended(state: WarmthLedgerState) -> void:
+	exit_v10_free_roam(false)
+	var locked: bool = state != null and state.profile != null and state.profile.family_boundary_locked
+	_v10_propagate_family_boundary_locked(locked)
+	if _v10_gesture_ribbon != null:
+		var sr: Node = _story_runtime()
+		if sr != null and sr.has_method("get_v10_epilogue_bundle") and _v10_gesture_ribbon.has_method("load_epilogue_ribbon_lines"):
+			var bundle_var: Variant = sr.call("get_v10_epilogue_bundle")
+			if bundle_var is Dictionary:
+				var eid: String = String((bundle_var as Dictionary).get("ending_id", ""))
+				if not eid.is_empty():
+					_v10_gesture_ribbon.call("load_epilogue_ribbon_lines", eid)
+		_v10_gesture_ribbon.visible = true
+		if _v10_gesture_ribbon.has_method("start_morning_replay"):
+			_v10_gesture_ribbon.call("start_morning_replay", true, true)
+
+
+func _on_v10_story_free_roam_requested(scene_id: StringName) -> void:
+	var reduced: bool = _is_reduced_motion()
+	if _choice_pills != null:
+		_choice_pills.dismiss(reduced)
+	if _voice_bar != null:
+		_voice_bar.hide_bar(reduced)
+	var audio: Node = _audio_stage()
+	if audio != null:
+		audio.call("stop_voice")
+		audio.call("stop_mic")
+	match scene_id:
+		&"scene_02_apt_night_desk":
+			_v10_unlock_scene(&"scene_06_rainy_balcony_pothos")
+			_v10_unlock_scene(&"scene_08_midnight_kitchen_corner")
+		&"scene_03_hallway_outage_awning":
+			_v10_unlock_scene(&"scene_07_alley_parcel_bench")
+		&"scene_05_morning_open_window":
+			_v10_unlock_scene(&"scene_09_keepsake_desk_workbench")
+	if not enter_v10_free_roam(scene_id):
+		_story_runtime().call("advance_beat")
+
+
+func _on_v10_finale_stay_here_observer() -> void:
+	enter_v10_free_roam(FINALE_STAGE_ID)
+
+
+func _handle_v10_free_roam_input(event: InputEvent) -> bool:
+	if _v10_guidance_overlay == null:
+		return false
+	if event is InputEventMouseMotion:
+		var mm: InputEventMouseMotion = event as InputEventMouseMotion
+		if _v10_guidance_overlay.has_method("find_hotspot_at_screen_pos"):
+			var hit_id: StringName = _v10_guidance_overlay.call("find_hotspot_at_screen_pos", mm.position)
+			if hit_id != _v10_hovered_hotspot_id:
+				_v10_hovered_hotspot_id = hit_id
+				if _v10_guidance_overlay.has_method("set_hovered_hotspot"):
+					_v10_guidance_overlay.call("set_hovered_hotspot", hit_id)
+				if hit_id != &"" and _v10_free_roam_director != null and _v10_free_roam_director.has_method("preview_hotspot_hover"):
+					var preview: Dictionary = _v10_free_roam_director.call("preview_hotspot_hover", hit_id)
+					var whisper_txt: String = String(preview.get("whisper", "")).strip_edges()
+					if not whisper_txt.is_empty() and _v10_guidance_overlay.has_method("show_whisper_at"):
+						var anchor: Vector2 = _v10_hotspot_anchor_norm(preview)
+						_v10_guidance_overlay.call("show_whisper_at", whisper_txt, anchor, hit_id)
+				elif hit_id == &"" and _v10_guidance_overlay.has_method("clear_whisper"):
+					_v10_guidance_overlay.call("clear_whisper", _is_reduced_motion())
+		return false
+	if event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
+			if _v10_guidance_overlay.has_method("find_hotspot_at_screen_pos"):
+				var clicked_id: StringName = _v10_guidance_overlay.call("find_hotspot_at_screen_pos", mb.position)
+				if clicked_id != &"" and _v10_free_roam_director != null and _v10_free_roam_director.has_method("inspect_hotspot"):
+					_v10_free_roam_director.call("inspect_hotspot", clicked_id, true)
+					return true
+	return false
+
+
+func _on_v10_hotspot_inspected(_scene_id: StringName, hotspot_id: StringName, tier: int, payload: Dictionary) -> void:
+	if _v10_guidance_overlay != null and _v10_guidance_overlay.has_method("mark_hotspot_inspected"):
+		_v10_guidance_overlay.call("mark_hotspot_inspected", hotspot_id, tier)
+		if tier == 1:
+			_v10_guidance_overlay.call("show_guidance_whisper_for_state", "post_inspect", "", _is_reduced_motion())
+	if _v10_camera_rig != null and _v10_camera_rig.has_method("focus_on_hotspot") and not payload.is_empty():
+		_v10_camera_rig.call("focus_on_hotspot", payload, _is_reduced_motion())
+	if _v10_gesture_ribbon != null and _v10_gesture_ribbon.has_method("record_tap_gesture"):
+		_v10_gesture_ribbon.call("record_tap_gesture", _v10_hotspot_anchor_norm(payload), &"free_roam", hotspot_id)
+
+
+func _on_v10_roam_whisper_requested(text: String, inner_thought: String, _source_id: StringName, duration_sec: float) -> void:
+	var reduced: bool = _is_reduced_motion()
+	if _subtitle_bar != null and not text.strip_edges().is_empty():
+		_subtitle_bar.show_line(text.strip_edges(), "", reduced)
+	if _v10_rich_dialogue != null and not inner_thought.strip_edges().is_empty() and _v10_rich_dialogue.has_method("show_thought"):
+		_v10_rich_dialogue.call("show_thought", inner_thought.strip_edges(), maxf(duration_sec, 3.0), reduced, not _v10_family_boundary_locked)
+
+
+func _on_v10_drawer_requested(drawer_id: StringName, context: Dictionary) -> void:
+	open_v10_drawer(drawer_id, context)
+
+
+func _on_v10_advance_ready_changed(_scene_id: StringName, is_ready: bool, _inspected_count: int, _min_inspected: int) -> void:
+	if _v10_guidance_overlay != null and _v10_guidance_overlay.has_method("set_advance_ready"):
+		_v10_guidance_overlay.call("set_advance_ready", is_ready)
+	if _v10_corner_tray != null and _v10_corner_tray.has_method("set_advance_ready"):
+		_v10_corner_tray.call("set_advance_ready", is_ready)
+
+
+func _on_v10_director_advance_requested(_scene_id: StringName, _summary: Dictionary) -> void:
+	exit_v10_free_roam(true)
+
+
+func _on_v10_doorway_advance_requested() -> void:
+	if _v10_free_roam_director != null and _v10_free_roam_director.has_method("request_advance"):
+		_v10_free_roam_director.call("request_advance", true)
+	else:
+		exit_v10_free_roam(true)
+
+
+func _on_v10_tray_action_requested(action_id: StringName) -> void:
+	open_v10_drawer(action_id, {})
+
+
+func _on_v10_tray_map_requested() -> void:
+	open_v10_drawer(&"map", {})
+
+
+func _on_v10_phone_closed(_reason: StringName) -> void:
+	_v10_handle_drawer_closed(&"phone")
+
+
+func _on_v10_phone_unread_changed(total_unread: int) -> void:
+	if _v10_corner_tray != null and _v10_corner_tray.has_method("set_phone_unread_count"):
+		_v10_corner_tray.call("set_phone_unread_count", total_unread)
+
+
+func _on_v10_phone_voice_note_clicked(_ogg_path: String, transcript: String, _duration: float) -> void:
+	if _subtitle_bar != null and not transcript.strip_edges().is_empty():
+		_subtitle_bar.show_line(transcript.strip_edges(), "", _is_reduced_motion())
+
+
+func _on_v10_radio_closed() -> void:
+	_v10_handle_drawer_closed(&"radio")
+
+
+func _on_v10_radio_playback_toggled(playing: bool) -> void:
+	if _v10_corner_tray != null and _v10_corner_tray.has_method("set_radio_playing"):
+		_v10_corner_tray.call("set_radio_playing", playing)
+	if not playing and _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("clear_radio_whisper"):
+		_v10_rich_dialogue.call("clear_radio_whisper", _is_reduced_motion())
+
+
+func _on_v10_radio_segment_requested(_ogg_path: String, caption: String, station_id: String) -> void:
+	if _v10_rich_dialogue != null and not caption.strip_edges().is_empty() and _v10_rich_dialogue.has_method("show_radio_whisper"):
+		var station_label: String = station_id
+		if _v10_radio_panel != null and _v10_radio_panel.has_method("get_current_station_name"):
+			var nm: String = String(_v10_radio_panel.call("get_current_station_name")).strip_edges()
+			if not nm.is_empty():
+				station_label = nm
+		_v10_rich_dialogue.call("show_radio_whisper", caption.strip_edges(), station_label, 5.5, _is_reduced_motion(), not _v10_family_boundary_locked)
+
+
+func _on_v10_workbench_closed() -> void:
+	_v10_handle_drawer_closed(&"workbench_3d")
+
+
+func _on_v10_wax_seal_completed(_model_id: String, inscription: String) -> void:
+	_play_ui_sfx(&"sfx_paper_rustle")
+	if _v10_epilogue_composer != null and _v10_epilogue_composer.has_method("mark_sealed"):
+		_v10_epilogue_composer.call("mark_sealed", true)
+	if not inscription.strip_edges().is_empty() and _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("show_thought"):
+		_v10_rich_dialogue.call("show_thought", inscription.strip_edges(), 4.5, _is_reduced_motion(), not _v10_family_boundary_locked)
+
+
+func _on_v10_map_closed() -> void:
+	_v10_handle_drawer_closed(&"map")
+
+
+func _on_v10_scene_hop_requested(target_scene_id: StringName) -> void:
+	close_all_v10_drawers(true)
+	if target_scene_id == &"":
+		return
+	var reduced: bool = _is_reduced_motion()
+	if _stage != null:
+		var states: Dictionary[StringName, StringName] = _extract_stage_prop_states(_get_ledger_snapshot(), target_scene_id)
+		_stage.transition_to(target_scene_id, states, reduced)
+	if _v10_audio_bridge != null and _v10_is_extra_stage(target_scene_id) and _v10_audio_bridge.has_method("set_scene_ambience"):
+		_v10_audio_bridge.call("set_scene_ambience", target_scene_id)
+	enter_v10_free_roam(target_scene_id)
+
+
+func _on_v10_epilogue_closed() -> void:
+	_v10_handle_drawer_closed(&"epilogue")
+
+
+func _on_v10_epilogue_seal_requested(payload: Dictionary) -> void:
+	_v10_pending_epilogue_wax_phrase = String(payload.get("closing_phrase", "")).strip_edges()
+	open_v10_drawer(&"wax_seal", {
+		"model_id": "heart_wax_seal_3d",
+		"wax_seal_mode": true,
+		"inscription": _v10_pending_epilogue_wax_phrase,
+	})
+
+
+func _on_v10_epilogue_card_exported(output_path: String, _payload: Dictionary) -> void:
+	keepsake_card_exported.emit(output_path, OK)
+
+
+func _on_v10_ambient_whisper_requested(whisper_text: String, duration_sec: float, _category: StringName) -> void:
+	if _v10_rich_dialogue != null and not whisper_text.strip_edges().is_empty() and _v10_rich_dialogue.has_method("show_thought"):
+		_v10_rich_dialogue.call("show_thought", whisper_text.strip_edges(), maxf(duration_sec, 3.0), _is_reduced_motion(), not _v10_family_boundary_locked)
+
+
+func _on_v10_ambient_wechat_pinged(_thread_id: StringName, _whisper_text: String) -> void:
+	if _v10_corner_tray != null and _v10_corner_tray.has_method("notify_phone_message"):
+		_v10_corner_tray.call("notify_phone_message", not _v10_family_boundary_locked)
+
+
+func _v10_handle_drawer_closed(drawer_id: StringName) -> void:
+	if _v10_active_drawer == drawer_id:
+		_v10_active_drawer = &""
+	if not is_any_v10_drawer_open():
+		_v10_sync_modal_suppression(false, drawer_id)
+		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("close_drawer"):
+			_v10_free_roam_director.call("close_drawer")
+	v10_drawer_state_changed.emit(drawer_id, false)
+
+
+func _v10_sync_modal_suppression(modal_open: bool, modal_id: StringName) -> void:
+	var reduced: bool = _is_reduced_motion()
+	if _v10_corner_tray != null and _v10_corner_tray.has_method("set_modal_active"):
+		_v10_corner_tray.call("set_modal_active", modal_open, reduced)
+	if _v10_rich_dialogue != null and _v10_rich_dialogue.has_method("set_modal_suppressed"):
+		_v10_rich_dialogue.call("set_modal_suppressed", modal_open, reduced)
+	if _v10_ambient_events != null:
+		if modal_open and _v10_ambient_events.has_method("push_modal"):
+			_v10_ambient_events.call("push_modal", modal_id)
+		elif not modal_open and _v10_ambient_events.has_method("clear_modals"):
+			_v10_ambient_events.call("clear_modals")
+	var allow_stage: bool = not modal_open and not _is_in_title() and not _is_in_finale()
+	if _pause_menu != null and _pause_menu.is_menu_open():
+		allow_stage = false
+	if _journal != null and _journal.is_journal_open():
+		allow_stage = false
+	if _stage != null:
+		_stage.set_interaction_enabled(allow_stage)
+	if _prop_controller != null:
+		_prop_controller.set_enabled(allow_stage)
+
+
+func _v10_fetch_free_roam_scene(stage_id: StringName) -> Dictionary:
+	if _v10_content_registry is Object:
+		var reg_obj: Object = _v10_content_registry as Object
+		if reg_obj.has_method("get_free_roam_scene"):
+			var raw: Variant = reg_obj.call("get_free_roam_scene", String(stage_id))
+			if raw is Dictionary:
+				return raw as Dictionary
+	return {}
+
+
+func _v10_sync_route_context_and_callbacks() -> void:
+	var runtime: Node = _story_runtime()
+	if _v10_free_roam_director == null or runtime == null:
+		return
+	var route_id: StringName = runtime.call("active_route")
+	var event: SceneEventDef = runtime.call("current_event")
+	var act_idx: int = 0
+	if event != null and not String(event.event_id).begins_with("P0_"):
+		act_idx = int(event.pillar) + 1
+	_v10_free_roam_director.call("set_route_context", route_id, act_idx)
+	_v10_free_roam_director.call("set_route_callbacks", runtime.call("get_v10_route_callbacks"))
+
+
+func _v10_unlock_scene(stage_id: StringName) -> void:
+	if stage_id == &"":
+		return
+	if not _v10_unlocked_scenes.has(stage_id):
+		_v10_unlocked_scenes.append(stage_id)
+	if _v10_scene_map_drawer != null and _v10_scene_map_drawer.has_method("unlock_scene"):
+		_v10_scene_map_drawer.call("unlock_scene", stage_id, true)
+
+
+func _v10_is_extra_stage(stage_id: StringName) -> bool:
+	var s: String = String(stage_id)
+	for pref: String in V10_EXTRA_STAGE_PREFIXES:
+		if s.begins_with(pref):
+			return true
+	return false
+
+
+func _v10_hotspot_anchor_norm(payload: Dictionary) -> Vector2:
+	var anchor_var: Variant = payload.get("anchor_norm", payload.get("anchor", Vector2(0.5, 0.5)))
+	if anchor_var is Vector2:
+		return anchor_var as Vector2
+	if anchor_var is Array and (anchor_var as Array).size() >= 2:
+		var arr: Array = anchor_var as Array
+		return Vector2(float(arr[0]), float(arr[1]))
+	if anchor_var is Dictionary:
+		var ad: Dictionary = anchor_var as Dictionary
+		return Vector2(float(ad.get("x", 0.5)), float(ad.get("y", 0.5)))
+	return Vector2(0.5, 0.5)

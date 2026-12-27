@@ -1,0 +1,120 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_01_rain_commute_store",
+  "display_title": "雨夜末班车与便利店",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_s01_01",
+      "trigger_state": "entry",
+      "text": "车窗外还下着雨，店里灯亮着。",
+      "display_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_02",
+      "trigger_state": "entry",
+      "text": "雨棚底下干爽，先站着歇口气。",
+      "display_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_03",
+      "trigger_state": "idle_12s",
+      "text": "起雾的玻璃摸上去还有点温。",
+      "display_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_04",
+      "trigger_state": "idle_12s",
+      "text": "关东煮柜子一直冒着细白汽。",
+      "display_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_05",
+      "trigger_state": "idle_12s",
+      "text": "窄桌底下那只红凳子空着。",
+      "display_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_06",
+      "trigger_state": "post_inspect",
+      "text": "手指暖了一点，不用急着走。",
+      "display_sec": 3.8,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_07",
+      "trigger_state": "post_inspect",
+      "text": "门口伞桶里还滴着零星雨水。",
+      "display_sec": 3.8,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_08",
+      "trigger_state": "post_inspect",
+      "text": "纸杯边沿烫手，正好捂掌心。",
+      "display_sec": 3.8,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_09",
+      "trigger_state": "post_inspect",
+      "text": "店员没抬头，各顾各的挺自在。",
+      "display_sec": 3.8,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_10",
+      "trigger_state": "tray_hint",
+      "text": "收银台旧收音机还调着夜班台。",
+      "display_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_11",
+      "trigger_state": "tray_hint",
+      "text": "口袋里的手机震了一下又安静。",
+      "display_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_12",
+      "trigger_state": "tray_hint",
+      "text": "小票和纸巾都收进了随身手账。",
+      "display_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_13",
+      "trigger_state": "doorway_ready",
+      "text": "雨点小了些，随时能推门进巷。",
+      "display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_14",
+      "trigger_state": "doorway_ready",
+      "text": "想再坐会儿也行，门一直开着。",
+      "display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_15",
+      "trigger_state": "quiet_pause",
+      "text": "冷饮柜嗡嗡响，外头雨声发闷。",
+      "display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s01_16",
+      "trigger_state": "quiet_pause",
+      "text": "周五夜里十点，路灯反在积水上。",
+      "display_sec": 4.5,
+      "family_boundary_safe": true
+    }
+  ]
+}

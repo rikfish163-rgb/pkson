@@ -1,0 +1,201 @@
+{
+  "schema": "pkson.v10.atmosphere_choreography.v1",
+  "scene_id": "scene_05_morning_open_window",
+  "display_title": "周一清晨推开的窗",
+  "family_boundary_safe": true,
+  "lighting_palette": {
+    "lum_mean": 0.56,
+    "lum_range_allowed": [0.24, 0.62],
+    "dark_pixel_ratio_max": 0.08,
+    "oversat_pixel_ratio_max": 0.02,
+    "warm_light_kelvin": 3200,
+    "cool_surface_ratio": 0.28,
+    "warm_surface_ratio": 0.72,
+    "hex_swatches": {
+      "breathable_shadow": "#707C74",
+      "morning_sky": "#AEC8D4",
+      "sun_washed_concrete": "#E4D8C7",
+      "curtain_cream": "#EEE7D7",
+      "translucent_cloth_glow": "#F7D9A0",
+      "sunlight_patch": "#FFF0C9",
+      "pothos_leaf": "#6E8F50",
+      "celadon_mug": "#A9BBA8"
+    }
+  },
+  "shader_uniforms": {
+    "rain": {
+      "enabled": false,
+      "intensity": 0.0,
+      "streak_alpha": 0.0,
+      "window_condensation": 0.06,
+      "residual_sill_sheen": 0.14
+    },
+    "steam": {
+      "enabled": true,
+      "density": 0.24,
+      "rise_speed": 0.35,
+      "curl_amplitude": 0.18,
+      "tint_hex": "#FFF0C9",
+      "sources": [
+        { "hotspot_id": "hs_05_sage_mug", "anchor_norm": [0.44, 0.66], "scale": 0.85 },
+        { "hotspot_id": "hs_05_tea_steam_pot", "anchor_norm": [0.37, 0.69], "scale": 1.0 }
+      ]
+    },
+    "dust": {
+      "enabled": true,
+      "mote_count": 28,
+      "drift_px_max": 4.2,
+      "shimmer_alpha": 0.38,
+      "tint_hex": "#F7D9A0",
+      "sunbeam_angle_deg": 32.0
+    },
+    "curtain_and_cloth": {
+      "breeze_strength": 0.42,
+      "curtain_sway_px": 4.0,
+      "cloth_ripple_freq_hz": 0.32,
+      "translucent_backlit_hex": "#F7D9A0"
+    }
+  },
+  "camera_choreography": {
+    "subtle_drift": {
+      "auto_pan_amplitude_x_px": 30.0,
+      "auto_pan_amplitude_y_px": 10.0,
+      "max_pan_x_px": 48.0,
+      "max_pan_y_px": 28.0,
+      "pan_period_primary_sec": 24.0,
+      "pan_period_secondary_sec": 15.0,
+      "pan_period_vertical_sec": 30.0,
+      "rest_zoom": 1.0,
+      "focus_zoom_default": 1.09,
+      "focus_zoom_max": 1.10,
+      "pan_smoothing_rate": 4.5,
+      "zoom_smoothing_rate": 5.0
+    },
+    "inspect_zoom_points": [
+      {
+        "hotspot_id": "hs_05_window_latch",
+        "anchor_norm": [0.19, 0.48],
+        "target_zoom": 1.08,
+        "pan_weight": 0.28,
+        "settle_sec": 0.45
+      },
+      {
+        "hotspot_id": "hs_05_cotton_sheet",
+        "anchor_norm": [0.46, 0.34],
+        "target_zoom": 1.06,
+        "pan_weight": 0.22,
+        "settle_sec": 0.50
+      },
+      {
+        "hotspot_id": "hs_05_pothos_leaf",
+        "anchor_norm": [0.29, 0.59],
+        "target_zoom": 1.10,
+        "pan_weight": 0.30,
+        "settle_sec": 0.45
+      },
+      {
+        "hotspot_id": "hs_05_sage_mug",
+        "anchor_norm": [0.44, 0.66],
+        "target_zoom": 1.09,
+        "pan_weight": 0.28,
+        "settle_sec": 0.45
+      },
+      {
+        "hotspot_id": "hs_05_photo_frame",
+        "anchor_norm": [0.65, 0.55],
+        "target_zoom": 1.10,
+        "pan_weight": 0.30,
+        "settle_sec": 0.45
+      },
+      {
+        "hotspot_id": "hs_05_folded_envelope",
+        "anchor_norm": [0.57, 0.61],
+        "target_zoom": 1.10,
+        "pan_weight": 0.30,
+        "settle_sec": 0.45
+      },
+      {
+        "hotspot_id": "hs_05_desk_radio",
+        "anchor_norm": [0.81, 0.58],
+        "target_zoom": 1.08,
+        "pan_weight": 0.26,
+        "settle_sec": 0.45
+      }
+    ]
+  },
+  "ambient_sound_cues": [
+    {
+      "cue_id": "amb_05_morning_breeze_bed",
+      "sfx_id": "SFX_MORNING_BREEZE",
+      "bus": "Ambience",
+      "looping": true,
+      "volume_db": -16.0,
+      "interval_sec_range": [0.0, 0.0],
+      "whisper_caption": "晨风顺着铝窗缝慢慢吹进来。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_05_cotton_cloth_flutter",
+      "sfx_id": "SFX_CLOTH_WRAP",
+      "bus": "Ambience",
+      "looping": false,
+      "volume_db": -19.5,
+      "interval_sec_range": [14.0, 26.0],
+      "whisper_caption": "晾衣杆上的白布轻轻鼓了一下。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_05_breeze_chime_touch",
+      "sfx_id": "SFX_CHIME_SOFT",
+      "bus": "SFX",
+      "looping": false,
+      "volume_db": -18.0,
+      "interval_sec_range": [22.0, 40.0],
+      "whisper_caption": "窗边铜片风铃哑哑碰响一声。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_05_curtain_brush_frame",
+      "sfx_id": "SFX_CURTAIN_SWAY",
+      "bus": "SFX",
+      "looping": false,
+      "volume_db": -21.0,
+      "interval_sec_range": [18.0, 34.0],
+      "whisper_caption": "米白窗帘掠过窗框又落回去。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_05_distant_radio_weather",
+      "sfx_id": "SFX_RADIO_DIAL",
+      "bus": "Voice_Diegetic",
+      "looping": false,
+      "volume_db": -20.0,
+      "interval_sec_range": [35.0, 58.0],
+      "whisper_caption": "小收音机里念着早间转晴天气。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "amb_05_morning_felt_piano_swell",
+      "sfx_id": "SFX_KEEPSAKE_ECHO",
+      "bus": "MusicDuck",
+      "looping": false,
+      "volume_db": -17.5,
+      "interval_sec_range": [40.0, 65.0],
+      "whisper_caption": "阳光爬过窗台，屋里暖了一截。",
+      "family_boundary_safe": true
+    }
+  ],
+  "reduced_motion_fallback": {
+    "camera_pan_amplitude_x_px": 0.0,
+    "camera_pan_amplitude_y_px": 0.0,
+    "focus_zoom_enabled": false,
+    "static_zoom": 1.0,
+    "dust_drift_px_max": 0.0,
+    "dust_mote_count": 10,
+    "curtain_sway_px": 0.0,
+    "cloth_ripple_freq_hz": 0.0,
+    "steam_rise_speed": 0.0,
+    "static_sunbeam_alpha": 0.32,
+    "process_idle_disabled": true
+  }
+}

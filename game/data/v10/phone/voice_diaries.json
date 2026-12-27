@@ -1,0 +1,314 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "voice_diaries",
+  "pack_title": "语音手记",
+  "family_boundary_safe": true,
+  "threads": [
+    {
+      "thread_id": "thread_voice_diary_01_saturday_rain",
+      "contact_id": "weekend_voice_diary",
+      "contact_name": "周六雨天手记",
+      "is_group": false,
+      "avatar_tag": "voice_diary_rain",
+      "route_ref": "self",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 1,
+      "last_preview": "[语音] 门口那个馒头是甜的",
+      "turns": [
+        {
+          "turn_id": "vd01_t01",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "周六下午三点，窗台积了一层薄水。",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "vd01_t02",
+          "sender": "contact",
+          "speaker_id": "zhoushu",
+          "speaker_name": "周叔（转存语音）",
+          "kind": "voice",
+          "v10_voice_line_id": "a2_zhou_balcony",
+          "voice_res_path": "res://assets/audio/voices/lines/a2_zhou_balcony.ogg",
+          "transcript": "衣架收进来了，雨大别站外面。",
+          "duration_sec": 3.38,
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "vd01_t03",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "顺手把拖鞋摆到暖风口边晾着。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "vd01_t04",
+          "sender": "contact",
+          "speaker_id": "azhen",
+          "speaker_name": "阿珍（转存语音）",
+          "kind": "voice",
+          "v10_voice_line_id": "a3_vo_zhen",
+          "voice_res_path": "res://assets/audio/voices/lines/a3_vo_zhen.ogg",
+          "transcript": "门口那个馒头是甜的，不用回。",
+          "duration_sec": 6.68,
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "vd01_t05",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "水壶咕嘟响了，今晚不用出门。",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "vd01_t06",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "vd01_c1_memo",
+              "label": "记一笔买姜",
+              "is_silent": false,
+              "reply_text": "明早雨停顺路买两块老姜。",
+              "consequence_note": "备忘录多了一条明早的小事。",
+              "contact_followup": null,
+              "sets_flag": "diary_sat_rain_memo"
+            },
+            {
+              "choice_id": "vd01_c2_tea",
+              "label": "去倒杯热水",
+              "is_silent": false,
+              "reply_text": "先把杯子温热，别的晚点再说。",
+              "consequence_note": "热气漫过桌面，雨声轻了些。",
+              "contact_followup": null,
+              "sets_flag": "diary_sat_rain_tea"
+            },
+            {
+              "choice_id": "vd01_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "合上手机，静静听雨敲玻璃。",
+              "contact_followup": null,
+              "sets_flag": "diary_sat_rain_quiet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_voice_diary_03_hallway_cat_drybox",
+      "contact_id": "voice_diary_self",
+      "contact_name": "语音备忘 · 楼道橘猫",
+      "is_group": false,
+      "avatar_tag": "stray_cat",
+      "route_ref": "self",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 1,
+      "last_preview": "[语音] 大橘闻了半天，蜷进去睡觉了",
+      "turns": [
+        {
+          "turn_id": "vd3_t01",
+          "sender": "contact",
+          "speaker_id": "player_diary",
+          "speaker_name": "我（语音备忘）",
+          "kind": "text",
+          "text": "刚从车棚回来，雨小了点。",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "vd3_t02",
+          "sender": "contact",
+          "speaker_id": "player_diary",
+          "speaker_name": "我（语音备忘）",
+          "kind": "voice",
+          "v10_voice_line_id": "v10_vd03_cat_01",
+          "voice_res_path": "res://assets/audio/voices/radio_and_life/young_female_049.ogg",
+          "transcript": "干纸箱放进楼梯拐角里了。",
+          "duration_sec": 2.55,
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "vd3_t03",
+          "sender": "contact",
+          "speaker_id": "player_diary",
+          "speaker_name": "我（语音备忘）",
+          "kind": "text",
+          "text": "底下垫了两层废旧报纸，不潮。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "vd3_t04",
+          "sender": "contact",
+          "speaker_id": "player_diary",
+          "speaker_name": "我（语音备忘）",
+          "kind": "voice",
+          "v10_voice_line_id": "v10_vd03_cat_02",
+          "voice_res_path": "res://assets/audio/voices/radio_and_life/young_female_068.ogg",
+          "transcript": "大橘闻了半天，蜷进去睡觉了。",
+          "duration_sec": 4.23,
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "vd3_t05",
+          "sender": "contact",
+          "speaker_id": "player_diary",
+          "speaker_name": "我（语音备忘）",
+          "kind": "text",
+          "text": "明早出门顺手把水碗换热的。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "vd3_t06",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "vd3_c1_memo",
+              "label": "记在明早备忘",
+              "is_silent": false,
+              "reply_text": "明早带半杯温水下去。",
+              "consequence_note": "门把手挂了把干伞，明天不会忘。",
+              "contact_followup": null,
+              "sets_flag": "voice_diary_03_noted"
+            },
+            {
+              "choice_id": "vd3_c2_towel",
+              "label": "再备条旧毛巾",
+              "is_silent": false,
+              "reply_text": "柜顶有条旧毛巾，明天铺里头。",
+              "consequence_note": "毛巾叠好放在鞋柜上，摸着挺软。",
+              "contact_followup": null,
+              "sets_flag": "voice_diary_03_noted"
+            },
+            {
+              "choice_id": "vd3_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "语音留着就行，听见楼道安静下来了。",
+              "contact_followup": null,
+              "sets_flag": "voice_diary_03_silent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_voice_diary_05_balcony_pothos",
+      "contact_id": "voice_diary_self",
+      "contact_name": "阳台语音备忘",
+      "is_group": false,
+      "avatar_tag": "file_helper",
+      "route_ref": "self",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 1,
+      "last_preview": "[语音] 绿萝新冒了片小叶，土还湿着",
+      "turns": [
+        {
+          "turn_id": "vd05_t01",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "周日下午雨停了，把窗推开一条缝。",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "vd05_t02",
+          "sender": "contact",
+          "speaker_id": "voice_diary_self",
+          "speaker_name": "阳台语音备忘",
+          "kind": "voice",
+          "v10_voice_line_id": "a2_zhou_balcony",
+          "voice_res_path": "res://assets/audio/voices/lines/a2_zhou_balcony.ogg",
+          "transcript": "绿萝新冒了片小叶，土还湿着。",
+          "duration_sec": 3.2,
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "vd05_t03",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "把最边上发黄的那片剪掉了。",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "vd05_t04",
+          "sender": "contact",
+          "speaker_id": "voice_diary_self",
+          "speaker_name": "阳台语音备忘",
+          "kind": "voice",
+          "v10_voice_line_id": "a3_vo_gu",
+          "voice_res_path": "res://assets/audio/voices/lines/a3_vo_gu.ogg",
+          "transcript": "盆底托盘积了水，记得倒干净。",
+          "duration_sec": 3.5,
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "vd05_t05",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "这周三前不用再浇水，放阴凉处。",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "vd05_t06",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "vd05_c1_wipe",
+              "label": "擦擦叶片水珠",
+              "is_silent": false,
+              "reply_text": "拿纸巾把叶面水珠吸干了。",
+              "consequence_note": "绿叶在湿空气里显得更深了一点。",
+              "contact_followup": null,
+              "sets_flag": "diary_pothos_wiped"
+            },
+            {
+              "choice_id": "vd05_c2_turn",
+              "label": "转半圈花盆",
+              "is_silent": false,
+              "reply_text": "把陶盆朝窗光转了半圈。",
+              "consequence_note": "陶土边沿带着刚过雨的凉意。",
+              "contact_followup": null,
+              "sets_flag": "diary_pothos_turned"
+            },
+            {
+              "choice_id": "vd05_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "关掉录音界面，听着栏杆滴水发了会儿呆。",
+              "contact_followup": null,
+              "sets_flag": "diary_pothos_quiet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_12",
+  "family_boundary_safe": true,
+  "stories": [
+    {
+      "model_id": "porcelain_windchime_3d",
+      "entry_kind": "glb_prop",
+      "title": "白瓷小风铃",
+      "subtitle": "阿珍用旧报纸仔细包了两层。",
+      "origin_scene": "scene_03_hallway_outage_awning",
+      "tactile_weight": "轻脆微凉",
+      "angle_notes": {
+        "front": "釉面有一点点手绘青釉的深浅，铃舌是细木片做的。",
+        "side": "麻绳打了个老式活结，风不大时只轻轻晃两下。",
+        "back": "内壁没上全釉，摸上去能感到粗糙的瓷胎。"
+      },
+      "carryout_phrase": "有风的时候再听吧。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "dried_orange_peel_tin_3d",
+      "entry_kind": "glb_prop",
+      "title": "陈皮小瓷罐",
+      "subtitle": "木盖一掀，屋里有股淡淡的柑橘苦香。",
+      "origin_scene": "scene_04_dusk_doorway_kitchen",
+      "tactile_weight": "沉稳温润",
+      "angle_notes": {
+        "front": "罐身是旧窑青灰釉，旁边蜷着一片晒透的干陈皮。",
+        "side": "木盖边缘被手掌摩得发亮，盖上时有一声闷响。",
+        "back": "罐底留着一圈未上釉的圈足，放在桌上很稳。"
+      },
+      "carryout_phrase": "泡水喝，喉咙舒服点。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "shared_table_note",
+      "entry_kind": "collective_reflection",
+      "title": "桌角共用光",
+      "subtitle": "几样小物件摆在一起，桌面就不空了。",
+      "origin_scene": "scene_09_keepsake_desk_workbench",
+      "tactile_weight": "平实安稳",
+      "angle_notes": {
+        "front": "碗沿、纸条、瓷罐各自占一小块，互不挤占。",
+        "side": "木托盘接住了水渍，也接住了这几天的零碎。",
+        "back": "背面木纹有些旧划痕，反而让人觉得踏实。"
+      },
+      "carryout_phrase": "东西摆齐了，心也定些。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "morning_light_note",
+      "entry_kind": "collective_reflection",
+      "title": "周一早光迹",
+      "subtitle": "07:45 的斜光照过木纹，不刺眼。",
+      "origin_scene": "scene_05_morning_open_window",
+      "tactile_weight": "干爽微暖",
+      "angle_notes": {
+        "front": "阳光先落到杯口，再慢慢挪到火漆封口上。",
+        "side": "窗缝进来的风带着雨后的干爽，吹动了纸角。",
+        "back": "影子里藏着一点微温，台灯可以放心关掉了。"
+      },
+      "carryout_phrase": "今天路干了，慢点走。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "rain_keepsake_note",
+      "entry_kind": "collective_reflection",
+      "title": "雨夜留痕记",
+      "subtitle": "没说出口的话，大多留在手边物件里。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "轻缓余温",
+      "angle_notes": {
+        "front": "雨声停了以后，杯底那圈干掉的水印还在。",
+        "side": "每一件都不是特意挑的，都是顺手递过来的。",
+        "back": "不用急着给它们起名字，摆在桌角就很好。"
+      },
+      "carryout_phrase": "给明天留一份热的。",
+      "family_boundary_safe": true
+    }
+  ]
+}

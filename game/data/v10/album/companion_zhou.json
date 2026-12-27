@@ -1,0 +1,65 @@
+{
+  "schema": "pkson.v10.companion_album.v1",
+  "companion_id": "zhou",
+  "voice_key": "zhoushu",
+  "display_name": "周叔",
+  "role_tag": "老阳台慢说话的长辈邻居",
+  "boundary_alt_role_tag": "楼下同住很多年的老邻居",
+  "signature_prop_glb": "res://assets/models/v10/bamboo_clothes_pole_3d.glb",
+  "family_boundary_safe": true,
+  "epilogue_postscript": "伞晒干了放门口，有些话不用当面说透。",
+  "boundary_alt_postscript": "门外干爽的折叠伞，让周一早上好走一点。",
+  "entries": [
+    {
+      "entry_id": "mem_zhou_01",
+      "act_tag": "prologue",
+      "unlock_trigger": "prop_rain_window_inspected",
+      "text": "雨夜走廊里他先问路滑不滑，没提别的事。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "mem_zhou_02",
+      "act_tag": "act1",
+      "unlock_trigger": "prop_calendar_note_read",
+      "text": "台历边角压着一句提醒，字大得像怕人看不清。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "mem_zhou_03",
+      "act_tag": "act2",
+      "unlock_trigger": "bamboo_pole_rescued_shirt",
+      "text": "听见阳台咔哒一声，他用竹竿把掉下去的衬衫勾回来。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "mem_zhou_04",
+      "act_tag": "act2",
+      "unlock_trigger": "blackout_hallway_encounter",
+      "text": "停电时他拎着手电站楼梯口，只说一句慢点踩。",
+      "boundary_safe": false,
+      "boundary_alt_text": "停电时楼梯口亮着一道手电光，照着台阶。"
+    },
+    {
+      "entry_id": "mem_zhou_05",
+      "act_tag": "act3",
+      "unlock_trigger": "balcony_pothos_watered",
+      "text": "阳台那盆绿萝被顺手浇过水，盆底托盘擦干了。",
+      "boundary_safe": true
+    },
+    {
+      "entry_id": "mem_zhou_06",
+      "act_tag": "act3",
+      "unlock_trigger": "clumsy_care_recognized",
+      "text": "不大会挑好听的话，关心全落在晾衣和伞骨上。",
+      "boundary_safe": false,
+      "boundary_alt_text": "话不多，帮人看顾物件却总是很周全。"
+    },
+    {
+      "entry_id": "mem_zhou_07",
+      "act_tag": "act4",
+      "unlock_trigger": "dry_umbrella_at_door",
+      "text": "周一早上门外鞋架上，多了一把晒干收好的折叠伞。",
+      "boundary_safe": true
+    }
+  ]
+}

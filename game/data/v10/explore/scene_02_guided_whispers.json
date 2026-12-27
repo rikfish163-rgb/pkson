@@ -1,0 +1,120 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_02_apt_night_desk",
+  "display_title": "23:47 暖黄书桌",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_s02_01",
+      "trigger_state": "entry",
+      "text": "雨还在下，先开盏桌灯。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_02",
+      "trigger_state": "entry",
+      "text": "桌上的物件，先碰哪件都行。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_03",
+      "trigger_state": "idle_12s",
+      "text": "面碗边还在慢慢冒白气。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_04",
+      "trigger_state": "idle_12s",
+      "text": "雨窗蒙了雾，指尖能抹开。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_05",
+      "trigger_state": "idle_12s",
+      "text": "窗台收音机还能拧出声音。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_06",
+      "trigger_state": "post_inspect",
+      "text": "桌角橘子皮闻着挺醒神。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_07",
+      "trigger_state": "post_inspect",
+      "text": "碗底压着张上周日的旧纸条。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_08",
+      "trigger_state": "post_inspect",
+      "text": "半开抽屉里，手表还在走。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_09",
+      "trigger_state": "tray_hint",
+      "text": "手机扣在桌边，想看随时翻开。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_10",
+      "trigger_state": "tray_hint",
+      "text": "拧开收音机，放点夜班电台。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_11",
+      "trigger_state": "tray_hint",
+      "text": "手边的小物件也能拿近细看。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_12",
+      "trigger_state": "doorway_ready",
+      "text": "热汤喝完，随时可以去洗漱。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_13",
+      "trigger_state": "doorway_ready",
+      "text": "想再坐一会儿也完全不赶。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_14",
+      "trigger_state": "quiet_pause",
+      "text": "光圈外头的雨声显得更轻了。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_15",
+      "trigger_state": "quiet_pause",
+      "text": "对面楼又熄了一扇窗灯。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s02_16",
+      "trigger_state": "quiet_pause",
+      "text": "今晚不赶活，先让手歇歇。",
+      "max_chars": 18,
+      "family_boundary_safe": true
+    }
+  ]
+}

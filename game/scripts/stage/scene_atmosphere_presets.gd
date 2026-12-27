@@ -23,7 +23,12 @@ const STAGE_NIGHT_DESK: StringName = &"scene_02_apt_night_desk"
 const STAGE_HALLWAY_AWNING: StringName = &"scene_03_hallway_outage_awning"
 const STAGE_DUSK_KITCHEN: StringName = &"scene_04_dusk_doorway_kitchen"
 const STAGE_MORNING_WINDOW: StringName = &"scene_05_morning_open_window"
+const STAGE_RAINY_BALCONY: StringName = &"scene_06_rainy_balcony_pothos"
+const STAGE_ALLEY_PARCEL: StringName = &"scene_07_alley_parcel_bench"
+const STAGE_MIDNIGHT_KITCHEN: StringName = &"scene_08_midnight_kitchen_corner"
+const STAGE_KEEPSAKE_WORKBENCH: StringName = &"scene_09_keepsake_desk_workbench"
 
+## Core 6 v9 canonical stage IDs (preserved verbatim for v9 QA & gallery parity).
 const CANONICAL_STAGE_IDS: Array[StringName] = [
 	STAGE_TITLE,
 	STAGE_COMMUTE_STORE,
@@ -31,6 +36,28 @@ const CANONICAL_STAGE_IDS: Array[StringName] = [
 	STAGE_HALLWAY_AWNING,
 	STAGE_DUSK_KITCHEN,
 	STAGE_MORNING_WINDOW,
+]
+
+## 4 v10 expanded Free-Roam neighborhood & apartment stage IDs.
+const V10_EXTRA_STAGE_IDS: Array[StringName] = [
+	STAGE_RAINY_BALCONY,
+	STAGE_ALLEY_PARCEL,
+	STAGE_MIDNIGHT_KITCHEN,
+	STAGE_KEEPSAKE_WORKBENCH,
+]
+
+## Complete 10-scene v10 stage registry (scene_00..scene_09).
+const ALL_STAGE_IDS: Array[StringName] = [
+	STAGE_TITLE,
+	STAGE_COMMUTE_STORE,
+	STAGE_NIGHT_DESK,
+	STAGE_HALLWAY_AWNING,
+	STAGE_DUSK_KITCHEN,
+	STAGE_MORNING_WINDOW,
+	STAGE_RAINY_BALCONY,
+	STAGE_ALLEY_PARCEL,
+	STAGE_MIDNIGHT_KITCHEN,
+	STAGE_KEEPSAKE_WORKBENCH,
 ]
 
 const NIGHT_LUM_FLOOR: float = 0.18
@@ -44,7 +71,11 @@ static func list_stage_ids() -> Array[StringName]:
 	return CANONICAL_STAGE_IDS.duplicate()
 
 
-## Resolves canonical 6 scene IDs plus audio/narrative/short aliases into one unified stage ID.
+static func list_all_stage_ids() -> Array[StringName]:
+	return ALL_STAGE_IDS.duplicate()
+
+
+## Resolves all 10 canonical scene IDs (scene_00..scene_09) plus audio/narrative/short aliases.
 static func canonical_stage_id(raw_id: StringName) -> StringName:
 	var key: String = String(raw_id).to_lower().strip_edges()
 	match key:
@@ -60,6 +91,14 @@ static func canonical_stage_id(raw_id: StringName) -> StringName:
 			return STAGE_DUSK_KITCHEN
 		"scene_05_morning_open_window", "scene_05", "act4", "finale", "morning", "open_window":
 			return STAGE_MORNING_WINDOW
+		"scene_06_rainy_balcony_pothos", "scene_06", "rainy_balcony", "balcony_pothos":
+			return STAGE_RAINY_BALCONY
+		"scene_07_alley_parcel_bench", "scene_07", "alley_parcel", "parcel_bench", "alley":
+			return STAGE_ALLEY_PARCEL
+		"scene_08_midnight_kitchen_corner", "scene_08", "midnight_kitchen", "kitchen_corner":
+			return STAGE_MIDNIGHT_KITCHEN
+		"scene_09_keepsake_desk_workbench", "scene_09", "keepsake_workbench", "workbench", "3d_desk":
+			return STAGE_KEEPSAKE_WORKBENCH
 		_:
 			return STAGE_TITLE
 
@@ -421,6 +460,213 @@ static func get_preset(stage_id: StringName) -> Dictionary[String, Variant]:
 					{"prop_id": "prop_fold_seal", "anchor": Vector2(0.56, 0.67), "hit_size": Vector2(138.0, 124.0), "default_state": "flat"},
 				],
 			}
+		STAGE_RAINY_BALCONY:
+			return {
+				"stage_id": STAGE_RAINY_BALCONY,
+				"is_night": true,
+				"lum_floor": 0.22,
+				"lum_ceiling": 0.44,
+				"default_mood": int(NarrativeTypes.LightingMood.RAIN_NIGHT),
+				"pulse_mode": &"balcony_rain_breeze",
+				"parallax_px": PackedFloat32Array([0.8, 1.8, 3.8, 7.6]),
+				"canvas_modulate": Color(0.90, 0.93, 0.96, 1.0),
+				"lamp_pos": Vector2(1024.0, 345.0),
+				"lamp_radius": 340.0,
+				"lamp_glow_color": Color(0.95, 0.77, 0.48, 0.24),
+				"secondary_glow_pos": Vector2(308.0, 288.0),
+				"secondary_glow_radius": 320.0,
+				"secondary_glow_color": Color(0.54, 0.68, 0.78, 0.11),
+				"vignette_strength": 0.08,
+				"grain_amount": 0.008,
+				"warm_lift": 0.030,
+				"exposure": 1.01,
+				"rain_amount": 0.70,
+				"rain_time_scale": 0.58,
+				"rain_wind_tilt": 0.11,
+				"rain_drop_scale": 1.0,
+				"rain_highlight_gain": 0.36,
+				"rain_tint_color": Color(0.58, 0.71, 0.84, 0.15),
+				"fog_amount": 0.22,
+				"fog_color": Color(0.84, 0.84, 0.81, 1.0),
+				"refraction_px": 1.6,
+				"steam_amount": 0.0,
+				"steam_rise_speed": 0.26,
+				"steam_curl_amp": 0.08,
+				"beam_strength": 0.0,
+				"beam_tint": Color(0.88, 0.92, 0.96, 1.0),
+				"dust_amount": 0.10,
+				"dust_speed": 0.04,
+				"light_phase": 0,
+				"rain_rect": Rect2(72.0, 36.0, 680.0, 420.0),
+				"condensation_rect": Rect2(),
+				"sunbeam_rect": Rect2(),
+				"fallback_top": Color(0.18, 0.28, 0.35, 1.0),
+				"fallback_bottom": Color(0.48, 0.44, 0.36, 1.0),
+				"steam_sockets": [],
+				"props": [
+					{"prop_id": "prop_rain_window", "anchor": Vector2(0.48, 0.36), "hit_size": Vector2(240.0, 220.0), "default_state": "closed_rain"},
+					{"prop_id": "prop_radio", "anchor": Vector2(0.72, 0.62), "hit_size": Vector2(124.0, 96.0), "default_state": "tuned"},
+					{"prop_id": "prop_hot_cup", "anchor": Vector2(0.64, 0.68), "hit_size": Vector2(104.0, 114.0), "default_state": "half"},
+					{"prop_id": "prop_phone", "anchor": Vector2(0.78, 0.66), "hit_size": Vector2(104.0, 124.0), "default_state": "face_up_unread"},
+				],
+			}
+		STAGE_ALLEY_PARCEL:
+			return {
+				"stage_id": STAGE_ALLEY_PARCEL,
+				"is_night": true,
+				"lum_floor": 0.21,
+				"lum_ceiling": 0.45,
+				"default_mood": int(NarrativeTypes.LightingMood.CONVENIENCE_NEON),
+				"pulse_mode": &"alley_locker_glow",
+				"parallax_px": PackedFloat32Array([0.9, 1.9, 3.8, 7.6]),
+				"canvas_modulate": Color(0.92, 0.94, 0.96, 1.0),
+				"lamp_pos": Vector2(742.0, 176.0),
+				"lamp_radius": 380.0,
+				"lamp_glow_color": Color(0.98, 0.82, 0.52, 0.25),
+				"secondary_glow_pos": Vector2(230.0, 302.0),
+				"secondary_glow_radius": 240.0,
+				"secondary_glow_color": Color(0.68, 0.82, 0.90, 0.13),
+				"vignette_strength": 0.08,
+				"grain_amount": 0.008,
+				"warm_lift": 0.032,
+				"exposure": 1.01,
+				"rain_amount": 0.54,
+				"rain_time_scale": 0.56,
+				"rain_wind_tilt": 0.08,
+				"rain_drop_scale": 0.95,
+				"rain_highlight_gain": 0.34,
+				"rain_tint_color": Color(0.58, 0.70, 0.82, 0.14),
+				"fog_amount": 0.18,
+				"fog_color": Color(0.84, 0.83, 0.79, 1.0),
+				"refraction_px": 1.6,
+				"steam_amount": 0.38,
+				"steam_rise_speed": 0.28,
+				"steam_curl_amp": 0.09,
+				"beam_strength": 0.0,
+				"beam_tint": Color(0.96, 0.82, 0.56, 1.0),
+				"dust_amount": 0.12,
+				"dust_speed": 0.04,
+				"light_phase": 1,
+				"rain_rect": Rect2(440.0, 32.0, 760.0, 420.0),
+				"condensation_rect": Rect2(),
+				"sunbeam_rect": Rect2(),
+				"fallback_top": Color(0.19, 0.28, 0.35, 1.0),
+				"fallback_bottom": Color(0.54, 0.46, 0.36, 1.0),
+				"steam_sockets": [
+					{"anchor": Vector2(0.66, 0.62), "size": Vector2(96.0, 148.0)},
+				],
+				"props": [
+					{"prop_id": "prop_warm_bag", "anchor": Vector2(0.56, 0.66), "hit_size": Vector2(128.0, 150.0), "default_state": "held"},
+					{"prop_id": "prop_hot_cup", "anchor": Vector2(0.66, 0.62), "hit_size": Vector2(104.0, 114.0), "default_state": "full"},
+					{"prop_id": "prop_phone", "anchor": Vector2(0.30, 0.64), "hit_size": Vector2(104.0, 124.0), "default_state": "face_up_unread"},
+					{"prop_id": "prop_calendar_note", "anchor": Vector2(0.25, 0.56), "hit_size": Vector2(110.0, 96.0), "default_state": "open"},
+				],
+			}
+		STAGE_MIDNIGHT_KITCHEN:
+			return {
+				"stage_id": STAGE_MIDNIGHT_KITCHEN,
+				"is_night": true,
+				"lum_floor": 0.24,
+				"lum_ceiling": 0.48,
+				"default_mood": int(NarrativeTypes.LightingMood.WARM_LAMP),
+				"pulse_mode": &"midnight_kettle_warmth",
+				"parallax_px": PackedFloat32Array([0.8, 1.8, 3.8, 7.4]),
+				"canvas_modulate": Color(0.98, 0.94, 0.89, 1.0),
+				"lamp_pos": Vector2(665.0, 202.0),
+				"lamp_radius": 380.0,
+				"lamp_glow_color": Color(0.98, 0.79, 0.48, 0.29),
+				"secondary_glow_pos": Vector2(742.0, 388.0),
+				"secondary_glow_radius": 220.0,
+				"secondary_glow_color": Color(1.0, 0.74, 0.42, 0.14),
+				"vignette_strength": 0.08,
+				"grain_amount": 0.008,
+				"warm_lift": 0.044,
+				"exposure": 1.02,
+				"rain_amount": 0.42,
+				"rain_time_scale": 0.48,
+				"rain_wind_tilt": 0.06,
+				"rain_drop_scale": 0.95,
+				"rain_highlight_gain": 0.30,
+				"rain_tint_color": Color(0.58, 0.70, 0.82, 0.12),
+				"fog_amount": 0.20,
+				"fog_color": Color(0.86, 0.84, 0.80, 1.0),
+				"refraction_px": 1.6,
+				"steam_amount": 0.56,
+				"steam_rise_speed": 0.34,
+				"steam_curl_amp": 0.11,
+				"beam_strength": 0.04,
+				"beam_tint": Color(0.96, 0.78, 0.48, 1.0),
+				"dust_amount": 0.20,
+				"dust_speed": 0.04,
+				"light_phase": 2,
+				"rain_rect": Rect2(860.0, 64.0, 340.0, 310.0),
+				"condensation_rect": Rect2(),
+				"sunbeam_rect": Rect2(),
+				"fallback_top": Color(0.21, 0.28, 0.34, 1.0),
+				"fallback_bottom": Color(0.60, 0.48, 0.34, 1.0),
+				"steam_sockets": [
+					{"anchor": Vector2(0.58, 0.50), "size": Vector2(124.0, 196.0)},
+					{"anchor": Vector2(0.31, 0.72), "size": Vector2(104.0, 168.0)},
+				],
+				"props": [
+					{"prop_id": "prop_hot_cup", "anchor": Vector2(0.31, 0.72), "hit_size": Vector2(106.0, 116.0), "default_state": "full"},
+					{"prop_id": "prop_thermos", "anchor": Vector2(0.58, 0.50), "hit_size": Vector2(122.0, 168.0), "default_state": "lid_open"},
+					{"prop_id": "prop_noodle_bowl", "anchor": Vector2(0.44, 0.62), "hit_size": Vector2(142.0, 116.0), "default_state": "hot"},
+					{"prop_id": "prop_calendar_note", "anchor": Vector2(0.18, 0.36), "hit_size": Vector2(114.0, 96.0), "default_state": "tucked"},
+				],
+			}
+		STAGE_KEEPSAKE_WORKBENCH:
+			return {
+				"stage_id": STAGE_KEEPSAKE_WORKBENCH,
+				"is_night": false,
+				"lum_floor": 0.40,
+				"lum_ceiling": 0.66,
+				"default_mood": int(NarrativeTypes.LightingMood.MORNING_SUN),
+				"pulse_mode": &"workbench_morning_dust",
+				"parallax_px": PackedFloat32Array([0.7, 1.6, 3.4, 6.8]),
+				"canvas_modulate": Color(1.0, 0.99, 0.95, 1.0),
+				"lamp_pos": Vector2(640.0, 230.0),
+				"lamp_radius": 420.0,
+				"lamp_glow_color": Color(0.98, 0.88, 0.66, 0.18),
+				"secondary_glow_pos": Vector2(760.0, 360.0),
+				"secondary_glow_radius": 360.0,
+				"secondary_glow_color": Color(0.99, 0.93, 0.78, 0.14),
+				"vignette_strength": 0.05,
+				"grain_amount": 0.006,
+				"warm_lift": 0.038,
+				"exposure": 1.03,
+				"rain_amount": 0.0,
+				"rain_time_scale": 0.0,
+				"rain_wind_tilt": 0.0,
+				"rain_drop_scale": 1.0,
+				"rain_highlight_gain": 0.0,
+				"rain_tint_color": Color(0.62, 0.74, 0.88, 0.0),
+				"fog_amount": 0.0,
+				"fog_color": Color(0.86, 0.84, 0.80, 1.0),
+				"refraction_px": 0.0,
+				"steam_amount": 0.32,
+				"steam_rise_speed": 0.25,
+				"steam_curl_amp": 0.08,
+				"beam_strength": 0.18,
+				"beam_tint": Color(1.0, 0.94, 0.79, 1.0),
+				"dust_amount": 0.42,
+				"dust_speed": 0.08,
+				"light_phase": 4,
+				"rain_rect": Rect2(),
+				"condensation_rect": Rect2(),
+				"sunbeam_rect": Rect2(140.0, 16.0, 840.0, 600.0),
+				"fallback_top": Color(0.66, 0.76, 0.80, 1.0),
+				"fallback_bottom": Color(0.82, 0.76, 0.67, 1.0),
+				"steam_sockets": [
+					{"anchor": Vector2(0.26, 0.60), "size": Vector2(104.0, 168.0)},
+				],
+				"props": [
+					{"prop_id": "prop_fold_seal", "anchor": Vector2(0.84, 0.56), "hit_size": Vector2(138.0, 124.0), "default_state": "flat"},
+					{"prop_id": "prop_calendar_note", "anchor": Vector2(0.66, 0.64), "hit_size": Vector2(118.0, 96.0), "default_state": "open"},
+					{"prop_id": "prop_hot_cup", "anchor": Vector2(0.26, 0.60), "hit_size": Vector2(106.0, 114.0), "default_state": "full"},
+					{"prop_id": "prop_tangerine", "anchor": Vector2(0.36, 0.66), "hit_size": Vector2(96.0, 96.0), "default_state": "whole"},
+				],
+			}
 		_:
 			return get_preset(STAGE_TITLE)
 
@@ -523,6 +769,50 @@ static func evaluate_live_pulse(
 				"secondary_offset_y": curtain_dy,
 				"beam_strength_mult": 1.0 + 0.045 * sin(phase5),
 				"steam_mult": 1.0 + 0.04 * cos(slow5),
+			}
+		&"balcony_rain_breeze":
+			# Scene 06: Rainy balcony pothos & wet shirts swaying softly (<= 4.0 px) under room light spill.
+			var phase6: float = (t / 10.0) * TAU
+			return {
+				"lamp_alpha_mult": 1.0 + 0.03 * sin(phase6),
+				"secondary_alpha_mult": 1.0 + 0.07 * cos(phase6 * 0.5),
+				"secondary_offset_x": clampf(sin(phase6) * 3.8, -4.0, 4.0),
+				"secondary_offset_y": clampf(cos(phase6) * 1.5, -2.0, 2.0),
+				"beam_strength_mult": 1.0,
+				"steam_mult": 1.0,
+			}
+		&"alley_locker_glow":
+			# Scene 07: Rain-washed residential alley streetlight + gentle parcel-locker screen breath.
+			var phase7: float = (t / 10.0) * TAU
+			return {
+				"lamp_alpha_mult": 1.0 + 0.025 * sin(phase7),
+				"secondary_alpha_mult": 1.0 + 0.05 * sin(phase7 * 2.0),
+				"secondary_offset_x": 0.0,
+				"secondary_offset_y": 0.0,
+				"beam_strength_mult": 1.0,
+				"steam_mult": 1.0 + 0.05 * sin(phase7),
+			}
+		&"midnight_kettle_warmth":
+			# Scene 08: Midnight kitchen corner with cozy under-cabinet glow + steady boiling kettle steam.
+			var phase8: float = (t / 8.0) * TAU
+			return {
+				"lamp_alpha_mult": 1.0 + 0.025 * sin(phase8),
+				"secondary_alpha_mult": 1.0 + 0.06 * sin(phase8 * 1.5),
+				"secondary_offset_x": 0.0,
+				"secondary_offset_y": 0.0,
+				"beam_strength_mult": 1.0,
+				"steam_mult": 1.0 + 0.08 * sin(phase8),
+			}
+		&"workbench_morning_dust":
+			# Scene 09: Golden morning keepsake workbench sunbeam + gentle dust & paper light breath.
+			var phase9: float = (t / 12.0) * TAU
+			return {
+				"lamp_alpha_mult": 1.0 + 0.03 * sin(phase9),
+				"secondary_alpha_mult": 1.0 + 0.05 * cos(phase9),
+				"secondary_offset_x": clampf(sin(phase9) * 3.2, -3.5, 3.5),
+				"secondary_offset_y": clampf(cos(phase9) * 1.2, -1.5, 1.5),
+				"beam_strength_mult": 1.0 + 0.045 * sin(phase9),
+				"steam_mult": 1.0 + 0.04 * cos(phase9),
 			}
 		_:
 			return {

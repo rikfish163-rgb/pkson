@@ -1,0 +1,39 @@
+{
+  "schema": "pkson.v10.epilogue_postcard.v1",
+  "postcard_id": "postcard_zhen",
+  "route_id": "zhen",
+  "character_id": "azhen",
+  "character_display": "阿珍",
+  "title": "雨棚下的红塑料凳",
+  "time_label": "周一 · 清晨",
+  "keepsake_image": "res://assets/keepsakes/keepsake_wax_seal_letter.png",
+  "palette_hex": {
+    "paper": "#F5EFE6",
+    "ink": "#2F2A26",
+    "accent": "#C85A3F",
+    "warm_lamp": "#E8B872"
+  },
+  "voice_anchor": "azhen",
+  "voice_bus": "Voice_Close",
+  "voice_ref_ogg": "res://assets/audio/voices/v10_lines/v10_vn_azhen_porridge.ogg",
+  "v10_voice_line_id": "v10_ep_postcard_zhen_01",
+  "voice_caption": "凳子摆好了，明早见。",
+  "handwritten_lines": [
+    "棚角风铃裹着海绵，风过无声。",
+    "红塑料凳擦干了，离滴水线半步。",
+    "纸袋里半个甜馒头，捏着还软。",
+    "不说话也能坐到雨停，明早见。"
+  ],
+  "wax_seal_dedications": [
+    "给明天留半个甜馒头",
+    "雨棚黄灯下慢慢坐",
+    "低电量也能歇一会儿"
+  ],
+  "tactile_props": [
+    "red_plastic_stool",
+    "sweet_bun_half",
+    "sponge_wind_chime",
+    "paper_bag"
+  ],
+  "family_boundary_safe": true
+}

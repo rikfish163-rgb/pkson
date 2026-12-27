@@ -1,0 +1,61 @@
+{
+  "schema": "pkson.v10.companion_album.v1",
+  "companion_id": "qiao",
+  "display_name": "乔乔",
+  "role_tag": "同层邻居 · 习惯先顾着别人",
+  "signature_prop_glb": "noodle_bowl_3d.glb",
+  "family_boundary_safe": true,
+  "entries": [
+    {
+      "entry_id": "alb_qiao_01",
+      "unlock_condition": "act1_shared_sink_noticed",
+      "act_label": "周六傍晚",
+      "memory_text": "水池里堆着别人的碗，她围裙还没解就先问你吃没吃。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "alb_qiao_02",
+      "unlock_condition": "act2_outage_ginger_mug",
+      "act_label": "停电夜",
+      "memory_text": "她把姜茶杯往你这边推了两寸，说这杯本来就倒多了。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "alb_qiao_03",
+      "unlock_condition": "act2_ate_first_choice",
+      "act_label": "雨棚下",
+      "memory_text": "阿珍硬塞给她半块发糕，她愣了一下才坐下来先吃。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "alb_qiao_04",
+      "unlock_condition": "act3_doorstep_coarse_bowl",
+      "act_label": "周日黄昏",
+      "memory_text": "门垫上那只粗瓷碗底压着纸条：碗不用急着洗，先喝汤。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "alb_qiao_05",
+      "unlock_condition": "act3_baby_parcel_helper",
+      "act_label": "楼道自提",
+      "memory_text": "帮她拎上两包婴儿湿巾，她顺手往你包里塞了两个橙子。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "alb_qiao_06",
+      "unlock_condition": "act4_kept_portion_for_self",
+      "act_label": "周日晚饭",
+      "memory_text": "饭盒扣好时留了一格空着，她点点头，没再多说什么。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "alb_qiao_07",
+      "unlock_condition": "epilogue_monday_window",
+      "act_label": "周一清晨",
+      "memory_text": "她发来两秒语音：明天下午见。这次没带一长串叮嘱。",
+      "family_boundary_safe": true
+    }
+  ],
+  "epilogue_postscript": "粗瓷碗擦干了放在架子上，下午顺路带下去。",
+  "epilogue_postscript_boundary_safe": true
+}

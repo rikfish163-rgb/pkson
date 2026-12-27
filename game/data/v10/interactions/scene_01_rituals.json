@@ -1,0 +1,170 @@
+{
+  "schema": "pkson.v10.domestic_rituals.v1",
+  "scene_id": "scene_01_rain_commute_store",
+  "rituals": [
+    {
+      "ritual_id": "ritual_01_umbrella_entry",
+      "title": "门口甩伞入桶",
+      "canonical_prop_id": "prop_umbrella_stand",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "u_01_unfasten",
+          "prompt": "解开伞面魔术贴",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "伞绳上的水顺着袖口凉了一小截。",
+          "thought_text": "先在屋檐下收好，免得水滴进店里瓷砖。",
+          "visual_state_after": "折叠伞束带松开，深蓝伞布垂落出一圈水珠。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "u_02_shake_twice",
+          "prompt": "朝门外轻甩两下",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "伞尖的雨水噼里啪啦落在湿漉漉的台阶上。",
+          "thought_text": "甩干这一阵，心里莫名也跟着利索点。",
+          "visual_state_after": "伞骨抖落大半积水，布面只剩一层湿亮反光。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "u_03_slip_bag",
+          "prompt": "套上门口塑料伞套",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "透明长袋吸住湿伞面，发出沙沙轻响。",
+          "thought_text": "店里刚拖过地，还是套上比较省事。",
+          "visual_state_after": "透明塑料套贴合伞身，水珠被收在袋底。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "u_04_place_stand",
+          "prompt": "把伞插进蓝桶",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_switch_click",
+          "subtitle": "伞柄靠在桶沿，跟另外两把湿伞挨着。",
+          "thought_text": "双手总算空出来，不用一直攥着冰凉的铁柄。",
+          "visual_state_after": "折叠伞稳稳立进蓝色塑料伞桶，水面荡开一圈。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "u_05_step_mat",
+          "prompt": "蹭干鞋底再进门",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "鞋底在深灰蹭垫上磨了两下，脚底踏实了。",
+          "thought_text": "门铃叮咚响了一声，暖气迎面扑过来。",
+          "visual_state_after": "灰绒门垫留下一双浅湿鞋印，人步入暖黄店内。",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_02_wipe_frosted_glass",
+      "title": "抹开橱窗水雾",
+      "canonical_prop_id": "prop_fog_glass",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "g_01_touch_glass",
+          "prompt": "指尖碰一下雾面",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "玻璃凉中带点温，指腹立马沾了一层水汽。",
+          "thought_text": "外面雨还在斜着飘，里面却像隔了层棉花。",
+          "visual_state_after": "白雾玻璃上留下一个清晰的圆形指印。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "g_02_wipe_arc",
+          "prompt": "用手背抹开一道",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "半弧形的水雾散开，露出外头湿亮的路灯。",
+          "thought_text": "刚坐过的那路末班车，大概已经开过路口了。",
+          "visual_state_after": "橱窗中央出现一道干净的半月形透明视窗。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "g_03_wipe_corner",
+          "prompt": "再抹亮下方角落",
+          "gesture": "WIPE",
+          "sfx_id": "sfx_glass_wipe",
+          "subtitle": "绿雨棚滴下的水珠，正一粒粒砸在柏油上。",
+          "thought_text": "这雨一时半会停不了，还好巷口离得不远。",
+          "visual_state_after": "视窗向下拓宽，湿路面上的琥珀灯影清晰可见。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "g_04_dry_hand",
+          "prompt": "在衣角蹭干手背",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "手背的水擦在深色外套上，凉意散得很快。",
+          "thought_text": "玻璃上很快又开始蒙雾，边缘慢慢糊起来。",
+          "visual_state_after": "透明弧窗边缘重新爬起细密白雾。",
+          "boundary_safe": true
+        }
+      ]
+    },
+    {
+      "ritual_id": "ritual_03_oden_cup_warmth",
+      "title": "捧热关东煮纸杯",
+      "canonical_prop_id": "prop_hot_mug",
+      "boundary_safe": true,
+      "steps": [
+        {
+          "step_id": "o_01_lift_cup",
+          "prompt": "接过纸杯套杯托",
+          "gesture": "TAP_TOUCH",
+          "sfx_id": "sfx_paper_fold_stamp",
+          "subtitle": "店员把瓦楞纸杯套推过来，指尖先碰到了热气。",
+          "thought_text": "十二块五，买了两块萝卜和一串海带结。",
+          "visual_state_after": "牛皮纸杯套稳稳套在关东煮纸碗外圈。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "o_02_cup_palms",
+          "prompt": "双手合拢捂住杯壁",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "热度透过纸壁慢慢透进掌纹里。",
+          "thought_text": "刚在公交扶手上冻硬的指节，这会儿总算松开。",
+          "visual_state_after": "双手环抱热杯，杯口升起一缕平稳白汽。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "o_03_peel_lid",
+          "prompt": "掀开半边塑料盖",
+          "gesture": "PEEL",
+          "sfx_id": "sfx_bag_crinkle",
+          "subtitle": "昆布汤的味道一下子散出来，不算咸。",
+          "thought_text": "盖子先留着半边，等下走路上挡挡雨风。",
+          "visual_state_after": "透明杯盖掀起一角，碗内清亮汤面微微晃动。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "o_04_blow_steam",
+          "prompt": "轻吹一口热汤面",
+          "gesture": "HOLD",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "白汽散开两寸，汤面露出煮透的萝卜角。",
+          "thought_text": "不用急着赶回去，先喝一口热的再说。",
+          "visual_state_after": "汤面涟漪平复，白萝卜边缘泛着柔和暖光。",
+          "boundary_safe": true
+        },
+        {
+          "step_id": "o_05_sip_broth",
+          "prompt": "沿杯沿抿一小口",
+          "gesture": "POUR",
+          "sfx_id": "sfx_water_pour",
+          "subtitle": "温热的汤顺着喉咙下去，胃里一下稳住了。",
+          "thought_text": "外头雨声还在，不过手里这杯一直热着。",
+          "visual_state_after": "杯盖重新扣严，纸杯稳稳握在温热的掌心。",
+          "boundary_safe": true
+        }
+      ]
+    }
+  ]
+}

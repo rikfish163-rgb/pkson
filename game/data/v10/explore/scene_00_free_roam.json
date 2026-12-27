@@ -1,0 +1,485 @@
+{
+  "schema": "pkson.v10.free_roam_scene.v1",
+  "scene_id": "scene_00_title_warm_window",
+  "display_title": "序曲 · 窗边慢停",
+  "ambient_mood": "rainy_night_warm_balcony",
+  "entry_whisper": "外头还在下，屋里灯先亮着。",
+  "guidance_breadcrumb": "桌上的东西，都能碰一碰。",
+  "advance_doorway": {
+    "label": "推门出去",
+    "min_inspected": 2,
+    "ready_whisper": "伞在门边，雨好像小了点。"
+  },
+  "hotspots": [
+    {
+      "hotspot_id": "hs_steaming_bowl",
+      "canonical_prop_id": "prop_steaming_bowl",
+      "label": "热汤面碗",
+      "hover_whisper": "碗沿还温着",
+      "anchor_norm": [0.53, 0.63],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_ceramic_tap",
+      "opens_drawer": null,
+      "glb_model_id": "glb_steaming_bowl",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "清汤挂面，上头卧了个荷包蛋。",
+          "inner_thought": "葱花刚撒上去没多久，还飘在油星上。",
+          "state_change": "碗沿暖光微亮，升起一缕细白热气。",
+          "profile_signal": {
+            "warmth": 1,
+            "grounding": "sensory"
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "面再不吃，待会儿就要坨了。",
+          "inner_thought": "筷子架在碗边，留了个顺手拿的位置。",
+          "state_change": "热气轻轻打了个旋，陶瓷表面泛起水汽。",
+          "profile_signal": {
+            "pace": "unhurried"
+          },
+          "optional_choices": [
+            {
+              "choice_id": "ch_bowl_sip",
+              "label": "先喝口热汤",
+              "response_line": "咸淡正好，胃里一下子暖了。",
+              "keepsake_unlock": "ks_warm_broth_aftertaste"
+            },
+            {
+              "choice_id": "ch_bowl_cover",
+              "label": "拿碟子盖住",
+              "response_line": "先留着热气，等手头事忙完。",
+              "keepsake_unlock": "ks_covered_noodle_bowl"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "汤面晃了晃，映出头顶一圈黄灯。",
+          "inner_thought": "有人盛好放在这儿，没催着什么时候吃。",
+          "state_change": "碗底与木桌轻碰一声，热气缓缓散开。",
+          "profile_signal": {
+            "warmth": 2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_desk_lamp",
+      "canonical_prop_id": "prop_desk_lamp",
+      "label": "暖光台灯",
+      "hover_whisper": "灯罩有点旧",
+      "anchor_norm": [0.35, 0.44],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_lamp_click",
+      "opens_drawer": null,
+      "glb_model_id": "glb_desk_lamp",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "老式拨片开关，按下去嗒的一声。",
+          "inner_thought": "两千七百K的暖黄光，刚好罩住半张桌面。",
+          "state_change": "灯光在两档暖度间轻跳，桌面光晕微扩。",
+          "profile_signal": {
+            "pace": "measured"
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "灯柱漆掉了两块，露出底下铁皮。",
+          "inner_thought": "用了好些年，开关还是比触摸的那种顺手。",
+          "state_change": "灯罩边缘的灰尘在光柱里轻轻浮起。",
+          "optional_choices": [
+            {
+              "choice_id": "ch_lamp_dim",
+              "label": "调暗一点",
+              "response_line": "光收回来一些，眼睛舒服多了。",
+              "keepsake_unlock": "ks_dim_amber_cone"
+            },
+            {
+              "choice_id": "ch_lamp_bright",
+              "label": "拨亮一格",
+              "response_line": "桌角也照亮了，雨声显得远了点。",
+              "keepsake_unlock": "ks_bright_desk_pool"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "灯罩摸上去微烫，雨夜里像个小灶台。",
+          "inner_thought": "只照这一方桌子，外头多暗都先不管。",
+          "state_change": "灯丝发出极轻的嗡鸣，木纹暖意更深。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_calendar_note",
+      "canonical_prop_id": "prop_calendar_note",
+      "label": "折角便签",
+      "hover_whisper": "压在杯垫下",
+      "anchor_norm": [0.66, 0.57],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_paper_rustle",
+      "opens_drawer": "journal",
+      "glb_model_id": "glb_calendar_note",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "撕下来的日历纸，背面写了行铅笔字。",
+          "inner_thought": "字迹有些潦草，像是出门前顺手记的。",
+          "state_change": "纸角被揭起一寸，发出干爽的纸张摩擦声。",
+          "profile_signal": {
+            "curiosity": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "“降温，记得加件薄外套。”",
+          "inner_thought": "日期是上周四，油墨边还沾了点水渍。",
+          "state_change": "便签完全翻开，露出一角手账抽屉入口。",
+          "optional_choices": [
+            {
+              "choice_id": "ch_note_keep",
+              "label": "折好夹进本",
+              "response_line": "夹进随身本里，纸边还挺平展。",
+              "keepsake_unlock": "ks_folded_pencil_note"
+            },
+            {
+              "choice_id": "ch_note_leave",
+              "label": "原样压回去",
+              "response_line": "压回杯垫底下，明天还能看见。",
+              "keepsake_unlock": "ks_desk_corner_note"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "铅笔字擦过指腹，留下一道浅浅的灰。",
+          "inner_thought": "不用特意记住，放在每天经过的地方就行。",
+          "state_change": "纸页轻轻回落，与桌面贴合。",
+          "profile_signal": {
+            "grounding": "memory"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_fog_glass",
+      "canonical_prop_id": "prop_fog_glass",
+      "label": "起雾窗玻",
+      "hover_whisper": "玻璃起白雾",
+      "anchor_norm": [0.47, 0.35],
+      "gesture": "WIPE",
+      "sfx_id": "sfx_glass_wipe",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "屋里暖，玻璃上结了层细密的水雾。",
+          "inner_thought": "对面楼的灯透过来，全糊成一团团淡黄。",
+          "state_change": "指尖抹出一道半圆亮窗，水珠顺着边沿滑下。",
+          "profile_signal": {
+            "grounding": "sensory"
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "擦亮那块，能看见对面阳台的晾衣杆。",
+          "inner_thought": "三楼那户还没睡，厨房抽油烟机灯还亮着。",
+          "state_change": "清晰视野维持几秒，边缘又慢慢蒙上白气。",
+          "optional_choices": [
+            {
+              "choice_id": "ch_glass_wipe_wide",
+              "label": "再擦宽一点",
+              "response_line": "楼下路灯映在积水里，一闪一闪。",
+              "keepsake_unlock": "ks_clear_window_arc"
+            },
+            {
+              "choice_id": "ch_glass_let_fog",
+              "label": "由它起雾吧",
+              "response_line": "白雾重新合拢，屋里显得更安静。",
+              "keepsake_unlock": "ks_frosted_pane_quiet"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "玻璃凉丝丝的，水珠聚成一颗往下坠。",
+          "inner_thought": "隔着这层雾，外头的湿冷进不来。",
+          "state_change": "一道水痕斜斜划过窗面，消失在铝框边。",
+          "profile_signal": {
+            "pace": "unhurried"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_pothos_leaf",
+      "canonical_prop_id": "prop_pothos_leaf",
+      "label": "窗台绿萝",
+      "hover_whisper": "叶子垂着",
+      "anchor_norm": [0.73, 0.69],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_paper_rustle",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "水培玻璃瓶里的绿萝，叶子正对着灯。",
+          "inner_thought": "叶尖挂着一点水气，绿得发亮。",
+          "state_change": "叶片轻弯一下，带着水培根须缓缓弹回。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "瓶底白根绕了两圈，水还是清的。",
+          "inner_thought": "去年剪的一段枝条，居然也活过了一个冬天。",
+          "state_change": "玻璃瓶里水面微微晃动，折出一道暖光。"
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "新抽的嫩叶卷着边，还没完全舒开。",
+          "inner_thought": "不用天天盯着长，过几天它自己就变样了。",
+          "state_change": "叶片归于平静，在桌角投下一小片影子。",
+          "profile_signal": {
+            "pace": "unhurried"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_thermos",
+      "canonical_prop_id": "prop_thermos",
+      "label": "老保温壶",
+      "hover_whisper": "瓶塞松着",
+      "anchor_norm": [0.24, 0.62],
+      "gesture": "POUR",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": "workbench_3d",
+      "glb_model_id": "glb_thermos",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "不锈钢外壳有点磕碰，拎起来还有分量。",
+          "inner_thought": "下午烧的水，这会儿倒出来应该还烫。",
+          "state_change": "壶身微倾，水声咕嘟响了两下。",
+          "profile_signal": {
+            "grounding": "practical"
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "壶嘴边沿一圈水垢，擦过好几回。",
+          "inner_thought": "拧开盖子能听见轻微的气压声，保温还行。",
+          "state_change": "一股淡白水汽从壶口冒出，很快散了。"
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "放回桌上时，壶底发出一声闷响。",
+          "inner_thought": "随时有口热水喝，心里就踏实一半。",
+          "state_change": "保温壶稳稳立在桌角，壶盖扣紧。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_hot_mug",
+      "canonical_prop_id": "prop_hot_mug",
+      "label": "白瓷水杯",
+      "hover_whisper": "杯底有茶印",
+      "anchor_norm": [0.40, 0.68],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_ceramic_tap",
+      "opens_drawer": null,
+      "glb_model_id": "glb_hot_mug",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "纯白马克杯，里头还剩半杯温白开。",
+          "inner_thought": "杯壁温温的，刚好能贴着暖手。",
+          "state_change": "指腹贴上杯壁，水面轻轻颤了一圈。",
+          "profile_signal": {
+            "grounding": "sensory"
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "杯把内侧有个小缺口，用习惯了。",
+          "inner_thought": "每次顺手摸到那个缺口，就知道是自己的杯子。",
+          "state_change": "杯底在木桌上留下一圈浅浅的水印。",
+          "optional_choices": [
+            {
+              "choice_id": "ch_mug_warm",
+              "label": "捧着暖会儿手",
+              "response_line": "手心慢慢热起来，指节也松了。",
+              "keepsake_unlock": "ks_warm_palm_mug"
+            },
+            {
+              "choice_id": "ch_mug_sip",
+              "label": "喝完这半杯",
+              "response_line": "温水顺着喉咙下去，嘴里润了点。",
+              "keepsake_unlock": "ks_empty_white_mug"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "杯口一圈水汽退去，瓷面干干净净。",
+          "inner_thought": "有些习惯不用改，留着挺顺手。",
+          "state_change": "瓷杯轻落桌面，声音清脆。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_phone_idle",
+      "canonical_prop_id": "prop_phone_idle",
+      "label": "扣放手机",
+      "hover_whisper": "屏幕朝下",
+      "anchor_norm": [0.59, 0.73],
+      "gesture": "FLIP_FACE",
+      "sfx_id": "sfx_phone_flip_wood",
+      "opens_drawer": "phone",
+      "glb_model_id": "glb_phone_idle",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "手机扣在桌面上，静音模式一直开着。",
+          "inner_thought": "屏幕暗着，没有未接来电的红灯在闪。",
+          "state_change": "手机被轻轻翻过来，屏幕微亮一秒。",
+          "profile_signal": {
+            "boundary": "self_paced"
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "锁屏壁纸是张阴天拍的街角。",
+          "inner_thought": "电量还剩百分之四十二，够撑到明早。",
+          "state_change": "通知栏只有两条天气提醒，静静停在上面。",
+          "optional_choices": [
+            {
+              "choice_id": "ch_phone_flip_down",
+              "label": "再扣回去",
+              "response_line": "屏幕扣回桌面，这会儿先不看消息。",
+              "keepsake_unlock": "ks_facedown_phone_quiet"
+            },
+            {
+              "choice_id": "ch_phone_check_time",
+              "label": "看眼时间",
+              "response_line": "十点二十，不算太晚。",
+              "keepsake_unlock": "ks_late_evening_clock"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "手机壳边角磨得发亮，握着挺贴手。",
+          "inner_thought": "不急着回谁，这十几分钟算自己的。",
+          "state_change": "屏幕自动熄灭，木桌恢复暗静。",
+          "profile_signal": {
+            "pace": "unhurried"
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_radio",
+      "canonical_prop_id": "prop_radio",
+      "label": "旧收音机",
+      "hover_whisper": "天线收着",
+      "anchor_norm": [0.16, 0.49],
+      "gesture": "ROTATE_DIAL",
+      "sfx_id": "sfx_radio_tune",
+      "opens_drawer": "radio",
+      "glb_model_id": "glb_radio",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "旋钮转过半格，沙沙的电流声先冒出来。",
+          "inner_thought": "晚间交通台早就下播了，这会儿是夜曲时段。",
+          "state_change": "指针微移，底噪里浮出一段模糊的钢琴声。",
+          "profile_signal": {
+            "curiosity": 1
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "调频刻度盘泛黄，夜里亮着一点橘灯。",
+          "inner_thought": "雨天信号总飘，听个响儿比纯安静好。",
+          "state_change": "旋钮卡进合适位置，音乐稳了下来。"
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "音量压得很低，正好盖过一点窗外雨声。",
+          "inner_thought": "不用听清歌词，当背景声放着就行。",
+          "state_change": "橘色刻度灯稳稳亮着，与台灯呼应。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_tangerine",
+      "canonical_prop_id": "prop_tangerine_whole",
+      "label": "青皮橘子",
+      "hover_whisper": "表皮微凉",
+      "anchor_norm": [0.81, 0.61],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_tangerine_peel",
+      "opens_drawer": null,
+      "glb_model_id": "glb_tangerine_whole",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "带青的早橘，捏起来皮软肉紧。",
+          "inner_thought": "指甲刚掐进去，橘子油就迸出一点凉香。",
+          "state_change": "橘皮剥开一角，清甜果香在空气里散开。",
+          "profile_signal": {
+            "grounding": "sensory"
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "橘络扯得整整齐齐，掰了两瓣下来。",
+          "inner_thought": "酸里带点甜，吃一颗正好解腻。",
+          "state_change": "整橘变成剥开的橘瓣，橘皮卷在桌边。"
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "指尖留着橘皮味，闻着挺清醒。",
+          "inner_thought": "剩下的几瓣留到明天出门带着。",
+          "state_change": "橘皮被叠好放在桌角，光影柔和。",
+          "profile_signal": {
+            "warmth": 1
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_rain_window",
+      "canonical_prop_id": "prop_rain_window",
+      "label": "铝框推窗",
+      "hover_whisper": "缝里渗凉风",
+      "anchor_norm": [0.29, 0.25],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_switch_click",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "老式银色铝合金推窗，锁扣扣得紧。",
+          "inner_thought": "风大的时候，窗缝会轻轻响两声。",
+          "state_change": "推窗轻轻一震，窗外雨声清晰了一瞬。",
+          "profile_signal": {
+            "grounding": "environment"
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "滑轨里积了点雨水，亮晶晶的。",
+          "inner_thought": "防盗网外头，对面楼的阳台灯灭了一盏。",
+          "state_change": "雨丝斜打在铝框上，溅开细小水花。"
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "隔着一道窗框，外头湿冷，里头干燥。",
+          "inner_thought": "什么时候想出门，随时拉开门就能走。",
+          "state_change": "窗扣稳稳合上，雨声退回远景。",
+          "profile_signal": {
+            "boundary": "self_paced"
+          }
+        }
+      }
+    }
+  ]
+}

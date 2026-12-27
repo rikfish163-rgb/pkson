@@ -1,0 +1,120 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_04_dusk_doorway_kitchen",
+  "display_title": "周日黄昏·门把与厨房",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw04_entry_01",
+      "trigger_state": "entry",
+      "text": "门把上还留着温热，先四处看看",
+      "duration_sec": 4.2,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_entry_02",
+      "trigger_state": "entry",
+      "text": "灶台小灯亮着，慢慢转一圈就行",
+      "duration_sec": 4.2,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_entry_03",
+      "trigger_state": "entry",
+      "text": "晚霞斜进窄窗，不急着动身",
+      "duration_sec": 4.0,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_idle_01",
+      "trigger_state": "idle_12s",
+      "text": "米白保温袋在门把上轻轻晃着",
+      "duration_sec": 4.0,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_idle_02",
+      "trigger_state": "idle_12s",
+      "text": "粗陶砂锅盖沿正噗噗冒着细汽",
+      "duration_sec": 4.0,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_idle_03",
+      "trigger_state": "idle_12s",
+      "text": "门槛边那颗小蜜橘还带着青叶",
+      "duration_sec": 4.0,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_post_01",
+      "trigger_state": "post_inspect",
+      "text": "再多摸两下，手边还有些旧事",
+      "duration_sec": 3.8,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_post_02",
+      "trigger_state": "post_inspect",
+      "text": "热气散开以后，屋里安静了不少",
+      "duration_sec": 3.8,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_post_03",
+      "trigger_state": "post_inspect",
+      "text": "灶台另一边还有几样顺手的物件",
+      "duration_sec": 3.8,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_tray_01",
+      "trigger_state": "tray_hint",
+      "text": "搁架上的手机有未听语音，随时看",
+      "duration_sec": 4.0,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_tray_02",
+      "trigger_state": "tray_hint",
+      "text": "想听点声响时，可以拧开收音机",
+      "duration_sec": 4.0,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_tray_03",
+      "trigger_state": "tray_hint",
+      "text": "收起来的旧物件都在桌面搁着",
+      "duration_sec": 4.0,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_door_01",
+      "trigger_state": "doorway_ready",
+      "text": "喝完这口热汤，随时可以推门走",
+      "duration_sec": 4.2,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_door_02",
+      "trigger_state": "doorway_ready",
+      "text": "天色快暗透了，多待会儿也行",
+      "duration_sec": 4.2,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_pause_01",
+      "trigger_state": "quiet_pause",
+      "text": "只听砂锅慢响，什么都不做也好",
+      "duration_sec": 4.5,
+      "boundary_safe": true
+    },
+    {
+      "whisper_id": "gw04_pause_02",
+      "trigger_state": "quiet_pause",
+      "text": "黄昏就剩这一小会儿，慢些过",
+      "duration_sec": 4.5,
+      "boundary_safe": true
+    }
+  ]
+}

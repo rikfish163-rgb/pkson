@@ -1,0 +1,104 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_08_midnight_kitchen_corner",
+  "display_title": "深夜小厨房",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_08_01",
+      "trigger_state": "entry",
+      "text": "水刚烧开，灶台还热着。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_02",
+      "trigger_state": "entry",
+      "text": "只开了柜底灯，不晃眼。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_03",
+      "trigger_state": "idle_12s",
+      "text": "瓷杯里的姜片还浮着。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_04",
+      "trigger_state": "idle_12s",
+      "text": "小奶锅底冒起细水泡。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_05",
+      "trigger_state": "idle_12s",
+      "text": "冰箱门上压着旧小票。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_06",
+      "trigger_state": "post_inspect",
+      "text": "灶台边还有几样没摸。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_07",
+      "trigger_state": "post_inspect",
+      "text": "白瓷砖上蒙了层薄雾。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_08",
+      "trigger_state": "post_inspect",
+      "text": "水龙头隔几秒滴一下。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_09",
+      "trigger_state": "tray_hint",
+      "text": "等水滚时，能听会儿台。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_10",
+      "trigger_state": "tray_hint",
+      "text": "手机亮了，晚点看也行。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_11",
+      "trigger_state": "tray_hint",
+      "text": "手边的小物件能转着看。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_12",
+      "trigger_state": "doorway_ready",
+      "text": "汤热好了，随时能端走。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_13",
+      "trigger_state": "doorway_ready",
+      "text": "再站一会儿也不耽误。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_14",
+      "trigger_state": "quiet_pause",
+      "text": "冰箱压缩机停了一会儿。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_15",
+      "trigger_state": "quiet_pause",
+      "text": "烟道外头有两三点雨。",
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_08_16",
+      "trigger_state": "quiet_pause",
+      "text": "灯带照着碗沿一点暖。",
+      "family_boundary_safe": true
+    }
+  ]
+}

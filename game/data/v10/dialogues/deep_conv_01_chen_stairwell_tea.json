@@ -1,0 +1,359 @@
+{
+  "schema": "pkson.v10.deep_conversation.v1",
+  "conv_id": "deep_conv_01_chen_stairwell_tea",
+  "title": "停电楼道里的热姜茶",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "route_id": "chen",
+  "family_boundary_safe": true,
+  "family_boundary_locked": true,
+  "speakers": [
+    {
+      "speaker_id": "chen_apo",
+      "display_name": "陈阿婆",
+      "character_voice_key": "chen_apo",
+      "anchor_ogg": "res://assets/audio/voices/anchors/chen_apo.ogg"
+    },
+    {
+      "speaker_id": "player",
+      "display_name": "我",
+      "character_voice_key": "player_silent",
+      "anchor_ogg": null
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "dc01_b01",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "二单元的声控灯灭着。",
+      "duration_sec": 2.2,
+      "sfx_id": "sfx_rain_window_soft",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b02",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a2_chen_garlic",
+      "subtitle": "慢点走，台阶最边上有点滑。",
+      "duration_sec": 3.0,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b03",
+      "kind": "dialogue",
+      "speaker_id": "player",
+      "character_voice_key": "player_silent",
+      "v10_voice_line_id": null,
+      "subtitle": "阿婆，您怎么坐在楼梯口？",
+      "duration_sec": 2.4,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b04",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "屋里闷，出来透口气。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b05",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "顺便等老刘过来推电闸。",
+      "duration_sec": 2.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b06",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "她把保温桶往台阶上挪了挪。",
+      "duration_sec": 2.5,
+      "sfx_id": "sfx_thermos_clink",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b07",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "刚煮的姜茶，拿杯盖喝一口。",
+      "duration_sec": 3.1,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b08",
+      "kind": "choice_prompt",
+      "speaker_id": "player",
+      "subtitle": "杯盖递到了手边。",
+      "choices": [
+        {
+          "choice_id": "dc01_c1_take",
+          "label": "双手接过来",
+          "is_silent": false,
+          "reply_subtitle": "谢谢阿婆，正好手冷。",
+          "consequence_flag": "tea_accepted_warmly"
+        },
+        {
+          "choice_id": "dc01_c1_sit",
+          "label": "先坐下歇会儿",
+          "is_silent": true,
+          "reply_subtitle": "（挨着台阶坐下，没说话）",
+          "consequence_flag": "tea_sat_quietly"
+        },
+        {
+          "choice_id": "dc01_c1_decline",
+          "label": "待会儿再喝",
+          "is_silent": true,
+          "reply_subtitle": "您自己留着喝，我不冷。",
+          "consequence_flag": "tea_held_off"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b09",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "姜片切得厚，压压湿气。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b10",
+      "kind": "dialogue",
+      "speaker_id": "player",
+      "character_voice_key": "player_silent",
+      "v10_voice_line_id": null,
+      "subtitle": "您怎么还放了红枣？",
+      "duration_sec": 2.3,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b11",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a2_chen_garlic",
+      "subtitle": "剩了四颗，放着也生虫。",
+      "duration_sec": 2.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b12",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "楼外雨点砸在铁皮雨棚上。",
+      "duration_sec": 2.6,
+      "sfx_id": "sfx_rain_awning_drip",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b13",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "这阵子看你下班越来越晚。",
+      "duration_sec": 2.9,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b14",
+      "kind": "dialogue",
+      "speaker_id": "player",
+      "character_voice_key": "player_silent",
+      "v10_voice_line_id": null,
+      "subtitle": "嗯，改方案总卡在最后。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b15",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "年轻时我也踩缝纫机赶货。",
+      "duration_sec": 3.0,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b16",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a2_chen_garlic",
+      "subtitle": "越急越容易把线踩歪。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b17",
+      "kind": "choice_prompt",
+      "speaker_id": "player",
+      "subtitle": "手里的杯盖还温着。",
+      "choices": [
+        {
+          "choice_id": "dc01_c2_sip",
+          "label": "小口喝完茶",
+          "is_silent": false,
+          "reply_subtitle": "（把最后一口姜茶喝了）",
+          "consequence_flag": "finished_ginger_tea"
+        },
+        {
+          "choice_id": "dc01_c2_ask_lamp",
+          "label": "问楼道声控灯",
+          "is_silent": false,
+          "reply_subtitle": "三楼那盏灯还是不亮吗？",
+          "consequence_flag": "asked_hallway_lamp"
+        },
+        {
+          "choice_id": "dc01_c2_pause",
+          "label": "先不接话",
+          "is_silent": true,
+          "reply_subtitle": "（听着雨声，没有急着开口）",
+          "consequence_flag": "stairwell_silence_shared"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b18",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "楼道灯我跟老刘提过了。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b19",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "他说这两天顺手把灯泡换了。",
+      "duration_sec": 2.9,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b20",
+      "kind": "dialogue",
+      "speaker_id": "player",
+      "character_voice_key": "player_silent",
+      "v10_voice_line_id": null,
+      "subtitle": "那明天我买两个灯泡放着。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b21",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a2_chen_garlic",
+      "subtitle": "不用你买，物业库房里有。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b22",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "楼下铁门咔哒响了一声。",
+      "duration_sec": 2.4,
+      "sfx_id": "sfx_metal_door_click",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b23",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "听着像是老刘推完电闸了。",
+      "duration_sec": 2.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b24",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "头顶的白炽灯闪了两下亮了。",
+      "duration_sec": 2.4,
+      "sfx_id": "sfx_hallway_light_buzz",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b25",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "灯亮了，上去早点洗漱吧。",
+      "duration_sec": 2.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b26",
+      "kind": "choice_prompt",
+      "speaker_id": "player",
+      "subtitle": "阿婆拎起保温桶起身。",
+      "choices": [
+        {
+          "choice_id": "dc01_c3_carry",
+          "label": "帮她拎进门",
+          "is_silent": false,
+          "reply_subtitle": "我帮您拎进去吧，沉。",
+          "consequence_flag": "helped_chen_thermos"
+        },
+        {
+          "choice_id": "dc01_c3_goodnight",
+          "label": "道声早点睡",
+          "is_silent": false,
+          "reply_subtitle": "阿婆您慢点，明早见。",
+          "consequence_flag": "said_goodnight_chen"
+        },
+        {
+          "choice_id": "dc01_c3_nod",
+          "label": "点点头上楼",
+          "is_silent": true,
+          "reply_subtitle": "（点点头，轻手轻脚上楼）",
+          "consequence_flag": "quiet_nod_chen"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b27",
+      "kind": "dialogue",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "chen_apo",
+      "v10_voice_line_id": "a3_vo_chen",
+      "subtitle": "锅里明天还煲粥，别忘吃。",
+      "duration_sec": 2.9,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc01_b28",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "楼梯口还留着一点姜味。",
+      "duration_sec": 2.5,
+      "sfx_id": "sfx_door_close_soft",
+      "family_boundary_safe": true
+    }
+  ]
+}

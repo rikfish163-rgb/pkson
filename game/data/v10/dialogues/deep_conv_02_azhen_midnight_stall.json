@@ -1,0 +1,355 @@
+{
+  "schema": "pkson.v10.deep_conversation.v1",
+  "conv_id": "deep_conv_02_azhen_midnight_stall",
+  "title": "雨棚下的夜宵粥摊",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "family_boundary_safe": true,
+  "speakers": [
+    {
+      "speaker_id": "azhen",
+      "display_name": "阿珍",
+      "character_voice_key": "anchor_azhen",
+      "age_group": "04_adult"
+    },
+    {
+      "speaker_id": "player",
+      "display_name": "我",
+      "character_voice_key": "03_young_adult",
+      "age_group": "03_young_adult"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "dc2_b01",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "雨点砸在蓝白防雨布上，灯绳晃了两下。",
+      "duration_sec": 2.4,
+      "sfx_id": "amb_rain_night",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b02",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_01",
+      "subtitle": "这么晚才收工啊？",
+      "duration_sec": 2.3,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b03",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_02",
+      "subtitle": "红凳子擦过了，坐。",
+      "duration_sec": 2.1,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b04",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_sit_down",
+          "label": "坐下喘口气",
+          "is_silent_option": false,
+          "reply_subtitle": "刚下班，雨太大了。",
+          "v10_voice_line_id": "v10_dc_player_01",
+          "state_delta": { "azhen_warmth": 1 }
+        },
+        {
+          "choice_id": "c_just_nod",
+          "label": "点点头坐下",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "dc2_b05",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "阿珍掀开不锈钢锅盖，白气往棚顶飘。",
+      "duration_sec": 2.2,
+      "sfx_id": "sfx_pot_lid_steam",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b06",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_03",
+      "subtitle": "还剩半锅皮蛋瘦肉粥。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b07",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_04",
+      "subtitle": "刚熬透，米油都在上头。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b08",
+      "speaker_id": "player",
+      "type": "dialogue",
+      "character_voice_key": "03_young_adult",
+      "v10_voice_line_id": "v10_dc_player_02",
+      "subtitle": "来一碗，少放点葱。",
+      "duration_sec": 2.2,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b09",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_05",
+      "subtitle": "晓得，你从来不吃生葱。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b10",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_06",
+      "subtitle": "姜丝我切得极细，压寒。",
+      "duration_sec": 2.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b11",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "大汤勺刮过锅底，盛出满满一瓷碗。",
+      "duration_sec": 2.5,
+      "sfx_id": "sfx_ladle_porridge",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b12",
+      "speaker_id": "player",
+      "type": "dialogue",
+      "character_voice_key": "03_young_adult",
+      "v10_voice_line_id": "v10_dc_player_03",
+      "subtitle": "今天生意怎么样？",
+      "duration_sec": 1.9,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b13",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_07",
+      "subtitle": "下雨天，外卖小哥来得多。",
+      "duration_sec": 2.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b14",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_08",
+      "subtitle": "十一点半那会儿站满人。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b15",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_09",
+      "subtitle": "这会儿倒是静下来了。",
+      "duration_sec": 2.3,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b16",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_ask_rest",
+          "label": "你不早点收摊",
+          "is_silent_option": false,
+          "reply_subtitle": "这么晚了还不收摊？",
+          "v10_voice_line_id": "v10_dc_player_04",
+          "state_delta": { "azhen_warmth": 1 }
+        },
+        {
+          "choice_id": "c_blow_spoon",
+          "label": "先吹吹热气",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "dc2_b17",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_10",
+      "subtitle": "锅里还热着，再等半小时。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b18",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_11",
+      "subtitle": "楼上夜班的还没下来呢。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b19",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "她顺手把蒸笼边沿的一只糖三角夹进小碟。",
+      "duration_sec": 2.4,
+      "sfx_id": "sfx_tongs_plate",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b20",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_12",
+      "subtitle": "多蒸了两个，趁热吃。",
+      "duration_sec": 2.4,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b21",
+      "speaker_id": "player",
+      "type": "dialogue",
+      "character_voice_key": "03_young_adult",
+      "v10_voice_line_id": "v10_dc_player_05",
+      "subtitle": "那我扫码一起付了。",
+      "duration_sec": 2.1,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b22",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_13",
+      "subtitle": "不用，放明早也就硬了。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b23",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "勺子碰着碗边，外头的雨声小了一点。",
+      "duration_sec": 2.8,
+      "sfx_id": "sfx_spoon_ceramic",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b24",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_14",
+      "subtitle": "明早要是还下雨，带伞。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b25",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_say_goodnight",
+          "label": "说声明天见",
+          "is_silent_option": false,
+          "reply_subtitle": "好，明晚见，珍姐。",
+          "v10_voice_line_id": "v10_dc_player_06",
+          "state_delta": { "azhen_warmth": 1 }
+        },
+        {
+          "choice_id": "c_pack_for_morning",
+          "label": "打包明早喝",
+          "is_silent_option": false,
+          "reply_subtitle": "再打包一份，明早热。",
+          "v10_voice_line_id": "v10_dc_player_07",
+          "state_delta": { "morning_porridge_saved": true }
+        },
+        {
+          "choice_id": "c_silent_finish",
+          "label": "静静喝完碗",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "dc2_b26",
+      "speaker_id": "azhen",
+      "type": "dialogue",
+      "character_voice_key": "anchor_azhen",
+      "v10_voice_line_id": "v10_dc_azhen_15",
+      "subtitle": "慢走，台阶滑，看脚下。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b27",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "阿珍把塑料袋打了个活结，递过来。",
+      "duration_sec": 2.0,
+      "sfx_id": "sfx_plastic_bag_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc2_b28",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "转身走进楼道，手里那点热气还在。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    }
+  ]
+}

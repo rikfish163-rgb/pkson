@@ -7,7 +7,28 @@ extends RefCounted
 ## grounded painterly canvas textures (zero black voids, zero neon, zero baked CJK text).
 
 const PROPS_ASSET_DIR: String = "res://assets/props/"
+const V10_PROPS_ASSET_DIR: String = "res://assets/props/v10/"
 const FALLBACK_TEX_SIZE: int = 192
+
+## All 16 new v10 transparent RGBA domestic prop PNGs under `res://assets/props/v10/`.
+const V10_PROP_PNG_FILES: Dictionary[StringName, String] = {
+	&"prop_bus_card": "res://assets/props/v10/prop_bus_card.png",
+	&"prop_clothes_pole": "res://assets/props/v10/prop_clothes_pole.png",
+	&"prop_garlic_cloves": "res://assets/props/v10/prop_garlic_cloves.png",
+	&"prop_ginger_mug": "res://assets/props/v10/prop_ginger_mug.png",
+	&"prop_house_keys": "res://assets/props/v10/prop_house_keys.png",
+	&"prop_kettle": "res://assets/props/v10/prop_kettle.png",
+	&"prop_nightlight": "res://assets/props/v10/prop_nightlight.png",
+	&"prop_osmanthus_bookmark": "res://assets/props/v10/prop_osmanthus_bookmark.png",
+	&"prop_parcel_box": "res://assets/props/v10/prop_parcel_box.png",
+	&"prop_pothos_pot": "res://assets/props/v10/prop_pothos_pot.png",
+	&"prop_slippers": "res://assets/props/v10/prop_slippers.png",
+	&"prop_steamed_bun": "res://assets/props/v10/prop_steamed_bun.png",
+	&"prop_stray_cat": "res://assets/props/v10/prop_stray_cat.png",
+	&"prop_watering_can": "res://assets/props/v10/prop_watering_can.png",
+	&"prop_wax_stamp_tool": "res://assets/props/v10/prop_wax_stamp_tool.png",
+	&"prop_wonton_box": "res://assets/props/v10/prop_wonton_box.png",
+}
 
 ## All 21 landed transparent RGBA painterly prop PNGs under `res://assets/props/`
 ## (100% coverage of all 16 canonical props + multi-state & scene-accent variants; 0 fallbacks).
@@ -148,8 +169,47 @@ static func canonicalize_prop_id(prop_id: StringName) -> StringName:
 
 
 static func is_known_prop(prop_id: StringName) -> bool:
+	if V10_PROP_PNG_FILES.has(prop_id):
+		return true
 	var cid: StringName = canonicalize_prop_id(prop_id)
 	return CANONICAL_PROP_IDS.has(cid) or LANDED_SCENE_PROP_IDS.has(cid)
+
+
+static func get_v10_prop_keys() -> Array[StringName]:
+	var keys: Array[StringName] = []
+	for k: StringName in V10_PROP_PNG_FILES.keys():
+		keys.append(k)
+	return keys
+
+
+static func get_all_37_prop_png_files() -> Dictionary[StringName, String]:
+	var merged: Dictionary[StringName, String] = {}
+	for k: StringName in LANDED_PROP_PNG_FILES.keys():
+		merged[k] = LANDED_PROP_PNG_FILES[k]
+	for k: StringName in V10_PROP_PNG_FILES.keys():
+		merged[k] = V10_PROP_PNG_FILES[k]
+	return merged
+
+
+static func load_v10_prop_texture(prop_id: StringName) -> Texture2D:
+	if not V10_PROP_PNG_FILES.has(prop_id):
+		return null
+	var path: String = V10_PROP_PNG_FILES[prop_id]
+	if ResourceLoader.exists(path):
+		var res: Resource = load(path)
+		if res is Texture2D:
+			return res as Texture2D
+	return null
+
+
+static func verify_all_v10_prop_textures() -> Array[String]:
+	var missing: Array[String] = []
+	for k: StringName in V10_PROP_PNG_FILES.keys():
+		var path: String = V10_PROP_PNG_FILES[k]
+		var tex: Texture2D = load_v10_prop_texture(k)
+		if tex == null or tex.get_width() <= 0 or tex.get_height() <= 0:
+			missing.append(path)
+	return missing
 
 
 static func get_landed_prop_keys() -> Array[StringName]:
@@ -745,7 +805,9 @@ static func _candidate_asset_paths(
 	if r_str != c_str and r_str != b_str:
 		paths.append("%s%s_%s.png" % [PROPS_ASSET_DIR, r_str, s_str])
 
-	# Exact landed transparent RGBA PNG mappings (`LANDED_PROP_PNG_FILES`)
+	# Exact landed transparent RGBA PNG mappings (`V10_PROP_PNG_FILES` + `LANDED_PROP_PNG_FILES`)
+	if V10_PROP_PNG_FILES.has(raw_id):
+		paths.append(V10_PROP_PNG_FILES[raw_id])
 	if LANDED_PROP_PNG_FILES.has(raw_id) and raw_id != &"prop_tangerine" and raw_id != &"prop_phone":
 		paths.append(LANDED_PROP_PNG_FILES[raw_id])
 	match canonical_id:

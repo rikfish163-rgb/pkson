@@ -1,0 +1,81 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_04",
+  "stories": [
+    {
+      "model_id": "wooden_photo_frame_3d",
+      "glb_path": "res://assets/models/v10/wooden_photo_frame_3d.glb",
+      "title": "胡桃木相框",
+      "subtitle": "没修过图的傍晚，边角有点毛。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "轻木框，掌心能摸到细木纹",
+      "angle_notes": {
+        "front": "玻璃里夹着那张晚霞，右下角还带着电线杆。",
+        "side": "木条接缝处有一点微小的错位，手摸上去平顺。",
+        "back": "卡扣翻过来有点紧，背板贴着一小截旧胶带。"
+      },
+      "carryout_phrase": "没拍得多好看，也留着。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "balcony_window_frame_3d",
+      "glb_path": "res://assets/models/v10/balcony_window_frame_3d.glb",
+      "title": "旧铝窗框",
+      "subtitle": "推开一道缝，雨气先钻进来。",
+      "origin_scene": "scene_06_rainy_balcony_pothos",
+      "tactile_weight": "金属略凉，滑槽带点旧阻尼",
+      "angle_notes": {
+        "front": "玻璃下沿挂着一排水珠，窗外路灯晕成淡黄。",
+        "side": "老式月牙锁磨得发亮，拨动时会轻响一声。",
+        "back": "内侧窗槽擦过一遍，角落还留着半片干叶。"
+      },
+      "carryout_phrase": "雨停了，开条缝透透气。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "electric_kettle_3d",
+      "glb_path": "res://assets/models/v10/electric_kettle_3d.glb",
+      "title": "长嘴电水壶",
+      "subtitle": "夜里烧开一壶，屋里就有动静。",
+      "origin_scene": "scene_08_midnight_kitchen_corner",
+      "tactile_weight": "空壶轻巧，盛满水后稳当压手",
+      "angle_notes": {
+        "front": "细长壶嘴微弯，倒水时水流细，不容易溅出来。",
+        "side": "木纹手柄握着不滑，底座亮着一颗暖橙小灯。",
+        "back": "电源线绕在底盘凹槽里，开关按下去咔嗒一声。"
+      },
+      "carryout_phrase": "水开了，先泡杯热的。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "watering_can_3d",
+      "glb_path": "res://assets/models/v10/watering_can_3d.glb",
+      "title": "豆绿浇水壶",
+      "subtitle": "装半壶凉白开，顺手浇给绿萝。",
+      "origin_scene": "scene_06_rainy_balcony_pothos",
+      "tactile_weight": "薄铁皮轻便，倾斜时重心靠前",
+      "angle_notes": {
+        "front": "黄铜莲蓬头细孔整齐，洒出来像一层轻雾。",
+        "side": "壶身半月防溅盖沿口微卷，提手包着米白护套。",
+        "back": "壶底一圈浅水印，平时就搁在阳台瓷砖角。"
+      },
+      "carryout_phrase": "不用多，润湿土面就行。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "pothos_plant_3d",
+      "glb_path": "res://assets/models/v10/pothos_plant_3d.glb",
+      "title": "陶盆绿萝",
+      "subtitle": "阴雨天也撑着几片新叶。",
+      "origin_scene": "scene_06_rainy_balcony_pothos",
+      "tactile_weight": "粗陶盆沉实，托盘底微凉",
+      "angle_notes": {
+        "front": "心形叶片刚沾过水，叶尖悬着一颗透明水珠。",
+        "side": "两根藤蔓顺着盆沿垂下来，朝有光那边偏着。",
+        "back": "红陶盆壁透出深浅水痕，说明昨天刚浇过水。"
+      },
+      "carryout_phrase": "晒会儿太阳，它会自己长。",
+      "family_boundary_safe": true
+    }
+  ]
+}

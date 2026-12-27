@@ -1,0 +1,60 @@
+{
+  "schema": "pkson.v10.companion_album.v1",
+  "companion_id": "chen_apo",
+  "display_name": "陈阿婆",
+  "role_tag": "对门独居长辈",
+  "signature_prop_glb": "floral_thermos_3d.glb",
+  "family_boundary_safe": true,
+  "entries": [
+    {
+      "entry_id": "chen_mem_01",
+      "unlock_trigger": "prop_hallway_light",
+      "title": "坏了半个月的声控灯",
+      "text": "她总把防盗门虚掩一指宽，好让屋里那点暖光漏到水磨石台阶上。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "chen_mem_02",
+      "unlock_trigger": "garlic_peeled_shared",
+      "title": "停电二十分钟",
+      "text": "黑着灯坐在门缝边剥蒜，她没问一句加班，只顺手拣走发芽那几瓣。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "chen_mem_03",
+      "unlock_trigger": "garlic_left_two",
+      "title": "多出的两瓣白蒜",
+      "text": "塞进纸捻里的蒜瓣剥得干干净净，正好够晚上下锅炝一碗热汤面。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "chen_mem_04",
+      "unlock_trigger": "door_took_bag",
+      "title": "碎花旧保温壶",
+      "text": "提手磨得发亮，盖子拧松了半圈。里面是刚沏好的姜汤，不烫也不催。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "chen_mem_05",
+      "unlock_trigger": "save_tomorrow_none",
+      "title": "分过来的半盒馄饨",
+      "text": "她说自己包多了冰箱塞不下，用干净保鲜袋装好，放到门把手上。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "chen_mem_06",
+      "unlock_trigger": "power_back_lamp_left",
+      "title": "换好的新灯泡",
+      "text": "周一早上出门，楼道灯亮堂堂的。她说是让物业换的，语气平淡得很。",
+      "family_boundary_safe": true
+    },
+    {
+      "entry_id": "chen_mem_07",
+      "unlock_trigger": "thermos_rinsed_returned",
+      "title": "擦干水渍再还",
+      "text": "把洗净的壶放在对门鞋柜上，不用按门铃。隔天门外又多了一把青菜。",
+      "family_boundary_safe": true
+    }
+  ],
+  "epilogue_postscript": "各自关好门过日子，有热汤的时候顺手留一碗，就够了。"
+}

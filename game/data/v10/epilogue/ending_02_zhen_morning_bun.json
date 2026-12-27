@@ -1,0 +1,357 @@
+{
+  "schema": "pkson.v10.epilogue_chapter.v1",
+  "ending_id": "ending_02_zhen_morning_bun",
+  "route_id": "zhen",
+  "posture_id": "T2_SOCIAL_LOW",
+  "scene_id": "scene_05_morning_open_window",
+  "title": "周一清晨·红凳与甜包",
+  "family_boundary_safe": true,
+  "letter_templates": [
+    "周一下午还来吃粥。",
+    "甜包留给早起的人。",
+    "今天不用急着开口。",
+    "顺路，带了个热包。"
+  ],
+  "gesture_ribbon_lines": [
+    "雨夜里擦开过一小块雾。",
+    "捧着热杯等蒸汽散慢。",
+    "把红塑料凳往里挪半寸。",
+    "用洗碗海绵包好旧风铃。"
+  ],
+  "beats": [
+    {
+      "beat_id": "ep_zhen_01",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "07:12。",
+      "thought_text": "周一的阳光照到窗台，风里有刚出锅的甜味。",
+      "silence_beat": true,
+      "hold_sec": 3.0,
+      "choices": [],
+      "next_beat_id": "ep_zhen_02",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_02",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker_display": "",
+      "character_voice_key": "05_middle_aged",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "蒸笼盖一掀，白气往上冒。",
+      "thought_text": "楼下粥摊支起来了，勺子碰着铝锅沿。",
+      "silence_beat": false,
+      "hold_sec": 2.4,
+      "choices": [],
+      "next_beat_id": "ep_zhen_03",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_03",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "桌角放着折好的纸包。",
+      "thought_text": "手背刚才碰过的地方，还留着一点余温。",
+      "gesture_ribbon_line": "雨夜里擦开过一小块雾。",
+      "silence_beat": true,
+      "hold_sec": 2.8,
+      "choices": [],
+      "next_beat_id": "ep_zhen_04",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_04",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "门锁轻响了一声。",
+      "thought_text": "手里拎着帆布袋，下楼的台阶刚晒干。",
+      "silence_beat": false,
+      "hold_sec": 1.8,
+      "choices": [
+        {
+          "choice_id": "ep_zhen_c01_go_down",
+          "label": "下楼买包",
+          "is_quiet": false,
+          "next_beat_id": "ep_zhen_05"
+        },
+        {
+          "choice_id": "ep_zhen_c01_window",
+          "label": "先看窗外",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhen_05"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_05",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "阿珍",
+      "character_voice_key": "azhen",
+      "bus_name": "Voice_Close",
+      "subtitle": "早啊，刚出锅的甜包。",
+      "thought_text": "阿珍没抬头，先拿夹子挑了个大的。",
+      "silence_beat": false,
+      "hold_sec": 2.6,
+      "choices": [],
+      "next_beat_id": "ep_zhen_06",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_06",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "红塑料凳擦得干干净净。",
+      "thought_text": "雨布收起来了，凳脚旁晒着两块抹布。",
+      "gesture_ribbon_line": "把红塑料凳往里挪半寸。",
+      "silence_beat": true,
+      "hold_sec": 2.8,
+      "choices": [],
+      "next_beat_id": "ep_zhen_07",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_07",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "阿珍",
+      "character_voice_key": "azhen",
+      "bus_name": "Voice_Close",
+      "subtitle": "坐会儿？还是带走？",
+      "thought_text": "她把豆浆袋口扎紧，留了一个好拎的提手。",
+      "silence_beat": false,
+      "hold_sec": 2.2,
+      "choices": [
+        {
+          "choice_id": "ep_zhen_c02_sit",
+          "label": "坐着吃完",
+          "is_quiet": false,
+          "next_beat_id": "ep_zhen_08"
+        },
+        {
+          "choice_id": "ep_zhen_c02_nod",
+          "label": "点头接过",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhen_08"
+        },
+        {
+          "choice_id": "ep_zhen_c02_quiet",
+          "label": "先拿手里",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhen_08"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_08",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "面皮松软，豆沙不腻。",
+      "thought_text": "咬开第一口，热气顺着领口散开。",
+      "gesture_ribbon_line": "捧着热杯等蒸汽散慢。",
+      "silence_beat": true,
+      "hold_sec": 3.0,
+      "choices": [],
+      "next_beat_id": "ep_zhen_09",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_09",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "阿珍",
+      "character_voice_key": "azhen",
+      "bus_name": "Voice_Close",
+      "subtitle": "昨天那风铃没吵着吧。",
+      "thought_text": "她往檐角看了一眼，海绵还在上面包着。",
+      "gesture_ribbon_line": "用洗碗海绵包好旧风铃。",
+      "silence_beat": false,
+      "hold_sec": 2.4,
+      "choices": [],
+      "next_beat_id": "ep_zhen_10",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_10",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "风吹过来，只晃不响。",
+      "thought_text": "不用开口解释太多，互相点个头就够。",
+      "silence_beat": true,
+      "hold_sec": 2.6,
+      "choices": [],
+      "next_beat_id": "ep_zhen_11",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_11",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker_display": "",
+      "character_voice_key": "07_cantonese",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "巷口有人推着单车经过。",
+      "thought_text": "铃铛轻响了两声，很快融进早市里。",
+      "silence_beat": false,
+      "hold_sec": 2.2,
+      "choices": [],
+      "next_beat_id": "ep_zhen_12",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_12",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "阿珍",
+      "character_voice_key": "azhen",
+      "bus_name": "Voice_Close",
+      "subtitle": "多拿一个，中午热了吃。",
+      "thought_text": "牛皮纸袋又多塞进一个温热的甜包。",
+      "silence_beat": false,
+      "hold_sec": 2.5,
+      "choices": [
+        {
+          "choice_id": "ep_zhen_c03_take",
+          "label": "收进包里",
+          "is_quiet": false,
+          "next_beat_id": "ep_zhen_13"
+        },
+        {
+          "choice_id": "ep_zhen_c03_quiet",
+          "label": "轻声道谢",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhen_13"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_13",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "手机在口袋里震了一下。",
+      "thought_text": "这回没有立刻掏出来，先走完这十步。",
+      "silence_beat": true,
+      "hold_sec": 2.8,
+      "choices": [],
+      "next_beat_id": "ep_zhen_14",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_14",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "PROP_NOTE",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "棉纸便签压在木托盘边。",
+      "thought_text": "挑一句留给明天的自己，不写长篇。",
+      "silence_beat": false,
+      "hold_sec": 2.0,
+      "choices": [
+        {
+          "choice_id": "ep_zhen_c04_write_bun",
+          "label": "写甜包那句",
+          "is_quiet": false,
+          "next_beat_id": "ep_zhen_15"
+        },
+        {
+          "choice_id": "ep_zhen_c04_write_quiet",
+          "label": "写不急开口",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhen_15"
+        },
+        {
+          "choice_id": "ep_zhen_c04_blank",
+          "label": "先折好收起",
+          "is_quiet": true,
+          "next_beat_id": "ep_zhen_15"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_15",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "火漆印按下去，微温。",
+      "thought_text": "四条金线在桌角轻轻合拢，没发出声音。",
+      "silence_beat": true,
+      "hold_sec": 3.2,
+      "choices": [],
+      "next_beat_id": "ep_zhen_16",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_16",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "阿珍",
+      "character_voice_key": "azhen",
+      "bus_name": "Voice_Close",
+      "subtitle": "路上慢点走。",
+      "thought_text": "她转身回去掀蒸笼，白气又漫上来。",
+      "silence_beat": false,
+      "hold_sec": 2.4,
+      "choices": [],
+      "next_beat_id": "ep_zhen_17",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_17",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "包里还沉着一份热的。",
+      "thought_text": "早高峰的地铁口就在前面，今天脚步稳些。",
+      "silence_beat": true,
+      "hold_sec": 3.0,
+      "choices": [],
+      "next_beat_id": "ep_zhen_18",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ep_zhen_18",
+      "scene_id": "scene_05_morning_open_window",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": "",
+      "bus_name": "Voice_Close",
+      "subtitle": "周一，天晴了。",
+      "thought_text": "给明天留一份，也给自己留了一口。",
+      "silence_beat": true,
+      "hold_sec": 3.5,
+      "choices": [],
+      "next_beat_id": "",
+      "family_boundary_safe": true
+    }
+  ]
+}

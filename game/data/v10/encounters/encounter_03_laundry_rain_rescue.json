@@ -1,0 +1,321 @@
+{
+  "schema": "pkson.v10.street_encounter.v1",
+  "encounter_id": "encounter_03_laundry_rain_rescue",
+  "scene_id": "scene_06_rainy_balcony_pothos",
+  "title": "雨落前收衣服",
+  "boundary_safe": true,
+  "family_boundary_safe": true,
+  "speakers": [
+    {
+      "speaker_id": "zhoushu",
+      "display_name": "周叔",
+      "character_voice_key": "anchor_zhoushu",
+      "res_path": "res://assets/audio/voices/anchors/zhoushu.ogg"
+    },
+    {
+      "speaker_id": "chen_apo",
+      "display_name": "陈阿婆",
+      "character_voice_key": "anchor_chen_apo",
+      "res_path": "res://assets/audio/voices/anchors/chen_apo.ogg"
+    },
+    {
+      "speaker_id": "self",
+      "display_name": "你",
+      "character_voice_key": "",
+      "res_path": ""
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "b01",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "雨点先打在铁皮棚上。",
+      "thought_text": "风突然往阳台里灌，绿萝叶子翻了个面。",
+      "pause_sec": 2.0,
+      "boundary_safe": true,
+      "next": "b02"
+    },
+    {
+      "beat_id": "b02",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "防盗网外挂着件白衬衫。",
+      "thought_text": "衣架勾在竹竿最外头，被风吹得一晃一晃。",
+      "pause_sec": 1.8,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c01_reach",
+          "label": "伸手摸竹竿",
+          "next": "b03"
+        },
+        {
+          "choice_id": "c01_listen",
+          "label": "先听风声",
+          "next": "b04"
+        }
+      ]
+    },
+    {
+      "beat_id": "b03",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_enc03_zhou_01",
+      "subtitle": "慢点，那头挂钩松了。",
+      "thought_text": "隔壁阳台探出一截竹竿，周叔正眯着眼找角度。",
+      "pause_sec": 2.0,
+      "boundary_safe": true,
+      "next": "b05"
+    },
+    {
+      "beat_id": "b04",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_enc03_zhou_02",
+      "subtitle": "哎，雨要下大了。",
+      "thought_text": "隔壁窗帘哗啦拉开，周叔抓起靠墙的竹竿。",
+      "pause_sec": 2.0,
+      "boundary_safe": true,
+      "next": "b05"
+    },
+    {
+      "beat_id": "b05",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "anchor_chen_apo",
+      "v10_voice_line_id": "v10_enc03_chen_01",
+      "subtitle": "竹竿别磕着花盆边。",
+      "thought_text": "楼下窗台探出半个花白发髻，陈阿婆扶着栏杆往上望。",
+      "pause_sec": 2.2,
+      "boundary_safe": true,
+      "next": "b06"
+    },
+    {
+      "beat_id": "b06",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_enc03_zhou_03",
+      "subtitle": "晓得，我往里收半寸。",
+      "thought_text": "竿头轻轻挑起衣架铁钩，衬衫袖口滴下两滴水。",
+      "pause_sec": 2.0,
+      "boundary_safe": true,
+      "next": "b07"
+    },
+    {
+      "beat_id": "b07",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "衣架卡在防盗网缝里。",
+      "thought_text": "竹竿一歪，白衬衫差点滑出网外。",
+      "pause_sec": 1.8,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c02_steady",
+          "label": "托住衣架钩",
+          "next": "b08"
+        },
+        {
+          "choice_id": "c02_pot",
+          "label": "挪开绿萝盆",
+          "next": "b09"
+        },
+        {
+          "choice_id": "c02_step",
+          "label": "退半步看着",
+          "next": "b10"
+        }
+      ]
+    },
+    {
+      "beat_id": "b08",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_enc03_zhou_04",
+      "subtitle": "好，稳住了，拉进来。",
+      "thought_text": "你隔着防盗网托了一把，衣架顺着铁丝滑进来。",
+      "pause_sec": 2.0,
+      "boundary_safe": true,
+      "next": "b11"
+    },
+    {
+      "beat_id": "b09",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "anchor_chen_apo",
+      "v10_voice_line_id": "v10_enc03_chen_02",
+      "subtitle": "对，先挪盆，别碰断枝。",
+      "thought_text": "陶瓷盆底还留着一圈水渍，你把它抱到墙角。",
+      "pause_sec": 2.0,
+      "boundary_safe": true,
+      "next": "b11"
+    },
+    {
+      "beat_id": "b10",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "周叔手腕一转挑正了。",
+      "thought_text": "竹竿在他手里很熟，只多试了一下就勾稳。",
+      "pause_sec": 2.4,
+      "boundary_safe": true,
+      "next": "b11"
+    },
+    {
+      "beat_id": "b11",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "雨一下密了起来。",
+      "thought_text": "雨线斜着扫过阳台边沿，裤脚沾上几点凉意。",
+      "pause_sec": 2.6,
+      "boundary_safe": true,
+      "next": "b12"
+    },
+    {
+      "beat_id": "b12",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_enc03_zhou_05",
+      "subtitle": "还有条毛巾，湿了半边。",
+      "thought_text": "他把衬衫挂进内侧杆子，又伸头看了一眼外头。",
+      "pause_sec": 2.0,
+      "boundary_safe": true,
+      "next": "b13"
+    },
+    {
+      "beat_id": "b13",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "小夹子掉在窗台边上。",
+      "thought_text": "塑料夹子被雨水打得发亮，滚到排水孔旁边。",
+      "pause_sec": 1.8,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c03_clip",
+          "label": "捡起小夹子",
+          "next": "b14"
+        },
+        {
+          "choice_id": "c03_quiet",
+          "label": "先不开口",
+          "next": "b15"
+        }
+      ]
+    },
+    {
+      "beat_id": "b14",
+      "speaker_id": "zhoushu",
+      "character_voice_key": "anchor_zhoushu",
+      "v10_voice_line_id": "v10_enc03_zhou_06",
+      "subtitle": "放你那儿吧，明天再拿。",
+      "thought_text": "周叔挥了挥手，把竹竿斜靠回防盗网内侧。",
+      "pause_sec": 2.0,
+      "boundary_safe": true,
+      "next": "b16"
+    },
+    {
+      "beat_id": "b15",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "雨声盖住了脚步声。",
+      "thought_text": "你把夹子顺手放进干爽的鞋柜顶上。",
+      "pause_sec": 2.4,
+      "boundary_safe": true,
+      "next": "b16"
+    },
+    {
+      "beat_id": "b16",
+      "speaker_id": "chen_apo",
+      "character_voice_key": "anchor_chen_apo",
+      "v10_voice_line_id": "v10_enc03_chen_03",
+      "subtitle": "关窗吧，风往里吹了。",
+      "thought_text": "楼下铝合金窗轻轻推上，卡扣咔哒响了一声。",
+      "pause_sec": 2.2,
+      "boundary_safe": true,
+      "next": "b17"
+    },
+    {
+      "beat_id": "b17",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "绿萝叶子上积着水珠。",
+      "thought_text": "阳台变得湿润又安静，只剩棚顶咚咚的雨声。",
+      "pause_sec": 2.6,
+      "boundary_safe": true,
+      "next": "b18"
+    },
+    {
+      "beat_id": "b18",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "玻璃门半开着一条缝。",
+      "thought_text": "屋里的暖光漏出来一小条，落在湿了一半的地砖上。",
+      "pause_sec": 1.8,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c04_close",
+          "label": "拉上玻璃门",
+          "next": "b19"
+        },
+        {
+          "choice_id": "c04_stay",
+          "label": "再听会儿雨",
+          "next": "b20"
+        }
+      ]
+    },
+    {
+      "beat_id": "b19",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "雨声一下子闷了下来。",
+      "thought_text": "屋里比阳台暖和，水壶还余着一点热度。",
+      "pause_sec": 2.5,
+      "boundary_safe": true,
+      "next": "b21"
+    },
+    {
+      "beat_id": "b20",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "水珠顺着叶片滴进土里。",
+      "thought_text": "你靠着门框站了一会儿，不用赶着去做什么。",
+      "pause_sec": 3.0,
+      "boundary_safe": true,
+      "next": "b21"
+    },
+    {
+      "beat_id": "b21",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "白衬衫已经挂进屋檐下。",
+      "thought_text": "隔壁阳台的灯暗了一半，只留玄关一盏小灯。",
+      "pause_sec": 2.5,
+      "boundary_safe": true,
+      "next": "b22"
+    },
+    {
+      "beat_id": "b22",
+      "speaker_id": "self",
+      "character_voice_key": "",
+      "v10_voice_line_id": "",
+      "subtitle": "雨还在下，衣物没湿。",
+      "thought_text": "你擦了擦手背上的水，转身回到屋里。",
+      "pause_sec": 2.8,
+      "boundary_safe": true,
+      "end": true
+    }
+  ]
+}

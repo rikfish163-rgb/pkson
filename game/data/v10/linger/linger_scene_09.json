@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_09_keepsake_desk_workbench",
+  "thoughts": [
+    {
+      "thought_id": "linger_09_01_sun_dust",
+      "trigger_after_sec": 8,
+      "weather_mood": "clear_morning_sun",
+      "line_text": "光斑里的灰尘慢慢往左飘。",
+      "thought_text": "早上九点的太阳斜得很低，连木纹里的凹槽都照亮了。",
+      "ambient_cue": "sunbeam_dust_drift",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_02_tea_cooling",
+      "trigger_after_sec": 16,
+      "weather_mood": "clear_morning_sun",
+      "line_text": "瓷杯口上的白气变薄了。",
+      "thought_text": "乌龙茶晾到不烫嘴的温度，端起来刚好暖手心。",
+      "ambient_cue": "steam_thinning",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_03_tangerine_scent",
+      "trigger_after_sec": 24,
+      "weather_mood": "breeze_window_open",
+      "line_text": "风从橘皮垫上吹过。",
+      "thought_text": "昨晚剥橘子留下的那点油星，晒了一夜还有点清苦气。",
+      "ambient_cue": "citrus_breeze_pass",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_04_journal_margin",
+      "trigger_after_sec": 32,
+      "weather_mood": "clear_morning_sun",
+      "line_text": "手账边角被风翻起一寸。",
+      "thought_text": "上周写的买菜清单还压在底下，排骨和葱都买过了。",
+      "ambient_cue": "paper_corner_flutter",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_05_courtyard_voices",
+      "trigger_after_sec": 40,
+      "weather_mood": "breeze_window_open",
+      "line_text": "楼下有人在收晾衣杆。",
+      "thought_text": "竹竿碰着防盗网当啷响了一声，接着又听见拖鞋声。",
+      "ambient_cue": "distant_courtyard_clink",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_06_wax_resin",
+      "trigger_after_sec": 48,
+      "weather_mood": "warm_indoor_still",
+      "line_text": "黄铜印头还留着一点松香。",
+      "thought_text": "陶红蜡粒凉透了就不粘手，摸起来像块磨圆的鹅卵石。",
+      "ambient_cue": "brass_warm_glint",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_07_radio_hum",
+      "trigger_after_sec": 56,
+      "weather_mood": "warm_indoor_still",
+      "line_text": "收音机里报完路况。",
+      "thought_text": "播音员念完高架桥的名字，接了半段老磁带似的钢琴曲。",
+      "ambient_cue": "radio_soft_interlude",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_08_osmanthus_dried",
+      "trigger_after_sec": 64,
+      "weather_mood": "clear_morning_sun",
+      "line_text": "干桂花缩成了深金色。",
+      "thought_text": "夹在书页里不占地方，翻到这一页时才想起来是去年捡的。",
+      "ambient_cue": "osmanthus_bookmark_shimmer",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_09_phone_quiet",
+      "trigger_after_sec": 72,
+      "weather_mood": "warm_indoor_still",
+      "line_text": "扣着的手机一直没震。",
+      "thought_text": "早上没人催着回消息，桌面上难得只听得见风声。",
+      "ambient_cue": "phone_silent_rest",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_10_wood_grain",
+      "trigger_after_sec": 80,
+      "weather_mood": "clear_morning_sun",
+      "line_text": "木盘边角磨得发亮。",
+      "thought_text": "平时随手丢钥匙和票根的地方，擦干净了倒像个小展台。",
+      "ambient_cue": "tray_grain_warmth",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_11_lamp_off",
+      "trigger_after_sec": 88,
+      "weather_mood": "breeze_window_open",
+      "line_text": "关了台灯，屋里更亮。",
+      "thought_text": "绿罩上落着一层薄太阳，夜里用它，白天就还给窗外。",
+      "ambient_cue": "daylight_window_shift",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_09_12_tomorrow_note",
+      "trigger_after_sec": 96,
+      "weather_mood": "clear_morning_sun",
+      "line_text": "对折的纸条压在盘边。",
+      "thought_text": "没写什么大道理，就写着明天记得带伞，还有少熬点夜。",
+      "ambient_cue": "note_edge_still",
+      "boundary_safe": true
+    }
+  ]
+}

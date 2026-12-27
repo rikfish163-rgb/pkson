@@ -1,0 +1,168 @@
+{
+  "schema": "pkson.v10.atmosphere_choreography.v1",
+  "scene_id": "scene_01_rain_commute_store",
+  "display_title": "雨夜末班车与便利店",
+  "ambient_mood": "RAIN_NIGHT",
+  "family_boundary_safe": true,
+  "lighting_palette": {
+    "lum_mean_target": 0.34,
+    "lum_min": 0.24,
+    "lum_max": 0.62,
+    "cool_rain_ratio": 0.58,
+    "warm_practical_kelvin": 2900,
+    "interior_fluorescent_kelvin": 3500,
+    "hexes": {
+      "rain_night_shadow": "#202E3C",
+      "bus_interior_cool": "#2E4654",
+      "wet_asphalt_midtone": "#4C6875",
+      "green_awning": "#4E6B56",
+      "store_fluorescent_cream": "#E8DEC8",
+      "food_warmer_amber": "#F2B86B",
+      "oden_steam_rim": "#FFD494",
+      "red_stool_accent": "#B8533E"
+    }
+  },
+  "shader_uniform_targets": {
+    "rain_intensity": 0.62,
+    "rain_streak_speed": 0.85,
+    "rain_slant_deg": 11.5,
+    "condensation_fog_alpha": 0.48,
+    "condensation_regrow_sec": 28.0,
+    "steam_density": 0.42,
+    "steam_rise_speed": 0.28,
+    "dust_mote_density": 0.06,
+    "warm_pool_center_norm": [0.62, 0.50],
+    "warm_pool_radius": 0.44,
+    "vignette_strength": 0.16
+  },
+  "camera_choreography": {
+    "resting_offset_px": [0.0, 0.0],
+    "drift_max_px": 36.0,
+    "drift_period_sec": 18.0,
+    "parallax_scales": {
+      "00_far": 0.06,
+      "01_mid": 0.22,
+      "02_hero": 0.48,
+      "03_foreground": 1.0
+    },
+    "inspect_zoom_scale": 1.08,
+    "inspect_zoom_duration_sec": 0.65,
+    "inspect_zoom_points": [
+      {
+        "point_id": "zoom_bus_window",
+        "hotspot_id": "rain_window",
+        "anchor_norm": [0.28, 0.38],
+        "zoom_scale": 1.08,
+        "whisper": "车窗外路灯拉成橘黄细线。"
+      },
+      {
+        "point_id": "zoom_veggie_bag",
+        "hotspot_id": "veggie_bag",
+        "anchor_norm": [0.34, 0.64],
+        "zoom_scale": 1.07,
+        "whisper": "菜叶上还挂着菜场的水珠。"
+      },
+      {
+        "point_id": "zoom_frosted_glass",
+        "hotspot_id": "frosted_glass",
+        "anchor_norm": [0.53, 0.44],
+        "zoom_scale": 1.09,
+        "whisper": "雾玻璃里透出一片暖黄。"
+      },
+      {
+        "point_id": "zoom_oden_warmer",
+        "hotspot_id": "oden_warmer",
+        "anchor_norm": [0.62, 0.52],
+        "zoom_scale": 1.10,
+        "whisper": "白汽顺着亚克力盖慢慢升。"
+      },
+      {
+        "point_id": "zoom_red_stool",
+        "hotspot_id": "red_stool",
+        "anchor_norm": [0.71, 0.68],
+        "zoom_scale": 1.07,
+        "whisper": "窄桌底下拖出那只红塑料凳。"
+      },
+      {
+        "point_id": "zoom_clerk_counter",
+        "hotspot_id": "clerk_counter",
+        "anchor_norm": [0.82, 0.48],
+        "zoom_scale": 1.08,
+        "whisper": "收银台小灯稳稳亮着。"
+      }
+    ]
+  },
+  "ambient_sound_cues": [
+    {
+      "cue_id": "cue_01_steady_rain",
+      "bus": "Ambience",
+      "asset_id": "amb_rain_night",
+      "gain_db": -10.5,
+      "interval_sec": [0.0, 0.0],
+      "loop": true,
+      "caption": "雨点均匀地打在帆布雨棚上。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_02_awning_drip",
+      "bus": "SFX",
+      "asset_id": "sfx_water_pour",
+      "gain_db": -16.0,
+      "interval_sec": [14.0, 26.0],
+      "loop": false,
+      "caption": "雨棚积水顺着边角滴进浅洼。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_03_door_sensor_chime",
+      "bus": "SFX",
+      "asset_id": "sfx_switch_click",
+      "gain_db": -14.5,
+      "interval_sec": [28.0, 48.0],
+      "loop": false,
+      "caption": "便利店感应门轻轻合拢。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_04_bag_rustle",
+      "bus": "SFX",
+      "asset_id": "sfx_bag_crinkle",
+      "gain_db": -17.0,
+      "interval_sec": [20.0, 38.0],
+      "loop": false,
+      "caption": "伞套和塑料袋轻轻摩擦了一声。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_05_counter_radio_murmur",
+      "bus": "Voice_Diegetic",
+      "asset_id": "sfx_radio_tune",
+      "gain_db": -19.0,
+      "interval_sec": [32.0, 56.0],
+      "loop": false,
+      "caption": "收银台后的旧收音机轻声报时。",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_06_glass_fog_wipe",
+      "bus": "SFX",
+      "asset_id": "sfx_glass_wipe",
+      "gain_db": -16.5,
+      "interval_sec": [24.0, 44.0],
+      "loop": false,
+      "caption": "水汽在暖橱窗玻璃上缓缓聚拢。",
+      "family_boundary_safe": true
+    }
+  ],
+  "reduced_motion_fallback": {
+    "freeze_parallax": true,
+    "drift_max_px": 0.0,
+    "inspect_zoom_scale": 1.0,
+    "inspect_zoom_duration_sec": 0.0,
+    "rain_streak_speed": 0.0,
+    "steam_rise_speed": 0.0,
+    "dust_mote_density": 0.0,
+    "static_condensation_alpha": 0.36,
+    "keep_warm_light_static": true
+  }
+}

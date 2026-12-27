@@ -1,0 +1,123 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "display_title": "停电老楼道与阿珍粥摊",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_s03_01_entry",
+      "trigger_state": "entry",
+      "text": "停电了，扶着墙慢慢往下走。",
+      "max_display_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_02_entry",
+      "trigger_state": "entry",
+      "text": "楼下雨棚里还亮着一盏暖白灯。",
+      "max_display_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_03_idle",
+      "trigger_state": "idle_12s",
+      "text": "陈阿婆的门缝底下透出一点黄光。",
+      "max_display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_04_idle",
+      "trigger_state": "idle_12s",
+      "text": "楼梯间的推拉窗上挂着一层水雾。",
+      "max_display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_05_idle",
+      "trigger_state": "idle_12s",
+      "text": "阿珍的铝锅正往外冒着热白气。",
+      "max_display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_06_post_inspect",
+      "trigger_state": "post_inspect",
+      "text": "老楼道暗下来，反而听得清雨声。",
+      "max_display_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_07_post_inspect",
+      "trigger_state": "post_inspect",
+      "text": "门把上的红网兜里装着紫皮蒜。",
+      "max_display_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_08_post_inspect",
+      "trigger_state": "post_inspect",
+      "text": "红塑料凳擦得干爽，可以坐一会儿。",
+      "max_display_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_09_tray",
+      "trigger_state": "tray_hint",
+      "text": "摊角收音机里正沙沙播着夜雨。",
+      "target_drawer": "radio",
+      "max_display_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_10_tray",
+      "trigger_state": "tray_hint",
+      "text": "手机信号微弱，回不回都可以。",
+      "target_drawer": "phone",
+      "max_display_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_11_tray",
+      "trigger_state": "tray_hint",
+      "text": "刚才拿的小物件都收在桌面上。",
+      "target_drawer": "workbench_3d",
+      "max_display_sec": 4.2,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_12_doorway",
+      "trigger_state": "doorway_ready",
+      "text": "想歇脚的话，可以去雨棚底下坐。",
+      "max_display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_13_doorway",
+      "trigger_state": "doorway_ready",
+      "text": "离复电还有一阵，不急着上楼。",
+      "max_display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_14_pause",
+      "trigger_state": "quiet_pause",
+      "text": "篷布接住夜雨，滴答声很稳。",
+      "max_display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_15_pause",
+      "trigger_state": "quiet_pause",
+      "text": "热米汤的香气漫过湿漉漉的台阶。",
+      "max_display_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_s03_16_pause",
+      "trigger_state": "quiet_pause",
+      "text": "这二十分钟里，什么都不必赶。",
+      "max_display_sec": 4.5,
+      "family_boundary_safe": true
+    }
+  ]
+}

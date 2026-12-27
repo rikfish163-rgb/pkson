@@ -1,0 +1,529 @@
+{
+  "schema": "pkson.v10.free_roam_scene.v1",
+  "scene_id": "scene_04_dusk_doorway_kitchen",
+  "display_title": "周日黄昏·门把与厨房",
+  "ambient_mood": "tangerine_dusk_warm_kitchen",
+  "entry_whisper": "黄昏从窄窗斜进来，门把还留着一点温热。",
+  "guidance_breadcrumb": "先顺手看看门边和灶台",
+  "advance_doorway": {
+    "label": "推门出去",
+    "min_inspected": 2,
+    "ready_whisper": "粥喝完了，天色也快暗下来。"
+  },
+  "hotspots": [
+    {
+      "hotspot_id": "hs_doorknob_porridge_bag",
+      "canonical_prop_id": "prop_porridge_bag",
+      "label": "门把粥袋",
+      "hover_whisper": "米白保温袋系了两道扣",
+      "anchor_norm": [0.73, 0.61],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_bag_crinkle",
+      "opens_drawer": null,
+      "glb_model_id": "takeout_bag",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "袋子挂在门把上，底下还垫着硬纸板。",
+          "inner_thought": "陈阿婆系塑料袋总爱打两个活结，一拉就开。",
+          "state_change": "bag_sway_gentle",
+          "profile_signal": {
+            "noticed_neighbor_care": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "隔着一层锡箔，掌心还能摸到温吞的暖。",
+          "inner_thought": "半个甜馒头压在粥盒旁边，袋口没写名字。",
+          "state_change": "steam_wisp_bag_rim",
+          "profile_signal": {
+            "warmth_retention": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "choice_bag_bring_in",
+              "label": "拎到灶台边",
+              "response_subtitle": "塑料袋摩擦了一声，灶台面腾出块空位。",
+              "response_thought": "趁热放进碗里，省得待会儿凉透。",
+              "unlocks_keepsake": "keepsake_act3"
+            },
+            {
+              "choice_id": "choice_bag_leave_moment",
+              "label": "先挂着缓会儿",
+              "response_subtitle": "袋角轻轻碰了碰门板，停住不动了。",
+              "response_thought": "刚进门，先歇口气再拆也不迟。",
+              "unlocks_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "热气散开以后，袋底只剩一圈淡白水印。",
+          "inner_thought": "明早把洗净的保温袋折好，挂回楼下信箱旁。",
+          "state_change": "bag_settled_warm_shadow",
+          "profile_signal": {
+            "reciprocity_intent": 0.2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_clay_soup_pot",
+      "canonical_prop_id": "prop_steaming_bowl",
+      "label": "砂锅",
+      "hover_whisper": "锅盖边沿噗噗冒着细汽",
+      "anchor_norm": [0.34, 0.47],
+      "gesture": "POUR",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": null,
+      "glb_model_id": "noodle_bowl",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "小火煨着，白汽顺着盖沿细细往外钻。",
+          "inner_thought": "粗陶锅边有一道旧磕口，汤色已经熬发白。",
+          "state_change": "pot_lid_steam_plume",
+          "profile_signal": {
+            "domestic_grounding": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "掀开半寸盖子，米油和姜片的味儿扑出来。",
+          "inner_thought": "灶火压得很低，刚好够一个人慢慢喝完。",
+          "state_change": "pot_simmer_bubble_sfx",
+          "profile_signal": {
+            "pace_slow": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "choice_pot_ladle_cup",
+              "label": "先舀半碗",
+              "response_subtitle": "瓷勺碰着锅底，热汤稳稳盛进白碗里。",
+              "response_thought": "先喝一口热的，胃里一下有了着落。",
+              "unlocks_keepsake": "keepsake_act3"
+            },
+            {
+              "choice_id": "choice_pot_cover_back",
+              "label": "盖严继续焖",
+              "response_subtitle": "陶盖合回原位，气孔又吐出一缕白烟。",
+              "response_thought": "再焖五分钟，米粒会更绵软些。",
+              "unlocks_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "关掉灶火后，砂锅自己还能再响一阵。",
+          "inner_thought": "余温够把碗沿烘得暖手。",
+          "state_change": "pot_amber_rim_glow",
+          "profile_signal": {
+            "calm_closure": 0.2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_range_hood_bulb",
+      "canonical_prop_id": "prop_range_hood_bulb_v10",
+      "label": "油烟机灯",
+      "hover_whisper": "按键有点油腻，灯还亮着",
+      "anchor_norm": [0.34, 0.23],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_switch_click",
+      "opens_drawer": null,
+      "glb_model_id": "lamp",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "暖黄小灯泡照着半面灶台，边角略微发暗。",
+          "inner_thought": "老式油烟机的琴键开关，按下去会咔哒一声。",
+          "state_change": "hood_bulb_warm_shift",
+          "profile_signal": {
+            "light_sensitivity": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "灯光落在锅盖和葱花上，比吸顶灯柔和些。",
+          "inner_thought": "以前天快黑时，厨房通常只开这一盏小灯。",
+          "state_change": "hood_cone_soften",
+          "profile_signal": {
+            "sensory_comfort": 0.2
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "灯罩里落着两粒小飞虫，光圈依然稳稳的。",
+          "inner_thought": "有这一小块亮光，屋里就不显得空。",
+          "state_change": "hood_steady_2900k",
+          "profile_signal": {
+            "quiet_presence": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_floral_thermos",
+      "canonical_prop_id": "prop_thermos",
+      "label": "碎花暖壶",
+      "hover_whisper": "红底碎花铁皮，软木塞微潮",
+      "anchor_norm": [0.55, 0.52],
+      "gesture": "POUR",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": null,
+      "glb_model_id": "mug_warm",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "老式铁皮外壳有些掉漆，提手弯了一点。",
+          "inner_thought": "拎起来沉甸甸的，里面至少还有大半壶开水。",
+          "state_change": "thermos_cap_pop_wisp",
+          "profile_signal": {
+            "material_memory": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "拔开软木塞，壶口冒出一小团白汽。",
+          "inner_thought": "水垢攒在壶胆底，倒水时得稍微斜着点。",
+          "state_change": "thermos_pour_steam",
+          "profile_signal": {
+            "careful_pacing": 0.2
+          },
+          "optional_choices": [
+            {
+              "choice_id": "choice_thermos_pour_mug",
+              "label": "倒一杯晾着",
+              "response_subtitle": "热水冲进陶瓷杯，杯壁很快变得滚烫。",
+              "response_thought": "放凉几分钟再喝，刚好不烫嘴。",
+              "unlocks_keepsake": null
+            },
+            {
+              "choice_id": "choice_thermos_press_cork",
+              "label": "把木塞按紧",
+              "response_subtitle": "软木塞吱呀一声嵌回壶口。",
+              "response_thought": "留着明早冲麦片用。",
+              "unlocks_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "壶身印着淡褪的牡丹，在暮色里红得安静。",
+          "inner_thought": "旧东西只要内胆没坏，就能一直用下去。",
+          "state_change": "thermos_dusk_reflection",
+          "profile_signal": {
+            "continuity_sense": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_scallion_board",
+      "canonical_prop_id": "prop_scallion_board_v10",
+      "label": "切葱砧板",
+      "hover_whisper": "木砧板上留着刚切好的葱段",
+      "anchor_norm": [0.45, 0.66],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_paper_fold_stamp",
+      "opens_drawer": "workbench_3d",
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "一块发白的柳木砧板，边角摆着小撮绿葱。",
+          "inner_thought": "刀痕密密麻麻横在中间，平时切菜就顺手用这面。",
+          "state_change": "board_knife_settle",
+          "profile_signal": {
+            "everyday_craft": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "指尖沾到一点辛辣的葱汁，凉丝丝的。",
+          "inner_thought": "切完葱花随手拢到一角，等汤起锅前再撒。",
+          "state_change": "scallion_pinch_scatter",
+          "profile_signal": {
+            "tactile_focus": 0.2
+          },
+          "optional_choices": [
+            {
+              "choice_id": "choice_board_add_scallion",
+              "label": "抓一撮进锅",
+              "response_subtitle": "绿葱花落进白汤面，立刻散出清香味。",
+              "response_thought": "加点葱花，这顿饭就算齐整了。",
+              "unlocks_keepsake": "keepsake_act3"
+            },
+            {
+              "choice_id": "choice_board_wipe_edge",
+              "label": "拿抹布擦边",
+              "response_subtitle": "湿布带走台面水渍，砧板归回墙角。",
+              "response_thought": "台面顺眼了，人也跟着松快。",
+              "unlocks_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "砧板立在墙边晾着，木纹吸干了最后一点水。",
+          "inner_thought": "明天买把新菜时，顺便再带两根小葱。",
+          "state_change": "board_upright_dry",
+          "profile_signal": {
+            "forward_routine": 0.2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_condiment_bottles",
+      "canonical_prop_id": "prop_condiment_bottles_v10",
+      "label": "酱醋瓶",
+      "hover_whisper": "玻璃瓶肩挂着一圈深色酱痕",
+      "anchor_norm": [0.22, 0.54],
+      "gesture": "ROTATE_DIAL",
+      "sfx_id": "sfx_glass_wipe",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "生抽、陈醋和半瓶香油挤在灶台左边。",
+          "inner_thought": "瓶口塑料盖有点松，每次倒完都得顺手擦一下。",
+          "state_change": "bottle_cap_twist",
+          "profile_signal": {
+            "detail_attention": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "黄昏光穿过醋瓶，在瓷砖上投出琥珀色。",
+          "inner_thought": "最常拿的那瓶已经见底三分之一。",
+          "state_change": "amber_glass_refraction",
+          "profile_signal": {
+            "visual_linger": 0.15
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "几个瓶子排回一排，底座干爽。",
+          "inner_thought": "够用好一阵子，暂时不用再扛新的回来。",
+          "state_change": "bottles_aligned",
+          "profile_signal": {
+            "sufficiency": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_wall_tile_steam",
+      "canonical_prop_id": "prop_kitchen_tiles_v10",
+      "label": "瓷砖水汽",
+      "hover_whisper": "老白瓷砖上凝着薄薄一层雾",
+      "anchor_norm": [0.26, 0.36],
+      "gesture": "WIPE",
+      "sfx_id": "sfx_glass_wipe",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "灶台后方的方形白砖挂了水雾，砖缝发灰。",
+          "inner_thought": "水汽把油烟机灯光晕开，像蒙了层毛玻璃。",
+          "state_change": "tile_wipe_clear_arc",
+          "profile_signal": {
+            "sensory_grounding": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "指腹抹过一块瓷砖，露出下面微凉的釉面。",
+          "inner_thought": "租房搬进来那天，自己拿着钢丝球擦过一遍。",
+          "state_change": "tile_glaze_highlight",
+          "profile_signal": {
+            "self_reliance": 0.2
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "水雾慢慢退下去，砖面映出橘色的窗影。",
+          "inner_thought": "擦干净的这一格，照出一点晚霞的颜色。",
+          "state_change": "tile_dusk_tint",
+          "profile_signal": {
+            "quiet_observation": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_doorstep_tangerine",
+      "canonical_prop_id": "prop_tangerine_whole",
+      "label": "门槛橘子",
+      "hover_whisper": "门边放着一颗带叶的小蜜橘",
+      "anchor_norm": [0.81, 0.69],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_tangerine_peel",
+      "opens_drawer": null,
+      "glb_model_id": "strawberry_box",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "门框内侧躺着一颗橘子，皮还紧实。",
+          "inner_thought": "不知是谁顺手放这儿的，滚在鞋柜边上。",
+          "state_change": "tangerine_roll_1cm",
+          "profile_signal": {
+            "small_gift_noticed": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "拇指顶开橘皮，清酸的油雾一下溅出来。",
+          "inner_thought": "白络撕得干干净净，橘瓣凉丝丝的。",
+          "state_change": "tangerine_peel_mist",
+          "profile_signal": {
+            "sensory_relief": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "choice_tangerine_eat_half",
+              "label": "先剥一半吃",
+              "response_subtitle": "果汁在嘴里化开，微酸里带点甜。",
+              "response_thought": "剩下半个放桌角，橘皮留着压味。",
+              "unlocks_keepsake": "keepsake_act3"
+            },
+            {
+              "choice_id": "choice_tangerine_pocket",
+              "label": "揣进外套兜",
+              "response_subtitle": "橘子滚进衣兜底，隔着布料能摸到圆。",
+              "response_thought": "等下出门在路上慢慢剥。",
+              "unlocks_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "橘皮卷成两小片，在暮光里泛着橙黄。",
+          "inner_thought": "空气里还留着一点干净的橘子味。",
+          "state_change": "tangerine_peel_curl",
+          "profile_signal": {
+            "aftertaste_calm": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_wooden_doorframe",
+      "canonical_prop_id": "prop_doorway_frame_v10",
+      "label": "旧木门框",
+      "hover_whisper": "门框漆面磨白，门缝透着光",
+      "anchor_norm": [0.68, 0.46],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_switch_click",
+      "opens_drawer": null,
+      "glb_model_id": "window_frame",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "深棕木门框齐腰的位置磨出了一块浅色。",
+          "inner_thought": "每次拎着东西侧身进门，肘弯都会蹭到这儿。",
+          "state_change": "door_latch_soft_click",
+          "profile_signal": {
+            "threshold_awareness": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "门缝外是楼道的穿堂风，带着一点晚饭香。",
+          "inner_thought": "这扇门关上时隔音一般，能听见楼下有人喊收衣服。",
+          "state_change": "door_draft_ambient",
+          "profile_signal": {
+            "neighborhood_texture": 0.2
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "反锁舌头卡进槽里，木门框稳稳合住。",
+          "inner_thought": "门里门外分得清楚，进出都由自己定。",
+          "state_change": "door_frame_settled",
+          "profile_signal": {
+            "boundary_clarity": 0.25
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_folded_umbrella",
+      "canonical_prop_id": "prop_umbrella",
+      "label": "折伞",
+      "hover_whisper": "伞布已经晾干，收在门边角",
+      "anchor_norm": [0.86, 0.58],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_bag_crinkle",
+      "opens_drawer": null,
+      "glb_model_id": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "深蓝折伞靠在门边，伞尖一点水渍也没有。",
+          "inner_thought": "周叔擦干了放回来的，搭扣也顺手粘好了。",
+          "state_change": "umbrella_tap_dry",
+          "profile_signal": {
+            "noticed_neighbor_care": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "伞骨收得齐整，木柄摸上去还是温润的。",
+          "inner_thought": "昨晚的雨停得彻底，今晚出门大概用不着它。",
+          "state_change": "umbrella_strap_adjust",
+          "profile_signal": {
+            "weather_relief": 0.15
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "伞安静靠在墙角，随时拎起来就能走。",
+          "inner_thought": "不用惦记会不会半路淋雨，省了一件心事。",
+          "state_change": "umbrella_ready_lean",
+          "profile_signal": {
+            "readiness": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_shelf_phone",
+      "canonical_prop_id": "prop_phone_idle",
+      "label": "搁架手机",
+      "hover_whisper": "屏幕朝上亮着，有两条语音",
+      "anchor_norm": [0.62, 0.72],
+      "gesture": "FLIP_FACE",
+      "sfx_id": "sfx_phone_flip_wood",
+      "opens_drawer": "phone",
+      "glb_model_id": "phone_facedown",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "手机搁在门边小架上，锁屏跳着两条未听语音。",
+          "inner_thought": "阿珍和乔乔发来的，后面都没跟催促的消息。",
+          "state_change": "phone_screen_soft_pulse",
+          "profile_signal": {
+            "social_pacing": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "屏幕暗下去前，右上角显示着百分之七十四的电。",
+          "inner_thought": "不用立刻回长段字，点开听完或者扣下都行。",
+          "state_change": "phone_drawer_peek",
+          "profile_signal": {
+            "autonomy_felt": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "choice_phone_listen_now",
+              "label": "点开听听",
+              "response_subtitle": "听筒里传出轻微的锅铲声和一句“不用回”。",
+              "response_thought": "听完心里踏实了，回了个点头的表情。",
+              "unlocks_keepsake": null
+            },
+            {
+              "choice_id": "choice_phone_flip_down",
+              "label": "先扣下手机",
+              "response_subtitle": "机身背面朝上贴住木架，发出轻轻一响。",
+              "response_thought": "先把眼前的热粥喝完，消息晚点再看。",
+              "unlocks_keepsake": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "手机安安静静躺着，指示灯不再一闪一闪。",
+          "inner_thought": "知道有人在附近，但不必随时在线。",
+          "state_change": "phone_resting_idle",
+          "profile_signal": {
+            "boundary_clarity": 0.2
+          }
+        }
+      }
+    }
+  ]
+}

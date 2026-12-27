@@ -15,12 +15,12 @@ const BASE_FONT_SIZE: int = 22
 const SETTLE_DURATION_SEC: float = 0.15
 const FADE_DURATION_SEC: float = 0.22
 
-const COLOR_GLASS_IDLE: Color = Color(0.125, 0.153, 0.192, 0.82)
-const COLOR_GLASS_BORDER: Color = Color(0.847, 0.780, 0.682, 0.30)
-const COLOR_PAPER_ACTIVE: Color = Color(0.961, 0.925, 0.878, 0.95)
-const COLOR_INK_LIGHT: Color = Color(0.973, 0.953, 0.910, 1.0)
-const COLOR_INK_DARK: Color = Color(0.141, 0.129, 0.118, 1.0)
-const COLOR_BRASS_ACCENT: Color = Color(0.898, 0.604, 0.294, 1.0)
+const COLOR_GLASS_IDLE: Color = Color(0.965, 0.945, 0.898, 0.90)
+const COLOR_GLASS_BORDER: Color = Color(0.635, 0.545, 0.435, 0.58)
+const COLOR_PAPER_ACTIVE: Color = Color(0.992, 0.976, 0.941, 0.98)
+const COLOR_INK_LIGHT: Color = Color(0.227, 0.180, 0.141, 1.0)
+const COLOR_INK_DARK: Color = Color(0.188, 0.145, 0.110, 1.0)
+const COLOR_BRASS_ACCENT: Color = Color(0.745, 0.506, 0.243, 1.0)
 
 var _built: bool = false
 var _font: Font = null
@@ -414,9 +414,9 @@ func _create_pill_style(active: bool, focused: bool) -> StyleBoxFlat:
 	sb.content_margin_right = 24.0
 	sb.content_margin_top = 10.0
 	sb.content_margin_bottom = 10.0
-	sb.shadow_color = Color(0.05, 0.07, 0.10, 0.24)
-	sb.shadow_size = 6
-	sb.shadow_offset = Vector2(0.0, 2.0)
+	sb.shadow_color = Color(0.160, 0.118, 0.078, 0.18 if not active else 0.24)
+	sb.shadow_size = 8 if active else 6
+	sb.shadow_offset = Vector2(0.0, 2.5 if active else 2.0)
 	return sb
 
 

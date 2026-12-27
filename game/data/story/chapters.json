@@ -422,8 +422,8 @@
       "events": [
         {
           "event_id": "A4_REMEMBER_SOMEONE",
-          "scene_short_id": "scene_04",
-          "scene_id": "scene_04_dusk_doorway_kitchen",
+          "scene_short_id": "scene_05",
+          "scene_id": "scene_05_morning_open_window",
           "lighting_mood": "WARM_LAMP",
           "included_in_showcase": true,
           "next_events": [
@@ -432,8 +432,8 @@
         },
         {
           "event_id": "A4_SMALL_GESTURE",
-          "scene_short_id": "scene_04",
-          "scene_id": "scene_04_dusk_doorway_kitchen",
+          "scene_short_id": "scene_05",
+          "scene_id": "scene_05_morning_open_window",
           "lighting_mood": "WARM_LAMP",
           "included_in_showcase": true,
           "next_events": [
@@ -767,7 +767,7 @@
       },
       {
         "event_id": "A4_SMALL_GESTURE",
-        "scene_id": "scene_04_dusk_doorway_kitchen",
+        "scene_id": "scene_05_morning_open_window",
         "focus_beats": [
           "a4_2_chen_01",
           "a4_2_zhen_02"

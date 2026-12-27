@@ -1,0 +1,579 @@
+{
+  "schema": "pkson.v10.free_roam_scene.v1",
+  "scene_id": "scene_09_keepsake_desk_workbench",
+  "display_title": "书桌工作台",
+  "ambient_mood": "warm_morning_desk",
+  "entry_whisper": "早上的太阳落到桌面，东西都还在。",
+  "guidance_breadcrumb": "桌面还温着，哪件都能先碰碰",
+  "advance_doorway": {
+    "label": "收拾妥当",
+    "min_inspected": 2,
+    "ready_whisper": "桌面清出来了，随时能合上这一页。"
+  },
+  "hotspots": [
+    {
+      "hotspot_id": "hs_keepsake_tray",
+      "canonical_prop_id": "prop_keepsake_tray",
+      "label": "木质纪念盘",
+      "hover_whisper": "浅木盘里零碎放着几样旧物",
+      "anchor_norm": [0.76, 0.42],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_phone_flip_wood",
+      "opens_drawer": "workbench_3d",
+      "glb_model_id": "glb_keepsake_wooden_tray",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "胡桃木浅盘，边角磨出了包浆。",
+          "inner_thought": "车票、硬币和发卡，都混在一格里。",
+          "state_change": "木盘轻响一声，盘沿微亮。",
+          "profile_signal": {
+            "axis": "tactile_memory",
+            "weight": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "最底下压着一张去年的电影票根。",
+          "inner_thought": "字迹早褪得差不多，只剩个日期。",
+          "state_change": "票根从木盘夹缝露出一角。",
+          "profile_signal": {
+            "axis": "tactile_memory",
+            "weight": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "ch_tray_sort",
+              "label": "理顺摆好",
+              "response_subtitle": "硬币归到左上角，票根压平。",
+              "response_thought": "顺手的事，看着也利落些。",
+              "unlocks_keepsake": "keepsake_sorted_tray"
+            },
+            {
+              "choice_id": "ch_tray_keep_messy",
+              "label": "照旧放着",
+              "response_subtitle": "东西还是叠在原来的位置。",
+              "response_thought": "乱有乱的记法，动了反而找不到。",
+              "unlocks_keepsake": "keepsake_lived_in_tray"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "盘底木纹里卡着半粒干桂花。",
+          "inner_thought": "挑出来闻了闻，早没味了，倒还留着。",
+          "state_change": "阳光斜擦过木盘内壁。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_linen_journal",
+      "canonical_prop_id": "prop_linen_journal",
+      "label": "亚麻手账",
+      "hover_whisper": "粗麻封面敞开在桌面正中",
+      "anchor_norm": [0.54, 0.52],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_paper_fold_stamp",
+      "opens_drawer": "journal",
+      "glb_model_id": "glb_open_linen_journal",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "纸页翻到一半，中性笔压在折痕上。",
+          "inner_thought": "前两行是上周写的菜谱，墨水洇了一点。",
+          "state_change": "纸角被穿堂风轻轻掀动。",
+          "profile_signal": {
+            "axis": "reflective_pace",
+            "weight": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "右下角记着一串没划掉的买菜清单。",
+          "inner_thought": "豆腐、小葱、排骨，还有一袋八角。",
+          "state_change": "中性笔在纸面上滚过半圈。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.2
+          },
+          "optional_choices": [
+            {
+              "choice_id": "ch_journal_write_line",
+              "label": "补写一句",
+              "response_subtitle": "在空白处添了行：明天记得带伞。",
+              "response_thought": "写给明天看的话，短一点才记得住。",
+              "unlocks_keepsake": "keepsake_tomorrow_note"
+            },
+            {
+              "choice_id": "ch_journal_leave_blank",
+              "label": "留着空白",
+              "response_subtitle": "笔帽盖回去，纸页仍摊在桌心。",
+              "response_thought": "不急着填满，等想到再写。",
+              "unlocks_keepsake": "keepsake_blank_margin"
+            },
+            {
+              "choice_id": "ch_journal_close_half",
+              "label": "合上一半",
+              "response_subtitle": "麻布封面合拢，夹着书签露出一截。",
+              "response_thought": "先歇会儿，晚点再翻。",
+              "unlocks_keepsake": "keepsake_paused_page"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "纸背透出上一页压出的圆珠笔印。",
+          "inner_thought": "那时候写字力气真大，纸都陷进去了。",
+          "state_change": "页面停在最平展的一页。",
+          "profile_signal": {
+            "axis": "reflective_pace",
+            "weight": 0.2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_wax_seal",
+      "canonical_prop_id": "prop_fold_seal",
+      "label": "火漆印章",
+      "hover_whisper": "陶土色蜡粒散在黄铜勺旁",
+      "anchor_norm": [0.84, 0.56],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_paper_fold_stamp",
+      "opens_drawer": "workbench_3d",
+      "glb_model_id": "glb_wax_seal_kit",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "黄铜印头冰凉，蜡粒是哑光的砖红色。",
+          "inner_thought": "去年搬家时收在盒底，今早才翻出来。",
+          "state_change": "小铜勺里的旧蜡微微发亮。",
+          "profile_signal": {
+            "axis": "ritual_craft",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "试盖在草稿纸边，印出个小树枝纹。",
+          "inner_thought": "边缘有点溢出来，倒比买来的圆整好看。",
+          "state_change": "印章落下，发出沉实的一声闷响。",
+          "profile_signal": {
+            "axis": "ritual_craft",
+            "weight": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "ch_seal_stamp_now",
+              "label": "先盖一枚",
+              "response_subtitle": "砖红火漆凝住，留了个实心的印。",
+              "response_thought": "手感沉甸甸的，像把今天收了个口。",
+              "unlocks_keepsake": "keepsake_terracotta_seal"
+            },
+            {
+              "choice_id": "ch_seal_save_bead",
+              "label": "留两粒蜡",
+              "response_subtitle": "把多出来的三颗蜡粒拨回小瓷碟。",
+              "response_thought": "留着下次封信封用，省得再拆新盒。",
+              "unlocks_keepsake": "keepsake_wax_beads"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "黄铜手柄被掌心捂得不那么凉了。",
+          "inner_thought": "松脂味淡淡散在桌角，不呛人。",
+          "state_change": "火漆表面泛起一层温和的光泽。",
+          "profile_signal": {
+            "axis": "tactile_memory",
+            "weight": 0.2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_folded_note",
+      "canonical_prop_id": "prop_calendar_note",
+      "label": "对折纸条",
+      "hover_whisper": "方格纸折了两次，边角起毛",
+      "anchor_norm": [0.66, 0.64],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_paper_fold_stamp",
+      "opens_drawer": "journal",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "旧挂历背面裁的纸条，折痕很深。",
+          "inner_thought": "背面还印着半个红色星期几。",
+          "state_change": "纸条上层轻轻弹开一条缝。",
+          "profile_signal": {
+            "axis": "tactile_memory",
+            "weight": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "展开写着：锅里剩的菜别留过夜。",
+          "inner_thought": "字迹有些仓促，最后一笔拖得很长。",
+          "state_change": "纸面在桌面上彻底摊平。",
+          "profile_signal": {
+            "axis": "relational_warmth",
+            "weight": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "ch_note_tuck_journal",
+              "label": "夹进手账",
+              "response_subtitle": "把纸条顺手夹进手账最后一页。",
+              "response_thought": "放这儿不容易扫进垃圾桶。",
+              "unlocks_keepsake": "keepsake_tucked_note"
+            },
+            {
+              "choice_id": "ch_note_fold_back",
+              "label": "折回原样",
+              "response_subtitle": "沿着旧折痕重新折成小方块。",
+              "response_thought": "本来放在哪儿，还是放回哪儿。",
+              "unlocks_keepsake": "keepsake_folded_note"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "纸背的油墨味早散净了，只剩纸纤维。",
+          "inner_thought": "再普通不过的一张便签，压在桌角刚刚好。",
+          "state_change": "纸角在阳光里微微卷起。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_morning_tea_mug",
+      "canonical_prop_id": "prop_hot_cup",
+      "label": "早茶瓷杯",
+      "hover_whisper": "粗陶杯沿还有一圈浅茶渍",
+      "anchor_norm": [0.34, 0.60],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": null,
+      "glb_model_id": "glb_morning_tea_mug",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "白釉带点灰斑，杯口正往上冒细气。",
+          "inner_thought": "刚泡开的乌龙，水色还没完全深下去。",
+          "state_change": "杯口腾起一缕淡白热气。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "手心贴着杯壁，温度正好不烫手。",
+          "inner_thought": "几片茶叶打着转沉到杯底。",
+          "state_change": "茶面晃出一圈细小的涟漪。",
+          "profile_signal": {
+            "axis": "sensory_calm",
+            "weight": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "ch_tea_sip_now",
+              "label": "先喝一口",
+              "response_subtitle": "端起来抿了半口，喉咙一下舒展开。",
+              "response_thought": "第一口有点苦，咽下去倒是清的。",
+              "unlocks_keepsake": "keepsake_morning_tea"
+            },
+            {
+              "choice_id": "ch_tea_wait_cool",
+              "label": "再晾一会儿",
+              "response_subtitle": "把杯子往橘皮垫中央推了推。",
+              "response_thought": "等不那么烫了再喝，省得舌头起泡。",
+              "unlocks_keepsake": "keepsake_steeping_tea"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "茶水凉到温热，杯底的梗子都舒开了。",
+          "inner_thought": "今天早上总算没端着冰水往外跑。",
+          "state_change": "热气变薄，茶汤泛出琥珀色。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_vintage_radio",
+      "canonical_prop_id": "prop_radio",
+      "label": "旧收音机",
+      "hover_whisper": "木壳侧面有个带刻度的旋钮",
+      "anchor_norm": [0.24, 0.44],
+      "gesture": "ROTATE_DIAL",
+      "sfx_id": "sfx_radio_tune",
+      "opens_drawer": "radio",
+      "glb_model_id": "glb_vintage_radio_dial",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "塑料刻度盘有点发黄，天线只拉了一半。",
+          "inner_thought": "指针停在两个电台中间，沙沙地响。",
+          "state_change": "旋钮转动两格，电流声一轻。",
+          "profile_signal": {
+            "axis": "sensory_calm",
+            "weight": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "调到本地早间路况，报完高架接了首老歌。",
+          "inner_thought": "声音不大，正好垫在窗外鸟叫底下。",
+          "state_change": "暖黄的刻度背灯稳稳亮起。",
+          "profile_signal": {
+            "axis": "sensory_calm",
+            "weight": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "ch_radio_keep_low",
+              "label": "开小声放着",
+              "response_subtitle": "把音量拧小一格，屋里有了点动静。",
+              "response_thought": "有人在旁边报天气，干活反而不闷。",
+              "unlocks_keepsake": "keepsake_morning_broadcast"
+            },
+            {
+              "choice_id": "ch_radio_turn_off",
+              "label": "咔哒关掉",
+              "response_subtitle": "旋钮拧到底，桌面重新静下来。",
+              "response_thought": "还是喜欢听见自己翻纸的声音。",
+              "unlocks_keepsake": "keepsake_quiet_desk"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "木壳表面微温，喇叭布上落了层极细的灰。",
+          "inner_thought": "旧东西虽然反应慢半拍，可每次拧都响。",
+          "state_change": "指针稳在清楚的频段上。",
+          "profile_signal": {
+            "axis": "tactile_memory",
+            "weight": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_silent_phone",
+      "canonical_prop_id": "prop_phone",
+      "label": "静音手机",
+      "hover_whisper": "屏幕朝下扣在桌角，没亮灯",
+      "anchor_norm": [0.82, 0.72],
+      "gesture": "FLIP_FACE",
+      "sfx_id": "sfx_phone_flip_wood",
+      "opens_drawer": "phone",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "深灰手机壳贴着木面，昨晚就调了勿扰。",
+          "inner_thought": "没震动，也没提示音，安静得像块石头。",
+          "state_change": "手机背面微微反光。",
+          "profile_signal": {
+            "axis": "boundary_autonomy",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "翻过来看了一眼，两条群消息和一条天气。",
+          "inner_thought": "没什么十万火急的事，都是昨晚的尾声。",
+          "state_change": "屏幕亮起两秒后自动暗下。",
+          "profile_signal": {
+            "axis": "boundary_autonomy",
+            "weight": 0.25
+          },
+          "optional_choices": [
+            {
+              "choice_id": "ch_phone_flip_back",
+              "label": "继续扣着",
+              "response_subtitle": "把手机重新扣回桌角，木面一声轻响。",
+              "response_thought": "早上的半小时先留给自己。",
+              "unlocks_keepsake": "keepsake_silent_morning"
+            },
+            {
+              "choice_id": "ch_phone_check_msg",
+              "label": "点开看看",
+              "response_subtitle": "顺手回了个“收到”，又锁上了屏。",
+              "response_thought": "回完就放下了，不拖在心里。",
+              "unlocks_keepsake": "keepsake_quick_reply"
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "听筒边粘着一点点干掉的橘络碎。",
+          "inner_thought": "顺手吹掉，屏幕还是干干净净的。",
+          "state_change": "手机端正地留在桌面外侧。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_tangerine_coaster",
+      "canonical_prop_id": "prop_tangerine",
+      "label": "橘皮杯垫",
+      "hover_whisper": "昨晚剥的橘子皮晒干垫在桌前",
+      "anchor_norm": [0.42, 0.70],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_tangerine_peel",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "整块橘皮摊平风干，边缘微微往上翘。",
+          "inner_thought": "拿来垫茶杯，正好挡住木头上的水渍。",
+          "state_change": "橘皮边缘被指尖轻轻拨平。",
+          "profile_signal": {
+            "axis": "tactile_memory",
+            "weight": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "指甲掐了一下皮边，冒出点清苦的油星。",
+          "inner_thought": "比买来的软木垫多一点果子气。",
+          "state_change": "空气里散开一丝淡橘香。",
+          "profile_signal": {
+            "axis": "sensory_calm",
+            "weight": 0.2
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "内侧白络晒得脆脆的，摸起来像硬纸。",
+          "inner_thought": "等干透了收进罐子，冬天煮水还能丢一块。",
+          "state_change": "橘皮稳稳托住桌面的一角暖光。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_osmanthus_bookmark",
+      "canonical_prop_id": "prop_osmanthus_bookmark",
+      "label": "干桂花书签",
+      "hover_whisper": "塑封纸片里夹着几朵金黄干花",
+      "anchor_norm": [0.58, 0.38],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_bag_crinkle",
+      "opens_drawer": "journal",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "透明卡片里压着五六朵去秋收的桂花。",
+          "inner_thought": "花瓣缩成了深金色，还带着一小截花梗。",
+          "state_change": "书签从手账页缝里抽出半寸。",
+          "profile_signal": {
+            "axis": "tactile_memory",
+            "weight": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "对着光举起来，塑封膜边角有点起泡。",
+          "inner_thought": "当时用吹风机热压的，手忙脚乱烫着了指头。",
+          "state_change": "阳光穿过透明膜，在纸上投出碎影。",
+          "profile_signal": {
+            "axis": "reflective_pace",
+            "weight": 0.2
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "放回书页间，只露出一截麻绳流苏。",
+          "inner_thought": "不用每天翻看，知道它夹在那儿就行。",
+          "state_change": "麻绳尾端轻轻垂在桌面上。",
+          "profile_signal": {
+            "axis": "sensory_calm",
+            "weight": 0.15
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_sunlight_patch",
+      "canonical_prop_id": "prop_sunlight_patch",
+      "label": "桌面日影",
+      "hover_whisper": "九点钟的太阳斜切过木纹",
+      "anchor_norm": [0.38, 0.26],
+      "gesture": "WIPE",
+      "sfx_id": "sfx_glass_wipe",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "窗框的影子拉得长长的，正好落在手边。",
+          "inner_thought": "手背伸进去一晒，凉意一下就散了。",
+          "state_change": "光斑里的细尘慢悠悠打转。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "光斑一点点挪过笔筒，照亮木头上的旧划痕。",
+          "inner_thought": "晒得木面暖烘烘的，像刚熨过的棉布。",
+          "state_change": "桌面暖色区域往右移了一寸。",
+          "profile_signal": {
+            "axis": "sensory_calm",
+            "weight": 0.2
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "风吹动窗帘，光影晃了两下又稳住。",
+          "inner_thought": "好天气不常等人，今天先占个早。",
+          "state_change": "整片光斑安静铺在桌面左上角。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.2
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "hs_desk_lamp",
+      "canonical_prop_id": "prop_desk_lamp",
+      "label": "旧台灯",
+      "hover_whisper": "绿罩铁艺台灯，拉绳垂在灯座旁",
+      "anchor_norm": [0.16, 0.28],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_switch_click",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "天亮了，昨晚忘记关的台灯还亮着一点暖黄。",
+          "inner_thought": "在阳光底下显得特别淡，几乎看不出光圈。",
+          "state_change": "拉绳轻轻晃了晃。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.15
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "金属灯罩还留着一点昨夜的余温。",
+          "inner_thought": "昨晚对着它改完的东西，今早看也算过关。",
+          "state_change": "咔哒一声，暖黄灯泡熄灭。",
+          "profile_signal": {
+            "axis": "boundary_autonomy",
+            "weight": 0.2
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "关了灯，桌面反倒更透亮了。",
+          "inner_thought": "白天交给太阳，夜里再拉亮它。",
+          "state_change": "铜质灯座映出一道窗影。",
+          "profile_signal": {
+            "axis": "present_grounding",
+            "weight": 0.15
+          }
+        }
+      }
+    }
+  ]
+}

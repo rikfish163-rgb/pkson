@@ -1,0 +1,246 @@
+{
+  "schema": "pkson.v10.interlude.v1",
+  "interlude_id": "interlude_05_gu",
+  "route_id": "gu",
+  "display_title": "末班车、旧伞与半步距离",
+  "bridge_from": "act2_blackout_encounter",
+  "bridge_to": "act3_dusk_care",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "time_label": "周六 · 22:35",
+  "weather_mood": "LIGHT_RAIN_BUS_STOP",
+  "ambience_cue": "AMB_ALLEY_RAIN_DISTANT_BUS",
+  "family_boundary_safe": true,
+  "voice_anchors_used": [
+    "xiaogu",
+    "night_radio_host"
+  ],
+  "verified_voice_refs": [
+    "res://assets/audio/voices/anchors/xiaogu.ogg",
+    "res://assets/audio/voices/lines/p0_voice_guning.ogg",
+    "res://assets/audio/voices/lines/a2_xiaogu_stair.ogg",
+    "res://assets/audio/voices/lines/a3_vo_gu.ogg",
+    "res://assets/audio/voices/lines/a1_night_radio_host.ogg"
+  ],
+  "beats": [
+    {
+      "beat_id": "INT05_01",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "hold_sec": 3.5,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "末班车尾灯拐过路口，站台铁皮顶上雨点慢慢稀下来。",
+      "foley_cue": "FOLEY_BUS_DEPART_WET_ROAD",
+      "tactile_prop": "bus_card",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_02",
+      "beat_type": "monologue",
+      "is_breathing_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "巷口自提柜还亮着一排蓝白灯，顾宁站在屋檐边收伞。",
+      "foley_cue": "FOLEY_UMBRELLA_SHAKE_LIGHT",
+      "tactile_prop": "folded_umbrella",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_03",
+      "beat_type": "dialogue",
+      "is_breathing_beat": false,
+      "hold_sec": 1.8,
+      "speaker_display": "顾宁",
+      "character_voice_key": "xiaogu",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_int05_01",
+      "voice_ogg_ref": "res://assets/audio/voices/lines/a2_xiaogu_stair.ogg",
+      "emotion_tag": "restrained",
+      "subtitle": "伞骨歪了一根，还能撑。",
+      "line_text": "伞骨歪了一根，还能撑。",
+      "thought_text": "",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_04",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "hold_sec": 3.0,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "他把伞往这边偏了半寸，没问刚才为什么一个人下楼。",
+      "foley_cue": "FOLEY_RAIN_ON_UMBRELLA",
+      "tactile_prop": "folded_umbrella",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_05",
+      "beat_type": "dialogue",
+      "is_breathing_beat": false,
+      "hold_sec": 2.0,
+      "speaker_display": "深夜电台",
+      "character_voice_key": "night_radio_host",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_int05_02",
+      "voice_ogg_ref": "res://assets/audio/voices/lines/a1_night_radio_host.ogg",
+      "emotion_tag": "distant",
+      "subtitle": "十点半后雨势减弱，路面湿滑。",
+      "line_text": "十点半后雨势减弱，路面湿滑。",
+      "thought_text": "",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_06",
+      "beat_type": "choice",
+      "is_breathing_beat": false,
+      "hold_sec": 2.0,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "便利店招牌映在水洼里，走到单元门还有五十米。",
+      "tactile_prop": "folded_umbrella",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "INT05_C01_WALK_SLOW",
+          "label": "慢慢走到单元门",
+          "tone_tag": "quiet",
+          "sets_flag": "interlude_gu_walked_slow"
+        },
+        {
+          "choice_id": "INT05_C01_STAND_EAVES",
+          "label": "檐下多站一分钟",
+          "tone_tag": "pause",
+          "sets_flag": "interlude_gu_stood_eaves"
+        }
+      ]
+    },
+    {
+      "beat_id": "INT05_07",
+      "beat_type": "dialogue",
+      "is_breathing_beat": false,
+      "hold_sec": 2.0,
+      "speaker_display": "顾宁",
+      "character_voice_key": "xiaogu",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_int05_03",
+      "voice_ogg_ref": "res://assets/audio/voices/lines/p0_voice_guning.ogg",
+      "emotion_tag": "warm_short",
+      "subtitle": "不急，等这阵水洼流下去。",
+      "line_text": "不急，等这阵水洼流下去。",
+      "thought_text": "",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_08",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "hold_sec": 3.5,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "不用找话题，也不用假装刚度过一个很充实的周六。",
+      "foley_cue": "FOLEY_GUTTER_WATER_TRICKLE",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_09",
+      "beat_type": "monologue",
+      "is_breathing_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "他外套袖口沾着几点水星，手里拎着空了的便利店塑料袋。",
+      "foley_cue": "FOLEY_PLASTIC_BAG_SOFT",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_10",
+      "beat_type": "dialogue",
+      "is_breathing_beat": false,
+      "hold_sec": 2.0,
+      "speaker_display": "顾宁",
+      "character_voice_key": "xiaogu",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_int05_04",
+      "voice_ogg_ref": "res://assets/audio/voices/lines/a3_vo_gu.ogg",
+      "emotion_tag": "practical",
+      "subtitle": "明晚我要是顺路，给你带栗子。",
+      "line_text": "明晚我要是顺路，给你带栗子。",
+      "thought_text": "",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_11",
+      "beat_type": "choice",
+      "is_breathing_beat": false,
+      "hold_sec": 2.0,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "单元门刷卡声响了一下，门缝里透出暖黄的楼梯灯光。",
+      "tactile_prop": "bus_card",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "INT05_C02_NOD_THANKS",
+          "label": "点点头说好",
+          "tone_tag": "reach_out",
+          "sets_flag": "interlude_gu_nodded_chestnut"
+        },
+        {
+          "choice_id": "INT05_C02_NO_TROUBLE",
+          "label": "说别特意绕路",
+          "tone_tag": "quiet",
+          "sets_flag": "interlude_gu_said_no_trouble"
+        }
+      ]
+    },
+    {
+      "beat_id": "INT05_12",
+      "beat_type": "dialogue",
+      "is_breathing_beat": false,
+      "hold_sec": 2.0,
+      "speaker_display": "顾宁",
+      "character_voice_key": "xiaogu",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_int05_05",
+      "voice_ogg_ref": "res://assets/audio/voices/anchors/xiaogu.ogg",
+      "emotion_tag": "restrained",
+      "subtitle": "顺路，放柜子不敲门。",
+      "line_text": "顺路，放柜子不敲门。",
+      "thought_text": "",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_13",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "hold_sec": 3.2,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "伞面合拢发出轻响，两串湿脚印在台阶口分开。",
+      "foley_cue": "FOLEY_UMBRELLA_FOLD_SNAP",
+      "tactile_prop": "folded_umbrella",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT05_14",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "hold_sec": 4.0,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "",
+      "foley_cue": "FOLEY_STAIRWELL_DOOR_CLOSE_SOFT",
+      "family_boundary_safe": true
+    }
+  ]
+}

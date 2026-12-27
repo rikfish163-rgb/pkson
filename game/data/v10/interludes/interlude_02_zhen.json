@@ -1,0 +1,251 @@
+{
+  "schema": "pkson.v10.interlude.v1",
+  "interlude_id": "interlude_02_zhen",
+  "route_id": "zhen",
+  "display_title": "雨棚黄灯与粤语晚风",
+  "bridge_from": "act2_blackout_encounter",
+  "bridge_to": "act3_dusk_care",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "time_label": "周日 · 16:45",
+  "weather_mood": "WARM_DUSK_DRIZZLE",
+  "ambience_cue": "AMB_AWNING_DUSK",
+  "family_boundary_safe": true,
+  "voice_anchors_used": [
+    "azhen",
+    "cantonese_auntie",
+    "cantonese_uncle",
+    "night_radio_host"
+  ],
+  "beats": [
+    {
+      "beat_id": "INT02_01",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "silence_beat": true,
+      "hold_sec": 3.5,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "周日下午四点四十五，雨丝收细了，天色泛出一点橘黄。",
+      "foley_cue": "FOLEY_DRIZZLE_AWNING_SOFT",
+      "tactile_prop": "rain_awning",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_02",
+      "beat_type": "monologue",
+      "is_breathing_beat": false,
+      "silence_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "手机还反扣在书桌角，一整天没去翻群消息。",
+      "tactile_prop": "phone_facedown",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_03",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "silence_beat": true,
+      "hold_sec": 3.2,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "楼下巷口拉起雨棚绳索的声响传上来，接着黄灯泡亮了。",
+      "foley_cue": "FOLEY_TARP_ROPE_PULL",
+      "tactile_prop": "rain_awning",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_04",
+      "beat_type": "dialogue",
+      "is_breathing_beat": false,
+      "silence_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "粤语阿婆",
+      "character_voice_key": "cantonese_auntie",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_int02_01",
+      "voice_ref_ogg": "res://assets/audio/voices/v10_lines/v10_vn_cantonese_auntie_soup.ogg",
+      "emotion_tag": "distant",
+      "subtitle": "阿珍，今朝煲姜粥定皮蛋粥啊？",
+      "line_text": "阿珍，今朝煲姜粥定皮蛋粥啊？",
+      "thought_text": "",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_05",
+      "beat_type": "dialogue",
+      "is_breathing_beat": false,
+      "silence_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "阿珍",
+      "character_voice_key": "azhen",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_int02_02",
+      "voice_ref_ogg": "res://assets/audio/voices/v10_lines/v10_fr_azhen_awning.ogg",
+      "emotion_tag": "practical",
+      "subtitle": "两锅都煲着，还有一笼甜馒头。",
+      "line_text": "两锅都煲着，还有一笼甜馒头。",
+      "thought_text": "",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_06",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "silence_beat": true,
+      "hold_sec": 3.5,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "铝锅盖放回锅沿，清脆磕了一声，白气顺着雨棚边沿散开。",
+      "foley_cue": "FOLEY_POT_LID_DUSK",
+      "tactile_prop": "porridge_pot",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_07",
+      "beat_type": "monologue",
+      "is_breathing_beat": false,
+      "silence_beat": false,
+      "hold_sec": 2.4,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "那块洗碗海绵还裹在风铃上，晚风吹过只有塑料布轻拍。",
+      "tactile_prop": "sponge_wind_chime",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_08",
+      "beat_type": "dialogue",
+      "is_breathing_beat": false,
+      "silence_beat": false,
+      "hold_sec": 2.0,
+      "speaker_display": "粤语阿叔",
+      "character_voice_key": "cantonese_uncle",
+      "bus": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_int02_03",
+      "voice_ref_ogg": "res://assets/audio/voices/lines/a2_cantonese_uncle.ogg",
+      "emotion_tag": "distant",
+      "subtitle": "落完雨凉快啲，凳子抹干先坐。",
+      "line_text": "落完雨凉快啲，凳子抹干先坐。",
+      "thought_text": "",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_09",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "silence_beat": true,
+      "hold_sec": 3.0,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "两张红塑料凳在湿水泥地上摆齐，离滴水线隔着半步。",
+      "foley_cue": "FOLEY_PLASTIC_STOOL_DUSK",
+      "tactile_prop": "red_plastic_stool",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_10",
+      "beat_type": "choice",
+      "is_breathing_beat": false,
+      "silence_beat": false,
+      "hold_sec": 0.0,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "窗台沾着细雨珠，楼下的姜味顺着晚风飘上来一点。",
+      "tactile_prop": "window_condensation",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "INT02_C01",
+          "label": "站窗边看一会儿",
+          "is_quiet_option": true,
+          "sets_flags": [
+            "int02_watched_awning_dusk"
+          ]
+        },
+        {
+          "choice_id": "INT02_C02",
+          "label": "把空桶放玄关",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "int02_prepped_bucket"
+          ]
+        },
+        {
+          "choice_id": "INT02_C03",
+          "label": "关小半扇窗",
+          "is_quiet_option": false,
+          "sets_flags": [
+            "int02_half_closed_window"
+          ]
+        }
+      ]
+    },
+    {
+      "beat_id": "INT02_11",
+      "beat_type": "dialogue",
+      "is_breathing_beat": false,
+      "silence_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "阿珍",
+      "character_voice_key": "azhen",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_int02_04",
+      "voice_ref_ogg": "res://assets/audio/voices/v10_lines/v10_vn_azhen_porridge.ogg",
+      "emotion_tag": "warm_short",
+      "subtitle": "天凉了，顺路的话来喝口热的。",
+      "line_text": "天凉了，顺路的话来喝口热的。",
+      "thought_text": "",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_12",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "silence_beat": true,
+      "hold_sec": 3.5,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "屋里电视还开着两格音量，傍晚报时声轻飘飘滑过去。",
+      "foley_cue": "FOLEY_TV_LOW_HUM",
+      "tactile_prop": "tv_low_volume",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_13",
+      "beat_type": "monologue",
+      "is_breathing_beat": false,
+      "silence_beat": false,
+      "hold_sec": 2.2,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "不用找借口，也不用先想好第一句说什么。",
+      "tactile_prop": "slippers",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "INT02_14",
+      "beat_type": "breathing",
+      "is_breathing_beat": true,
+      "silence_beat": true,
+      "hold_sec": 4.2,
+      "speaker_display": "",
+      "subtitle": "",
+      "line_text": "",
+      "thought_text": "走廊声控灯啪地亮起又熄灭，傍晚五点五十五分快到了。",
+      "foley_cue": "FOLEY_HALLWAY_FOOTSTEPS_SOFT",
+      "tactile_prop": "house_keys",
+      "family_boundary_safe": true
+    }
+  ]
+}

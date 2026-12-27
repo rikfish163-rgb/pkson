@@ -1,0 +1,90 @@
+{
+  "schema": "pkson.v10.micro_actions.v1",
+  "pack_id": "micro_action_pack_11",
+  "title": "周一挂历写两字",
+  "scene_id": "scene_05_morning_open_window",
+  "prop_id": "calendar_notebook_3d",
+  "family_boundary_safe": true,
+  "micro_actions": [
+    {
+      "beat_id": "ma11_01",
+      "gesture": "tap_flip_page",
+      "haptic_weight": "light_crisp",
+      "sfx_cue": "sfx_paper_rustle",
+      "subtitle": "翻开周一这一页。",
+      "thought": "上一周折过的角还翘着一点，纸边带着晨风的凉。",
+      "pause_sec": 1.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma11_02",
+      "gesture": "press_flatten_crease",
+      "haptic_weight": "soft_steady",
+      "sfx_cue": "sfx_paper_smooth",
+      "subtitle": "用手掌顺着中缝压平。",
+      "thought": "铜环在桌面轻轻磕了一下，纸面总算服帖了。",
+      "pause_sec": 1.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma11_03",
+      "gesture": "click_pen_top",
+      "haptic_weight": "sharp_click",
+      "sfx_cue": "sfx_pen_click",
+      "subtitle": "按开那支黑圆珠笔。",
+      "thought": "笔夹有点松，昨晚记完保鲜盒便签就随手搁在这儿。",
+      "pause_sec": 1.4,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma11_04",
+      "gesture": "hold_hover_date",
+      "haptic_weight": "still_breath",
+      "sfx_cue": null,
+      "subtitle": "笔尖悬在空格上停了停。",
+      "thought": "窗外有扫帚刮过水泥地的声音，不急着落笔。",
+      "pause_sec": 2.4,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma11_05",
+      "gesture": "drag_circle_date",
+      "haptic_weight": "fine_grain",
+      "sfx_cue": "sfx_pen_scribble",
+      "subtitle": "先把周三轻轻圈起来。",
+      "thought": "冷冻室最上层那盒小馄饨，留给周三加班回来煮。",
+      "pause_sec": 1.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma11_06",
+      "gesture": "drag_jot_short_note",
+      "haptic_weight": "fine_grain",
+      "sfx_cue": "sfx_pen_scribble",
+      "subtitle": "边上写：记得带伞，买姜。",
+      "thought": "字写得歪了一点，但自己扫一眼就能认清。",
+      "pause_sec": 2.0,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma11_07",
+      "gesture": "click_pen_retract",
+      "haptic_weight": "sharp_click",
+      "sfx_cue": "sfx_pen_click",
+      "subtitle": "收起笔芯，搁回笔槽。",
+      "thought": "油墨干得很快，指腹蹭上去没沾黑。",
+      "pause_sec": 1.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma11_08",
+      "gesture": "tap_settle_desk",
+      "haptic_weight": "soft_rest",
+      "sfx_cue": "sfx_wood_tap_soft",
+      "subtitle": "把日历往窗光里推半寸。",
+      "thought": "这一周还没开始忙，桌上先腾出了一块空地。",
+      "pause_sec": 2.2,
+      "family_boundary_safe": true
+    }
+  ]
+}

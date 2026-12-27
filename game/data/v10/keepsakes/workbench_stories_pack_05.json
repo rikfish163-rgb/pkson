@@ -1,0 +1,76 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_05",
+  "entries": [
+    {
+      "model_id": "parcel_box_twine_3d",
+      "title": "麻绳快递盒",
+      "subtitle": "楼下快递柜取回来的牛皮纸盒。",
+      "origin_scene": "scene_07_alley_parcel_bench",
+      "tactile_weight": "轻实偏沉，边角带一点夜雨潮气",
+      "angle_notes": {
+        "front": "麻绳在盒面打了个松活结，不用剪刀就能拉开。",
+        "side": "瓦楞纸折痕被楼下夜风吹软了一点，还没塌。",
+        "back": "底面贴着撕掉一半的面单，留着一小截胶带。"
+      },
+      "carryout_phrase": "不按门铃，也把东西送到了。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "wonton_box_3d",
+      "title": "冷冻馄饨盒",
+      "subtitle": "磨砂保鲜盒里码着十只手工馄饨。",
+      "origin_scene": "scene_08_midnight_kitchen_corner",
+      "tactile_weight": "冰凉扎实，盒盖边缘凝着一层细白霜",
+      "angle_notes": {
+        "front": "半透明盒壁里能数清十只褶子，每只都留了空隙。",
+        "side": "盒盖一角贴着条窄便利贴，胶带按得平平整整。",
+        "back": "盒底垫着一层油纸，冻硬之后也不会粘成一团。"
+      },
+      "carryout_phrase": "水开下锅，五分钟就能吃上热的。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "garlic_mesh_bag_3d",
+      "title": "网兜大蒜",
+      "subtitle": "停电夜里陈阿婆顺手塞来的一兜蒜。",
+      "origin_scene": "scene_03_hallway_outage_awning",
+      "tactile_weight": "轻巧干爽，隔着红白网兜能摸到蒜瓣棱角",
+      "angle_notes": {
+        "front": "网口系了个简单的活扣，里头紫皮蒜头饱满干燥。",
+        "side": "剥过两瓣的缺口还露着白皮，带着一点辛辣青气。",
+        "back": "网兜底端磨得有点毛边，像在菜篮里放了好几天。"
+      },
+      "carryout_phrase": "顺手借两瓣，明晚炒菜正好用。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "steamed_bun_plate_3d",
+      "title": "小碟热甜包",
+      "subtitle": "夜班粥摊雨棚下分来的半个白面甜包。",
+      "origin_scene": "scene_04_dusk_doorway_kitchen",
+      "tactile_weight": "温热松软，白瓷小碟边缘还有一点余温",
+      "angle_notes": {
+        "front": "暄软的包子顶裂开一道小口，透出一点豆沙香。",
+        "side": "浅白瓷碟沿着桌面摆正，碟沿沾着一星面粉。",
+        "back": "碟底圈足摸着略糙，是老早点铺用惯的厚胎瓷。"
+      },
+      "carryout_phrase": "先垫两口热的，别的明天再说。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "ginger_tea_cup_3d",
+      "title": "玻璃姜茶杯",
+      "subtitle": "厚底玻璃杯里浮着三片切好的老姜。",
+      "origin_scene": "scene_08_midnight_kitchen_corner",
+      "tactile_weight": "温烫趁手，玻璃壁透着琥珀色暖光",
+      "angle_notes": {
+        "front": "三片带皮老姜浮在茶面，杯口散出一点微辛热气。",
+        "side": "圆润的杯把留出两指空位，端起来不会烫到手背。",
+        "back": "杯底厚玻璃聚着一层暖黄茶色，稳稳压在木桌上。"
+      },
+      "carryout_phrase": "趁热喝两口，手脚一下就缓过来了。",
+      "family_boundary_safe": true
+    }
+  ]
+}

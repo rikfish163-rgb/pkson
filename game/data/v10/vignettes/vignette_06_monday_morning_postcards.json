@@ -1,0 +1,421 @@
+{
+  "schema": "pkson.v10.side_vignette.v1",
+  "vignette_id": "vignette_06_monday_morning_postcards",
+  "scene_id": "scene_09_keepsake_desk_workbench",
+  "title": "周一早上的桌角",
+  "time_label": "周一 07:42",
+  "unlock_condition": {
+    "after_act": "act4",
+    "requires_any_keepsake": true,
+    "optional": true,
+    "family_boundary_safe": true
+  },
+  "memento_reward": {
+    "memento_id": "memento_monday_wax_postcard",
+    "display_name": "压好蜡封的周一便签",
+    "description": "蜂蜜色火漆封口的小信封，摸起来还有一点松香味。",
+    "glb_prop_id": "prop_wax_sealed_postcard"
+  },
+  "beats": [
+    {
+      "beat_id": "v06_b01",
+      "order": 1,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "07:42，窗缝进来干爽的风。",
+      "thought_text": "雨停了，桌面比昨晚亮了一点。",
+      "pause_sec": 2.5,
+      "visual_cue": "morning_window_light_desk",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b02"
+    },
+    {
+      "beat_id": "v06_b02",
+      "order": 2,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "昨晚留下的物件还在桌角。",
+      "thought_text": "小碗、纸条、照片，都还好好待在原处。",
+      "pause_sec": 2.0,
+      "visual_cue": "workbench_keepsakes_cluster",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b03"
+    },
+    {
+      "beat_id": "v06_b03",
+      "order": 3,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Close",
+      "subtitle": "伸手碰了碰凉凉的桌沿。",
+      "thought_text": "出门前还有十分钟，不急。",
+      "pause_sec": 1.6,
+      "gesture_kind": "TAP_TOUCH",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "v06_c01_arrange",
+          "label": "把物件排齐",
+          "set_flags": ["v06_arranged_keepsakes"],
+          "next_beat_id": "v06_b04"
+        },
+        {
+          "choice_id": "v06_c01_wipe",
+          "label": "先擦干杯印",
+          "set_flags": ["v06_wiped_coaster"],
+          "next_beat_id": "v06_b04"
+        },
+        {
+          "choice_id": "v06_c01_still",
+          "label": "先不动它们",
+          "is_silent_option": true,
+          "set_flags": ["v06_left_as_is"],
+          "next_beat_id": "v06_b04"
+        }
+      ]
+    },
+    {
+      "beat_id": "v06_b04",
+      "order": 4,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "碗沿有点凉，纸条边微卷。",
+      "thought_text": "指腹压平折角的时候，桌面静得很彻底。",
+      "pause_sec": 2.4,
+      "visual_cue": "hand_touch_ceramic_and_note",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b05"
+    },
+    {
+      "beat_id": "v06_b05",
+      "order": 5,
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker_id": "environment",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "几缕细金丝带从桌角浮起。",
+      "thought_text": "像阳光斜照见浮尘那样，慢悠悠的。",
+      "pause_sec": 2.8,
+      "visual_cue": "golden_gesture_ribbon_rise",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b06"
+    },
+    {
+      "beat_id": "v06_b06",
+      "order": 6,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "丝带绕过小碗和照片边。",
+      "thought_text": "没出声，只把木纹那一小块映暖了。",
+      "pause_sec": 3.0,
+      "visual_cue": "golden_gesture_ribbon_settle",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b07"
+    },
+    {
+      "beat_id": "v06_b07",
+      "order": 7,
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker_id": "chen_apo",
+      "speaker_display": "陈阿婆",
+      "voice_key": "anchor_chen_apo",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "门带上了，早点吃。",
+      "thought_text": "楼道里拎菜篮的脚步声慢慢下去了。",
+      "pause_sec": 2.2,
+      "visual_cue": "corridor_morning_ambient",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b08"
+    },
+    {
+      "beat_id": "v06_b08",
+      "order": 8,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "那几道金光还在桌面上晃。",
+      "thought_text": "把手收回来，停在桌沿。",
+      "pause_sec": 1.8,
+      "gesture_kind": "TAP_TOUCH",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "v06_c02_trace",
+          "label": "顺着丝带看",
+          "set_flags": ["v06_traced_ribbon"],
+          "next_beat_id": "v06_b09"
+        },
+        {
+          "choice_id": "v06_c02_photo",
+          "label": "摸摸照片边",
+          "set_flags": ["v06_touched_photo"],
+          "next_beat_id": "v06_b09"
+        },
+        {
+          "choice_id": "v06_c02_gaze",
+          "label": "就看着发呆",
+          "is_silent_option": true,
+          "set_flags": ["v06_quiet_gaze"],
+          "next_beat_id": "v06_b09"
+        }
+      ]
+    },
+    {
+      "beat_id": "v06_b09",
+      "order": 9,
+      "delivery_mode": "PROP_NOTE",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Close",
+      "subtitle": "半开的抽屉里有一叠白卡纸。",
+      "thought_text": "旁边压着半截蜂蜜色火漆和黄铜小印。",
+      "pause_sec": 2.0,
+      "visual_cue": "drawer_postcards_and_wax_stamp",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b10"
+    },
+    {
+      "beat_id": "v06_b10",
+      "order": 10,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "抽出最上面那张厚卡纸。",
+      "thought_text": "纸面有点粗，正反面都空着。",
+      "pause_sec": 2.2,
+      "gesture_kind": "SLIDE_OPEN",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b11"
+    },
+    {
+      "beat_id": "v06_b11",
+      "order": 11,
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_id": "xiaogu",
+      "speaker_display": "小顾",
+      "voice_key": "anchor_xiaogu",
+      "bus_name": "Voice_Close",
+      "subtitle": "今天路干了，慢点走。",
+      "thought_text": "手机只震了这一下，没再跳新消息。",
+      "pause_sec": 2.2,
+      "visual_cue": "phone_morning_ping_brief",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b12"
+    },
+    {
+      "beat_id": "v06_b12",
+      "order": 12,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "黑水笔就压在卡纸边上。",
+      "thought_text": "不需要写满，留几行空白也好。",
+      "pause_sec": 1.6,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "v06_c03_self",
+          "label": "写给明早自己",
+          "set_flags": ["v06_card_target_self"],
+          "next_beat_id": "v06_b13"
+        },
+        {
+          "choice_id": "v06_c03_neighbor",
+          "label": "留给门外邻居",
+          "set_flags": ["v06_card_target_neighbor"],
+          "next_beat_id": "v06_b13"
+        },
+        {
+          "choice_id": "v06_c03_mark",
+          "label": "只画个小标记",
+          "is_silent_option": true,
+          "set_flags": ["v06_card_mark_only"],
+          "next_beat_id": "v06_b13"
+        }
+      ]
+    },
+    {
+      "beat_id": "v06_b13",
+      "order": 13,
+      "delivery_mode": "PROP_NOTE",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "今天也留一份热的。",
+      "thought_text": "没写日期，也没落款，字迹收得很快。",
+      "pause_sec": 2.4,
+      "visual_cue": "postcard_short_handwritten_line",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b14"
+    },
+    {
+      "beat_id": "v06_b14",
+      "order": 14,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "盖紧笔帽，卡纸装进信封。",
+      "thought_text": "牛皮纸折口对得很齐。",
+      "pause_sec": 2.2,
+      "gesture_kind": "SLIDE_OPEN",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b15"
+    },
+    {
+      "beat_id": "v06_b15",
+      "order": 15,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "火漆在铜勺里慢慢化开。",
+      "thought_text": "蜂蜜色的蜡液晃了晃，带出一点松香味。",
+      "pause_sec": 2.8,
+      "visual_cue": "wax_melt_amber",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b16"
+    },
+    {
+      "beat_id": "v06_b16",
+      "order": 16,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "铜勺凑近牛皮纸封口。",
+      "thought_text": "火苗已经吹熄了。",
+      "pause_sec": 1.6,
+      "gesture_kind": "HOLD_WARMTH",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "v06_c04_steady",
+          "label": "稳稳倒下去",
+          "set_flags": ["v06_wax_steady"],
+          "next_beat_id": "v06_b17"
+        },
+        {
+          "choice_id": "v06_c04_cool",
+          "label": "等蜡微凉点",
+          "is_silent_option": true,
+          "set_flags": ["v06_wax_cooled"],
+          "next_beat_id": "v06_b17"
+        }
+      ]
+    },
+    {
+      "beat_id": "v06_b17",
+      "order": 17,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "黄铜印章轻轻压住蜡滴。",
+      "thought_text": "手腕稳住，心里数了五秒。",
+      "pause_sec": 4.0,
+      "gesture_kind": "HOLD_WARMTH",
+      "visual_cue": "wax_stamp_press_hold",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b18"
+    },
+    {
+      "beat_id": "v06_b18",
+      "order": 18,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "04_adult",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "抬起印章，蜡面留下一圈纹。",
+      "thought_text": "边缘圆圆的，像一枚温热的小纽扣。",
+      "pause_sec": 2.4,
+      "visual_cue": "wax_seal_imprint_ready",
+      "family_boundary_safe": true,
+      "next_beat_id": "v06_b19"
+    },
+    {
+      "beat_id": "v06_b19",
+      "order": 19,
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_id": "self",
+      "speaker_display": "",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "这封便签，放在哪儿好呢。",
+      "thought_text": "风铃盒、玻璃杯，还是带在身上。",
+      "pause_sec": 1.6,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "v06_c05_glass",
+          "label": "压在玻璃杯下",
+          "set_flags": ["v06_placed_under_glass"],
+          "next_beat_id": "v06_b20"
+        },
+        {
+          "choice_id": "v06_c05_chime",
+          "label": "塞进风铃盒旁",
+          "set_flags": ["v06_placed_by_chime"],
+          "next_beat_id": "v06_b20"
+        },
+        {
+          "choice_id": "v06_c05_pocket",
+          "label": "放进大衣口袋",
+          "set_flags": ["v06_placed_in_pocket"],
+          "next_beat_id": "v06_b20"
+        },
+        {
+          "choice_id": "v06_c05_desk",
+          "label": "先放桌角晾着",
+          "is_silent_option": true,
+          "set_flags": ["v06_left_on_desk"],
+          "next_beat_id": "v06_b20"
+        }
+      ]
+    },
+    {
+      "beat_id": "v06_b20",
+      "order": 20,
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_id": "self",
+      "speaker_display": "明早的自己",
+      "voice_key": "anchor_pengge",
+      "bus_name": "Voice_Close",
+      "subtitle": "07:51，出门吧。",
+      "thought_text": "金色丝带缓缓收进木纹里，门外空气很干爽。",
+      "pause_sec": 3.0,
+      "visual_cue": "golden_gesture_ribbon_fade_clean_desk",
+      "grants_memento_id": "memento_monday_wax_postcard",
+      "family_boundary_safe": true,
+      "is_end": true
+    }
+  ]
+}

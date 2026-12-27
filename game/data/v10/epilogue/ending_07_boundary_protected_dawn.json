@@ -1,0 +1,368 @@
+{
+  "schema": "pkson.v10.epilogue_chapter.v1",
+  "ending_id": "ending_07_boundary_protected_dawn",
+  "route_id": "self",
+  "scene_id": "scene_05_morning_open_window",
+  "title": "没被打扰的清晨",
+  "family_boundary_safe": true,
+  "family_boundary_locked_compatible": true,
+  "letter_templates": [
+    {
+      "template_id": "tpl_01_kettle",
+      "text": "门没开，水烧开了。",
+      "char_count": 8
+    },
+    {
+      "template_id": "tpl_02_self_first",
+      "text": "今天也先顾好自己。",
+      "char_count": 9
+    },
+    {
+      "template_id": "tpl_03_wontons",
+      "text": "冰箱里还有留好的馄饨。",
+      "char_count": 11
+    },
+    {
+      "template_id": "tpl_04_muted_call",
+      "text": "不回那通电话也没关系。",
+      "char_count": 11
+    }
+  ],
+  "gesture_ribbon_reflections": [
+    {
+      "ribbon_id": "rib_01_muted_screen",
+      "trigger_flag": "family_boundary_locked",
+      "line": "昨晚把免打扰一直开到了天亮。",
+      "bus": "Voice_Close"
+    },
+    {
+      "ribbon_id": "rib_02_warm_water",
+      "trigger_flag": "boiled_ginger_water",
+      "line": "壶底还留着半杯温水，刚好入口。",
+      "bus": "Voice_Close"
+    },
+    {
+      "ribbon_id": "rib_03_locked_latch",
+      "trigger_flag": "checked_door_latch",
+      "line": "门栓好好扣着，屋里只有风声。",
+      "bus": "Voice_Close"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "b01_monday_window_light",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "Ambience",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "七点零五分，铝框窗缝里透进一截白光。",
+      "sfx": "sfx_morning_birds_distant",
+      "hold_sec": 2.6,
+      "family_boundary_safe": true,
+      "next_beat_id": "b02_no_knock_at_door"
+    },
+    {
+      "beat_id": "b02_no_knock_at_door",
+      "beat_type": "thought",
+      "speaker": "内心",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "楼道很静，没有急促的敲门声。",
+      "sfx": "sfx_room_tone_dawn",
+      "hold_sec": 2.2,
+      "family_boundary_safe": true,
+      "next_beat_id": "b03_phone_face_down"
+    },
+    {
+      "beat_id": "b03_phone_face_down",
+      "beat_type": "action",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "手机屏幕朝下扣在桌角，免打扰图标还亮着。",
+      "sfx": "sfx_phone_quiet_set",
+      "hold_sec": 2.0,
+      "family_boundary_safe": true,
+      "next_beat_id": "b04_choice_morning_first"
+    },
+    {
+      "beat_id": "b04_choice_morning_first",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "雨停了，窗台边还有一点凉气。",
+      "hold_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c04_open_window",
+          "label": "推开半扇窗",
+          "next_beat_id": "b05_window_air",
+          "sets_flag": "ep07_opened_window"
+        },
+        {
+          "choice_id": "c04_keep_curtain",
+          "label": "先坐着缓会儿",
+          "next_beat_id": "b05_window_air",
+          "sets_flag": "ep07_stayed_still"
+        }
+      ]
+    },
+    {
+      "beat_id": "b05_window_air",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "Ambience",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "绿萝叶片上挂着水珠，风吹过来不冷。",
+      "sfx": "sfx_window_latch_slide",
+      "hold_sec": 2.4,
+      "family_boundary_safe": true,
+      "next_beat_id": "b06_pour_warm_water"
+    },
+    {
+      "beat_id": "b06_pour_warm_water",
+      "beat_type": "action",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "昨晚烧的姜水倒进青瓷杯，还温着。",
+      "sfx": "sfx_water_pour_mug",
+      "hold_sec": 2.0,
+      "family_boundary_safe": true,
+      "next_beat_id": "b07_choice_mug_or_phone"
+    },
+    {
+      "beat_id": "b07_choice_mug_or_phone",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "桌面右边放着刚振了一下的手机。",
+      "hold_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c07_drink_first",
+          "label": "先喝口温水",
+          "next_beat_id": "b08_sip_warm_mug",
+          "sets_flag": "ep07_drank_first"
+        },
+        {
+          "choice_id": "c07_leave_phone_down",
+          "label": "把手机扣着",
+          "next_beat_id": "b08_sip_warm_mug",
+          "sets_flag": "ep07_kept_phone_muted"
+        }
+      ]
+    },
+    {
+      "beat_id": "b08_sip_warm_mug",
+      "beat_type": "thought",
+      "speaker": "内心",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "喉咙顺过来一点，胃里也暖了。",
+      "sfx": "sfx_mug_set_down",
+      "hold_sec": 2.2,
+      "family_boundary_safe": true,
+      "next_beat_id": "b09_pengge_voice_note"
+    },
+    {
+      "beat_id": "b09_pengge_voice_note",
+      "beat_type": "dialogue",
+      "speaker": "彭哥",
+      "character_voice_key": "pengge",
+      "voice_id": "adult_male_011",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_ep07_b09_pengge",
+      "subtitle": "复诊单我拍好了，不急着回。",
+      "thought_text": "",
+      "sfx": "sfx_wechat_voice_click",
+      "hold_sec": 1.4,
+      "family_boundary_safe": true,
+      "next_beat_id": "b10_pengge_second_line"
+    },
+    {
+      "beat_id": "b10_pengge_second_line",
+      "beat_type": "dialogue",
+      "speaker": "彭哥",
+      "character_voice_key": "pengge",
+      "voice_id": "adult_male_011",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_ep07_b10_pengge",
+      "subtitle": "早上先把早饭垫上。",
+      "thought_text": "",
+      "sfx": "sfx_message_sent_soft",
+      "hold_sec": 1.8,
+      "family_boundary_safe": true,
+      "next_beat_id": "b11_azhen_text_popup"
+    },
+    {
+      "beat_id": "b11_azhen_text_popup",
+      "beat_type": "dialogue",
+      "speaker": "阿珍",
+      "character_voice_key": "azhen",
+      "voice_id": "middle_female_020",
+      "bus": "Voice_Close",
+      "v10_voice_line_id": "v10_ep07_b11_azhen",
+      "subtitle": "红糖包留了两个，路过拿。",
+      "thought_text": "",
+      "sfx": "sfx_wechat_chime_soft",
+      "hold_sec": 1.8,
+      "family_boundary_safe": true,
+      "next_beat_id": "b12_choice_reply_friends"
+    },
+    {
+      "beat_id": "b12_choice_reply_friends",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "这两条消息都不用立刻解释什么。",
+      "hold_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c12_reply_short",
+          "label": "回个好字",
+          "next_beat_id": "b13_ribbon_glow",
+          "sets_flag": "ep07_replied_short"
+        },
+        {
+          "choice_id": "c12_save_for_later",
+          "label": "出门再回",
+          "next_beat_id": "b13_ribbon_glow",
+          "sets_flag": "ep07_deferred_reply"
+        },
+        {
+          "choice_id": "c12_silent_smile",
+          "label": "先不点开",
+          "next_beat_id": "b13_ribbon_glow",
+          "sets_flag": "ep07_kept_quiet_dawn"
+        }
+      ]
+    },
+    {
+      "beat_id": "b13_ribbon_glow",
+      "beat_type": "action",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "桌边那条细金丝带轻轻晃了一下。",
+      "sfx": "sfx_ribbon_shimmer_soft",
+      "hold_sec": 2.4,
+      "family_boundary_safe": true,
+      "next_beat_id": "b14_ribbon_memory_line"
+    },
+    {
+      "beat_id": "b14_ribbon_memory_line",
+      "beat_type": "thought",
+      "speaker": "内心",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "门锁好着，边界也好好留在门外。",
+      "sfx": "sfx_paper_brush",
+      "hold_sec": 2.5,
+      "family_boundary_safe": true,
+      "next_beat_id": "b15_pick_letter_template"
+    },
+    {
+      "beat_id": "b15_pick_letter_template",
+      "beat_type": "choice",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "牛皮纸便签压在木镇纸下面。",
+      "hold_sec": 0.0,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c15_write_kettle",
+          "label": "写水烧开了",
+          "next_beat_id": "b16_seal_note",
+          "sets_flag": "ep07_letter_kettle"
+        },
+        {
+          "choice_id": "c15_write_self_first",
+          "label": "写先顾自己",
+          "next_beat_id": "b16_seal_note",
+          "sets_flag": "ep07_letter_self"
+        },
+        {
+          "choice_id": "c15_keep_blank",
+          "label": "折好收起来",
+          "next_beat_id": "b16_seal_note",
+          "sets_flag": "ep07_letter_blank"
+        }
+      ]
+    },
+    {
+      "beat_id": "b16_seal_note",
+      "beat_type": "action",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "火漆印章压下去，红泥边微微翘起。",
+      "sfx": "sfx_wax_seal_press",
+      "hold_sec": 2.4,
+      "family_boundary_safe": true,
+      "next_beat_id": "b17_freezer_reminder"
+    },
+    {
+      "beat_id": "b17_freezer_reminder",
+      "beat_type": "thought",
+      "speaker": "内心",
+      "character_voice_key": null,
+      "bus": "SFX",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "冷冻室里还有一盒留好的馄饨，够晚上吃。",
+      "sfx": "sfx_keys_pickup_soft",
+      "hold_sec": 2.2,
+      "family_boundary_safe": true,
+      "next_beat_id": "b18_dawn_step_out"
+    },
+    {
+      "beat_id": "b18_dawn_step_out",
+      "beat_type": "ambient",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus": "Ambience",
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "太阳照到晾衣杆一半，这一天刚开头。",
+      "sfx": "sfx_door_open_morning",
+      "hold_sec": 2.8,
+      "family_boundary_safe": true,
+      "next_beat_id": null
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "schema": "pkson.v10.free_roam_scene.v1",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "display_title": "巷口自提柜与长椅",
+  "ambient_mood": "dusk_alley_warm_locker",
+  "entry_whisper": "自提柜还亮着，风里有点面包味。",
+  "guidance_breadcrumb": "路灯底下能歇会儿",
+  "advance_doorway": {
+    "label": "拎袋上楼",
+    "min_inspected": 2,
+    "ready_whisper": "袋子拎稳了，楼梯灯在前面。"
+  },
+  "boundary_safe": true,
+  "hotspots": [
+    {
+      "hotspot_id": "parcel_locker_keypad",
+      "canonical_prop_id": "prop_parcel_keypad",
+      "label": "自提柜屏",
+      "hover_whisper": "屏幕还亮着蓝光",
+      "anchor_norm": [0.18, 0.42],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_switch_click",
+      "opens_drawer": "phone",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "三号格口空着，屏上全是手印。",
+          "inner_thought": "取件码好像还在前几天的短信里。",
+          "state_change": "按键背光亮起两秒，蜂鸣器轻响一声。",
+          "profile_signal": {
+            "route_hint": "gu",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "输错一位，柜子嗡地震了一下。",
+          "inner_thought": "上周帮邻居顺手拿过一次，格口也是这个。",
+          "state_change": "提示灯闪了两下黄光，随即恢复待机。",
+          "profile_signal": {
+            "route_hint": "gu",
+            "weight": 0.35
+          },
+          "optional_choices": [
+            {
+              "choice_id": "locker_check_sms",
+              "label": "翻翻取件码",
+              "response_subtitle": "最底下那条，写着已超时。",
+              "response_thought": "原来前天就该来拿，一直拖到今晚。",
+              "keepsake_unlock": "keepsake_locker_sms"
+            },
+            {
+              "choice_id": "locker_step_back",
+              "label": "先不按了",
+              "response_subtitle": "屏幕暗下去，巷口一下清静不少。",
+              "response_thought": "不急着这一分钟，回去再翻手机也行。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "十六号门弹开，里面放着盒干纸巾。",
+          "inner_thought": "不知道谁留的，刚好够擦擦手上的雨水。",
+          "state_change": "铁门轻轻弹开半寸，里面透出一点干燥纸味。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.3
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "parcel_slip",
+      "canonical_prop_id": "prop_parcel_slip",
+      "label": "取件纸条",
+      "hover_whisper": "柜门缝里夹着半张",
+      "anchor_norm": [0.25, 0.56],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_paper_rustle",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "圆珠笔写了串数字，墨水被潮气洇开。",
+          "inner_thought": "大概是哪位老人记不住手机，抄在纸上的。",
+          "state_change": "纸角被风吹得沙沙响，翘起一个折痕。",
+          "profile_signal": {
+            "route_hint": "chen",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "背面还写着“葱两块五，姜一元”。",
+          "inner_thought": "一笔一划很用力，纸背都被划出印子。",
+          "state_change": "纸条翻过一面，露出铅灰色的折叠压痕。",
+          "profile_signal": {
+            "route_hint": "chen",
+            "weight": 0.3
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "把纸条压回铁皮缝，免得被风刮走。",
+          "inner_thought": "万一明天人家还回来找这串数字呢。",
+          "state_change": "纸条稳稳卡进门缝，不再晃动。",
+          "profile_signal": {
+            "route_hint": "qiao",
+            "weight": 0.35
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "ebike_poncho",
+      "canonical_prop_id": "prop_ebike_poncho",
+      "label": "车把雨衣",
+      "hover_whisper": "蓝塑料布兜着雨水",
+      "anchor_norm": [0.14, 0.68],
+      "gesture": "WIPE",
+      "sfx_id": "sfx_bag_crinkle",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "旧雨衣反扣在车头上，兜了一汪水。",
+          "inner_thought": "车主大概急着上楼，没来得及抖干。",
+          "state_change": "塑料布表面抖落几串水珠，发出窸窣响声。",
+          "profile_signal": {
+            "route_hint": "zhen",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "车筐里压着半张超市小票，已经发软。",
+          "inner_thought": "上面只剩“挂面”“榨菜”几个字还看得清。",
+          "state_change": "雨衣下摆被撩开一角，露出干爽些的车座。",
+          "profile_signal": {
+            "route_hint": "zhen",
+            "weight": 0.3
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "顺手把积水抖掉，车把轻了半截。",
+          "inner_thought": "明早骑车的人跨上去，裤腿能少湿一块。",
+          "state_change": "积水哗地倒进路边，雨衣重新搭平在车把上。",
+          "profile_signal": {
+            "route_hint": "qiao",
+            "weight": 0.3
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "community_noticeboard",
+      "canonical_prop_id": "prop_noticeboard",
+      "label": "公告栏",
+      "hover_whisper": "玻璃罩里贴满通知",
+      "anchor_norm": [0.38, 0.34],
+      "gesture": "FLIP_FACE",
+      "sfx_id": "sfx_paper_fold_stamp",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "停水通知被撕掉一半，下面露着旧红纸。",
+          "inner_thought": "这周水压倒是稳了，只是楼道灯还没修。",
+          "state_change": "翘起的纸角轻拍了一下玻璃，声音闷闷的。",
+          "profile_signal": {
+            "route_hint": "chen",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "角落有张手写寻猫启事，照片褪成粉白。",
+          "inner_thought": "底下留的号码被雨打花，末尾两位写了两遍。",
+          "state_change": "玻璃上的水雾被袖口擦开一小块。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.3
+          },
+          "optional_choices": [
+            {
+              "choice_id": "notice_read_repair",
+              "label": "看看维修电话",
+              "response_subtitle": "物业值班号换过两次，最新的是手写的。",
+              "response_thought": "拍下来存着，省得哪天跳闸找不到人。",
+              "keepsake_unlock": "keepsake_property_note"
+            },
+            {
+              "choice_id": "notice_leave_it",
+              "label": "扫一眼就走",
+              "response_subtitle": "红纸黑字看久了，眼睛有点发酸。",
+              "response_thought": "今晚不想记那么多事，先走过去吧。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "最底下贴着一张“周六免费磨剪刀”。",
+          "inner_thought": "上个月真见过老师傅推车来，叮叮当当一整上午。",
+          "state_change": "路灯斜照过来，红纸边角泛起一点暖色。",
+          "profile_signal": {
+            "route_hint": "zhou",
+            "weight": 0.3
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "warm_streetlamp_moths",
+      "canonical_prop_id": "prop_streetlamp_moths",
+      "label": "路灯飞蛾",
+      "hover_whisper": "灯罩底下绕着几只",
+      "anchor_norm": [0.50, 0.20],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_lamp_click",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "老式钠灯嗡嗡作响，灯罩里积了点灰。",
+          "inner_thought": "这盏灯比楼道那盏亮多了，黄得发暖。",
+          "state_change": "灯丝轻微闪烁一下，光晕把地面染成淡琥珀色。",
+          "profile_signal": {
+            "route_hint": "zhen",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "两只小飞蛾贴着灯罩打转，影子投在墙上。",
+          "inner_thought": "刚才风大，它们全往这圈热气里钻。",
+          "state_change": "飞蛾扑棱着换了个方向，光圈边缘轻轻晃动。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.25
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "站在灯柱底下，后颈居然觉得有点热。",
+          "inner_thought": "站这儿发半分钟呆，好像也不算浪费时间。",
+          "state_change": "灯柱铁皮传出微弱电流声，风声退远了一点。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.35
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "wooden_alley_bench",
+      "canonical_prop_id": "prop_alley_bench",
+      "label": "木长椅",
+      "hover_whisper": "漆皮掉了一块",
+      "anchor_norm": [0.52, 0.62],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_phone_flip_wood",
+      "opens_drawer": "journal",
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "三条木板拼成的长椅，中间那根稍微松动。",
+          "inner_thought": "坐下去大概要“吱呀”响一声。",
+          "state_change": "木板被指腹按下一毫米，发出干涩轻响。",
+          "profile_signal": {
+            "route_hint": "zhen",
+            "weight": 0.25
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "靠背最右头是干的，刚好被屋檐挡住。",
+          "inner_thought": "白天买菜回来的大爷大妈总爱坐这头歇脚。",
+          "state_change": "木纹上的水汽慢慢散掉一小片。",
+          "profile_signal": {
+            "route_hint": "zhou",
+            "weight": 0.3
+          },
+          "optional_choices": [
+            {
+              "choice_id": "bench_sit_minute",
+              "label": "坐下歇两分钟",
+              "response_subtitle": "袋子放脚边，肩膀一下松下来。",
+              "response_thought": "不上楼也没人催，先听会儿巷口的声音。",
+              "keepsake_unlock": "keepsake_bench_splinter"
+            },
+            {
+              "choice_id": "bench_touch_edge",
+              "label": "扶一下椅背",
+              "response_subtitle": "木头有点凉，倒是不湿。",
+              "response_thought": "站着透口气就够了，免得坐下不想起。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "椅缝里卡着半片干橘子皮，闻着挺清。",
+          "inner_thought": "刚谁坐在这儿剥完橘子，顺手歇了会儿。",
+          "state_change": "橘子皮被风吹动一点，散出微弱柑橘味。",
+          "profile_signal": {
+            "route_hint": "chen",
+            "weight": 0.3
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "convenience_bag",
+      "canonical_prop_id": "prop_convenience_bag",
+      "label": "塑料提袋",
+      "hover_whisper": "勒得手指有点红",
+      "anchor_norm": [0.43, 0.73],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_bag_crinkle",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "袋底还温着，盒子和酸奶挤在一块。",
+          "inner_thought": "早知道多要个大袋子，提手拧成一根绳了。",
+          "state_change": "塑料袋被放到木板上，发出清脆的褶皱声。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.25
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "袋口系了个死结，热气闷在里面出不来。",
+          "inner_thought": "店员刚才问要不要筷子，我好像忘了点头。",
+          "state_change": "提手松开两圈，袋口塌下来露出一角餐盒。",
+          "profile_signal": {
+            "route_hint": "qiao",
+            "weight": 0.3
+          },
+          "optional_choices": [
+            {
+              "choice_id": "bag_loosen_knot",
+              "label": "解开透透气",
+              "response_subtitle": "白气呼地冒出来，里面躺着两双木筷。",
+              "response_thought": "店员还是顺手塞进来了，挺好。",
+              "keepsake_unlock": "keepsake_wooden_chopsticks"
+            },
+            {
+              "choice_id": "bag_keep_warm",
+              "label": "先系着保温",
+              "response_subtitle": "趁热气没散，提上楼刚好能吃。",
+              "response_thought": "再走两分钟就到门了，不差这一会儿。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "手指上的红印慢慢退了，掌心还留着暖意。",
+          "inner_thought": "今晚不用再点外卖，也不用守着门口等。",
+          "state_change": "餐盒贴着掌心传来稳定的温度。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.35
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "stray_tabby_cat",
+      "canonical_prop_id": "prop_stray_tabby",
+      "label": "台阶狸花",
+      "hover_whisper": "蹲在干台阶上",
+      "anchor_norm": [0.66, 0.71],
+      "gesture": "TAP_TOUCH",
+      "sfx_id": "sfx_ceramic_tap",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "它左耳缺了个小口，尾巴盘在前爪上。",
+          "inner_thought": "剪过耳的，估计是楼下阿姨带去绝育的。",
+          "state_change": "狸花猫耳朵动了半下，眼睛眯成两条缝。",
+          "profile_signal": {
+            "route_hint": "chen",
+            "weight": 0.25
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "旁边放着半个瓷碗底，里面还剩两粒猫粮。",
+          "inner_thought": "它不往人身上蹭，只是守着这级没湿的台阶。",
+          "state_change": "瓷碗被猫爪轻轻碰了一下，发出细碎磕碰声。",
+          "profile_signal": {
+            "route_hint": "zhen",
+            "weight": 0.3
+          },
+          "optional_choices": [
+            {
+              "choice_id": "cat_squat_quietly",
+              "label": "蹲下来看看",
+              "response_subtitle": "它往前挪了半步，鼻尖动了动又缩回去。",
+              "response_thought": "不摸它也没关系，各待各的就挺自在。",
+              "keepsake_unlock": "keepsake_tabby_whisker"
+            },
+            {
+              "choice_id": "cat_click_tongue",
+              "label": "轻声叫一下",
+              "response_subtitle": "它懒得抬头，只拿尾巴尖扫了扫水泥地。",
+              "response_thought": "行，吃饱了确实不用理人。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "它打了个小小的哈欠，把下巴搁回爪子上。",
+          "inner_thought": "毛看着挺厚实，今晚风也不算太冷。",
+          "state_change": "狸花猫往台阶内侧缩了缩，闭上眼睛。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.3
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "warm_bakery_vent",
+      "canonical_prop_id": "prop_bakery_vent",
+      "label": "面包风口",
+      "hover_whisper": "呼呼往外吹热风",
+      "anchor_norm": [0.71, 0.38],
+      "gesture": "HOLD",
+      "sfx_id": "sfx_radio_tune",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "不锈钢百叶窗不停往外送热气，带点黄油味。",
+          "inner_thought": "这么晚还在烤，明天一早大概又是椰蓉包。",
+          "state_change": "风扇低沉嗡鸣，几丝暖气吹动了衣角。",
+          "profile_signal": {
+            "route_hint": "zhen",
+            "weight": 0.25
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "风口底下的水泥墙被烤得发白，一点也不潮。",
+          "inner_thought": "以前加班晚回来，老在这儿站半分钟把手吹热。",
+          "state_change": "风口叶片轻颤，麦香味比刚才更浓了一点。",
+          "profile_signal": {
+            "route_hint": "gu",
+            "weight": 0.3
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "掌心凑近十厘米，风刚好不烫，像刚出锅的馒头。",
+          "inner_thought": "买不起贵的甜点时，闻闻这股味也挺顶事。",
+          "state_change": "热风把袖口的水汽慢慢烘干。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.3
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "fruit_stall_tangerines",
+      "canonical_prop_id": "prop_tangerine_crate",
+      "label": "摊头橘子",
+      "hover_whisper": "绿框里堆着最后几斤",
+      "anchor_norm": [0.84, 0.52],
+      "gesture": "PEEL",
+      "sfx_id": "sfx_tangerine_peel",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "水果摊卷帘门拉下一半，只留一筐砂糖橘。",
+          "inner_thought": "纸牌上写着“五块一斤，自己挑”，店主去里屋了。",
+          "state_change": "橘子在塑料筐里滚了半圈，碰出闷响。",
+          "profile_signal": {
+            "route_hint": "chen",
+            "weight": 0.25
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "挑了一个皮薄的，指甲一掐就冒出点油星。",
+          "inner_thought": "带几颗回去，比干啃苹果省事多了。",
+          "state_change": "橘皮裂开一道小口，清苦的果香立刻散开。",
+          "profile_signal": {
+            "route_hint": "zhou",
+            "weight": 0.3
+          },
+          "optional_choices": [
+            {
+              "choice_id": "tangerine_buy_three",
+              "label": "扫码拿三个",
+              "response_subtitle": "微信响了一声“到账两元”，里屋没人出来。",
+              "response_thought": "塞进外衣兜里，圆滚滚的刚好暖手。",
+              "keepsake_unlock": "keepsake_sweet_tangerine"
+            },
+            {
+              "choice_id": "tangerine_smell_only",
+              "label": "闻闻就放回",
+              "response_subtitle": "指尖沾了点橘子油，一路都有香味。",
+              "response_thought": "兜里已经装满钥匙和手机，明天再买吧。",
+              "keepsake_unlock": null
+            }
+          ]
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "筐角垫着旧报纸，印着上周的本地新闻。",
+          "inner_thought": "小摊收得晚，但灯光一直留给晚归的人。",
+          "state_change": "橘黄色的果皮在棚灯下亮得很扎实。",
+          "profile_signal": {
+            "route_hint": "qiao",
+            "weight": 0.3
+          }
+        }
+      }
+    },
+    {
+      "hotspot_id": "stone_curb_puddles",
+      "canonical_prop_id": "prop_curb_puddle",
+      "label": "路牙水坑",
+      "hover_whisper": "映着半截橘黄灯",
+      "anchor_norm": [0.79, 0.75],
+      "gesture": "WIPE",
+      "sfx_id": "sfx_water_pour",
+      "opens_drawer": null,
+      "boundary_safe": true,
+      "tiers": {
+        "tier_1_first_look": {
+          "subtitle": "凹陷的水泥地积了浅水，倒映着面包店招牌。",
+          "inner_thought": "鞋底沾了水，踩上去得小心点别打滑。",
+          "state_change": "水面倒影晃碎成几道橘黄波纹。",
+          "profile_signal": {
+            "route_hint": "gu",
+            "weight": 0.2
+          }
+        },
+        "tier_2_linger_memory": {
+          "subtitle": "水边漂着一片梧桐叶，贴在石沿上没流走。",
+          "inner_thought": "刚才风停了，巷子里的水坑都平得像镜子。",
+          "state_change": "波纹慢慢收拢，路灯倒影又拼回整圆。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.3
+          }
+        },
+        "tier_3_warm_afterglow": {
+          "subtitle": "鞋尖轻轻点了一下水面，涟漪刚好碰着路牙。",
+          "inner_thought": "雨总算停了，明天地面大概能干透。",
+          "state_change": "水花极轻地溅开一圈，随即归于平静。",
+          "profile_signal": {
+            "route_hint": "self",
+            "weight": 0.35
+          }
+        }
+      }
+    }
+  ]
+}

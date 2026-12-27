@@ -1,0 +1,397 @@
+{
+  "schema": "pkson.v10.side_vignette.v1",
+  "vignette_id": "vignette_05_midnight_kettle_self",
+  "scene_id": "scene_08_midnight_kitchen_corner",
+  "title": "半夜烧壶姜水",
+  "route_affinity": "self",
+  "family_boundary_safe": true,
+  "unlock_condition": {
+    "min_act": "act2",
+    "eligible_routes": ["self", "chen", "zhen", "zhou", "qiao", "gu"],
+    "requires_prop_or_flag": "kitchen_corner_unlocked",
+    "requires_family_reconcile": false
+  },
+  "estimated_duration_sec": 72.0,
+  "silence_ratio_target": 0.45,
+  "memento_reward": {
+    "memento_id": "memento_wonton_freezer_box_note",
+    "title": "冷冻室保鲜盒便签",
+    "prop_id": "prop_freezer_wonton_box",
+    "glb_hint": "wonton_freezer_box.glb",
+    "description": "透明保鲜盒盖上贴着半张黄色便签，圆珠笔写着：十个，菜肉，周三加班回来煮。",
+    "subtitle_on_inspect": "周三回来煮，别加香菜。",
+    "warmth_tag": "future_self_care"
+  },
+  "beats": [
+    {
+      "beat_id": "v05_01",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "silence_action",
+      "silence_beat": true,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "",
+      "thought_text": "",
+      "action_hint": "走进厨房角落，冰箱压缩机低声嗡鸣，雨点敲在油烟机止逆阀上。",
+      "sfx_cue": "sfx_fridge_hum_rain_vent",
+      "pause_sec": 3.0,
+      "next_beat": "v05_02"
+    },
+    {
+      "beat_id": "v05_02",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "thought",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "00:18。",
+      "thought_text": "客厅那盏落地灯还亮着。",
+      "action_hint": "看了一眼灶台上的电子表。",
+      "sfx_cue": null,
+      "pause_sec": 1.8,
+      "next_beat": "v05_03"
+    },
+    {
+      "beat_id": "v05_03",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "narration_prop",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "壶底还剩半壶凉水。",
+      "thought_text": "早上出门前烧过一次，早凉透了。",
+      "action_hint": "拎起不锈钢电水壶晃了晃。",
+      "sfx_cue": "sfx_kettle_water_slosh",
+      "pause_sec": 2.0,
+      "next_beat": "v05_04"
+    },
+    {
+      "beat_id": "v05_04",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "choice",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "这壶水怎么烧？",
+      "thought_text": "",
+      "action_hint": "手停在水龙头和壶盖之间。",
+      "sfx_cue": null,
+      "pause_sec": 1.5,
+      "choices": [
+        {
+          "choice_id": "v05_c1_fresh",
+          "text": "换半壶新水",
+          "next_beat": "v05_05",
+          "set_flag": "v05_fresh_water"
+        },
+        {
+          "choice_id": "v05_c1_direct",
+          "text": "直接按下去",
+          "next_beat": "v05_05",
+          "set_flag": "v05_boil_direct"
+        },
+        {
+          "choice_id": "v05_c1_wait",
+          "text": "先站一会儿",
+          "next_beat": "v05_05",
+          "set_flag": "v05_quiet_pause_1"
+        }
+      ]
+    },
+    {
+      "beat_id": "v05_05",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "silence_action",
+      "silence_beat": true,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "",
+      "thought_text": "",
+      "action_hint": "按下烧水键，橘色指示灯亮起，底座发出微弱的电流声。",
+      "sfx_cue": "sfx_kettle_switch_click",
+      "pause_sec": 2.8,
+      "next_beat": "v05_06"
+    },
+    {
+      "beat_id": "v05_06",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "thought",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "刀背拍两下就行。",
+      "thought_text": "冰箱门边还卡着半块老姜。",
+      "action_hint": "拉开冰箱冷藏室门格，拿出一块表皮干皱的老姜。",
+      "sfx_cue": "sfx_fridge_door_open",
+      "pause_sec": 2.0,
+      "next_beat": "v05_07"
+    },
+    {
+      "beat_id": "v05_07",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "choice",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "姜放多少？",
+      "thought_text": "",
+      "action_hint": "厚陶瓷马克杯就摆在菜板旁边。",
+      "sfx_cue": null,
+      "pause_sec": 1.5,
+      "choices": [
+        {
+          "choice_id": "v05_c2_slice",
+          "text": "切两片扔杯里",
+          "next_beat": "v05_08",
+          "set_flag": "v05_ginger_sliced"
+        },
+        {
+          "choice_id": "v05_c2_smash",
+          "text": "拍扁一块放进去",
+          "next_beat": "v05_08",
+          "set_flag": "v05_ginger_smashed"
+        },
+        {
+          "choice_id": "v05_c2_skip",
+          "text": "今天不放姜了",
+          "next_beat": "v05_08",
+          "set_flag": "v05_plain_hot_water"
+        }
+      ]
+    },
+    {
+      "beat_id": "v05_08",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "memory_voice",
+      "silence_beat": false,
+      "speaker": "热粥铺阿珍",
+      "voice_key": "anchor_azhen",
+      "subtitle": "水滚了再冲，别闷太久。",
+      "thought_text": "想起上次在粥铺躲雨，她顺手递过姜茶时说过。",
+      "action_hint": "把切好的姜放进杯底，或者把姜放回保鲜袋。",
+      "sfx_cue": null,
+      "pause_sec": 2.4,
+      "next_beat": "v05_09"
+    },
+    {
+      "beat_id": "v05_09",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "silence_action",
+      "silence_beat": true,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "",
+      "thought_text": "",
+      "action_hint": "水壶里开始嘶嘶作响，白气从壶嘴一点点冒出来。",
+      "sfx_cue": "sfx_kettle_simmer_boil",
+      "pause_sec": 3.5,
+      "next_beat": "v05_10"
+    },
+    {
+      "beat_id": "v05_10",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "narration_prop",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "水开了。",
+      "thought_text": "厨房顶灯把水汽照得发白。",
+      "action_hint": "开关啪地弹起，橘色灯灭了。",
+      "sfx_cue": "sfx_kettle_pop_off",
+      "pause_sec": 2.0,
+      "next_beat": "v05_11"
+    },
+    {
+      "beat_id": "v05_11",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "thought",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "杯壁烫手。",
+      "thought_text": "顺手扯了一张厨房纸垫在杯底。",
+      "action_hint": "热水倒进马克杯，热气往上扑，眼镜片起了一层薄雾。",
+      "sfx_cue": "sfx_pour_hot_water",
+      "pause_sec": 2.2,
+      "next_beat": "v05_12"
+    },
+    {
+      "beat_id": "v05_12",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "choice",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "这杯水先放着吗？",
+      "thought_text": "",
+      "action_hint": "杯口正冒着细热气。",
+      "sfx_cue": null,
+      "pause_sec": 1.5,
+      "choices": [
+        {
+          "choice_id": "v05_c3_sip",
+          "text": "吹两口先喝",
+          "next_beat": "v05_13",
+          "set_flag": "v05_sipped_hot"
+        },
+        {
+          "choice_id": "v05_c3_cool",
+          "text": "放台面上晾着",
+          "next_beat": "v05_13",
+          "set_flag": "v05_left_to_cool"
+        }
+      ]
+    },
+    {
+      "beat_id": "v05_13",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "silence_action",
+      "silence_beat": true,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "",
+      "thought_text": "",
+      "action_hint": "蹲下拉开冷冻室抽屉，一层冷白雾气贴着塑料盒边溢出来。",
+      "sfx_cue": "sfx_freezer_drawer_open",
+      "pause_sec": 2.8,
+      "next_beat": "v05_14"
+    },
+    {
+      "beat_id": "v05_14",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "narration_prop",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "袋口夹子掉在里头。",
+      "thought_text": "半袋菜肉小馄饨压在冰格下面，边角结了点霜。",
+      "action_hint": "把透明保鲜盒和那半袋馄饨一起拿到台面上。",
+      "sfx_cue": "sfx_plastic_bag_rustle",
+      "pause_sec": 2.2,
+      "next_beat": "v05_15"
+    },
+    {
+      "beat_id": "v05_15",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "choice",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "下周回来够吃吗？",
+      "thought_text": "",
+      "action_hint": "盒底铺了一张剪好的烘焙纸，防粘。",
+      "sfx_cue": null,
+      "pause_sec": 1.5,
+      "choices": [
+        {
+          "choice_id": "v05_c4_ten",
+          "text": "数十个装一盒",
+          "next_beat": "v05_16",
+          "set_flag": "v05_packed_ten"
+        },
+        {
+          "choice_id": "v05_c4_twelve",
+          "text": "多装两个凑一顿",
+          "next_beat": "v05_16",
+          "set_flag": "v05_packed_twelve"
+        },
+        {
+          "choice_id": "v05_c4_clip",
+          "text": "只把夹子夹紧",
+          "next_beat": "v05_16",
+          "set_flag": "v05_kept_in_bag"
+        }
+      ]
+    },
+    {
+      "beat_id": "v05_16",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "silence_action",
+      "silence_beat": true,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "",
+      "thought_text": "",
+      "action_hint": "一个个隔开摆平，指尖冻得有点发凉，盖子四边按紧。",
+      "sfx_cue": "sfx_tupperware_snap",
+      "pause_sec": 3.2,
+      "next_beat": "v05_17"
+    },
+    {
+      "beat_id": "v05_17",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "ambient_voice",
+      "silence_beat": false,
+      "speaker": "深夜电台主持",
+      "voice_key": "anchor_night_radio_host",
+      "subtitle": "明早仍有阵雨，出门带伞。",
+      "thought_text": "客厅里没关严的收音机正播到整点天气。",
+      "action_hint": "端起台面上的热杯子暖了暖手指。",
+      "sfx_cue": null,
+      "pause_sec": 2.5,
+      "next_beat": "v05_18"
+    },
+    {
+      "beat_id": "v05_18",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "choice",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "微波炉旁压着便利贴。",
+      "thought_text": "",
+      "action_hint": "圆珠笔就在茶杯垫旁边。",
+      "sfx_cue": null,
+      "pause_sec": 1.5,
+      "choices": [
+        {
+          "choice_id": "v05_c5_wednesday",
+          "text": "写周三回来煮",
+          "next_beat": "v05_19",
+          "set_flag": "v05_note_wednesday"
+        },
+        {
+          "choice_id": "v05_c5_nocilantro",
+          "text": "写句别加香菜",
+          "next_beat": "v05_19",
+          "set_flag": "v05_note_no_cilantro"
+        },
+        {
+          "choice_id": "v05_c5_blank",
+          "text": "不写了直接封盒",
+          "next_beat": "v05_19",
+          "set_flag": "v05_note_skipped"
+        }
+      ]
+    },
+    {
+      "beat_id": "v05_19",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "narration_prop",
+      "silence_beat": false,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "冷冻室门吸合上了。",
+      "thought_text": "保鲜盒推进最上层，拿出来不用翻找。",
+      "action_hint": "关好冰箱门，橡皮条发出轻闷的一声吸附。",
+      "sfx_cue": "sfx_fridge_door_close",
+      "pause_sec": 2.2,
+      "next_beat": "v05_20"
+    },
+    {
+      "beat_id": "v05_20",
+      "scene_id": "scene_08_midnight_kitchen_corner",
+      "beat_type": "silence_action",
+      "silence_beat": true,
+      "speaker": "",
+      "voice_key": null,
+      "subtitle": "",
+      "thought_text": "",
+      "action_hint": "关掉厨房顶灯，端着温热的水杯退回客厅，只留一盏落地灯。",
+      "sfx_cue": "sfx_light_switch_off",
+      "pause_sec": 3.5,
+      "grants_memento": "memento_wonton_freezer_box_note",
+      "next_beat": null
+    }
+  ]
+}

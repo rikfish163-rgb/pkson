@@ -1,0 +1,493 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "wechat_neighbors_community",
+  "pack_title": "老楼邻里与街坊",
+  "family_boundary_safe": true,
+  "threads": [
+    {
+      "thread_id": "thread_chen_apo",
+      "contact_id": "chen_apo",
+      "contact_name": "陈阿婆",
+      "is_group": false,
+      "avatar_tag": "chen_apo",
+      "route_ref": "chen",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 2,
+      "last_preview": "[语音] 保温桶先放你那儿",
+      "turns": [
+        {
+          "turn_id": "chen_t01",
+          "sender": "contact",
+          "speaker_id": "chen_apo",
+          "speaker_name": "陈阿婆",
+          "kind": "text",
+          "text": "楼下买菜顺手多拿了一头蒜。",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "chen_t02",
+          "sender": "contact",
+          "speaker_id": "chen_apo",
+          "speaker_name": "陈阿婆",
+          "kind": "voice",
+          "v10_voice_line_id": "a2_chen_garlic",
+          "voice_res_path": "res://assets/audio/voices/lines/a2_chen_garlic.ogg",
+          "transcript": "帮我看看这袋蒜，坏了就扔。",
+          "duration_sec": 3.66,
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "chen_t03",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "看着都挺干爽，没坏。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "chen_t04",
+          "sender": "contact",
+          "speaker_id": "chen_apo",
+          "speaker_name": "陈阿婆",
+          "kind": "text",
+          "text": "那就行，你留几瓣炒青菜。",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "chen_t05",
+          "sender": "contact",
+          "speaker_id": "chen_apo",
+          "speaker_name": "陈阿婆",
+          "kind": "text",
+          "text": "刚炖了排骨汤，给你盛了点。",
+          "typing_delay_sec": 1.3
+        },
+        {
+          "turn_id": "chen_t06",
+          "sender": "contact",
+          "speaker_id": "chen_apo",
+          "speaker_name": "陈阿婆",
+          "kind": "voice",
+          "v10_voice_line_id": "a3_vo_chen",
+          "voice_res_path": "res://assets/audio/voices/lines/a3_vo_chen.ogg",
+          "transcript": "保温桶先放你那儿，别急着洗。",
+          "duration_sec": 6.18,
+          "typing_delay_sec": 1.4
+        },
+        {
+          "turn_id": "chen_t07",
+          "sender": "contact",
+          "speaker_id": "chen_apo",
+          "speaker_name": "陈阿婆",
+          "kind": "text",
+          "text": "我睡了，汤放凉了再放冰箱。",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "chen_t08",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "chen_c1_drink",
+              "label": "趁热喝两口",
+              "is_silent": false,
+              "reply_text": "刚喝了两口，还烫着呢。",
+              "consequence_note": "排骨汤的热气扑在眼镜上。",
+              "contact_followup": "好，明天空桶放门外就行。",
+              "sets_flag": "wechat_chen_replied"
+            },
+            {
+              "choice_id": "chen_c2_garlic",
+              "label": "明天还您桶",
+              "is_silent": false,
+              "reply_text": "谢谢阿婆，明早放您门边。",
+              "consequence_note": "你把保温桶盖子拧紧了一点。",
+              "contact_followup": "不急，我晨练回来拿。",
+              "sets_flag": "wechat_chen_replied"
+            },
+            {
+              "choice_id": "chen_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "怕吵醒阿婆，把手机扣在了桌边。",
+              "contact_followup": null,
+              "sets_flag": "wechat_chen_quiet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_azhen_porridge",
+      "contact_id": "azhen",
+      "contact_name": "热粥铺·阿珍",
+      "is_group": false,
+      "avatar_tag": "azhen",
+      "route_ref": "zhen",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 1,
+      "last_preview": "[语音] 门口那个馒头是甜的",
+      "turns": [
+        {
+          "turn_id": "zhen_t01",
+          "sender": "contact",
+          "speaker_id": "azhen",
+          "speaker_name": "阿珍",
+          "kind": "text",
+          "text": "今晚下雨，巷口这边收摊早。",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "zhen_t02",
+          "sender": "contact",
+          "speaker_id": "azhen",
+          "speaker_name": "阿珍",
+          "kind": "voice",
+          "v10_voice_line_id": "a2_azhen_porridge",
+          "voice_res_path": "res://assets/audio/voices/lines/a2_azhen_porridge.ogg",
+          "transcript": "粥还热着，你先把这碗喝完。",
+          "duration_sec": 3.63,
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "zhen_t03",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "刚到巷口，马上就到。",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "zhen_t04",
+          "sender": "contact",
+          "speaker_id": "azhen",
+          "speaker_name": "阿珍",
+          "kind": "text",
+          "text": "塑料凳擦干了，坐棚子里面。",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "zhen_t05",
+          "sender": "contact",
+          "speaker_id": "azhen",
+          "speaker_name": "阿珍",
+          "kind": "text",
+          "text": "打包袋顺手挂你门把手上了。",
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "zhen_t06",
+          "sender": "contact",
+          "speaker_id": "azhen",
+          "speaker_name": "阿珍",
+          "kind": "voice",
+          "v10_voice_line_id": "a3_vo_zhen",
+          "voice_res_path": "res://assets/audio/voices/lines/a3_vo_zhen.ogg",
+          "transcript": "门口那个馒头是甜的，不用回。",
+          "duration_sec": 6.68,
+          "typing_delay_sec": 1.3
+        },
+        {
+          "turn_id": "zhen_t07",
+          "sender": "contact",
+          "speaker_id": "azhen",
+          "speaker_name": "阿珍",
+          "kind": "text",
+          "text": "明天六点半开锅，想吃发我。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "zhen_t08",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "zhen_c1_sweet",
+              "label": "拿到了谢谢",
+              "is_silent": false,
+              "reply_text": "拿到了，袋子还是温的。",
+              "consequence_note": "塑料袋提手还带着一点灶台热气。",
+              "contact_followup": "趁软吃，凉了明早蒸一下。",
+              "sets_flag": "wechat_zhen_replied"
+            },
+            {
+              "choice_id": "zhen_c2_tomorrow",
+              "label": "明早留一碗",
+              "is_silent": false,
+              "reply_text": "明早帮我留一碗白粥吧。",
+              "consequence_note": "明早不用早起开火了。",
+              "contact_followup": "行，七点半前给你留着。",
+              "sets_flag": "wechat_zhen_reserved"
+            },
+            {
+              "choice_id": "zhen_c3_silent",
+              "label": "已读放着",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "按阿珍说的先不回，热馒头放在了碟子里。",
+              "contact_followup": null,
+              "sets_flag": "wechat_zhen_quiet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_zhoushu_upstairs",
+      "contact_id": "zhoushu",
+      "contact_name": "楼上周叔",
+      "is_group": false,
+      "avatar_tag": "zhoushu",
+      "route_ref": "zhou",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 1,
+      "last_preview": "[语音] 伞我擦干了，放你门边",
+      "turns": [
+        {
+          "turn_id": "zhou_t01",
+          "sender": "contact",
+          "speaker_id": "zhoushu",
+          "speaker_name": "周叔",
+          "kind": "text",
+          "text": "风大，你阳台晾衣杆收一下。",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "zhou_t02",
+          "sender": "contact",
+          "speaker_id": "zhoushu",
+          "speaker_name": "周叔",
+          "kind": "voice",
+          "v10_voice_line_id": "a2_zhou_balcony",
+          "voice_res_path": "res://assets/audio/voices/lines/a2_zhou_balcony.ogg",
+          "transcript": "衣架收进来了，雨大别站外面。",
+          "duration_sec": 3.38,
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "zhou_t03",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "收好了周叔，差点吹掉。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "zhou_t04",
+          "sender": "contact",
+          "speaker_id": "zhoushu",
+          "speaker_name": "周叔",
+          "kind": "text",
+          "text": "楼下那把伞你先拿去用。",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "zhou_t05",
+          "sender": "contact",
+          "speaker_id": "zhoushu",
+          "speaker_name": "周叔",
+          "kind": "voice",
+          "v10_voice_line_id": "p0_voice_laozhou",
+          "voice_res_path": "res://assets/audio/voices/lines/p0_voice_laozhou.ogg",
+          "transcript": "到了回我一声，不急，伞放门边。",
+          "duration_sec": 3.74,
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "zhou_t06",
+          "sender": "contact",
+          "speaker_id": "zhoushu",
+          "speaker_name": "周叔",
+          "kind": "voice",
+          "v10_voice_line_id": "a3_vo_zhou",
+          "voice_res_path": "res://assets/audio/voices/lines/a3_vo_zhou.ogg",
+          "transcript": "伞我擦干了，放你门边，不用还。",
+          "duration_sec": 4.70,
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "zhou_t07",
+          "sender": "contact",
+          "speaker_id": "zhoushu",
+          "speaker_name": "周叔",
+          "kind": "text",
+          "text": "明早台阶滑，下楼扶着栏杆。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "zhou_t08",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "zhou_c1_got_it",
+              "label": "收到谢谢周叔",
+              "is_silent": false,
+              "reply_text": "伞看见了，谢谢周叔。",
+              "consequence_note": "门外伞尖滴落的水声停了。",
+              "contact_followup": "嗯，早点休息。",
+              "sets_flag": "wechat_zhou_replied"
+            },
+            {
+              "choice_id": "zhou_c2_pipe",
+              "label": "水声还响吗",
+              "is_silent": false,
+              "reply_text": "您那边厨房下水管还响吗？",
+              "consequence_note": "屋里只剩雨敲阳台的闷响。",
+              "contact_followup": "通了，今天安生。",
+              "sets_flag": "wechat_zhou_replied"
+            },
+            {
+              "choice_id": "zhou_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "周叔习惯早睡，你只把门外的伞收进鞋柜。",
+              "contact_followup": null,
+              "sets_flag": "wechat_zhou_quiet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "thread_id": "thread_old_building_group",
+      "contact_id": "old_building_group",
+      "contact_name": "老楼物业/邻里群",
+      "is_group": true,
+      "avatar_tag": "group_old_building",
+      "route_ref": "community",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 3,
+      "last_preview": "物业老刘：二单元电闸刚推上",
+      "turns": [
+        {
+          "turn_id": "grp_t01",
+          "sender": "group_member",
+          "speaker_id": "property_liu",
+          "speaker_name": "物业老刘",
+          "kind": "text",
+          "text": "二单元刚才跳闸了，电工正赶来。",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "grp_t02",
+          "sender": "group_member",
+          "speaker_id": "cantonese_uncle",
+          "speaker_name": "粤语街坊阿叔",
+          "kind": "voice",
+          "v10_voice_line_id": "a2_cantonese_uncle",
+          "voice_res_path": "res://assets/audio/voices/lines/a2_cantonese_uncle.ogg",
+          "transcript": "落大雨啦，記得帶傘，慢慢行。",
+          "mandarin_gloss": "下大雨了，记得带伞，慢慢走。",
+          "duration_sec": 2.42,
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "grp_t03",
+          "sender": "group_member",
+          "speaker_id": "chen_apo",
+          "speaker_name": "陈阿婆",
+          "kind": "text",
+          "text": "一楼雨棚漏水，水桶我先接上了。",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "grp_t04",
+          "sender": "group_member",
+          "speaker_id": "cantonese_auntie",
+          "speaker_name": "粤语街坊阿婆",
+          "kind": "voice",
+          "v10_voice_line_id": "a3_vo_cantonese_auntie",
+          "voice_res_path": "res://assets/audio/voices/lines/a3_vo_cantonese_auntie.ogg",
+          "transcript": "樓梯燈我叫人睇過，你慢慢行。",
+          "mandarin_gloss": "楼道灯我让人看过，你慢慢走。",
+          "duration_sec": 6.64,
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "grp_t05",
+          "sender": "group_member",
+          "speaker_id": "property_liu",
+          "speaker_name": "物业老刘",
+          "kind": "text",
+          "text": "电闸合上了，空调先别全开。",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "grp_t06",
+          "sender": "group_member",
+          "speaker_id": "zhoushu",
+          "speaker_name": "楼上周叔",
+          "kind": "text",
+          "text": "雨棚积水我拿竹竿捅下来了。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "grp_t07",
+          "sender": "group_member",
+          "speaker_id": "property_liu",
+          "speaker_name": "物业老刘",
+          "kind": "text",
+          "text": "谢谢周叔，明早找人修棚布。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "grp_t08",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "grp_c1_thanks",
+              "label": "辛苦各位街坊",
+              "is_silent": false,
+              "reply_text": "刚来电了，辛苦老刘和周叔。",
+              "consequence_note": "群里接连冒出几个大拇指。",
+              "contact_followup": "不客气，大家夜里留神。",
+              "sets_flag": "wechat_group_replied"
+            },
+            {
+              "choice_id": "grp_c2_bucket",
+              "label": "我去倒一趟水",
+              "is_silent": false,
+              "reply_text": "一楼接水的桶满了我下楼倒。",
+              "consequence_note": "楼道声控灯啪地亮了起来。",
+              "contact_followup": "陈阿婆：不用，我刚倒过啦。",
+              "sets_flag": "wechat_group_helped"
+            },
+            {
+              "choice_id": "grp_c3_silent",
+              "label": "已读放着",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "关掉群消息免打扰，窗外雨棚没再滴答。",
+              "contact_followup": null,
+              "sets_flag": "wechat_group_muted"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

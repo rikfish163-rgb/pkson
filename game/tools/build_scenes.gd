@@ -48,6 +48,21 @@ const STAGE3_KEEPSAKE_EXPORTER_CANDIDATES: PackedStringArray = [
 	"res://scripts/ui/keepsake_card_exporter.gd",
 ]
 
+## v10.0 Director's Cut optional Node/Control modules (attached cleanly when present).
+const V10_FREE_ROAM_DIRECTOR: String = "res://scripts/v10/free_roam_director.gd"
+const V10_AUDIO_BRIDGE: String = "res://scripts/v10/v10_audio_bridge.gd"
+const V10_AMBIENT_EVENTS: String = "res://scripts/v10/ambient_micro_events.gd"
+const V10_CAMERA_RIG: String = "res://scripts/v10/v10_free_roam_camera_rig.gd"
+const V10_GESTURE_RIBBON: String = "res://scripts/v10/gesture_memory_ribbon.gd"
+const V10_GUIDANCE_OVERLAY: String = "res://scripts/v10/diegetic_guidance_overlay.gd"
+const V10_RICH_DIALOGUE: String = "res://scripts/v10/rich_dialogue_presenter.gd"
+const V10_CORNER_TRAY: String = "res://scripts/v10/free_roam_corner_tray.gd"
+const V10_WECHAT_PHONE: String = "res://scripts/v10/wechat_phone_panel.gd"
+const V10_RADIO_PANEL: String = "res://scripts/v10/late_night_radio_panel.gd"
+const V10_WORKBENCH_3D: String = "res://scripts/v10/keepsake_3d_workbench.gd"
+const V10_SCENE_MAP_DRAWER: String = "res://scripts/v10/v10_scene_map_drawer.gd"
+const V10_EPILOGUE_COMPOSER: String = "res://scripts/v10/v10_epilogue_letter_composer.gd"
+
 var _script_load_failed: bool = false
 
 
@@ -176,6 +191,7 @@ func _build_main_tree() -> Node:
 
 	_try_add_optional_node(scene_stage, "WindowWeatherRig", STAGE3_WINDOW_WEATHER_RIG_CANDIDATES, false)
 	_try_add_optional_node(scene_stage, "PropAnchorLayout", STAGE3_PROP_ANCHOR_CANDIDATES, false)
+	_try_add_optional_node(scene_stage, "V10FreeRoamCameraRig", PackedStringArray([V10_CAMERA_RIG]), false)
 
 	# 2. TactilePropController + CondensationPainter
 	var prop_controller: Node = Node.new()
@@ -192,10 +208,13 @@ func _build_main_tree() -> Node:
 		return null
 	prop_controller.add_child(condensation_painter)
 
-	# 3. Optional Stage 3 Core & Audio Director Nodes (direct children of Main)
+	# 3. Optional Stage 3 & v10 Core & Audio Director Nodes (direct children of Main)
 	_try_add_optional_node(main_node, "SceneTransitionBridge", PackedStringArray([STAGE3_SCENE_TRANSITION_BRIDGE]), false)
 	_try_add_optional_node(main_node, "FoleyAndAmbienceDirector", PackedStringArray([STAGE3_FOLEY_DIRECTOR]), false)
 	_try_add_optional_node(main_node, "ImplicitSignalTracker", STAGE3_IMPLICIT_TRACKER_CANDIDATES, false)
+	_try_add_optional_node(main_node, "FreeRoamDirector", PackedStringArray([V10_FREE_ROAM_DIRECTOR]), false)
+	_try_add_optional_node(main_node, "V10AudioBridge", PackedStringArray([V10_AUDIO_BRIDGE]), false)
+	_try_add_optional_node(main_node, "AmbientMicroEvents", PackedStringArray([V10_AMBIENT_EVENTS]), false)
 
 	# 4. CinemaHUD (CanvasLayer layer=30; attaches CinemaHUDCoordinator directly when CanvasLayer-based)
 	var cinema_hud: CanvasLayer = CanvasLayer.new()
@@ -273,6 +292,17 @@ func _build_main_tree() -> Node:
 	cinema_hud.add_child(finale_view)
 
 	_try_add_optional_node(cinema_hud, "KeepsakeCardExporter", STAGE3_KEEPSAKE_EXPORTER_CANDIDATES, false)
+
+	# 4b. v10.0 Director's Cut Autonomous Space, Drawers, 3D Workbench & Epilogue Composer
+	_try_add_optional_node(cinema_hud, "GestureMemoryRibbon", PackedStringArray([V10_GESTURE_RIBBON]), false)
+	_try_add_optional_node(cinema_hud, "DiegeticGuidanceOverlay", PackedStringArray([V10_GUIDANCE_OVERLAY]), false)
+	_try_add_optional_node(cinema_hud, "RichDialoguePresenter", PackedStringArray([V10_RICH_DIALOGUE]), false)
+	_try_add_optional_node(cinema_hud, "FreeRoamCornerTray", PackedStringArray([V10_CORNER_TRAY]), false)
+	_try_add_optional_node(cinema_hud, "WeChatPhonePanel", PackedStringArray([V10_WECHAT_PHONE]), false)
+	_try_add_optional_node(cinema_hud, "LateNightRadioPanel", PackedStringArray([V10_RADIO_PANEL]), false)
+	_try_add_optional_node(cinema_hud, "Keepsake3DWorkbench", PackedStringArray([V10_WORKBENCH_3D]), false)
+	_try_add_optional_node(cinema_hud, "V10SceneMapDrawer", PackedStringArray([V10_SCENE_MAP_DRAWER]), false)
+	_try_add_optional_node(cinema_hud, "V10EpilogueLetterComposer", PackedStringArray([V10_EPILOGUE_COMPOSER]), false)
 
 	var pause_menu: Control = _make_fullscreen_ui_control(
 		"QuietPauseMenu",

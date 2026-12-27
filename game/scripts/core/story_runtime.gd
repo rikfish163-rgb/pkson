@@ -14,6 +14,9 @@ signal beat_silence_started(beat_id: StringName, phase: StringName, duration_sec
 signal beat_silence_finished(beat_id: StringName, phase: StringName)
 signal prop_state_reverted(stage_id: StringName, prop_id: StringName)
 signal voice_note_requested(voice_note: Dictionary)
+signal free_roam_window_requested(scene_id: StringName)
+signal free_roam_window_entered(scene_id: String)
+signal free_roam_window_exited(scene_id: String)
 
 enum HoldPhase {
 	IDLE = 0,
@@ -22,11 +25,27 @@ enum HoldPhase {
 	ACTIVE_BEAT = 3,
 	POST_HOLD = 4,
 	AFTERTASTE_HOLD = 5,
+	FREE_ROAM = 6,
 }
 
 const STORY_DATA_DIR: String = "res://data/story"
+const V10_DATA_DIR: String = "res://data/v10"
 const VOICE_BINDINGS_PATH: String = "res://data/audio/story_voice_bindings.json"
 const HERO_LINES_MANIFEST_PATH: String = "res://data/audio/hero_lines_manifest.json"
+const V10_HERO_LINES_MANIFEST_PATH: String = "res://data/audio/v10_hero_lines_manifest.json"
+const V10_ROUTE_TO_ENDING_ID: Dictionary[String, String] = {
+	"chen": "ending_01_chen_warm_thermos",
+	"zhen": "ending_02_zhen_morning_bun",
+	"zhou": "ending_03_zhou_dry_umbrella",
+	"qiao": "ending_04_qiao_shared_bowl",
+	"gu": "ending_05_gu_quiet_walk",
+	"self": "ending_06_self_frozen_wontons",
+}
+const V10_BOUNDARY_ENDING_ID: String = "ending_07_boundary_protected_dawn"
+const V10_SILENCE_ENDING_ID: String = "ending_08_pure_silence_keepsake"
+const V10_FREE_ROAM_EVENTS: Array[StringName] = [
+	&"P0_STORE", &"A1_HOT_MEAL", &"A2_HANDS", &"act3_being_loved", &"act4_love_others",
+]
 const BEAT_FILES: PackedStringArray = [
 	"beats_prologue.json",
 	"beats_act1.json",
@@ -50,6 +69,13 @@ var _routes_meta: Dictionary[StringName, Dictionary] = {}
 var _strings: Dictionary[StringName, String] = {}
 var _voice_notes: Dictionary[StringName, Dictionary] = {}
 var _voice_bindings: Dictionary[String, Dictionary] = {}
+var _v10_registry: V10ContentRegistry = null
+var _v10_epilogues: Dictionary[String, Dictionary] = {}
+var _v10_interludes: Dictionary[String, Dictionary] = {}
+var _v10_loaded: bool = false
+var _in_free_roam_window: bool = false
+var _free_roam_scene_id: String = ""
+var _paused_hold_was_processing: bool = false
 
 var _current_event: SceneEventDef = null
 var _playable_beats: Array[DialogueBeat] = []
@@ -79,6 +105,7 @@ func _ready() -> void:
 	if not _configured_externally:
 		load_voice_bindings()
 		load_story_bundle(STORY_DATA_DIR)
+		load_v10_content(V10_DATA_DIR)
 
 
 func _exit_tree() -> void:
@@ -94,7 +121,7 @@ func _process(delta: float) -> void:
 
 ## Deterministic hold advancement (called by _process and directly by headless tests).
 func step_holds(delta_sec: float) -> void:
-	if _phase == HoldPhase.IDLE or _phase == HoldPhase.ACTIVE_BEAT:
+	if not is_in_silence_hold():
 		return
 	if delta_sec < 0.0:
 		return
@@ -117,7 +144,7 @@ func step_holds(delta_sec: float) -> void:
 		HoldPhase.POST_HOLD:
 			_advance_after_post_hold()
 		HoldPhase.AFTERTASTE_HOLD:
-			_transition_after_event()
+			_open_free_roam_or_transition()
 
 
 func configure(manifest: StoryManifest, store: WarmthLedger) -> void:
@@ -240,7 +267,7 @@ func submit_choice(choice_id: StringName) -> void:
 
 
 func submit_prop_action(action_id: StringName) -> void:
-	if _current_event == null or action_id == &"":
+	if _current_event == null or action_id == &"" or _phase == HoldPhase.FREE_ROAM:
 		return
 	if _completed_event_actions.has(action_id):
 		return
@@ -281,7 +308,7 @@ func submit_voice_response(beat_id: StringName) -> void:
 
 
 func submit_voice_note_completed(cue_id: StringName, listen_state: StringName = &"finished") -> void:
-	if _current_event == null:
+	if _current_event == null or _phase == HoldPhase.FREE_ROAM:
 		return
 	match listen_state:
 		&"finished":
@@ -307,6 +334,9 @@ func submit_voice_note_completed(cue_id: StringName, listen_state: StringName = 
 func advance_beat() -> void:
 	if _current_event == null:
 		return
+	if _phase == HoldPhase.FREE_ROAM and not _in_free_roam_window:
+		_transition_after_event()
+		return
 	if _phase != HoldPhase.ACTIVE_BEAT:
 		return
 	if _current_beat == null:
@@ -323,13 +353,13 @@ func finish_current_event() -> void:
 		return
 	if not _can_finish_event(_current_event):
 		return
-	if _phase == HoldPhase.AFTERTASTE_HOLD:
+	if _phase == HoldPhase.AFTERTASTE_HOLD or _phase == HoldPhase.FREE_ROAM:
 		return
 	var hold: float = 0.0 if _instant_holds_for_tests else maxf(0.0, _current_event.aftertaste_hold_sec)
 	if hold > 0.0:
 		_begin_hold(HoldPhase.AFTERTASTE_HOLD, &"aftertaste", hold, _current_event.event_id)
 	else:
-		_transition_after_event()
+		_open_free_roam_or_transition()
 
 
 func delete_moment(moment_id: StringName) -> void:
@@ -369,6 +399,9 @@ func prepare_shutdown() -> void:
 	_phase = HoldPhase.IDLE
 	_hold_remaining_sec = 0.0
 	_active_hold_phase_name = &""
+	_in_free_roam_window = false
+	_free_roam_scene_id = ""
+	_paused_hold_was_processing = false
 	set_process(false)
 	if _state != null and _state.current_event_id != &"":
 		_store.save_state(_state)
@@ -389,6 +422,15 @@ func _release_cached_resources() -> void:
 	_strings.clear()
 	_voice_notes.clear()
 	_voice_bindings.clear()
+	_v10_epilogues.clear()
+	_v10_interludes.clear()
+	_v10_loaded = false
+	if _v10_registry != null:
+		_v10_registry.clear()
+		_v10_registry = null
+	_in_free_roam_window = false
+	_free_roam_scene_id = ""
+	_paused_hold_was_processing = false
 	_completed_event_actions.clear()
 	_resolved_choice_beats.clear()
 	_resolved_voice_beats.clear()
@@ -398,11 +440,298 @@ func _release_cached_resources() -> void:
 	_state = null
 
 
+## Loads v10 modular content via V10ContentRegistry plus 8 epilogue bundles and quiet interludes.
+func load_v10_content(base_dir: String = V10_DATA_DIR) -> Dictionary:
+	var target_dir: String = base_dir.strip_edges()
+	if target_dir.is_empty():
+		target_dir = V10_DATA_DIR
+	if _v10_registry == null:
+		_v10_registry = V10ContentRegistry.new(target_dir)
+	else:
+		_v10_registry.set_base_dir(target_dir)
+	var summary: Dictionary = _v10_registry.load_all()
+	_load_v10_epilogues_from_dir(target_dir.path_join("epilogue"))
+	_load_v10_interludes_from_dir(target_dir.path_join("interludes"))
+	_v10_loaded = true
+	summary["epilogues_count"] = _v10_epilogues.size()
+	summary["interludes_count"] = _v10_interludes.size()
+	return summary
+
+
+func get_v10_registry() -> V10ContentRegistry:
+	_ensure_v10_loaded()
+	return _v10_registry
+
+
+func enter_free_roam_window(scene_id: String) -> void:
+	var target_scene: String = scene_id.strip_edges()
+	if target_scene.is_empty() and _current_event != null:
+		target_scene = String(_current_event.stage_id)
+	if not _in_free_roam_window:
+		_paused_hold_was_processing = is_processing()
+		set_process(false)
+	_in_free_roam_window = true
+	_free_roam_scene_id = target_scene
+	free_roam_window_entered.emit(_free_roam_scene_id)
+
+
+func exit_free_roam_window() -> void:
+	if not _in_free_roam_window:
+		return
+	var exited_scene: String = _free_roam_scene_id
+	_in_free_roam_window = false
+	_free_roam_scene_id = ""
+	var resume_hold: bool = _paused_hold_was_processing and is_in_silence_hold() and _hold_remaining_sec > 0.0
+	_paused_hold_was_processing = false
+	if resume_hold:
+		set_process(true)
+	free_roam_window_exited.emit(exited_scene)
+
+
+func is_in_free_roam_window() -> bool:
+	return _in_free_roam_window
+
+
+func get_free_roam_scene_id() -> String:
+	return _free_roam_scene_id
+
+
+func get_v10_route_callbacks(prop_id: String = "") -> Array[Dictionary]:
+	_ensure_v10_loaded()
+	if _v10_registry == null:
+		return []
+	var route_str: String = String(active_route())
+	var locked: bool = is_family_boundary_locked()
+	var raw_list: Array[Dictionary] = _v10_registry.get_callbacks_for(route_str, prop_id, locked)
+	if not locked:
+		return raw_list
+	var filtered: Array[Dictionary] = []
+	for entry: Dictionary in raw_list:
+		if _is_v10_entry_allowed_under_lock(entry):
+			filtered.append(entry)
+	return filtered
+
+
+func get_v10_vignettes(scene_id: String = "") -> Array[Dictionary]:
+	_ensure_v10_loaded()
+	if _v10_registry == null:
+		return []
+	var locked: bool = is_family_boundary_locked()
+	var target_scene: String = scene_id.strip_edges()
+	var raw_list: Array[Dictionary] = (
+		_v10_registry.get_vignettes(locked)
+		if target_scene.is_empty()
+		else _v10_registry.get_vignettes_for_scene(target_scene, locked)
+	)
+	if not locked:
+		return raw_list
+	var filtered: Array[Dictionary] = []
+	for entry: Dictionary in raw_list:
+		if _is_v10_entry_allowed_under_lock(entry):
+			filtered.append(entry)
+	return filtered
+
+
+func get_v10_interlude(route_id: String = "") -> Dictionary:
+	_ensure_v10_loaded()
+	var target_route: String = route_id.strip_edges().to_lower()
+	if target_route.is_empty():
+		target_route = String(active_route()).to_lower()
+	var locked: bool = is_family_boundary_locked()
+	var chosen: Dictionary = {}
+	if _v10_interludes.has(target_route):
+		chosen = _v10_interludes[target_route]
+	elif _v10_registry != null and _v10_registry.has_method("get_interlude"):
+		var reg_raw: Variant = _v10_registry.call("get_interlude", target_route, locked)
+		if reg_raw is Dictionary:
+			chosen = reg_raw as Dictionary
+	if chosen.is_empty():
+		return {}
+	if locked and not _is_v10_entry_allowed_under_lock(chosen):
+		if _v10_interludes.has("self"):
+			chosen = _v10_interludes["self"]
+		else:
+			return {}
+	return _sanitize_v10_bundle_for_lock(chosen.duplicate(true), locked)
+
+
+func get_v10_expanded_route(route_id: String = "") -> Dictionary:
+	_ensure_v10_loaded()
+	if _v10_registry == null:
+		return {}
+	var target_route: String = route_id.strip_edges().to_lower()
+	if target_route.is_empty():
+		target_route = String(active_route()).to_lower()
+	var doc: Dictionary = _v10_registry.get_expanded_route(target_route)
+	if doc.is_empty():
+		return {}
+	return _sanitize_v10_bundle_for_lock(doc, is_family_boundary_locked())
+
+
+func get_v10_epilogue_bundle(ending_id: String = "") -> Dictionary:
+	_ensure_v10_loaded()
+	var locked: bool = is_family_boundary_locked()
+	var requested: String = ending_id.strip_edges()
+	var chosen: Dictionary = {}
+
+	if not requested.is_empty() and _v10_epilogues.has(requested):
+		var direct: Dictionary = _v10_epilogues[requested]
+		if not locked or _is_v10_entry_allowed_under_lock(direct):
+			chosen = direct
+
+	if chosen.is_empty():
+		var target_id: String = _resolve_v10_ending_id(locked)
+		if _v10_epilogues.has(target_id):
+			chosen = _v10_epilogues[target_id]
+
+	if chosen.is_empty():
+		var route_str: String = String(active_route()).to_lower()
+		for k: String in _v10_epilogues.keys():
+			var cand: Dictionary = _v10_epilogues[k]
+			if locked and not _is_v10_entry_allowed_under_lock(cand):
+				continue
+			if String(cand.get("route_id", "")).to_lower() == route_str:
+				chosen = cand
+				break
+
+	if chosen.is_empty():
+		for k: String in _v10_epilogues.keys():
+			var fallback_cand: Dictionary = _v10_epilogues[k]
+			if not locked or _is_v10_entry_allowed_under_lock(fallback_cand):
+				chosen = fallback_cand
+				break
+
+	if chosen.is_empty():
+		return {}
+	return _sanitize_v10_bundle_for_lock(chosen.duplicate(true), locked)
+
+
+func get_v10_all_epilogue_bundles() -> Array[Dictionary]:
+	_ensure_v10_loaded()
+	var locked: bool = is_family_boundary_locked()
+	var keys: PackedStringArray = PackedStringArray()
+	for k: String in _v10_epilogues.keys():
+		keys.append(k)
+	keys.sort()
+	var out: Array[Dictionary] = []
+	for k: String in keys:
+		var cand: Dictionary = _v10_epilogues[k]
+		if locked and not _is_v10_entry_allowed_under_lock(cand):
+			continue
+		out.append(_sanitize_v10_bundle_for_lock(cand.duplicate(true), locked))
+	return out
+
+
+func _ensure_v10_loaded() -> void:
+	if _v10_loaded and _v10_registry != null:
+		return
+	load_v10_content(V10_DATA_DIR)
+
+
+func _resolve_v10_ending_id(locked: bool) -> String:
+	if locked:
+		return V10_BOUNDARY_ENDING_ID
+	if _state != null and _state.profile != null:
+		if _state.profile.has_flag(&"pure_silence_run") or _state.completed_exit_id == &"EXIT_QUIET_KEEP":
+			return V10_SILENCE_ENDING_ID
+	var route_str: String = String(active_route()).to_lower()
+	if V10_ROUTE_TO_ENDING_ID.has(route_str):
+		return V10_ROUTE_TO_ENDING_ID[route_str]
+	return V10_ROUTE_TO_ENDING_ID["self"]
+
+
+func _load_v10_epilogues_from_dir(dir_path: String) -> void:
+	_v10_epilogues.clear()
+	for path: String in _list_dir_json_paths(dir_path):
+		var raw: Variant = _read_json_file(path)
+		if raw is Dictionary:
+			var doc: Dictionary = raw as Dictionary
+			var eid: String = String(doc.get("ending_id", path.get_file().get_basename())).strip_edges()
+			if not eid.is_empty():
+				_v10_epilogues[eid] = doc
+
+
+func _load_v10_interludes_from_dir(dir_path: String) -> void:
+	_v10_interludes.clear()
+	for path: String in _list_dir_json_paths(dir_path):
+		var raw: Variant = _read_json_file(path)
+		if raw is Dictionary:
+			var doc: Dictionary = raw as Dictionary
+			var rid: String = String(doc.get("route_id", "")).strip_edges().to_lower()
+			var iid: String = String(doc.get("interlude_id", path.get_file().get_basename())).strip_edges().to_lower()
+			if not rid.is_empty():
+				_v10_interludes[rid] = doc
+			if not iid.is_empty():
+				_v10_interludes[iid] = doc
+
+
+func _list_dir_json_paths(dir_path: String) -> PackedStringArray:
+	var out: PackedStringArray = PackedStringArray()
+	if dir_path.is_empty() or not DirAccess.dir_exists_absolute(dir_path):
+		return out
+	var dir: DirAccess = DirAccess.open(dir_path)
+	if dir == null:
+		return out
+	if dir.list_dir_begin() != OK:
+		return out
+	while true:
+		var fname: String = dir.get_next()
+		if fname.is_empty():
+			break
+		if fname.begins_with(".") or dir.current_is_dir():
+			continue
+		if fname.ends_with(".json"):
+			out.append(dir_path.path_join(fname))
+	dir.list_dir_end()
+	out.sort()
+	return out
+
+
+func _is_v10_entry_allowed_under_lock(entry: Dictionary) -> bool:
+	if entry.has("family_boundary_safe") and entry["family_boundary_safe"] is bool:
+		if not bool(entry["family_boundary_safe"]):
+			return false
+	if entry.has("boundary_safe") and entry["boundary_safe"] is bool:
+		if not bool(entry["boundary_safe"]):
+			return false
+	if bool(entry.get("is_family_reconcile_prompt", false)):
+		return false
+	if _router != null and _state != null and _state.profile != null:
+		for key_name: String in ["speaker_voice_key", "character_voice_key", "voice_key"]:
+			var raw_v: Variant = entry.get(key_name, null)
+			if raw_v is String and not (raw_v as String).is_empty():
+				if not _router.is_voice_key_allowed(StringName(raw_v as String), _state.profile):
+					return false
+	return true
+
+
+func _sanitize_v10_bundle_for_lock(doc: Dictionary, locked: bool) -> Dictionary:
+	if not locked:
+		return doc
+	for arr_key: String in ["beats", "letter_templates", "gesture_ribbon_reflections", "golden_ribbon_reflections"]:
+		var raw_arr: Variant = doc.get(arr_key, null)
+		if raw_arr is Array:
+			var kept: Array = []
+			for item: Variant in (raw_arr as Array):
+				if item is Dictionary:
+					var item_d: Dictionary = item as Dictionary
+					if not _is_v10_entry_allowed_under_lock(item_d):
+						continue
+					if item_d.has("boundary_alt_text") and not String(item_d["boundary_alt_text"]).is_empty():
+						item_d["subtitle"] = String(item_d["boundary_alt_text"])
+						if item_d.has("line_text"):
+							item_d["line_text"] = String(item_d["boundary_alt_text"])
+				kept.append(item)
+			doc[arr_key] = kept
+	return doc
+
+
 ## Loads real multi-age voice OGG bindings from hero_lines_manifest.json and
 ## story_voice_bindings.json (when present) so every beat resolves a real packaged OGG.
 func load_voice_bindings(
 	bindings_path: String = VOICE_BINDINGS_PATH,
-	hero_manifest_path: String = HERO_LINES_MANIFEST_PATH
+	hero_manifest_path: String = HERO_LINES_MANIFEST_PATH,
+	replacement_manifest_path: String = V10_HERO_LINES_MANIFEST_PATH
 ) -> int:
 	_voice_bindings.clear()
 	var count: int = 0
@@ -412,6 +741,15 @@ func load_voice_bindings(
 	var bind_raw: Variant = _read_json_file(bindings_path)
 	if bind_raw is Dictionary:
 		count += _ingest_voice_binding_doc(bind_raw as Dictionary)
+	var replacements: Variant = _read_json_file(replacement_manifest_path)
+	if replacements is Dictionary:
+		for entry: Dictionary in replacements.get("voices", []):
+			if entry.get("category") == "secondary_beat_replacement":
+				var cue_key: String = String(entry["script_cue_id"]).to_lower()
+				if _voice_bindings.has(cue_key):
+					_voice_bindings[cue_key] = entry
+					var beat_key: String = String(entry["target_beat_id"]).to_lower()
+					_voice_bindings[beat_key] = entry
 	return count
 
 
@@ -624,7 +962,11 @@ func _activate_current_beat() -> void:
 	if _current_beat.has_meta(&"voice_note"):
 		var vn_raw: Variant = _current_beat.get_meta(&"voice_note")
 		if vn_raw is Dictionary and not (vn_raw as Dictionary).is_empty():
-			voice_note_requested.emit((vn_raw as Dictionary).duplicate(true))
+			var note: Dictionary = vn_raw.duplicate(true)
+			var replacement: Dictionary = resolve_voice_binding(StringName(note.get("cue_id", "")), _current_beat.beat_id)
+			if replacement.get("category") == "secondary_beat_replacement":
+				note["duration_sec"] = replacement["duration_sec"]
+			voice_note_requested.emit(note)
 		elif vn_raw is String and not (vn_raw as String).is_empty():
 			var vn_def: Dictionary = get_voice_note_def(StringName(vn_raw as String))
 			if not vn_def.is_empty():
@@ -669,6 +1011,16 @@ func _advance_after_post_hold() -> void:
 			return
 
 	_begin_beat_at_index(_current_beat_index + 1)
+
+
+func _open_free_roam_or_transition() -> void:
+	if _state.run_mode == NarrativeTypes.RunMode.FULL_RUN \
+			and _current_event.event_id in V10_FREE_ROAM_EVENTS \
+			and free_roam_window_requested.has_connections():
+		_phase = HoldPhase.FREE_ROAM
+		free_roam_window_requested.emit(_current_event.stage_id)
+		return
+	_transition_after_event()
 
 
 func _transition_after_event() -> void:
@@ -882,6 +1234,9 @@ func _reset_runtime_cursors() -> void:
 	_phase = HoldPhase.IDLE
 	_hold_remaining_sec = 0.0
 	_active_hold_phase_name = &""
+	_in_free_roam_window = false
+	_free_roam_scene_id = ""
+	_paused_hold_was_processing = false
 	set_process(false)
 
 

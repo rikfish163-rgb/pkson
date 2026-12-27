@@ -1,0 +1,660 @@
+{
+  "schema": "pkson.v10.wechat_moments.v1",
+  "pack_id": "wechat_moments_feed",
+  "pack_title": "朋友圈",
+  "family_boundary_safe": true,
+  "posts": [
+    {
+      "post_id": "moment_01",
+      "author_id": "azhen",
+      "author_name": "阿珍",
+      "avatar_tag": "azhen",
+      "route_ref": "neighborhood",
+      "time_label": "18分钟前",
+      "location": "巷口热粥铺",
+      "caption": "新蒸的萝卜糕切厚了点，边角有点焦，我自己先吃了两块。",
+      "photo_tag": "photo_radish_cake_pan",
+      "photo_alt": "铁盘里煎得微焦的萝卜糕",
+      "likes_preview": [
+        "陈阿婆",
+        "周叔",
+        "彭哥"
+      ],
+      "comments": [
+        {
+          "author_name": "陈阿婆",
+          "text": "焦边才香，明早留两块给我。"
+        },
+        {
+          "author_name": "阿珍",
+          "text": "留着呢，八点半前过来还热。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "红心亮了一下，屏幕还是暖的。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "明天路过巷口，应该能闻到香味。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_02",
+      "author_id": "guning",
+      "author_name": "顾宁",
+      "avatar_tag": "guning",
+      "route_ref": "gu",
+      "time_label": "42分钟前",
+      "location": "老槐树公交站",
+      "caption": "下班赶上这班车，前面大叔拎的韭菜盒子一路都在香。",
+      "photo_tag": "photo_bus_window_dusk",
+      "photo_alt": "晚高峰公交窗外的路灯影子",
+      "likes_preview": [
+        "乔乔",
+        "彭哥"
+      ],
+      "comments": [
+        {
+          "author_name": "彭哥",
+          "text": "听着我都饿了，赶紧找地方吃饭。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "点完赞，肚子也跟着叫了一声。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "你把屏幕往下滑，车窗外刚好过站。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_03",
+      "author_id": "chen_apo",
+      "author_name": "陈阿婆",
+      "avatar_tag": "chen_apo",
+      "route_ref": "chen",
+      "time_label": "1小时前",
+      "location": "老楼三楼走廊",
+      "caption": "晒了两天的陈皮收进罐子里了，楼道里还是那个味道。",
+      "photo_tag": "photo_dried_tangerine_jar",
+      "photo_alt": "玻璃罐里装着晒干的陈皮",
+      "likes_preview": [
+        "阿珍",
+        "周叔",
+        "顾宁"
+      ],
+      "comments": [
+        {
+          "author_name": "周叔",
+          "text": "难怪刚上楼闻着这么清。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "好像隔着屏幕也闻到一点陈皮味。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "走廊灯亮着，阿婆应该刚进屋。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_04",
+      "author_id": "qiaoqiao",
+      "author_name": "乔乔",
+      "avatar_tag": "qiaoqiao",
+      "route_ref": "qiao",
+      "time_label": "2小时前",
+      "location": "",
+      "caption": "把阳台上那盆绿萝黄叶子剪了，看着利索不少。",
+      "photo_tag": "photo_balcony_pothos",
+      "photo_alt": "剪过枯叶的绿萝和一把小剪刀",
+      "likes_preview": [
+        "顾宁",
+        "陈阿婆"
+      ],
+      "comments": [
+        {
+          "author_name": "顾宁",
+          "text": "这盆养得真结实，我那盆都蔫了。"
+        },
+        {
+          "author_name": "乔乔",
+          "text": "少浇点水就行，别天天盯着。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "阳台上那盆小绿萝也该修修叶子了。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "拇指停了一秒，又继续往下看。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_05",
+      "author_id": "zhoushu",
+      "author_name": "周叔",
+      "avatar_tag": "zhoushu",
+      "route_ref": "neighborhood",
+      "time_label": "3小时前",
+      "location": "一楼车棚",
+      "caption": "三号楼门口那个感应灯修好了，晚上推车不用摸黑。",
+      "photo_tag": "photo_hallway_bulb",
+      "photo_alt": "楼道口刚换好的暖黄色灯泡",
+      "likes_preview": [
+        "陈阿婆",
+        "阿珍",
+        "彭哥",
+        "乔乔"
+      ],
+      "comments": [
+        {
+          "author_name": "彭哥",
+          "text": "辛苦周叔，昨晚还差点踢到台阶。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "想起昨晚下楼时确实亮堂多了。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "记下这件事，晚上出门不用带手电。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_06",
+      "author_id": "pengge",
+      "author_name": "彭哥",
+      "avatar_tag": "pengge",
+      "route_ref": "neighborhood",
+      "time_label": "4小时前",
+      "location": "自提柜旁",
+      "caption": "刚送完这片最后一单，去巷口喝碗热豆浆就收工。",
+      "photo_tag": "photo_scooter_helmets",
+      "photo_alt": "停在路灯下的电动车和头盔",
+      "likes_preview": [
+        "阿珍",
+        "周叔",
+        "顾宁"
+      ],
+      "comments": [
+        {
+          "author_name": "阿珍",
+          "text": "豆浆还在锅里温着，慢点骑。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "给忙碌收尾的人点了个赞。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "夜风凉，大家都快收工了。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_07",
+      "author_id": "college_friend",
+      "author_name": "大学同学",
+      "avatar_tag": "college_friend",
+      "route_ref": "self",
+      "time_label": "5小时前",
+      "location": "写字楼B座",
+      "caption": "改完第六版方案，出来发现楼下便利店关东煮还剩萝卜。",
+      "photo_tag": "photo_oden_cup",
+      "photo_alt": "纸杯里冒着热气的萝卜和汤",
+      "likes_preview": [
+        "顾宁",
+        "乔乔"
+      ],
+      "comments": [
+        {
+          "author_name": "顾宁",
+          "text": "能抢到萝卜已经算今天运气不错。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "同款加班夜宵，点个赞当打招呼。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "没急着评论，知道他现在只想先吃完。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_08",
+      "author_id": "guning",
+      "author_name": "顾宁",
+      "avatar_tag": "guning",
+      "route_ref": "gu",
+      "time_label": "昨天 23:10",
+      "location": "",
+      "caption": "洗完澡吹干头发，发现窗台上的橘子皮干得正好。",
+      "photo_tag": "photo_windowsill_peel",
+      "photo_alt": "夜灯下窗台小碟子里的橘子皮",
+      "likes_preview": [
+        "陈阿婆",
+        "乔乔"
+      ],
+      "comments": [
+        {
+          "author_name": "乔乔",
+          "text": "这颜色拍出来挺好看。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "夜里十一点的安静，点个赞就好。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "你把手机调暗了一格。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_09",
+      "author_id": "chen_apo",
+      "author_name": "陈阿婆",
+      "avatar_tag": "chen_apo",
+      "route_ref": "chen",
+      "time_label": "昨天 19:25",
+      "location": "菜场门口",
+      "caption": "今天青菜便宜，买了一大把，够炒两顿了。",
+      "photo_tag": "photo_fresh_greens_bag",
+      "photo_alt": "竹篮里水灵灵的小青菜",
+      "likes_preview": [
+        "阿珍",
+        "周叔",
+        "彭哥"
+      ],
+      "comments": [
+        {
+          "author_name": "阿珍",
+          "text": "看着真嫩，我也去买两把。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "阿婆的菜篮子总是满当当的。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "明天路过菜场也可以买一把。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_10",
+      "author_id": "qiaoqiao",
+      "author_name": "乔乔",
+      "avatar_tag": "qiaoqiao",
+      "route_ref": "qiao",
+      "time_label": "昨天 17:40",
+      "location": "儿童医院门口",
+      "caption": "等号的时候买了个热红薯，结果刚剥开就叫到号了。",
+      "photo_tag": "photo_sweet_potato_bag",
+      "photo_alt": "牛皮纸袋里包着一半的烤红薯",
+      "likes_preview": [
+        "阿珍",
+        "顾宁",
+        "陈阿婆"
+      ],
+      "comments": [
+        {
+          "author_name": "阿珍",
+          "text": "包严实点，一会儿出来还能吃。"
+        },
+        {
+          "author_name": "乔乔",
+          "text": "嗯，塞进包里暖手了。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "替她高兴没错过号，也惦记着那半块红薯。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "诊室门口总是忙忙碌碌的。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_11",
+      "author_id": "azhen",
+      "author_name": "阿珍",
+      "avatar_tag": "azhen",
+      "route_ref": "neighborhood",
+      "time_label": "昨天 14:12",
+      "location": "巷口热粥铺",
+      "caption": "下午没人，把不锈钢桶里里外外擦了一遍，能当镜子照。",
+      "photo_tag": "photo_clean_steel_pot",
+      "photo_alt": "擦得发亮的大号不锈钢粥桶",
+      "likes_preview": [
+        "周叔",
+        "陈阿婆"
+      ],
+      "comments": [
+        {
+          "author_name": "周叔",
+          "text": "阿珍这手艺，永远这么利索。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "隔着照片都觉得灶台干干净净。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "下午的粥铺，阳光照进来应该很亮。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_12",
+      "author_id": "zhoushu",
+      "author_name": "周叔",
+      "avatar_tag": "zhoushu",
+      "route_ref": "neighborhood",
+      "time_label": "昨天 08:30",
+      "location": "",
+      "caption": "谁家白色运动鞋昨晚被风吹到一楼花坛了，放门卫室桌上。",
+      "photo_tag": "photo_sneaker_bench",
+      "photo_alt": "门卫室木桌上的单只白色球鞋",
+      "likes_preview": [
+        "彭哥",
+        "陈阿婆"
+      ],
+      "comments": [
+        {
+          "author_name": "陈阿婆",
+          "text": "好像是四楼小伙子的，我去喊一声。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "老楼里丢了东西总能找回来。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "顺手看了眼自家阳台，衣架都挂稳了。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_13",
+      "author_id": "college_friend",
+      "author_name": "大学同学",
+      "avatar_tag": "college_friend",
+      "route_ref": "self",
+      "time_label": "前天 21:55",
+      "location": "地铁二号线",
+      "caption": "收拾旧书翻出大三的饭卡，里面居然还有十二块四。",
+      "photo_tag": "photo_old_campus_card",
+      "photo_alt": "泛黄的旧校园卡放在桌角",
+      "likes_preview": [
+        "顾宁"
+      ],
+      "comments": [
+        {
+          "author_name": "顾宁",
+          "text": "够在二食堂吃两顿黄焖鸡了。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "你也想起自己抽屉里好像还有一张旧卡。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "旧东西翻出来看一眼，又放回去了。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_14",
+      "author_id": "pengge",
+      "author_name": "彭哥",
+      "avatar_tag": "pengge",
+      "route_ref": "neighborhood",
+      "time_label": "前天 16:20",
+      "location": "老槐树下",
+      "caption": "下雨前抢着把快递全派完了，鞋边一点没湿，算赢一把。",
+      "photo_tag": "photo_dry_shoes_curb",
+      "photo_alt": "停在屋檐下的雨鞋和干燥的鞋面",
+      "likes_preview": [
+        "周叔",
+        "阿珍",
+        "顾宁"
+      ],
+      "comments": [
+        {
+          "author_name": "周叔",
+          "text": "今天这雨来得急，躲得漂亮。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "替他开心赶在雨点砸下来之前收工。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "听见窗外雨点正敲着玻璃。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_15",
+      "author_id": "chen_apo",
+      "author_name": "陈阿婆",
+      "avatar_tag": "chen_apo",
+      "route_ref": "chen",
+      "time_label": "前天 11:15",
+      "location": "老楼三楼",
+      "caption": "新买的粗瓷碗洗好了，中午煮一碗青菜面，汤宽宽的。",
+      "photo_tag": "photo_coarse_noodle_bowl",
+      "photo_alt": "冒热气的青菜清汤面在粗瓷碗里",
+      "likes_preview": [
+        "乔乔",
+        "阿珍",
+        "顾宁"
+      ],
+      "comments": [
+        {
+          "author_name": "乔乔",
+          "text": "阿婆这碗看着真踏实。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "简单的一碗面，看着却很有食欲。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "冰箱里好像还有半包挂面。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_16",
+      "author_id": "guning",
+      "author_name": "顾宁",
+      "avatar_tag": "guning",
+      "route_ref": "gu",
+      "time_label": "3天前",
+      "location": "",
+      "caption": "把相框里的旧照片擦了擦，背面的日期都快看不清了。",
+      "photo_tag": "photo_sunset_frame",
+      "photo_alt": "木头相框边角和微微泛黄的照片",
+      "likes_preview": [
+        "乔乔",
+        "陈阿婆"
+      ],
+      "comments": [
+        {
+          "author_name": "陈阿婆",
+          "text": "老照片放框里不容易受潮。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "旧照片上的日落，现在看还是那个颜色。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "有些日子不用记在日历上也还在。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_17",
+      "author_id": "qiaoqiao",
+      "author_name": "乔乔",
+      "avatar_tag": "qiaoqiao",
+      "route_ref": "qiao",
+      "time_label": "3天前",
+      "location": "菜场拐角",
+      "caption": "给朋友寄的姜茶包终于打包好了，胶带缠了三圈。",
+      "photo_tag": "photo_parcel_box_tape",
+      "photo_alt": "贴着快递单、胶带缠得严实的纸箱",
+      "likes_preview": [
+        "顾宁",
+        "彭哥"
+      ],
+      "comments": [
+        {
+          "author_name": "彭哥",
+          "text": "这封箱标准，摔不坏。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "胶带撕拉响的声音好像就在耳边。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "想到自己也有一个快递还没取。"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "post_id": "moment_18",
+      "author_id": "azhen",
+      "author_name": "阿珍",
+      "avatar_tag": "azhen",
+      "route_ref": "neighborhood",
+      "time_label": "4天前",
+      "location": "巷口热粥铺",
+      "caption": "换了新灯泡，门口那块小黑板写粉笔字终于不反光了。",
+      "photo_tag": "photo_chalkboard_menu",
+      "photo_alt": "写着今日菜单的木框小黑板",
+      "likes_preview": [
+        "周叔",
+        "彭哥",
+        "陈阿婆",
+        "乔乔"
+      ],
+      "comments": [
+        {
+          "author_name": "周叔",
+          "text": "明早路过看看写了啥新花样。"
+        }
+      ],
+      "player_actions": [
+        {
+          "action_id": "like",
+          "label": "点赞",
+          "consequence_whisper": "暖黄灯光照着粉笔字，看着不刺眼。"
+        },
+        {
+          "action_id": "scroll_past",
+          "label": "静静划过",
+          "consequence_whisper": "划到底了，把手机锁屏放回桌边。"
+        }
+      ],
+      "family_boundary_safe": true
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "pkson.v10.atmosphere_choreography.v1",
+  "scene_id": "scene_08_midnight_kitchen_corner",
+  "display_title": "深夜小厨房",
+  "ambient_mood": "quiet_midnight_warmth",
+  "family_boundary_safe": true,
+  "lighting_palette": {
+    "lum_mean_target": 0.34,
+    "lum_min": 0.24,
+    "lum_max": 0.62,
+    "cool_shadow_hex": "#222E3C",
+    "tile_reflection_hex": "#4B5D6B",
+    "counter_midtone_hex": "#8A8479",
+    "cabinet_wood_hex": "#A88B68",
+    "strip_light_amber_hex": "#F3BE74",
+    "kettle_steam_rim_hex": "#FFE0A8",
+    "porcelain_highlight_hex": "#EFE8DC",
+    "practical_kelvin": 2700
+  },
+  "shader_uniform_targets": {
+    "rain_intensity": 0.14,
+    "rain_window_blur": 0.22,
+    "steam_density": 0.58,
+    "steam_rise_speed": 0.24,
+    "steam_curl_amplitude": 0.18,
+    "dust_mote_density": 0.12,
+    "dust_drift_speed": 0.08,
+    "strip_light_pulse_hz": 0.12,
+    "strip_light_pulse_depth": 0.03,
+    "backsplash_condensation": 0.36
+  },
+  "camera_choreography": {
+    "resting_offset_px": [0.0, 0.0],
+    "resting_zoom": 1.0,
+    "subtle_drift_px": [18.0, 8.0],
+    "drift_period_sec": 26.0,
+    "max_pan_px": 48.0,
+    "inspect_zoom_scale": 1.09,
+    "inspect_transition_sec": 0.65,
+    "inspect_zoom_points": [
+      {
+        "hotspot_id": "hs_electric_kettle",
+        "anchor_norm": [0.58, 0.50],
+        "zoom": 1.09,
+        "whisper": "壶嘴还冒着一点白气。"
+      },
+      {
+        "hotspot_id": "hs_ginger_mug",
+        "anchor_norm": [0.31, 0.72],
+        "zoom": 1.10,
+        "whisper": "两片老姜慢慢沉底。"
+      },
+      {
+        "hotspot_id": "hs_ceramic_saucepan",
+        "anchor_norm": [0.42, 0.58],
+        "zoom": 1.10,
+        "whisper": "小火咕嘟，刚好一人份。"
+      },
+      {
+        "hotspot_id": "hs_fridge_notes",
+        "anchor_norm": [0.15, 0.34],
+        "zoom": 1.08,
+        "whisper": "便利贴边角卷起来了。"
+      },
+      {
+        "hotspot_id": "hs_faucet_drip",
+        "anchor_norm": [0.84, 0.54],
+        "zoom": 1.08,
+        "whisper": "隔几秒滴下一颗水。"
+      }
+    ]
+  },
+  "ambient_sound_cues": [
+    {
+      "cue_id": "amb_08_fridge_hum",
+      "sfx_id": "sfx_kitchen_fridge_hum",
+      "bus": "Ambience",
+      "volume_db": -18.0,
+      "interval_sec_range": [28.0, 48.0],
+      "description": "老冰箱压缩机低频轻嗡与停机余静",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_08_kettle_simmer_cool",
+      "sfx_id": "sfx_water_pour",
+      "bus": "Ambience",
+      "volume_db": -16.0,
+      "interval_sec_range": [18.0, 32.0],
+      "description": "电热水壶跳闸后内壁余沸轻响",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_08_faucet_single_drip",
+      "sfx_id": "sfx_faucet_drip",
+      "bus": "SFX",
+      "volume_db": -14.5,
+      "interval_sec_range": [9.0, 17.0],
+      "description": "不锈钢水槽底部的单滴水声",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_08_exhaust_rain_tap",
+      "sfx_id": "sfx_glass_wipe",
+      "bus": "Ambience",
+      "volume_db": -20.0,
+      "interval_sec_range": [22.0, 40.0],
+      "description": "夜雨轻敲公共烟道铁皮的远处闷响",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_08_ceramic_thermal_tick",
+      "sfx_id": "sfx_ceramic_clink",
+      "bus": "SFX",
+      "volume_db": -19.0,
+      "interval_sec_range": [25.0, 45.0],
+      "description": "瓷碗与奶锅受热后的细微轻响",
+      "boundary_safe": true
+    },
+    {
+      "cue_id": "amb_08_switch_relay_soft",
+      "sfx_id": "sfx_switch_click",
+      "bus": "SFX",
+      "volume_db": -17.5,
+      "interval_sec_range": [34.0, 56.0],
+      "description": "柜底暖光灯条稳压微声与灶台静默",
+      "boundary_safe": true
+    }
+  ],
+  "reduced_motion_fallback": {
+    "freeze_camera_drift": true,
+    "disable_inspect_zoom_tween": true,
+    "steam_rise_speed": 0.0,
+    "steam_curl_amplitude": 0.0,
+    "dust_drift_speed": 0.0,
+    "strip_light_pulse_depth": 0.0,
+    "static_lum_mean": 0.34,
+    "static_backsplash_condensation": 0.32
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "pkson.v10.micro_actions.v1",
+  "pack_id": "micro_action_pack_06",
+  "scene_id": "scene_06_rainy_balcony_pothos",
+  "title": "给雨后阳台的绿萝浇水",
+  "prop_id": "prop_pothos_pot",
+  "family_boundary_safe": true,
+  "micro_actions": [
+    {
+      "micro_action_id": "ma06_01_touch_soil",
+      "step_index": 1,
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_ceramic_tap",
+      "subtitle": "指尖按了一下盆土。",
+      "thought": "外头下着雨，屋檐底下这盆土反倒有点干，边缘微微发白。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma06_02_lift_watering_can",
+      "step_index": 2,
+      "gesture": "HOLD",
+      "haptic_weight": "medium",
+      "sfx_cue": "sfx_water_pour",
+      "subtitle": "提起半满的塑料水壶。",
+      "thought": "昨晚接好的晾水在阳台放了一宿，拎在手里不冰手。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma06_03_tilt_spout_slow",
+      "step_index": 3,
+      "gesture": "POUR",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_water_pour",
+      "subtitle": "壶嘴压低，沿着盆边慢倒。",
+      "thought": "水流细细地渗进粗陶盆沿，没把泥点溅到瓷砖上。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma06_04_listen_soak",
+      "step_index": 4,
+      "gesture": "HOLD",
+      "haptic_weight": "subtle",
+      "sfx_cue": "sfx_water_pour",
+      "subtitle": "干土吸水的声音很轻。",
+      "thought": "听见土里冒出几声极细的气泡声，像刚睡醒时喘了一口气。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma06_05_wipe_leaf_dust",
+      "step_index": 5,
+      "gesture": "WIPE",
+      "haptic_weight": "subtle",
+      "sfx_cue": "sfx_glass_wipe",
+      "subtitle": "顺手抹掉叶片上的灰。",
+      "thought": "两片老叶背面积了点浮灰，沾水一擦立刻亮出深绿。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma06_06_pinch_yellow_leaf",
+      "step_index": 6,
+      "gesture": "PEEL",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_paper_rustle",
+      "subtitle": "掐掉底下一片发黄的叶。",
+      "thought": "茎节轻轻一折就断，省得白白耗着这盆水气。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma06_07_turn_terracotta_pot",
+      "step_index": 7,
+      "gesture": "ROTATE_DIAL",
+      "haptic_weight": "medium",
+      "sfx_cue": "sfx_ceramic_tap",
+      "subtitle": "把花盆转了半圈。",
+      "thought": "靠里侧新抽出来的嫩芽平时晒不到光，换它朝向窗外。",
+      "family_boundary_safe": true
+    },
+    {
+      "micro_action_id": "ma06_08_set_can_back",
+      "step_index": 8,
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_ceramic_tap",
+      "subtitle": "叶尖挂住一滴水珠。",
+      "thought": "托盘里渗出薄薄一圈水，这盆绿萝又能稳稳过上一周。",
+      "family_boundary_safe": true
+    }
+  ]
+}

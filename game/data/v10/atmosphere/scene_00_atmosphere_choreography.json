@@ -1,0 +1,181 @@
+{
+  "schema": "pkson.v10.atmosphere_choreography.v1",
+  "scene_id": "scene_00_title_warm_window",
+  "display_title": "序曲 · 窗边慢停",
+  "family_boundary_safe": true,
+  "lighting_palette": {
+    "lum_mean_target": 0.36,
+    "lum_min": 0.24,
+    "lum_max": 0.62,
+    "key_temp_kelvin": 2700,
+    "cool_ratio": 0.60,
+    "warm_ratio": 0.40,
+    "hex_swatches": {
+      "rain_shadow": "#101E2E",
+      "cool_reflection": "#304954",
+      "wall_midtone": "#858878",
+      "warm_paper": "#C4B89F",
+      "amber_lamp_pool": "#F2BE72",
+      "steam_rim": "#FFD18A",
+      "pothos_leaf": "#6E8F50",
+      "ceramic_accent": "#B8613E"
+    },
+    "lamp_pulse": {
+      "enabled": true,
+      "period_sec": 7.5,
+      "intensity_delta": 0.04,
+      "warmth_shift_kelvin": 45
+    }
+  },
+  "shader_uniforms": {
+    "rain_glass": {
+      "streak_density": 0.58,
+      "streak_speed": 0.34,
+      "condensation_fog": 0.42,
+      "refraction_strength": 0.16,
+      "tint_hex": "#304954"
+    },
+    "noodle_steam": {
+      "curl_opacity": 0.38,
+      "rise_speed": 0.22,
+      "sway_amplitude": 0.14,
+      "rim_tint_hex": "#FFD18A"
+    },
+    "lamp_dust": {
+      "mote_density": 0.18,
+      "drift_speed": 0.08,
+      "cone_softness": 0.72,
+      "glow_hex": "#F2BE72"
+    }
+  },
+  "camera_choreography": {
+    "resting_anchor_norm": [0.50, 0.50],
+    "resting_zoom": 1.0,
+    "max_pan_offset_px": 42.0,
+    "idle_drift": {
+      "enabled": true,
+      "amplitude_px": [6.0, 3.5],
+      "period_sec": 18.0,
+      "easing": "sine_in_out"
+    },
+    "parallax_px_720p": {
+      "00_far": 1.0,
+      "01_mid": 2.0,
+      "02_hero": 3.5,
+      "03_foreground": 6.0
+    },
+    "inspect_zoom_points": [
+      {
+        "hotspot_id": "hs_steaming_bowl",
+        "anchor_norm": [0.53, 0.63],
+        "zoom": 1.09,
+        "transition_sec": 0.65
+      },
+      {
+        "hotspot_id": "hs_desk_lamp",
+        "anchor_norm": [0.35, 0.44],
+        "zoom": 1.08,
+        "transition_sec": 0.60
+      },
+      {
+        "hotspot_id": "hs_calendar_note",
+        "anchor_norm": [0.66, 0.57],
+        "zoom": 1.10,
+        "transition_sec": 0.55
+      },
+      {
+        "hotspot_id": "hs_fog_glass",
+        "anchor_norm": [0.47, 0.35],
+        "zoom": 1.07,
+        "transition_sec": 0.70
+      },
+      {
+        "hotspot_id": "hs_pothos_leaf",
+        "anchor_norm": [0.73, 0.69],
+        "zoom": 1.08,
+        "transition_sec": 0.60
+      },
+      {
+        "hotspot_id": "hs_radio",
+        "anchor_norm": [0.16, 0.49],
+        "zoom": 1.09,
+        "transition_sec": 0.65
+      }
+    ]
+  },
+  "ambient_sound_cues": [
+    {
+      "cue_id": "cue_00_rain_aluminum",
+      "bus": "Ambience",
+      "sfx_id": "amb_rain_night",
+      "gain_db": -8.0,
+      "interval_sec": [0.0, 0.0],
+      "loop": true,
+      "caption_hint": "雨点落在新铝窗外檐",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_00_lamp_hum",
+      "bus": "Ambience",
+      "sfx_id": "sfx_lamp_click",
+      "gain_db": -16.0,
+      "interval_sec": [32.0, 58.0],
+      "loop": false,
+      "caption_hint": "暖光灯罩轻微热胀声",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_00_window_bead",
+      "bus": "SFX",
+      "sfx_id": "sfx_glass_wipe",
+      "gain_db": -14.0,
+      "interval_sec": [18.0, 36.0],
+      "loop": false,
+      "caption_hint": "窗面水珠滑落铝槽",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_00_thermos_settle",
+      "bus": "SFX",
+      "sfx_id": "sfx_water_pour",
+      "gain_db": -18.0,
+      "interval_sec": [42.0, 75.0],
+      "loop": false,
+      "caption_hint": "保温壶内胆轻响一声",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_00_radio_low_static",
+      "bus": "Voice_Diegetic",
+      "sfx_id": "sfx_radio_tune",
+      "gain_db": -20.0,
+      "interval_sec": [28.0, 52.0],
+      "loop": false,
+      "caption_hint": "旧收音机低档电流声",
+      "family_boundary_safe": true
+    },
+    {
+      "cue_id": "cue_00_felt_piano_bed",
+      "bus": "Music",
+      "sfx_id": "bgm_rain_night_felt",
+      "gain_db": -12.0,
+      "interval_sec": [0.0, 0.0],
+      "loop": true,
+      "caption_hint": "远处轻柔毡锤钢琴声",
+      "family_boundary_safe": true
+    }
+  ],
+  "reduced_motion_fallback": {
+    "freeze_camera_drift": true,
+    "freeze_parallax": true,
+    "freeze_lamp_pulse": true,
+    "instant_inspect_snap": true,
+    "shader_overrides": {
+      "rain_glass_streak_speed": 0.0,
+      "noodle_steam_rise_speed": 0.0,
+      "noodle_steam_sway_amplitude": 0.0,
+      "lamp_dust_drift_speed": 0.0
+    },
+    "static_lum_mean": 0.36
+  }
+}

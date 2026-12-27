@@ -1,0 +1,128 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "extra_thread_03_stray_cat_watch",
+  "pack_title": "巷口橘猫投喂小分队",
+  "family_boundary_safe": true,
+  "threads": [
+    {
+      "thread_id": "thread_stray_cat_watch",
+      "contact_id": "group_stray_cat_watch",
+      "contact_name": "巷口橘猫投喂小分队（6）",
+      "is_group": true,
+      "avatar_tag": "stray_cat",
+      "route_ref": "self",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 3,
+      "last_preview": "[语音] 纸箱挪到配电箱檐下了",
+      "turns": [
+        {
+          "turn_id": "cat_t01",
+          "sender": "contact",
+          "speaker_id": "neighbor_xiaoyu",
+          "speaker_name": "402小雨",
+          "kind": "text",
+          "text": "刚下楼倒垃圾，大橘还在车棚躲雨。",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "cat_t02",
+          "sender": "contact",
+          "speaker_id": "neighbor_linjie",
+          "speaker_name": "203林姐",
+          "kind": "text",
+          "text": "旧纸箱底是不是湿透了？",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "cat_t03",
+          "sender": "contact",
+          "speaker_id": "neighbor_xiaoyu",
+          "speaker_name": "402小雨",
+          "kind": "voice",
+          "v10_voice_line_id": "v10_extra_cat_xiaoyu_01",
+          "voice_res_path": "res://assets/audio/voices/radio_and_life/young_female_059.ogg",
+          "transcript": "纸箱挪到配电箱檐下了，垫了干报纸。",
+          "duration_sec": 4.2,
+          "typing_delay_sec": 1.2
+        },
+        {
+          "turn_id": "cat_t04",
+          "sender": "contact",
+          "speaker_id": "neighbor_linjie",
+          "speaker_name": "203林姐",
+          "kind": "text",
+          "text": "太好了，我明天带条旧毛巾下去。",
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "cat_t05",
+          "sender": "contact",
+          "speaker_id": "neighbor_laosun",
+          "speaker_name": "301老孙",
+          "kind": "text",
+          "text": "刚才顺手添了一把猫粮和温水。",
+          "typing_delay_sec": 1.1
+        },
+        {
+          "turn_id": "cat_t06",
+          "sender": "contact",
+          "speaker_id": "neighbor_xiaoyu",
+          "speaker_name": "402小雨",
+          "kind": "voice",
+          "v10_voice_line_id": "v10_extra_cat_xiaoyu_02",
+          "voice_res_path": "res://assets/audio/voices/radio_and_life/young_female_069.ogg",
+          "transcript": "它钻进去舔毛了，没淋着。",
+          "duration_sec": 2.79,
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "cat_t07",
+          "sender": "contact",
+          "speaker_id": "neighbor_laosun",
+          "speaker_name": "301老孙",
+          "kind": "text",
+          "text": "明早路过谁顺手看一眼就行。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "cat_t08",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "cat_c1_check",
+              "label": "明早顺路看看",
+              "is_silent": false,
+              "reply_text": "明早出门我顺手带点温水下去。",
+              "consequence_note": "在门边备忘贴了张小条：带温水。",
+              "contact_followup": "辛苦，碗就压在砖头旁边。",
+              "sets_flag": "wechat_stray_cat_replied"
+            },
+            {
+              "choice_id": "cat_c2_dry_box",
+              "label": "明天换个新箱",
+              "is_silent": false,
+              "reply_text": "我家有个快递大纸箱，明天拿下去。",
+              "consequence_note": "阳台角落那个干净纸箱正好派上用场。",
+              "contact_followup": "那太好了，大小刚好挡风。",
+              "sets_flag": "wechat_stray_cat_replied"
+            },
+            {
+              "choice_id": "cat_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "听完语音放心了，窗外雨声也没那么冷。",
+              "contact_followup": null,
+              "sets_flag": "wechat_stray_cat_silent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

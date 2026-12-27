@@ -1,0 +1,359 @@
+{
+  "schema": "pkson.v10.deep_conversation.v1",
+  "conv_id": "deep_conv_03_gu_late_bus_rain",
+  "title": "末班车雨棚下的并肩",
+  "scene_id": "scene_01_rain_commute_store",
+  "route_id": "gu",
+  "family_boundary_safe": true,
+  "family_boundary_locked": true,
+  "speakers": [
+    {
+      "speaker_id": "xiaogu",
+      "display_name": "顾宁",
+      "character_voice_key": "xiaogu",
+      "anchor_ogg": "res://assets/audio/voices/anchors/xiaogu.ogg"
+    },
+    {
+      "speaker_id": "player",
+      "display_name": "我",
+      "character_voice_key": "player_silent",
+      "anchor_ogg": null
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "dc03_b01",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "公交站牌下的灯箱蒙着一层水雾。",
+      "duration_sec": 2.3,
+      "sfx_id": "amb_rain_night",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b02",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a2_xiaogu_stair",
+      "subtitle": "站牌屏上写，末班车还有九分钟。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b03",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "p0_voice_guning",
+      "subtitle": "往里站半步，边上风斜着吹。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b04",
+      "kind": "dialogue",
+      "speaker_id": "player",
+      "character_voice_key": "player_silent",
+      "v10_voice_line_id": null,
+      "subtitle": "你也赶这一趟夜车？",
+      "duration_sec": 2.1,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b05",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a3_vo_gu",
+      "subtitle": "嗯，地铁口积水，懒得绕天桥了。",
+      "duration_sec": 2.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b06",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "他从大衣兜里掏出两盒温牛奶。",
+      "duration_sec": 2.4,
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b07",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a3_vo_gu",
+      "subtitle": "便利店暖柜拿的，分你一盒。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b08",
+      "kind": "choice_prompt",
+      "speaker_id": "player",
+      "subtitle": "温热的纸盒递到了手边。",
+      "choices": [
+        {
+          "choice_id": "dc03_c1_take",
+          "label": "接过来捂手",
+          "is_silent": false,
+          "reply_subtitle": "谢谢，手指刚好冻僵了。",
+          "consequence_flag": "bus_milk_accepted"
+        },
+        {
+          "choice_id": "dc03_c1_nod",
+          "label": "接过不说话",
+          "is_silent": true,
+          "reply_subtitle": "（接过来攥在掌心，点点头）",
+          "consequence_flag": "bus_milk_quiet_nod"
+        },
+        {
+          "choice_id": "dc03_c1_later",
+          "label": "上车再插管",
+          "is_silent": true,
+          "reply_subtitle": "先揣兜里暖着，上车再喝。",
+          "consequence_flag": "bus_milk_pocketed"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b09",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a3_vo_gu_lock",
+      "subtitle": "刚在写字楼电梯里，一屋子没人吭声。",
+      "duration_sec": 2.9,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b10",
+      "kind": "dialogue",
+      "speaker_id": "player",
+      "character_voice_key": "player_silent",
+      "v10_voice_line_id": null,
+      "subtitle": "周五晚上，大家都没电了。",
+      "duration_sec": 2.3,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b11",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a3_vo_gu_lock",
+      "subtitle": "白天在工位上回了一百多个好字。",
+      "duration_sec": 2.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b12",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "一辆出租车碾过水洼，车灯扫过站牌。",
+      "duration_sec": 2.5,
+      "sfx_id": "amb_rain_night",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b13",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a3_vo_gu_lock",
+      "subtitle": "这会儿站着不动，反倒松快。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b14",
+      "kind": "dialogue",
+      "speaker_id": "player",
+      "character_voice_key": "player_silent",
+      "v10_voice_line_id": null,
+      "subtitle": "嗯，雨声盖着，不用找话题。",
+      "duration_sec": 2.4,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b15",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a3_vo_gu_lock",
+      "subtitle": "对，咱俩谁也不用哄谁开心。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b16",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a2_xiaogu_stair",
+      "subtitle": "困了待会儿上车靠窗眯一路。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b17",
+      "kind": "choice_prompt",
+      "speaker_id": "player",
+      "subtitle": "电子站牌跳到了五分钟。",
+      "choices": [
+        {
+          "choice_id": "dc03_c2_remind",
+          "label": "到站叫我一声",
+          "is_silent": false,
+          "reply_subtitle": "要是我睡着了，到站拍我一下。",
+          "consequence_flag": "bus_wake_pact"
+        },
+        {
+          "choice_id": "dc03_c2_window",
+          "label": "坐后排靠窗",
+          "is_silent": false,
+          "reply_subtitle": "末班车后排肯定空着。",
+          "consequence_flag": "bus_back_row"
+        },
+        {
+          "choice_id": "dc03_c2_listen",
+          "label": "静静听雨声",
+          "is_silent": true,
+          "reply_subtitle": "（把伞尖抵在砖缝里，没接话）",
+          "consequence_flag": "bus_shared_rain_silence"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b18",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "p0_voice_guning",
+      "subtitle": "放心，我也坐到巷口那一站。",
+      "duration_sec": 2.5,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b19",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a2_xiaogu_stair",
+      "subtitle": "明天周六，豆浆铺八点半还有热油条。",
+      "duration_sec": 2.9,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b20",
+      "kind": "dialogue",
+      "speaker_id": "player",
+      "character_voice_key": "player_silent",
+      "v10_voice_line_id": null,
+      "subtitle": "明早要是还下雨，我肯定起不来。",
+      "duration_sec": 2.6,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b21",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a3_vo_gu",
+      "subtitle": "起不来就睡到中午，天塌不下来。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b22",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "街角转弯处亮起两道暖黄大灯。",
+      "duration_sec": 2.4,
+      "sfx_id": "amb_rain_night",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b23",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "p0_voice_guning",
+      "subtitle": "车来了，208路。",
+      "duration_sec": 2.0,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b24",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "顾宁把湿伞收拢，扣好搭扣。",
+      "duration_sec": 2.2,
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b25",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "p0_voice_guning",
+      "subtitle": "你先上，刷卡机在前门左手边。",
+      "duration_sec": 2.7,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b26",
+      "kind": "choice_prompt",
+      "speaker_id": "player",
+      "subtitle": "折叠车门嗤地一声打开，暖风涌出来。",
+      "choices": [
+        {
+          "choice_id": "dc03_c3_board",
+          "label": "先跨上台阶",
+          "is_silent": false,
+          "reply_subtitle": "好，往后排走。",
+          "consequence_flag": "bus_boarded_together"
+        },
+        {
+          "choice_id": "dc03_c3_shake_umb",
+          "label": "甩甩伞水再上",
+          "is_silent": false,
+          "reply_subtitle": "等我甩两下伞水。",
+          "consequence_flag": "bus_umbrella_shaken"
+        },
+        {
+          "choice_id": "dc03_c3_quiet_step",
+          "label": "点点头上车",
+          "is_silent": true,
+          "reply_subtitle": "（点点头，刷卡走进空车厢）",
+          "consequence_flag": "bus_quiet_boarding"
+        }
+      ],
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b27",
+      "kind": "dialogue",
+      "speaker_id": "xiaogu",
+      "character_voice_key": "xiaogu",
+      "v10_voice_line_id": "a3_vo_gu_lock",
+      "subtitle": "靠窗坐吧，玻璃上有雾刚好挡光。",
+      "duration_sec": 2.8,
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "dc03_b28",
+      "kind": "ambient_pause",
+      "speaker_id": "narrator",
+      "subtitle": "车厢摇晃起来，手里的牛奶盒还温着。",
+      "duration_sec": 2.6,
+      "sfx_id": "sfx_ceramic_tap",
+      "family_boundary_safe": true
+    }
+  ]
+}

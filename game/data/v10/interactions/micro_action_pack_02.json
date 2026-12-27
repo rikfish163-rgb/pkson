@@ -1,0 +1,83 @@
+{
+  "schema": "pkson.v10.micro_actions.v1",
+  "pack_id": "micro_action_pack_02",
+  "title": "慢剥一颗冬橘",
+  "scene_id": "scene_02_apt_night_desk",
+  "prop_id": "prop_tangerine",
+  "model_id": "tangerine_peeled_3d",
+  "family_boundary_safe": true,
+  "micro_actions": [
+    {
+      "beat_id": "ma02_01_palm_weight",
+      "gesture": "HOLD",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_wood_set_soft",
+      "subtitle": "橘子刚从窗台拿进来，凉凉的。",
+      "thought": "捏在手里沉甸甸的，表皮还有点粗糙的颗粒感。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma02_02_thumb_press",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "crisp",
+      "sfx_cue": "sfx_tangerine_dimple",
+      "subtitle": "大拇指按进果蒂，先破开一小口。",
+      "thought": "指甲刚陷进去，细小的橘油就溅在指腹上，凉丝丝的。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma02_03_first_strip",
+      "gesture": "PEEL",
+      "haptic_weight": "soft",
+      "sfx_cue": "sfx_tangerine_peel_rip",
+      "subtitle": "顺着纹路往下撕，声音很轻。",
+      "thought": "不用赶着剥完，就听着那点脆响，屋里的静意一下散开了。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma02_04_citrus_scent",
+      "gesture": "HOLD",
+      "haptic_weight": "gentle",
+      "sfx_cue": "amb_night_room_quiet",
+      "subtitle": "清苦的橘皮味一下漫过桌角。",
+      "thought": "比任何香薰都实在，刚才那点闷气跟着淡了半截。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma02_05_peel_flower",
+      "gesture": "PLACE",
+      "haptic_weight": "light",
+      "sfx_cue": "sfx_paper_napkin_set",
+      "subtitle": "把整块橘皮摊在纸巾上。",
+      "thought": "四瓣橘皮刚好连在一起，摆在台灯下亮得发暖。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma02_06_white_pith",
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "soft",
+      "sfx_cue": "sfx_pith_brush_soft",
+      "subtitle": "慢慢扯掉果肉上几根白络。",
+      "thought": "以前总是急着塞进嘴里，今晚倒有工夫把白丝理干净。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma02_07_split_half",
+      "gesture": "PEEL",
+      "haptic_weight": "warm_pulse",
+      "sfx_cue": "sfx_tangerine_split",
+      "subtitle": "从中间轻轻掰成两半。",
+      "thought": "汁水还锁在薄衣里，一颗冬橘分成两份，不急着一次吃完。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma02_08_first_bite",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "gentle",
+      "sfx_cue": "sfx_tangerine_bite_soft",
+      "subtitle": "咬开一瓣，微酸带一点甜。",
+      "thought": "指尖留着橘子味，剩下的半颗先留在碟里，等会儿再吃。",
+      "family_boundary_safe": true
+    }
+  ]
+}

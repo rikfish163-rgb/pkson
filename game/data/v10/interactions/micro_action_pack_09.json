@@ -1,0 +1,81 @@
+{
+  "schema": "pkson.v10.micro_actions.v1",
+  "pack_id": "micro_action_pack_09",
+  "scene_id": "scene_09_keepsake_desk_workbench",
+  "title": "整理木盘里的物件",
+  "family_boundary_safe": true,
+  "micro_actions": [
+    {
+      "beat_id": "ma09_01",
+      "gesture": "DRAG_WIPE",
+      "haptic_weight": "soft_palm_sweep",
+      "sfx_cue": "sfx_glass_wipe",
+      "subtitle": "拂去木盘底的一层薄灰。",
+      "thought": "橡木盘晒过早上太阳，摸着有点暖。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma09_02",
+      "gesture": "PLACE",
+      "haptic_weight": "light_paper_settle",
+      "sfx_cue": "sfx_paper_rustle",
+      "subtitle": "车票折角压平，塞进左角。",
+      "thought": "油墨快退色了，日期还能认清。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma09_03",
+      "gesture": "PLACE",
+      "haptic_weight": "ceramic_settle",
+      "sfx_cue": "sfx_ceramic_tap",
+      "subtitle": "小瓷杯垫摆正，留出半指宽。",
+      "thought": "杯底那圈浅茶渍洗不掉，倒也顺眼。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma09_04",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "light_wood_tap",
+      "sfx_cue": "sfx_phone_flip_wood",
+      "subtitle": "钥匙牌轻轻归位，撞出木响。",
+      "thought": "棉布穗子磨起毛边，拎着倒不硌手。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma09_05",
+      "gesture": "FLIP",
+      "haptic_weight": "crisp_leaf_turn",
+      "sfx_cue": "sfx_paper_rustle",
+      "subtitle": "把夹干的绿萝叶翻到正面。",
+      "thought": "叶背那点泥印还在，干透了不掉渣。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma09_06",
+      "gesture": "PLACE",
+      "haptic_weight": "soft_brass_rest",
+      "sfx_cue": "sfx_paper_fold_stamp",
+      "subtitle": "火漆铜章靠边立住，免得滚落。",
+      "thought": "章面还留着一点暗红蜡屑。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma09_07",
+      "gesture": "HOLD_WARMTH",
+      "haptic_weight": "steady_palm_rest",
+      "sfx_cue": "sfx_phone_flip_wood",
+      "subtitle": "双手扶着木盘沿，往窗光里挪两寸。",
+      "thought": "晨光刚好切过盘沿，影子拉得很淡。",
+      "family_boundary_safe": true
+    },
+    {
+      "beat_id": "ma09_08",
+      "gesture": "TAP_TOUCH",
+      "haptic_weight": "calm_release",
+      "sfx_cue": "sfx_ceramic_tap",
+      "subtitle": "全放妥当了，留着明早再看。",
+      "thought": "不急着收进抽屉，摆在桌角就行。",
+      "family_boundary_safe": true
+    }
+  ]
+}

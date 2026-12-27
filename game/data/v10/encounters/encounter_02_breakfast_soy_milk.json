@@ -1,0 +1,302 @@
+{
+  "schema": "pkson.v10.street_encounter.v1",
+  "encounter_id": "encounter_02_breakfast_soy_milk",
+  "scene_id": "scene_07_alley_parcel_bench",
+  "title": "巷口豆浆摊的早饭",
+  "family_boundary_safe": true,
+  "boundary_safe": true,
+  "speakers": [
+    {
+      "speaker_id": "stall_owner",
+      "display_name": "豆浆摊张叔",
+      "character_voice_key": "05_middle_aged",
+      "age_group": "05_middle_aged"
+    },
+    {
+      "speaker_id": "player",
+      "display_name": "我",
+      "character_voice_key": "03_young_adult",
+      "age_group": "03_young_adult"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "enc2_b01",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "雨后巷口地砖还有水迹，大铝桶正往外冒白气。",
+      "duration_sec": 2.2,
+      "sfx_id": "amb_morning_street",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b02",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_01",
+      "subtitle": "小伙子，今天这么早？",
+      "duration_sec": 2.1,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b03",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_02",
+      "subtitle": "刚磨好的豆浆，甜的咸的？",
+      "duration_sec": 2.5,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b04",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_no_sugar",
+          "label": "要无糖热的",
+          "is_silent_option": false,
+          "reply_subtitle": "来杯无糖的，要热的。",
+          "v10_voice_line_id": "v10_enc2_player_01",
+          "state_delta": { "soy_milk_type": "unsweetened" }
+        },
+        {
+          "choice_id": "c_savory",
+          "label": "来碗咸豆浆",
+          "is_silent_option": false,
+          "reply_subtitle": "要碗咸的，多加点油条。",
+          "v10_voice_line_id": "v10_enc2_player_02",
+          "state_delta": { "soy_milk_type": "savory" }
+        },
+        {
+          "choice_id": "c_point_cup",
+          "label": "指指保温桶",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "enc2_b05",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "长柄勺舀起豆浆冲进纸杯，盖子啪地扣紧。",
+      "duration_sec": 2.3,
+      "sfx_id": "sfx_pour_liquid",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b06",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_03",
+      "subtitle": "拿稳了，杯壁有点烫。",
+      "duration_sec": 2.2,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b07",
+      "speaker_id": "player",
+      "type": "dialogue",
+      "character_voice_key": "03_young_adult",
+      "v10_voice_line_id": "v10_enc2_player_03",
+      "subtitle": "再拿一根油条吧。",
+      "duration_sec": 1.9,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b08",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_04",
+      "subtitle": "这锅刚出油，脆着呢。",
+      "duration_sec": 2.3,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b09",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "油纸袋折好角，递到手里还是滚烫的。",
+      "duration_sec": 2.0,
+      "sfx_id": "sfx_paper_rustle",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b10",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_05",
+      "subtitle": "昨晚雨下得大，睡得好吗？",
+      "duration_sec": 2.6,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b11",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_slept_ok",
+          "label": "还行，睡挺沉",
+          "is_silent_option": false,
+          "reply_subtitle": "还行，听着雨声睡挺沉。",
+          "v10_voice_line_id": "v10_enc2_player_04",
+          "state_delta": { "morning_calm": 1 }
+        },
+        {
+          "choice_id": "c_nod_smile",
+          "label": "点点头",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "enc2_b12",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_06",
+      "subtitle": "下雨天好睡，不闹腾。",
+      "duration_sec": 2.3,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b13",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_07",
+      "subtitle": "自提柜那边的长椅擦干了。",
+      "duration_sec": 2.6,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b14",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_08",
+      "subtitle": "不赶时间就坐那儿喝。",
+      "duration_sec": 2.4,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b15",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_sit_bench",
+          "label": "坐长椅上喝",
+          "is_silent_option": false,
+          "reply_subtitle": "好，我坐那边歇五分钟。",
+          "v10_voice_line_id": "v10_enc2_player_05",
+          "state_delta": { "bench_rest": true }
+        },
+        {
+          "choice_id": "c_take_walk",
+          "label": "拎着边走边喝",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "enc2_b16",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "撕开一点杯口，豆香混着湿润的早风散开。",
+      "duration_sec": 2.6,
+      "sfx_id": "sfx_cup_sip",
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b17",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_09",
+      "subtitle": "对门陈阿婆刚还来买过。",
+      "duration_sec": 2.4,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b18",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_10",
+      "subtitle": "说今天太阳出来，晒被子。",
+      "duration_sec": 2.5,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b19",
+      "speaker_id": "player",
+      "type": "choice",
+      "subtitle": "",
+      "duration_sec": 0.0,
+      "boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "c_wave_bye",
+          "label": "挥手道别",
+          "is_silent_option": true,
+          "reply_subtitle": "",
+          "state_delta": { "silence_kept": 1 }
+        },
+        {
+          "choice_id": "c_say_thanks",
+          "label": "说声谢谢张叔",
+          "is_silent_option": false,
+          "reply_subtitle": "谢谢张叔，明天见。",
+          "v10_voice_line_id": "v10_enc2_player_06",
+          "state_delta": { "stall_warmth": 1 }
+        }
+      ]
+    },
+    {
+      "beat_id": "enc2_b20",
+      "speaker_id": "stall_owner",
+      "type": "dialogue",
+      "character_voice_key": "05_middle_aged",
+      "v10_voice_line_id": "v10_enc2_owner_11",
+      "subtitle": "去吧，路上慢点。",
+      "duration_sec": 2.0,
+      "boundary_safe": true
+    },
+    {
+      "beat_id": "enc2_b21",
+      "speaker_id": "none",
+      "type": "ambient_pause",
+      "subtitle": "",
+      "action_cue": "纸杯还温热，巷口的树影正慢慢亮起来。",
+      "duration_sec": 2.5,
+      "sfx_id": "amb_morning_street",
+      "boundary_safe": true
+    }
+  ]
+}

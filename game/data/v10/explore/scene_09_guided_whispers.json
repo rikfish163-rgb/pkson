@@ -1,0 +1,120 @@
+{
+  "schema": "pkson.v10.guided_whispers.v1",
+  "scene_id": "scene_09_keepsake_desk_workbench",
+  "display_title": "书桌工作台",
+  "family_boundary_safe": true,
+  "whispers": [
+    {
+      "whisper_id": "gw_09_01_entry_sun",
+      "trigger_state": "entry",
+      "text": "晨光落在桌面上，东西都还温着。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_02_entry_tea",
+      "trigger_state": "entry",
+      "text": "茶刚泡开，不急着收拾。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_03_idle_tray",
+      "trigger_state": "idle_12s",
+      "text": "胡桃木盘里零碎收着几样旧物。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_04_idle_seal",
+      "trigger_state": "idle_12s",
+      "text": "桌角还留着两粒砖红火漆蜡。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_05_idle_journal",
+      "trigger_state": "idle_12s",
+      "text": "亚麻手账敞着，风翻动了页角。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_06_post_inspect_mug",
+      "trigger_state": "post_inspect",
+      "text": "杯壁不烫手，正适合慢慢喝。",
+      "max_duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_07_post_inspect_note",
+      "trigger_state": "post_inspect",
+      "text": "旧纸条折得方正，压在桌边。",
+      "max_duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_08_post_inspect_osmanthus",
+      "trigger_state": "post_inspect",
+      "text": "干桂花夹在书页里，安静得刚刚好。",
+      "max_duration_sec": 4.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_09_tray_workbench",
+      "trigger_state": "tray_hint",
+      "text": "右上角可以细看木盘里的每件小物。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_10_tray_radio",
+      "trigger_state": "tray_hint",
+      "text": "想听点动静时，旧收音机还在响。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_11_tray_journal",
+      "trigger_state": "tray_hint",
+      "text": "手账和手机都在手边，随你翻看。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_12_doorway_ready",
+      "trigger_state": "doorway_ready",
+      "text": "桌面理得差不多了，随时能合上这页。",
+      "max_duration_sec": 5.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_13_doorway_stay",
+      "trigger_state": "doorway_ready",
+      "text": "想再坐会儿晒晒太阳，也完全可以。",
+      "max_duration_sec": 5.0,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_14_quiet_dust",
+      "trigger_state": "quiet_pause",
+      "text": "细尘在光柱里慢慢漂过木纹。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_15_quiet_citrus",
+      "trigger_state": "quiet_pause",
+      "text": "干橘皮散出一点淡苦的果子气。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    },
+    {
+      "whisper_id": "gw_09_16_quiet_phone",
+      "trigger_state": "quiet_pause",
+      "text": "手机扣着没响，早上的时间算自己的。",
+      "max_duration_sec": 4.5,
+      "family_boundary_safe": true
+    }
+  ]
+}

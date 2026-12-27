@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_00_title_warm_window",
+  "thoughts": [
+    {
+      "thought_id": "lt_00_01_rain_aluminum",
+      "trigger_after_sec": 8,
+      "weather_mood": "steady_rain",
+      "line_text": "雨点砸在铝窗外檐，节奏比刚才密。",
+      "thought_text": "坐着不动的时候，屋里的声音才一点点浮出来。",
+      "ambient_cue": "rain_on_aluminum",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_02_lamp_pool",
+      "trigger_after_sec": 16,
+      "weather_mood": "lamp_warmth",
+      "line_text": "台灯只照亮半张桌，边角暗着。",
+      "thought_text": "灯罩有些微烫，像冬天贴在暖气片边上。",
+      "ambient_cue": "lamp_hum",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_03_soup_steam",
+      "trigger_after_sec": 25,
+      "weather_mood": "lamp_warmth",
+      "line_text": "面汤上最后一点热气也快散了。",
+      "thought_text": "葱花贴在碗内壁上，刚才没顾上先喝一口。",
+      "ambient_cue": "quiet_room_tone",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_04_fog_bead",
+      "trigger_after_sec": 36,
+      "weather_mood": "foggy_glass",
+      "line_text": "玻璃上的水珠并成一颗，滑下去了。",
+      "thought_text": "刚才擦出来的亮处又蒙上一层白气。",
+      "ambient_cue": "water_bead_drop",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_05_opposite_kitchen",
+      "trigger_after_sec": 48,
+      "weather_mood": "steady_rain",
+      "line_text": "对面三楼厨房的灯灭了。",
+      "thought_text": "只剩楼下路灯映在积水里，一晃一晃。",
+      "ambient_cue": "distant_traffic",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_06_pothos_root",
+      "trigger_after_sec": 62,
+      "weather_mood": "lamp_warmth",
+      "line_text": "玻璃瓶里的绿萝根须绕了两圈。",
+      "thought_text": "水还是清的，前天刚添过半杯凉白开。",
+      "ambient_cue": "quiet_room_tone",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_07_phone_silent",
+      "trigger_after_sec": 78,
+      "weather_mood": "late_calm",
+      "line_text": "扣在桌上的手机一直没亮。",
+      "thought_text": "工作群里没人再发消息，今晚算收工了。",
+      "ambient_cue": "clock_tick_soft",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_08_tangerine_scent",
+      "trigger_after_sec": 95,
+      "weather_mood": "late_calm",
+      "line_text": "手指上还留着一点青橘皮味。",
+      "thought_text": "比屋里沉闷的水汽好闻，凑近闻着挺清醒。",
+      "ambient_cue": "quiet_room_tone",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_09_thermos_cool",
+      "trigger_after_sec": 115,
+      "weather_mood": "dripping_eaves",
+      "line_text": "老保温壶里传来极轻的一声响。",
+      "thought_text": "水凉下去一点，瓶塞边沿的蒸汽停了。",
+      "ambient_cue": "thermos_settle",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_10_radio_static",
+      "trigger_after_sec": 138,
+      "weather_mood": "late_calm",
+      "line_text": "收音机压到最低档，只剩沙沙声。",
+      "thought_text": "不用听清播音员在说什么，当个伴儿就行。",
+      "ambient_cue": "radio_static_low",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_11_calendar_corner",
+      "trigger_after_sec": 165,
+      "weather_mood": "lamp_warmth",
+      "line_text": "杯垫下的日历纸翘起一个角。",
+      "thought_text": "铅笔字写得浅，明天出门前顺手再看一眼。",
+      "ambient_cue": "paper_draft_rustle",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "lt_00_12_rain_easing",
+      "trigger_after_sec": 195,
+      "weather_mood": "dripping_eaves",
+      "line_text": "外头雨声松了，只剩檐角还在滴水。",
+      "thought_text": "什么时候想出门，伞就在门边靠着。",
+      "ambient_cue": "eaves_drip_slow",
+      "boundary_safe": true
+    }
+  ]
+}

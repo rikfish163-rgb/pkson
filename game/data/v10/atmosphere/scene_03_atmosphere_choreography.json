@@ -1,0 +1,193 @@
+{
+  "schema": "pkson.v10.atmosphere_choreography.v1",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "display_title": "停电老楼道与阿珍粥摊",
+  "time_of_day": "saturday_outage_1942",
+  "weather_state": "steady_night_rain",
+  "family_boundary_safe": true,
+  "lighting_palette": {
+    "lum_mean_target": 0.34,
+    "lum_min": 0.24,
+    "lum_max": 0.62,
+    "cool_ratio": 0.58,
+    "warm_practical_kelvin": 2850,
+    "hexes": {
+      "outage_shadow": "#101E2E",
+      "stairwell_blue": "#304954",
+      "concrete_midtone": "#858878",
+      "door_underglow": "#C4B89F",
+      "warm_white_bulb": "#FFF3D9",
+      "steam_warmth": "#F2BE72",
+      "red_stool_accent": "#B8422F",
+      "wet_alley_reflection": "#35454A"
+    },
+    "practical_lights": [
+      {
+        "light_id": "chen_apo_door_underglow",
+        "anchor_norm": [0.30, 0.69],
+        "color_hex": "#C4B89F",
+        "intensity": 0.55,
+        "flicker_amp": 0.04,
+        "flicker_hz": 0.45
+      },
+      {
+        "light_id": "azhen_stall_bulb",
+        "anchor_norm": [0.72, 0.42],
+        "color_hex": "#FFF3D9",
+        "intensity": 0.88,
+        "flicker_amp": 0.01,
+        "flicker_hz": 0.2
+      },
+      {
+        "light_id": "sensor_ceiling_emergency",
+        "anchor_norm": [0.38, 0.18],
+        "color_hex": "#F2BE72",
+        "intensity": 0.32,
+        "flicker_amp": 0.02,
+        "flicker_hz": 0.3
+      }
+    ]
+  },
+  "shader_uniform_targets": {
+    "rain_streaks": {
+      "enabled": true,
+      "density": 0.62,
+      "slant_rad": 0.14,
+      "speed": 0.72,
+      "alpha": 0.44,
+      "tint_hex": "#7195A1"
+    },
+    "porridge_steam": {
+      "enabled": true,
+      "origin_norm": [0.72, 0.49],
+      "rise_speed": 0.28,
+      "curl_strength": 0.22,
+      "opacity": 0.52,
+      "tint_hex": "#F2BE72"
+    },
+    "hallway_dust_motes": {
+      "enabled": true,
+      "density": 0.18,
+      "drift_speed": 0.08,
+      "opacity": 0.25,
+      "tint_hex": "#C4B89F"
+    },
+    "wet_ground_ripple": {
+      "enabled": true,
+      "origin_norm": [0.86, 0.72],
+      "ripple_rate_hz": 0.55,
+      "reflection_tint_hex": "#35454A"
+    }
+  },
+  "camera_choreography": {
+    "resting_offset_px": [0.0, 0.0],
+    "resting_zoom": 1.0,
+    "idle_drift_px": [6.0, 3.0],
+    "idle_drift_period_sec": 18.0,
+    "max_pan_px": [48.0, 28.0],
+    "inspect_zoom_points": [
+      {
+        "point_id": "zoom_chen_apo_door",
+        "hotspot_id": "chen_apo_door",
+        "anchor_norm": [0.30, 0.69],
+        "target_zoom": 1.08,
+        "ease_sec": 0.85
+      },
+      {
+        "point_id": "zoom_azhen_porridge_pot",
+        "hotspot_id": "azhen_porridge_pot",
+        "anchor_norm": [0.72, 0.49],
+        "target_zoom": 1.10,
+        "ease_sec": 0.90
+      },
+      {
+        "point_id": "zoom_red_plastic_stool",
+        "hotspot_id": "red_plastic_stool",
+        "anchor_norm": [0.60, 0.69],
+        "target_zoom": 1.07,
+        "ease_sec": 0.80
+      },
+      {
+        "point_id": "zoom_stairwell_window",
+        "hotspot_id": "aluminum_stairwell_window",
+        "anchor_norm": [0.48, 0.30],
+        "target_zoom": 1.09,
+        "ease_sec": 0.85
+      },
+      {
+        "point_id": "zoom_stall_radio",
+        "hotspot_id": "stall_transistor_radio",
+        "anchor_norm": [0.82, 0.38],
+        "target_zoom": 1.08,
+        "ease_sec": 0.80
+      }
+    ]
+  },
+  "ambient_sound_cues": [
+    {
+      "cue_id": "cue_s03_night_rain_bed",
+      "sfx_id": "amb_rain_night",
+      "bus": "Ambience",
+      "volume_db": -16.0,
+      "loop": true,
+      "interval_sec": [0.0, 0.0],
+      "description": "雨点落进巷口与雨棚的稳定夜雨底噪"
+    },
+    {
+      "cue_id": "cue_s03_awning_drip",
+      "sfx_id": "sfx_water_pour",
+      "bus": "SFX",
+      "volume_db": -22.0,
+      "loop": false,
+      "interval_sec": [9.0, 18.0],
+      "description": "雨棚边角攒满水珠后落进水洼的轻响"
+    },
+    {
+      "cue_id": "cue_s03_sensor_relay",
+      "sfx_id": "sfx_switch_click",
+      "bus": "SFX",
+      "volume_db": -24.0,
+      "loop": false,
+      "interval_sec": [22.0, 40.0],
+      "description": "老楼道声控开关偶尔发出的微弱继电器声"
+    },
+    {
+      "cue_id": "cue_s03_stall_radio_bed",
+      "sfx_id": "sfx_radio_tune",
+      "bus": "Voice_Diegetic",
+      "volume_db": -20.0,
+      "loop": false,
+      "interval_sec": [16.0, 32.0],
+      "description": "楼下摊角干电池收音机飘上来的沙沙播报"
+    },
+    {
+      "cue_id": "cue_s03_garlic_bag_breeze",
+      "sfx_id": "sfx_bag_crinkle",
+      "bus": "SFX",
+      "volume_db": -25.0,
+      "loop": false,
+      "interval_sec": [18.0, 35.0],
+      "description": "穿堂风吹动门边塑料袋与网兜的轻响"
+    },
+    {
+      "cue_id": "cue_s03_stool_shift",
+      "sfx_id": "sfx_phone_flip_wood",
+      "bus": "SFX",
+      "volume_db": -23.0,
+      "loop": false,
+      "interval_sec": [25.0, 48.0],
+      "description": "楼下红塑料凳在湿水泥地上挪动的闷响"
+    }
+  ],
+  "reduced_motion_fallback": {
+    "freeze_camera_drift": true,
+    "freeze_parallax": true,
+    "disable_light_flicker": true,
+    "rain_speed_scale": 0.0,
+    "steam_rise_scale": 0.0,
+    "dust_drift_scale": 0.0,
+    "ripple_rate_scale": 0.0,
+    "inspect_zoom_instant": true,
+    "static_lum_mean": 0.35
+  }
+}

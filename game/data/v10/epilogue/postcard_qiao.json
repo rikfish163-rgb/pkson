@@ -1,0 +1,28 @@
+{
+  "schema": "pkson.v10.epilogue_postcard.v1",
+  "postcard_id": "postcard_qiao",
+  "route_id": "qiao",
+  "display_title": "粗瓷碗与楼道灯",
+  "sender_display": "乔乔",
+  "character_voice_key": "qiaoqiao",
+  "bus": "Voice_Close",
+  "voice_ogg_path": "res://assets/audio/voices/lines/a3_vo_qiao.ogg",
+  "v10_voice_line_id": "v10_postcard_qiao_01",
+  "visual_motif": "stoneware_porridge_bowl_and_hallway_light",
+  "paper_stock": "warm_cotton_cream",
+  "wax_seal_color": "#B54A3A",
+  "family_boundary_safe": true,
+  "handwritten_lines": [
+    "门垫上的粗瓷碗还烫着手。",
+    "停电那晚，热粥先落了胃。",
+    "楼道灯亮了，我送到电梯口。",
+    "明天换我蒸俩热馒头放门边。"
+  ],
+  "wax_seal_dedications": [
+    "热饭放门口了，先吃。",
+    "碗不用急着还。",
+    "今晚先顾自己。"
+  ],
+  "quiet_note": "格子棉布叠好压在桌角，明天还能垫热碗。",
+  "postmark_label": "周一 · 晨光"
+}

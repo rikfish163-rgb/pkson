@@ -1,0 +1,76 @@
+{
+  "schema": "pkson.v10.workbench_stories.v1",
+  "pack_id": "workbench_stories_pack_02",
+  "stories": [
+    {
+      "model_id": "vintage_radio_3d",
+      "title": "床头旧收音机",
+      "subtitle": "调到有沙沙声的那一格，屋里就不空。",
+      "origin_scene": "scene_02_apt_night_desk",
+      "tactile_weight": "沉手，像装着两节干电池的旧电器",
+      "angle_notes": {
+        "front": "琥珀色刻度盘里，指针停在 93.4 兆赫，不急着换台。",
+        "side": "侧面的调频滚轮边缘磨亮了一小圈，拨动时有轻微阻尼。",
+        "back": "背面电池盖扣得紧实，贴着一张字迹淡掉的出厂小标。"
+      },
+      "carryout_phrase": "有人在说话，但不必接话。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "floral_thermos_3d",
+      "title": "碎花保温壶",
+      "subtitle": "拎起来还有点沉，里头留着半壶热水。",
+      "origin_scene": "scene_03_hallway_outage_awning",
+      "tactile_weight": "实沉，拧开盖子前能听见轻微气压声",
+      "angle_notes": {
+        "front": "釉面上的旧花枝褪得发浅，壶身却擦得干干净净。",
+        "side": "弧形提手磨出一层温润包浆，拎着不会勒手指。",
+        "back": "壶底铝圈磕过一个小浅坑，摆在木桌上依然稳当。"
+      },
+      "carryout_phrase": "倒一杯，不用急着还。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "heart_wax_seal_3d",
+      "title": "黄铜火漆印",
+      "subtitle": "按下去停一秒，红蜡慢慢压平。",
+      "origin_scene": "scene_09_keepsake_desk_workbench",
+      "tactile_weight": "凉润压手，木柄留着掌心温度",
+      "angle_notes": {
+        "front": "黄铜印面刻得很浅，只在红蜡上留下一枚安静的小印记。",
+        "side": "胡桃木手柄收腰利落，握在指间正好贴合虎口。",
+        "back": "印章颈部沾着一星没刮净的旧蜡，摸上去微微发涩。"
+      },
+      "carryout_phrase": "封好这一页，留给明早。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "onigiri_pack_3d",
+      "title": "便利店三角饭团",
+      "subtitle": "微波炉转了三十秒，海苔边还有点脆。",
+      "origin_scene": "scene_01_rain_commute_store",
+      "tactile_weight": "轻软微温，隔着薄膜能摸到米粒",
+      "angle_notes": {
+        "front": "红色拉条从中间垂下来，按着一二三撕开就能直接吃。",
+        "side": "透明薄膜内侧挂着一层薄雾，刚离手不久还带着热气。",
+        "back": "背面折角压得平整，贴着夜班店员顺手打上的保质期贴纸。"
+      },
+      "carryout_phrase": "先垫两口，路还长。",
+      "family_boundary_safe": true
+    },
+    {
+      "model_id": "porridge_bag_3d",
+      "title": "门口热粥袋",
+      "subtitle": "提手缠了两圈，拎进屋时还烫手。",
+      "origin_scene": "scene_04_dusk_doorway_kitchen",
+      "tactile_weight": "坠手发暖，袋底透出瓷实的温度",
+      "angle_notes": {
+        "front": "半透明塑料袋里稳稳套着纸碗，碗盖边缘凝满细密水珠。",
+        "side": "袋侧多垫了一张牛皮纸防烫，折痕像是临时赶着叠上的。",
+        "back": "提手打了个好解的活结，轻轻一抽就能把碗端出来。"
+      },
+      "carryout_phrase": "趁热喝完，今天不用回。",
+      "family_boundary_safe": true
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "schema": "pkson.v10.epilogue_chapter.v1",
+  "ending_id": "ending_01_chen_warm_thermos",
+  "route_id": "chen",
+  "display_title": "周一清晨 · 晒干的保温壶",
+  "scene_id": "scene_05_morning_open_window",
+  "time_label": "周一 · 07:38",
+  "family_boundary_safe": true,
+  "letter_templates": [
+    {
+      "template_id": "tpl_chen_01",
+      "recipient": "陈阿婆",
+      "text": "壶刷干净了，放门外鞋柜上。",
+      "carryout_safe": true
+    },
+    {
+      "template_id": "tpl_chen_02",
+      "recipient": "老友",
+      "text": "这周电量回来了，下周约面。",
+      "carryout_safe": true
+    },
+    {
+      "template_id": "tpl_chen_03",
+      "recipient": "明早的自己",
+      "text": "先吃两只热馄饨，再开电脑。",
+      "carryout_safe": true
+    },
+    {
+      "template_id": "tpl_chen_04",
+      "recipient": "留在这里",
+      "text": "周一早上，先听一会儿风。",
+      "carryout_safe": true
+    }
+  ],
+  "gesture_ribbon_reflections": [
+    {
+      "gesture": "FLIP",
+      "ribbon_id": "ribbon_chen_watch",
+      "subtitle": "把表放进抽屉，时间慢了半拍。",
+      "thought_text": "手腕空下来之后，周末才算真正落到实处。"
+    },
+    {
+      "gesture": "PEEL",
+      "ribbon_id": "ribbon_chen_garlic",
+      "subtitle": "停电夜里剥的蒜，凑出两家灯亮。",
+      "thought_text": "原来不说话的时候，手里的活也能替人搭个桥。"
+    },
+    {
+      "gesture": "HOLD",
+      "ribbon_id": "ribbon_chen_thermos",
+      "subtitle": "碎花保温壶拎在手里，沉甸甸的。",
+      "thought_text": "不用急着还清人情，壶里的热气先暖了胃。"
+    },
+    {
+      "gesture": "PLACE",
+      "ribbon_id": "ribbon_chen_wonton",
+      "subtitle": "冷冻层留的那盒，撑到了周一。",
+      "thought_text": "昨晚没点外卖，烧开一锅水五分钟就够。"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "ep_chen_01",
+      "phase": "establish_breathe",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "雨停了。铝合金窗栓推开一寸，白纱帘贴着窗台轻轻晃。",
+      "silence_beat": true,
+      "hold_sec": 4.0,
+      "gesture": null,
+      "sfx_ids": ["SFX_WINDOW_LATCH", "AMB_MORNING_BREEZE"],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_02",
+      "phase": "morning_room",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "抽屉还关着，表没拿出来。",
+      "thought_text": "手机屏幕朝下扣在桌角，亮了一下，又自己暗下去。",
+      "silence_beat": false,
+      "hold_sec": 2.5,
+      "gesture": "FLIP",
+      "sfx_ids": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_03",
+      "phase": "morning_choice_1",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "水磨石窗台晒得有点暖。",
+      "thought_text": "距离九点打卡还有一小时，今天先不急着去碰工牌。",
+      "silence_beat": false,
+      "hold_sec": 2.0,
+      "gesture": "HOLD",
+      "sfx_ids": [],
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "ep_chen_c1_drink",
+          "label": "先喝口热的",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_chen_04"
+        },
+        {
+          "choice_id": "ep_chen_c1_breeze",
+          "label": "先开窗吹风",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_chen_04"
+        },
+        {
+          "choice_id": "ep_chen_c1_sit",
+          "label": "再坐两分钟",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_chen_04"
+        }
+      ]
+    },
+    {
+      "beat_id": "ep_chen_04",
+      "phase": "thermos_memory",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "碎花保温壶晾在窗边。",
+      "thought_text": "昨晚刷干净的内胆还留着一点淡淡的姜味，壶盖敞着透气。",
+      "silence_beat": false,
+      "hold_sec": 2.8,
+      "gesture": "POUR",
+      "sfx_ids": ["SFX_THERMOS_CAP"],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_05",
+      "phase": "morning_steam_hold",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "青瓷杯里倒出最后半杯温茶，细小的热气被晨风吹散。",
+      "silence_beat": true,
+      "hold_sec": 3.5,
+      "gesture": "HOLD",
+      "sfx_ids": ["SFX_POUR_TEA"],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_06",
+      "phase": "golden_ribbon_1",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "停电夜里剥的蒜，凑出两家灯亮。",
+      "thought_text": "工作台上飘起一道浅金色的折线，停在旧蒜皮和保温壶之间。",
+      "silence_beat": false,
+      "hold_sec": 2.8,
+      "gesture": "PEEL",
+      "golden_ribbon_id": "ribbon_chen_garlic",
+      "sfx_ids": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_07",
+      "phase": "golden_ribbon_2",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "冷冻层留的那盒，撑到了周一。",
+      "thought_text": "空保鲜盒扣在沥水架上，水珠一滴一滴滑进水槽。",
+      "silence_beat": false,
+      "hold_sec": 2.5,
+      "gesture": "PLACE",
+      "golden_ribbon_id": "ribbon_chen_wonton",
+      "sfx_ids": ["SFX_WATER_DRIP"],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_08",
+      "phase": "doorway_sound",
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker": "陈阿婆",
+      "character_voice_key": "chen_apo",
+      "bus_name": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_ep_chen_01_door_creak",
+      "subtitle": "谁啊？楼道灯修好了。",
+      "thought_text": "门外响起拖鞋踢踏声，对门防盗门轻轻开了一条缝。",
+      "silence_beat": false,
+      "hold_sec": 2.8,
+      "gesture": null,
+      "sfx_ids": ["SFX_DOOR_CREAK"],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_09",
+      "phase": "return_thermos_choice",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "保温壶擦干了水渍。",
+      "thought_text": "拎起提手时，铝壶底轻轻碰了一下木桌面。",
+      "silence_beat": false,
+      "hold_sec": 2.0,
+      "gesture": "PLACE",
+      "sfx_ids": [],
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "ep_chen_c2_rack",
+          "label": "放回对门鞋柜",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_chen_10"
+        },
+        {
+          "choice_id": "ep_chen_c2_knock",
+          "label": "轻轻敲两下门",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_chen_10"
+        },
+        {
+          "choice_id": "ep_chen_c2_note",
+          "label": "写张小便签",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_chen_10"
+        }
+      ]
+    },
+    {
+      "beat_id": "ep_chen_10",
+      "phase": "chen_reply_1",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker": "陈阿婆",
+      "character_voice_key": "chen_apo",
+      "bus_name": "Voice_Close",
+      "v10_voice_line_id": "v10_ep_chen_02_thermos_dry",
+      "subtitle": "水渍擦干了再还也不迟。",
+      "thought_text": "她没接过去细看，只顺手把门边那袋新买的小青菜往里挪了挪。",
+      "silence_beat": false,
+      "hold_sec": 3.0,
+      "gesture": null,
+      "sfx_ids": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_11",
+      "phase": "chen_reply_2",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker": "陈阿婆",
+      "character_voice_key": "chen_apo",
+      "bus_name": "Voice_Close",
+      "v10_voice_line_id": "v10_ep_chen_03_garlic_noodles",
+      "subtitle": "明早烧面，多放一瓣。",
+      "thought_text": "老楼道里飘来楼下早餐铺油条下锅的声响，风从楼梯窗灌进来。",
+      "silence_beat": false,
+      "hold_sec": 3.2,
+      "gesture": null,
+      "sfx_ids": ["AMB_MORNING_STREET"],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_12",
+      "phase": "silence_landing",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "各自关上门，没有客套的道别，楼道里只剩太阳照在台阶上。",
+      "silence_beat": true,
+      "hold_sec": 3.8,
+      "gesture": null,
+      "sfx_ids": ["SFX_DOOR_CLOSE_SOFT"],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_13",
+      "phase": "workbench_keepsake",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "橡木托盘里留着旧物件。",
+      "thought_text": "干橘皮杯垫、便签纸、还有昨晚冻好的那半盒馄饨。",
+      "silence_beat": false,
+      "hold_sec": 2.6,
+      "gesture": "HOLD",
+      "sfx_ids": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_14",
+      "phase": "wax_seal_choice",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "纸笺折好，放在桌角。",
+      "thought_text": "陶土火漆印还带着一点余温，压不压印都算这周翻篇了。",
+      "silence_beat": false,
+      "hold_sec": 2.4,
+      "gesture": "PLACE",
+      "sfx_ids": ["SFX_PAPER_FOLD"],
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "ep_chen_c3_osmanthus",
+          "label": "压一瓣桂花",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_chen_15"
+        },
+        {
+          "choice_id": "ep_chen_c3_seal",
+          "label": "盖上火漆印",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_chen_15"
+        },
+        {
+          "choice_id": "ep_chen_c3_plain",
+          "label": "不写字直接折",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_chen_15"
+        }
+      ]
+    },
+    {
+      "beat_id": "ep_chen_15",
+      "phase": "golden_ribbon_3",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "把表放进抽屉，时间慢了半拍。",
+      "thought_text": "桌面上的四道金色轨迹轻轻合拢，停在亮着晨光的窗边。",
+      "silence_beat": false,
+      "hold_sec": 3.0,
+      "gesture": "WIPE",
+      "golden_ribbon_id": "ribbon_chen_watch",
+      "sfx_ids": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_16",
+      "phase": "radio_faint_bg",
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker": "夜班电台",
+      "character_voice_key": "night_radio_host",
+      "bus_name": "Voice_Diegetic",
+      "v10_voice_line_id": "v10_ep_chen_04_morning_weather",
+      "subtitle": "早高峰路面干爽，慢点走。",
+      "thought_text": "收音机忘记关，信号在晨光里变成很轻的一句天气预报。",
+      "silence_beat": false,
+      "hold_sec": 2.8,
+      "gesture": null,
+      "sfx_ids": [],
+      "family_boundary_safe": true,
+      "choices": []
+    },
+    {
+      "beat_id": "ep_chen_17",
+      "phase": "carryout_choice",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "门锁就在手边，风还凉。",
+      "thought_text": "手账本摊在阳光里，带走一句纯文本，或者就留在这间屋里。",
+      "silence_beat": false,
+      "hold_sec": 2.2,
+      "gesture": "HOLD",
+      "sfx_ids": [],
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "ep_chen_c4_take",
+          "label": "带走一句",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_chen_18"
+        },
+        {
+          "choice_id": "ep_chen_c4_stay",
+          "label": "留在这里",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_chen_18"
+        },
+        {
+          "choice_id": "ep_chen_c4_close",
+          "label": "合上手账",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_chen_18"
+        }
+      ]
+    },
+    {
+      "beat_id": "ep_chen_18",
+      "phase": "epilogue_afterglow",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker": "",
+      "character_voice_key": null,
+      "bus_name": null,
+      "v10_voice_line_id": null,
+      "subtitle": "",
+      "thought_text": "周一早上，风从推开的窗缝里吹进来，桌上留着一只晒干的杯。",
+      "silence_beat": true,
+      "hold_sec": 4.5,
+      "gesture": null,
+      "sfx_ids": ["AMB_MORNING_BREEZE"],
+      "family_boundary_safe": true,
+      "choices": []
+    }
+  ]
+}

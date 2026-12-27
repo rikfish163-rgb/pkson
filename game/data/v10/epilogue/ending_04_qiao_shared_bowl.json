@@ -1,0 +1,405 @@
+{
+  "schema": "pkson.v10.epilogue_chapter.v1",
+  "ending_id": "ending_04_qiao_shared_bowl",
+  "route_id": "qiao",
+  "title": "周一早 · 粗瓷碗晾干了",
+  "scene_id": "scene_05_morning_open_window",
+  "family_boundary_safe": true,
+  "keepsake_item": "留给乔乔的饭盒",
+  "letter_templates": [
+    {
+      "template_id": "tpl_qiao_01",
+      "text": "这周先顾好自己的饭。"
+    },
+    {
+      "template_id": "tpl_qiao_02",
+      "text": "下午三点，楼下椅子见。"
+    },
+    {
+      "template_id": "tpl_qiao_03",
+      "text": "碗洗好了，不用急着拿。"
+    },
+    {
+      "template_id": "tpl_qiao_04",
+      "text": "热汤先喝完再出门。"
+    }
+  ],
+  "golden_ribbon_reflections": [
+    {
+      "ribbon_id": "rib_qiao_01",
+      "trigger_gesture": "eat_first",
+      "subtitle": "昨晚那碗粥，是先喝完的。"
+    },
+    {
+      "ribbon_id": "rib_qiao_02",
+      "trigger_gesture": "shared_bowl",
+      "subtitle": "洗碗池边，多了一只粗瓷碗。"
+    },
+    {
+      "ribbon_id": "rib_qiao_03",
+      "trigger_gesture": "walk_boundary_meal",
+      "subtitle": "饭盒扣好，没再顺手全装走。"
+    }
+  ],
+  "beats": [
+    {
+      "beat_id": "ep_qiao_01",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "周一 · 07:38。",
+      "thought_text": "窗缝吹进来的风不凉了，白窗帘动了一下。",
+      "hold_sec": 2.5,
+      "silence_beat": false,
+      "sfx_id": "sfx_breeze_curtain",
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_02"
+    },
+    {
+      "beat_id": "ep_qiao_02",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "水池边晾着两只碗，那只粗瓷碗底还有一点水珠。",
+      "hold_sec": 3.5,
+      "silence_beat": true,
+      "sfx_id": "sfx_ceramic_tap",
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_03"
+    },
+    {
+      "beat_id": "ep_qiao_03",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "姜茶杯还温在手边。",
+      "thought_text": "昨晚没把所有碗都洗完才睡，今早反倒轻松。",
+      "hold_sec": 2.5,
+      "silence_beat": false,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "ep_qiao_c1_sip",
+          "label": "先喝口热的",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_qiao_04"
+        },
+        {
+          "choice_id": "ep_qiao_c1_wait",
+          "label": "先吹吹风",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_qiao_04"
+        }
+      ],
+      "next_beat_id": "ep_qiao_04"
+    },
+    {
+      "beat_id": "ep_qiao_04",
+      "delivery_mode": "PROP_NOTE",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "门缝边压着一张小纸条。",
+      "thought_text": "婴儿湿巾那包东西旁边，乔乔留了半盒切好的橙子。",
+      "hold_sec": 2.8,
+      "silence_beat": false,
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_05"
+    },
+    {
+      "beat_id": "ep_qiao_05",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "乔乔",
+      "character_voice_key": "qiaoqiao",
+      "v10_voice_line_id": "v10_ep_qiao_01",
+      "bus_name": "Voice_Close",
+      "subtitle": "湿巾我先放门垫上了。",
+      "thought_text": "她说话还是很快，但今天没催着把所有事一次交代完。",
+      "hold_sec": 2.2,
+      "silence_beat": false,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_06"
+    },
+    {
+      "beat_id": "ep_qiao_06",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "乔乔",
+      "character_voice_key": "qiaoqiao",
+      "v10_voice_line_id": "v10_ep_qiao_02",
+      "bus_name": "Voice_Close",
+      "subtitle": "碗别急着还，先吃早饭。",
+      "thought_text": "背景里有小推车轮子滚过楼道的声音。",
+      "hold_sec": 2.4,
+      "silence_beat": false,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_07"
+    },
+    {
+      "beat_id": "ep_qiao_07",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "换作上周，大概会立刻回一句“我现在下楼拿给你”。",
+      "hold_sec": 3.5,
+      "silence_beat": true,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "ep_qiao_c2_reply",
+          "label": "回个好字",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_qiao_08"
+        },
+        {
+          "choice_id": "ep_qiao_c2_later",
+          "label": "吃完再回",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_qiao_08"
+        }
+      ],
+      "next_beat_id": "ep_qiao_08"
+    },
+    {
+      "beat_id": "ep_qiao_08",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "桌上那条金线亮了一下。",
+      "thought_text": "昨晚盛粥时，你第一次没把最后一口让给别人。",
+      "hold_sec": 2.6,
+      "silence_beat": false,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_09"
+    },
+    {
+      "beat_id": "ep_qiao_09",
+      "delivery_mode": "AMBIENT_OVERHEARD",
+      "speaker_display": "阿珍",
+      "character_voice_key": "azhen",
+      "v10_voice_line_id": "v10_ep_qiao_03",
+      "bus_name": "Voice_Diegetic",
+      "subtitle": "今早豆浆刚煮好。",
+      "thought_text": "楼下雨棚收起来了，阿珍推着小车经过巷口。",
+      "hold_sec": 2.2,
+      "silence_beat": false,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_10"
+    },
+    {
+      "beat_id": "ep_qiao_10",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "粗瓷碗擦干了放进托盘。",
+      "thought_text": "碗沿有点厚，握在手里比一次性纸盒稳当。",
+      "hold_sec": 2.5,
+      "silence_beat": false,
+      "sfx_id": "sfx_ceramic_tap",
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_11"
+    },
+    {
+      "beat_id": "ep_qiao_11",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "阳光移过桌角，照在空饭盒和那几瓣橙子上。",
+      "hold_sec": 4.0,
+      "silence_beat": true,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_12"
+    },
+    {
+      "beat_id": "ep_qiao_12",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "饭盒里留了一格位置。",
+      "thought_text": "不是装满塞给谁，只是留着下午顺路带下去。",
+      "hold_sec": 2.4,
+      "silence_beat": false,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "ep_qiao_c3_pack",
+          "label": "先收进包里",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_qiao_13"
+        },
+        {
+          "choice_id": "ep_qiao_c3_desk",
+          "label": "先搁在桌上",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_qiao_13"
+        }
+      ],
+      "next_beat_id": "ep_qiao_13"
+    },
+    {
+      "beat_id": "ep_qiao_13",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "乔乔",
+      "character_voice_key": "qiaoqiao",
+      "v10_voice_line_id": "v10_ep_qiao_04",
+      "bus_name": "Voice_Close",
+      "subtitle": "明天下午见。",
+      "thought_text": "语音条只有两秒，听完屏幕自己暗了下去。",
+      "hold_sec": 2.5,
+      "silence_beat": false,
+      "sfx_id": "sfx_phone_flip_wood",
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_14"
+    },
+    {
+      "beat_id": "ep_qiao_14",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "折纸封口还没盖章。",
+      "thought_text": "挑一句写给今天的自己，或者不写字只折起来。",
+      "hold_sec": 2.2,
+      "silence_beat": false,
+      "sfx_id": "sfx_paper_fold_stamp",
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "ep_qiao_c4_tpl1",
+          "label": "写第一句",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_qiao_15"
+        },
+        {
+          "choice_id": "ep_qiao_c4_tpl2",
+          "label": "写下午见",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_qiao_15"
+        },
+        {
+          "choice_id": "ep_qiao_c4_silent",
+          "label": "只折起来",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_qiao_15"
+        }
+      ],
+      "next_beat_id": "ep_qiao_15"
+    },
+    {
+      "beat_id": "ep_qiao_15",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "火漆印按下去的时候，桌面的木纹很安静。",
+      "hold_sec": 3.8,
+      "silence_beat": true,
+      "sfx_id": "sfx_paper_fold_stamp",
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_16"
+    },
+    {
+      "beat_id": "ep_qiao_16",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "杯底最后一口还是温的。",
+      "thought_text": "今天不用先替谁把日程排满。",
+      "hold_sec": 2.4,
+      "silence_beat": false,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": "ep_qiao_17"
+    },
+    {
+      "beat_id": "ep_qiao_17",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "钥匙就挂在门边。",
+      "thought_text": "出门前还可以再坐一会儿，或者直接拎包走。",
+      "hold_sec": 2.4,
+      "silence_beat": false,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [
+        {
+          "choice_id": "ep_qiao_c5_stay",
+          "label": "留在这里",
+          "is_quiet_option": true,
+          "next_beat_id": "ep_qiao_18"
+        },
+        {
+          "choice_id": "ep_qiao_c5_take",
+          "label": "带走一句",
+          "is_quiet_option": false,
+          "next_beat_id": "ep_qiao_18"
+        }
+      ],
+      "next_beat_id": "ep_qiao_18"
+    },
+    {
+      "beat_id": "ep_qiao_18",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "character_voice_key": null,
+      "v10_voice_line_id": null,
+      "bus_name": null,
+      "subtitle": "",
+      "thought_text": "窗台上的绿萝叶尖还亮着，早上好。",
+      "hold_sec": 4.0,
+      "silence_beat": true,
+      "sfx_id": null,
+      "family_boundary_safe": true,
+      "choices": [],
+      "next_beat_id": null
+    }
+  ]
+}

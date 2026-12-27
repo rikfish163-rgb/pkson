@@ -1,0 +1,114 @@
+{
+  "schema": "pkson.v10.linger_thoughts.v1",
+  "scene_id": "scene_03_hallway_outage_awning",
+  "thoughts": [
+    {
+      "thought_id": "linger_s03_01_candle_gap",
+      "trigger_after_sec": 12,
+      "weather_mood": "night_rain_outage",
+      "line_text": "停电以后，楼道里的声音反而清亮。",
+      "thought_text": "平时冰箱和空调嗡嗡响着，今天全歇了，只剩雨打雨棚。",
+      "ambient_cue": "amb_rain_night",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_02_terrazzo_cool",
+      "trigger_after_sec": 22,
+      "weather_mood": "humid_stairwell",
+      "line_text": "水磨石台阶凉丝丝的，鞋底有点潮。",
+      "thought_text": "二楼转角那块被踩得发白，下脚都不用低头看。",
+      "ambient_cue": "sfx_phone_flip_wood",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_03_apo_fan",
+      "trigger_after_sec": 34,
+      "weather_mood": "night_rain_outage",
+      "line_text": "陈阿婆门里头传来一下一下的蒲扇声。",
+      "thought_text": "大概是点着蜡烛嫌闷，老人家一边摇扇子一边听戏。",
+      "ambient_cue": "sfx_switch_click",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_04_gas_flame",
+      "trigger_after_sec": 45,
+      "weather_mood": "steady_rain_awning",
+      "line_text": "楼下煤气灶呼呼地舔着锅底。",
+      "thought_text": "整栋楼黑着半边，那口大铝锅倒是照常咕嘟咕嘟翻白沫。",
+      "ambient_cue": "sfx_water_pour",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_05_porridge_steam",
+      "trigger_after_sec": 58,
+      "weather_mood": "steady_rain_awning",
+      "line_text": "米汤味顺着楼梯井慢慢爬上来。",
+      "thought_text": "混着点菜脯和姜丝的味儿，闻着比刚下班那会儿饿了。",
+      "ambient_cue": "sfx_water_pour",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_06_phone_signal",
+      "trigger_after_sec": 72,
+      "weather_mood": "night_rain_outage",
+      "line_text": "手机信号掉成一格，群里半天没动静。",
+      "thought_text": "正好不用急着点开那些红点，揣兜里也挺轻省。",
+      "ambient_cue": "sfx_phone_flip_wood",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_07_radio_static",
+      "trigger_after_sec": 86,
+      "weather_mood": "light_drizzle_stall",
+      "line_text": "阿珍的旧收音机里正播夜班路况。",
+      "thought_text": "干电池机子沙沙的，报着哪条路积水，哪座立交桥堵车。",
+      "ambient_cue": "sfx_radio_tune",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_08_awning_drip",
+      "trigger_after_sec": 100,
+      "weather_mood": "steady_rain_awning",
+      "line_text": "篷布边角攒够了水，噗嗒掉下一串。",
+      "thought_text": "滴进水泥坑里溅起一圈白水花，把暖灯影子敲碎了。",
+      "ambient_cue": "sfx_water_pour",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_09_garlic_pocket",
+      "trigger_after_sec": 115,
+      "weather_mood": "humid_stairwell",
+      "line_text": "外套兜里那两瓣紫皮蒜硬邦邦的。",
+      "thought_text": "手插进兜里摸到它，才想起明晚还能自己煮一锅热面。",
+      "ambient_cue": "sfx_tangerine_peel",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_10_red_stool",
+      "trigger_after_sec": 132,
+      "weather_mood": "light_drizzle_stall",
+      "line_text": "红塑料凳摆在干爽的水泥地上。",
+      "thought_text": "不用挑位置，随便坐下就能把肩膀松下来。",
+      "ambient_cue": "sfx_phone_flip_wood",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_11_neighbor_steps",
+      "trigger_after_sec": 150,
+      "weather_mood": "night_rain_outage",
+      "line_text": "巷口有人收了伞，鞋底啪嗒响。",
+      "thought_text": "大家都在等二十点零五分复电，谁也没催着谁。",
+      "ambient_cue": "sfx_bag_crinkle",
+      "boundary_safe": true
+    },
+    {
+      "thought_id": "linger_s03_12_twenty_minutes",
+      "trigger_after_sec": 170,
+      "weather_mood": "light_drizzle_stall",
+      "line_text": "停电的二十分钟，过得比平时慢。",
+      "thought_text": "手里有热茶气，耳边有雨声，这一小段不算白站着。",
+      "ambient_cue": "amb_rain_night",
+      "boundary_safe": true
+    }
+  ]
+}

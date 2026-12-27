@@ -1,0 +1,128 @@
+{
+  "schema": "pkson.v10.wechat_threads.v1",
+  "pack_id": "extra_thread_05_file_helper_self",
+  "pack_title": "文件传输助手",
+  "family_boundary_safe": true,
+  "threads": [
+    {
+      "thread_id": "thread_file_helper_groceries_self",
+      "contact_id": "file_helper",
+      "contact_name": "文件传输助手",
+      "is_group": false,
+      "avatar_tag": "file_helper",
+      "route_ref": "self",
+      "family_boundary_safe": true,
+      "family_boundary_locked": true,
+      "unread_count": 1,
+      "last_preview": "[语音] 姜块切两片，明天煮面用",
+      "turns": [
+        {
+          "turn_id": "fh_t01",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "周三买菜：小白菜、细挂面、一盒鸡蛋。",
+          "typing_delay_sec": 0.6
+        },
+        {
+          "turn_id": "fh_t02",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "顺路取楼下快递，洗洁精快见底了。",
+          "typing_delay_sec": 0.7
+        },
+        {
+          "turn_id": "fh_t03",
+          "sender": "contact",
+          "speaker_id": "file_helper",
+          "speaker_name": "文件传输助手",
+          "kind": "voice",
+          "v10_voice_line_id": "a2_pengge_greens",
+          "voice_res_path": "res://assets/audio/voices/lines/a2_pengge_greens.ogg",
+          "transcript": "姜块切两片，明天煮面用。",
+          "duration_sec": 3.4,
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "fh_t04",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "雨伞挂在门后，明早别忘带。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "fh_t05",
+          "sender": "contact",
+          "speaker_id": "file_helper",
+          "speaker_name": "文件传输助手",
+          "kind": "voice",
+          "v10_voice_line_id": "a1_night_radio_host",
+          "voice_res_path": "res://assets/audio/voices/lines/a1_night_radio_host.ogg",
+          "transcript": "今晚风凉，记得先把窗户合上。",
+          "duration_sec": 4.1,
+          "typing_delay_sec": 1.0
+        },
+        {
+          "turn_id": "fh_t06",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "冷冻室里还剩半盒馄饨，够吃两顿。",
+          "typing_delay_sec": 0.9
+        },
+        {
+          "turn_id": "fh_t07",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "text",
+          "text": "别熬太晚，十一点半关掉台灯。",
+          "typing_delay_sec": 0.8
+        },
+        {
+          "turn_id": "fh_t08",
+          "sender": "player",
+          "speaker_id": "player",
+          "speaker_name": "我",
+          "kind": "reply_prompt",
+          "typing_delay_sec": 0.5,
+          "choices": [
+            {
+              "choice_id": "fh_c1_add_porridge",
+              "label": "补记一碗热粥",
+              "is_silent": false,
+              "reply_text": "明早下楼顺便买杯热豆浆。",
+              "consequence_note": "你把清单又多加了一行，屏光暗了下来。",
+              "contact_followup": null,
+              "sets_flag": "wechat_file_helper_noted"
+            },
+            {
+              "choice_id": "fh_c2_check_off",
+              "label": "划掉已买的",
+              "is_silent": false,
+              "reply_text": "鸡蛋和挂面买了，冰箱下层。",
+              "consequence_note": "明天早饭已经有着落了。",
+              "contact_followup": null,
+              "sets_flag": "wechat_file_helper_checked"
+            },
+            {
+              "choice_id": "fh_c3_silent",
+              "label": "先不回",
+              "is_silent": true,
+              "reply_text": "",
+              "consequence_note": "记在心里就行，把手机轻轻扣回桌边。",
+              "contact_followup": null,
+              "sets_flag": "wechat_file_helper_quiet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

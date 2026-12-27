@@ -1,0 +1,217 @@
+{
+  "schema": "pkson.v10.comfort_presets.v1",
+  "preset_bank_id": "v10_accessibility_and_comfort_presets",
+  "version": "10.0.0",
+  "family_boundary_safe": true,
+  "max_copy_label_chars": 14,
+  "default_profile": {
+    "font_preset_id": "standard_1_0x",
+    "font_scale": 1.0,
+    "reduced_motion": false,
+    "tap_replace_drag": false,
+    "zero_mic_parity": true,
+    "family_boundary_locked": false
+  },
+  "elder_font_presets": [
+    {
+      "preset_id": "standard_1_0x",
+      "font_scale": 1.0,
+      "label": "标准字号",
+      "short_tag": "1.0×",
+      "short_hint": "默认桌面阅读比例",
+      "typography": {
+        "subtitle_px": 20,
+        "body_px": 16,
+        "phone_header_px": 15,
+        "phone_item_px": 12,
+        "phone_badge_px": 11,
+        "choice_px": 15,
+        "min_button_height_px": 36,
+        "line_height_ratio": 1.45
+      },
+      "layout_calibration": {
+        "phone_frame_scale_w": 1.0,
+        "phone_frame_scale_h": 1.0,
+        "sidebar_width_scale": 1.0,
+        "high_contrast_boost": 0.0,
+        "safe_margin_px": 24
+      }
+    },
+    {
+      "preset_id": "comfort_1_2x",
+      "font_scale": 1.2,
+      "label": "适中大字",
+      "short_tag": "1.2×",
+      "short_hint": "加宽行距便于久看",
+      "typography": {
+        "subtitle_px": 24,
+        "body_px": 19,
+        "phone_header_px": 18,
+        "phone_item_px": 14,
+        "phone_badge_px": 13,
+        "choice_px": 18,
+        "min_button_height_px": 42,
+        "line_height_ratio": 1.52
+      },
+      "layout_calibration": {
+        "phone_frame_scale_w": 1.11,
+        "phone_frame_scale_h": 1.064,
+        "sidebar_width_scale": 1.09,
+        "high_contrast_boost": 0.08,
+        "safe_margin_px": 28
+      }
+    },
+    {
+      "preset_id": "elder_1_35x",
+      "font_scale": 1.35,
+      "label": "长辈大字",
+      "short_tag": "1.35×",
+      "short_hint": "放大字号与按钮热区",
+      "typography": {
+        "subtitle_px": 27,
+        "body_px": 22,
+        "phone_header_px": 20,
+        "phone_item_px": 16,
+        "phone_badge_px": 15,
+        "choice_px": 20,
+        "min_button_height_px": 46,
+        "line_height_ratio": 1.6
+      },
+      "layout_calibration": {
+        "phone_frame_scale_w": 1.1925,
+        "phone_frame_scale_h": 1.112,
+        "sidebar_width_scale": 1.1575,
+        "high_contrast_boost": 0.14,
+        "safe_margin_px": 32
+      }
+    }
+  ],
+  "comfort_toggles": {
+    "reduced_motion": {
+      "setting_key": "reduced_motion",
+      "default_value": false,
+      "reversible": true,
+      "label": "减弱动态效果",
+      "state_on_label": "已开启静画面",
+      "state_off_label": "保留柔和动态",
+      "short_hint": "停雨雪与镜头缓动",
+      "affected_systems": [
+        "lighting_director",
+        "window_weather_rig",
+        "keepsake_3d_workbench",
+        "v10_free_roam_camera_rig",
+        "ambient_micro_events"
+      ],
+      "parameters": {
+        "camera_sway_mult": 0.0,
+        "weather_motion_enabled": false,
+        "turntable_auto_spin": false,
+        "transition_duration_sec": 0.0,
+        "lamp_pulse_mult": 1.0,
+        "beam_pulse_mult": 1.0
+      }
+    },
+    "tap_replace_drag": {
+      "setting_key": "tap_replace_drag",
+      "default_value": false,
+      "reversible": true,
+      "label": "点按代替拖拽",
+      "state_on_label": "已改用单次点按",
+      "state_off_label": "保留长按与拖拽",
+      "short_hint": "轻点即可翻看与封缄",
+      "affected_systems": [
+        "keepsake_3d_workbench",
+        "wechat_phone_panel",
+        "gesture_memory_ribbon",
+        "v10_epilogue_letter_composer"
+      ],
+      "parameters": {
+        "workbench_orbit_step_deg": 30.0,
+        "wax_seal_single_tap_complete": true,
+        "ribbon_scrub_tap_step": true,
+        "phone_scroll_step_buttons": true
+      }
+    },
+    "zero_mic_parity": {
+      "setting_key": "zero_mic_parity",
+      "default_value": true,
+      "always_enforced": true,
+      "reversible": false,
+      "label": "无麦完整体验",
+      "state_on_label": "免麦文字与字幕",
+      "state_off_label": "免麦文字与字幕",
+      "short_hint": "全程无需麦克风输入",
+      "affected_systems": [
+        "wechat_phone_panel",
+        "late_night_radio_panel",
+        "rich_dialogue_presenter",
+        "v10_audio_bridge"
+      ],
+      "parameters": {
+        "mic_permission_required": false,
+        "voice_note_subtitles_always_on": true,
+        "radio_transcript_available": true,
+        "dialogue_text_parity": true,
+        "audio_mute_safe": true
+      }
+    }
+  },
+  "family_boundary_locked": {
+    "setting_key": "family_boundary_locked",
+    "default_value": false,
+    "irreversible": true,
+    "can_unlock_after_lock": false,
+    "family_boundary_safe": true,
+    "persist_in_implicit_profile": true,
+    "filter_targets": [
+      "wechat_threads",
+      "wechat_moments",
+      "callbacks",
+      "vignettes",
+      "diary_prompts"
+    ],
+    "copy_labels": {
+      "menu_title": "家庭来信边界",
+      "toggle_unlocked": "收起家庭消息",
+      "toggle_locked": "已收起家庭消息",
+      "confirm_heading": "收起后不再弹出",
+      "confirm_note": "本次游玩不再恢复显示",
+      "confirm_accept": "确认收起",
+      "confirm_cancel": "先放着",
+      "locked_badge": "已静默",
+      "locked_status": "家庭消息已永久收起",
+      "locked_drawer_hint": "仅保留日常与朋友对话",
+      "locked_irreversible_note": "此项已锁定，无法撤回",
+      "fallback_empty_feed": "此刻桌面只有窗外雨声"
+    }
+  },
+  "quick_comfort_bundles": [
+    {
+      "bundle_id": "bundle_standard",
+      "label": "默认舒适",
+      "short_hint": "标准字号与柔和动态",
+      "font_preset_id": "standard_1_0x",
+      "reduced_motion": false,
+      "tap_replace_drag": false,
+      "zero_mic_parity": true
+    },
+    {
+      "bundle_id": "bundle_elder",
+      "label": "长辈省力",
+      "short_hint": "大字号与单次点按",
+      "font_preset_id": "elder_1_35x",
+      "reduced_motion": true,
+      "tap_replace_drag": true,
+      "zero_mic_parity": true
+    },
+    {
+      "bundle_id": "bundle_low_stim",
+      "label": "安静减动",
+      "short_hint": "适中字号与静画面",
+      "font_preset_id": "comfort_1_2x",
+      "reduced_motion": true,
+      "tap_replace_drag": false,
+      "zero_mic_parity": true
+    }
+  ]
+}

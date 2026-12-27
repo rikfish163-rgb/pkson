@@ -1,0 +1,320 @@
+{
+  "schema": "pkson.v10.noticeboard.v1",
+  "pack_id": "community_noticeboard_notes",
+  "description": "20 grounded 2026 Chinese residential compound noticeboard & stairwell paper notes for Free-Roam",
+  "notes": [
+    {
+      "note_id": "nb_01",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "location_type": "compound_noticeboard",
+      "paper_style": "red_header_a4",
+      "title": "临时停电检修通知",
+      "body_lines": [
+        "3号楼二单元今晚配电箱抢修",
+        "预计恢复：22:30 前后",
+        "电梯暂停，楼梯间有应急灯"
+      ],
+      "subtitle": "今晚配电箱抢修，预计十点半复电。",
+      "thought_text": "难怪楼道里只剩应急灯亮着。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_02",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "location_type": "stairwell_wall",
+      "paper_style": "yellow_sticky_note",
+      "title": "寻错拿折叠伞",
+      "body_lines": [
+        "昨晚雨棚边谁拿了深蓝折叠伞",
+        "伞柄有道白划痕，我留了把透明的",
+        "放回一楼信报箱上就行"
+      ],
+      "subtitle": "谁拿错了深蓝伞，放回信报箱上。",
+      "thought_text": "伞柄划痕都写上了，应该挺急。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_03",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "location_type": "compound_noticeboard",
+      "paper_style": "laminated_a5",
+      "title": "院里猫猫投喂提示",
+      "body_lines": [
+        "右耳缺角的橘猫胆小，别追着摸",
+        "干粮放车棚里侧绿盆旁",
+        "别喂火腿肠和带刺鱼骨"
+      ],
+      "subtitle": "右耳缺角的橘猫胆小，别喂火腿肠。",
+      "thought_text": "右耳缺角，就是昨晚躲绿萝后那只。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_04",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "location_type": "stairwell_wall",
+      "paper_style": "lined_notebook_tear",
+      "title": "401陈阿婆留条",
+      "body_lines": [
+        "刚剥了半斤新蒜，放布袋里了",
+        "小周小顾晚上回来顺手拎一抓",
+        "别客气，放久了要发芽"
+      ],
+      "subtitle": "陈阿婆剥了新蒜，让顺手拎一抓。",
+      "thought_text": "老太太连发芽的理由都替人找好了。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_05",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "location_type": "porridge_stall_pillar",
+      "paper_style": "chalk_slate",
+      "title": "阿珍砂锅粥时段",
+      "body_lines": [
+        "早市：06:30–09:30（皮蛋/白粥）",
+        "晚市：19:00–23:30（现熬海鲜/素粥）",
+        "雨天加熬姜汤，自带保温杯减两块"
+      ],
+      "subtitle": "早六点半开摊，雨天加熬姜汤。",
+      "thought_text": "自带杯还减两块，怪不得总有人排队。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_06",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "location_type": "stairwell_wall",
+      "paper_style": "yellow_sticky_note",
+      "title": "三楼声控灯已换",
+      "body_lines": [
+        "三楼转角灯泡今天下午刚换好",
+        "不用用力跺脚，轻拍手就亮"
+      ],
+      "subtitle": "三楼转角灯换好了，轻拍就亮。",
+      "thought_text": "昨天还一闪一闪的，今天真快。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_07",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "location_type": "parcel_locker_side",
+      "paper_style": "kraft_cardboard_scrap",
+      "title": "2号快递柜门提示",
+      "body_lines": [
+        "左下角07格门有点卡",
+        "扫码响一声后轻推一下再拉"
+      ],
+      "subtitle": "07格门有点卡，扫码后轻推一下。",
+      "thought_text": "字写得歪歪扭扭，多半是快递员贴的。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_08",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "location_type": "stairwell_wall",
+      "paper_style": "lined_notebook_tear",
+      "title": "防风衣夹挂钩",
+      "body_lines": [
+        "这几天夜风大，多出来的铁夹",
+        "全挂在走廊窗边蓝钩子上了",
+        "谁晾被单不够用自己拿"
+      ],
+      "subtitle": "多余防风夹挂在窗边，不够自己拿。",
+      "thought_text": "风确实大，刚进门衣架都在晃。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_09",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "location_type": "compound_noticeboard",
+      "paper_style": "kraft_cardboard_scrap",
+      "title": "巷口周叔修车摊",
+      "body_lines": [
+        "连续下雨地面太湿，晚间收摊早",
+        "电动车补胎换闸线明早八点来"
+      ],
+      "subtitle": "雨天收摊早，补胎明早八点来。",
+      "thought_text": "周叔卷闸门拉得比平时早一小时。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_10",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "location_type": "compound_noticeboard",
+      "paper_style": "red_header_a4",
+      "title": "楼道消防通道清理",
+      "body_lines": [
+        "请勿在楼梯转角堆放废纸箱",
+        "本周六上午物业统一清运",
+        "需要纸箱打包的请提前挑走"
+      ],
+      "subtitle": "楼梯转角纸箱周六统一清运。",
+      "thought_text": "要搬家的话，趁周六前去挑两个。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_11",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "location_type": "mailbox_panel",
+      "paper_style": "yellow_sticky_note",
+      "title": "302外卖放错致歉",
+      "body_lines": [
+        "刚才骑手把白灼菜心挂402门上了",
+        "没拆封，已转挂回302门把手"
+      ],
+      "subtitle": "白灼菜心挂错门，已放回302。",
+      "thought_text": "连骑手送错的菜都原封挂回去了。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_12",
+      "scene_id": "scene_06_rainy_balcony_pothos",
+      "location_type": "compound_noticeboard",
+      "paper_style": "lined_notebook_tear",
+      "title": "一楼绿萝剪枝自取",
+      "body_lines": [
+        "窗台绿萝长得太长，剪了六枝",
+        "插在门口矿泉水瓶里泡着根",
+        "喜欢养绿植的邻居直接端走"
+      ],
+      "subtitle": "一楼剪了六枝绿萝，水培瓶自取。",
+      "thought_text": "阳台空花盆里正好缺一株耐阴的。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_13",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "location_type": "mailbox_panel",
+      "paper_style": "yellow_sticky_note",
+      "title": "402外机排水管",
+      "body_lines": [
+        "前两天空调软管老化滴到楼下",
+        "今天已换新管引到落水管里",
+        "给302晒衣服添麻烦了，抱歉"
+      ],
+      "subtitle": "402空调管已换新，引回落水管。",
+      "thought_text": "邻里之间肯留张条，少一半别扭。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_14",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "location_type": "compound_noticeboard",
+      "paper_style": "red_header_a4",
+      "title": "周日便民磨刀日",
+      "body_lines": [
+        "周日上午 09:00–11:30",
+        "地点：中庭石桌旁（雨天改车棚）",
+        "菜刀剪刀每人限两把，免收费"
+      ],
+      "subtitle": "周日上午中庭免费磨刀，限两把。",
+      "thought_text": "厨房那把切番茄打滑的刀能带去。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_15",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "location_type": "parcel_locker_side",
+      "paper_style": "laminated_a5",
+      "title": "旧衣回收箱挪位",
+      "body_lines": [
+        "蓝色旧衣箱已挪至东门岗亭屋檐下",
+        "下雨不再淋湿，请装袋扎紧再投"
+      ],
+      "subtitle": "旧衣箱挪到东门屋檐下，装袋投。",
+      "thought_text": "衣柜里两件起球的毛衣早该清理了。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_16",
+      "scene_id": "scene_03_hallway_outage_awning",
+      "location_type": "stairwell_wall",
+      "paper_style": "laminated_a5",
+      "title": "夜间轻手轻脚",
+      "body_lines": [
+        "晚上十一点后推行李箱或搬东西",
+        "进楼道麻烦稍微拎一下轮子",
+        "楼板薄，谢谢各位体谅"
+      ],
+      "subtitle": "十一点后搬东西请稍微拎下轮子。",
+      "thought_text": "老小区的空心预制板确实不隔音。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_17",
+      "scene_id": "scene_01_rain_commute_store",
+      "location_type": "compound_noticeboard",
+      "paper_style": "chalk_slate",
+      "title": "路口便利店夜折扣",
+      "body_lines": [
+        "每晚 21:30 后当日鲜食七折",
+        "热柜豆浆与关东煮供应至打烊",
+        "冰鲜牛奶每日凌晨四点半补货"
+      ],
+      "subtitle": "晚九点半鲜食七折，热柜一直开。",
+      "thought_text": "加班晚回来，至少还有口热豆浆。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_18",
+      "scene_id": "scene_07_alley_parcel_bench",
+      "location_type": "mailbox_panel",
+      "paper_style": "red_header_a4",
+      "title": "门禁卡消磁重录",
+      "body_lines": [
+        "单元门禁卡若刷不开（红灯长亮）",
+        "工作日 14:00–17:30 带卡去物业重录"
+      ],
+      "subtitle": "门禁卡消磁下午去物业窗口重录。",
+      "thought_text": "记一下时间，省得总跟在别人后面进。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_19",
+      "scene_id": "scene_05_morning_open_window",
+      "location_type": "compound_noticeboard",
+      "paper_style": "laminated_a5",
+      "title": "梅雨季防潮提醒",
+      "body_lines": [
+        "地下储藏室湿气重，纸箱别贴墙放",
+        "晴天上午记得开窗对流半小时"
+      ],
+      "subtitle": "雨季纸箱别贴墙，晴天开窗通风。",
+      "thought_text": "明天太阳出来，得把阳台窗全推开。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    },
+    {
+      "note_id": "nb_20",
+      "scene_id": "scene_05_morning_open_window",
+      "location_type": "compound_noticeboard",
+      "paper_style": "red_header_a4",
+      "title": "712路公交临时绕行",
+      "body_lines": [
+        "东口雨水管道施工，本周一起绕行",
+        "暂不停靠邮局站，改停菜场南口",
+        "早高峰请提前十分钟出门"
+      ],
+      "subtitle": "712路本周绕行，早高峰早十分钟。",
+      "thought_text": "周一坐车得改去菜场南口等。",
+      "sfx_id": "sfx_paper_rustle",
+      "family_boundary_safe": true
+    }
+  ]
+}

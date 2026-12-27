@@ -66,11 +66,13 @@ var _strings: Dictionary[String, String] = {
 	"setting_voice": "人声",
 	"setting_music": "音乐",
 	"setting_subtitles": "单行字幕",
+	"setting_reduced_motion": "减少晃动",
 	"setting_font_scale": "字号",
 	"setting_family_boundary": "家庭关系边界保护",
-	"setting_family_boundary_hint": "开启后本局不再出现家庭劝和片段",
-	"setting_family_unlocked": "未开启",
-	"setting_family_locked": "已开启 · 本局生效",
+	"setting_family_available_note": "开启后，本局会避开家庭来电和劝和情节。",
+	"setting_family_locked_note": "保护已开启，本局持续生效。",
+	"setting_family_unlocked": "开启保护",
+	"setting_family_locked": "已开启",
 	"setting_mic": "轻声开麦模式",
 	"setting_mic_hint": "仅本地感应气息，不录音不上传",
 	"setting_mic_unavailable": "无麦长按等效",
@@ -100,6 +102,8 @@ var _music_value_label: Label = null
 
 var _subtitles_title_label: Label = null
 var _subtitles_toggle: Button = null
+var _motion_title_label: Label = null
+var _motion_toggle: Button = null
 var _font_scale_title_label: Label = null
 var _font_scale_buttons: Dictionary[float, Button] = {}
 var _family_boundary_title_label: Label = null
@@ -141,9 +145,11 @@ const STRING_KEY_ALIASES: Dictionary[String, String] = {
 	"settings.audio.voice": "setting_voice",
 	"settings.audio.music": "setting_music",
 	"settings.subtitles.label": "setting_subtitles",
+	"settings.reduced_motion": "setting_reduced_motion",
 	"settings.font_scale.label": "setting_font_scale",
 	"settings.boundary.label": "setting_family_boundary",
-	"settings.boundary.locked_note": "setting_family_boundary_hint",
+	"settings.boundary.available_note": "setting_family_available_note",
+	"settings.boundary.locked_note": "setting_family_locked_note",
 	"settings.mic.label": "setting_mic",
 	"settings.mic.note": "setting_mic_hint",
 	"settings.mic.unavailable": "setting_mic_unavailable",
@@ -480,6 +486,27 @@ func _ensure_built() -> void:
 	sub_hbox.add_child(_subtitles_toggle)
 	settings_list.add_child(sub_card)
 
+	# Reduced motion ON/OFF
+	var motion_card := _make_row_card("ReducedMotionRow")
+	var motion_hbox := HBoxContainer.new()
+	motion_hbox.add_theme_constant_override("separation", 12)
+	motion_card.add_child(motion_hbox)
+	_motion_title_label = Label.new()
+	_motion_title_label.name = "ReducedMotionLabel"
+	_motion_title_label.text = _strings["setting_reduced_motion"]
+	_motion_title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_motion_title_label.add_theme_color_override("font_color", COLOR_TEXT_PRIMARY)
+	motion_hbox.add_child(_motion_title_label)
+	_motion_toggle = Button.new()
+	_motion_toggle.name = "ReducedMotionToggle"
+	_motion_toggle.focus_mode = Control.FOCUS_ALL
+	_motion_toggle.toggle_mode = true
+	_motion_toggle.custom_minimum_size = Vector2(108.0, 38.0)
+	_style_sheet_button(_motion_toggle, false)
+	_motion_toggle.toggled.connect(_on_reduced_motion_toggled)
+	motion_hbox.add_child(_motion_toggle)
+	settings_list.add_child(motion_card)
+
 	# Font Scale 1.0x / 1.2x / 1.35x
 	var font_card := _make_row_card("FontScaleRow")
 	var font_hbox := HBoxContainer.new()
@@ -531,7 +558,6 @@ func _ensure_built() -> void:
 	fam_hbox.add_child(_family_boundary_button)
 	_family_boundary_hint_label = Label.new()
 	_family_boundary_hint_label.name = "FamilyBoundaryHint"
-	_family_boundary_hint_label.text = _strings["setting_family_boundary_hint"]
 	_family_boundary_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_family_boundary_hint_label.add_theme_color_override("font_color", COLOR_TEXT_SECONDARY)
 	fam_vbox.add_child(_family_boundary_hint_label)
@@ -647,6 +673,11 @@ func _sync_ui_from_snapshot() -> void:
 	_subtitles_toggle.text = _strings["state_on"] if caps_on else _strings["state_off"]
 	_style_sheet_button(_subtitles_toggle, caps_on)
 
+	var reduced_motion_on: bool = bool(_snapshot.get("reduced_motion", false))
+	_motion_toggle.button_pressed = reduced_motion_on
+	_motion_toggle.text = _strings["state_on"] if reduced_motion_on else _strings["state_off"]
+	_style_sheet_button(_motion_toggle, reduced_motion_on)
+
 	var active_scale: float = _nearest_font_scale(float(_snapshot.get("font_scale", 1.0)))
 	for s: float in FONT_SCALES:
 		var btn: Button = _font_scale_buttons.get(s, null)
@@ -658,6 +689,7 @@ func _sync_ui_from_snapshot() -> void:
 	var fam_locked: bool = bool(_snapshot.get("family_boundary_locked", false))
 	_family_boundary_button.disabled = fam_locked
 	_family_boundary_button.text = _strings["setting_family_locked"] if fam_locked else _strings["setting_family_unlocked"]
+	_family_boundary_hint_label.text = _strings["setting_family_locked_note"] if fam_locked else _strings["setting_family_available_note"]
 	if fam_locked:
 		_style_locked_button(_family_boundary_button)
 	else:
@@ -726,6 +758,14 @@ func _on_subtitles_toggled(toggled_on: bool) -> void:
 	patch_requested.emit({"captions_enabled": toggled_on})
 
 
+func _on_reduced_motion_toggled(toggled_on: bool) -> void:
+	if _syncing_controls:
+		return
+	_snapshot["reduced_motion"] = toggled_on
+	_sync_ui_from_snapshot()
+	patch_requested.emit({"reduced_motion": toggled_on})
+
+
 func _on_font_scale_pressed(scale_val: float) -> void:
 	if _syncing_controls:
 		return
@@ -737,14 +777,9 @@ func _on_font_scale_pressed(scale_val: float) -> void:
 
 
 func _on_family_boundary_pressed() -> void:
-	if _syncing_controls:
+	if _syncing_controls or bool(_snapshot.get("family_boundary_locked", false)):
 		return
-	if bool(_snapshot.get("family_boundary_locked", false)):
-		return
-	_snapshot["family_boundary_locked"] = true
-	_sync_ui_from_snapshot()
 	family_boundary_lock_requested.emit()
-	patch_requested.emit({"family_boundary_locked": true})
 
 
 func _on_mic_toggled(toggled_on: bool) -> void:
@@ -814,12 +849,12 @@ func _refresh_static_labels() -> void:
 		_music_title_label.text = _strings["setting_music"]
 	if _subtitles_title_label != null:
 		_subtitles_title_label.text = _strings["setting_subtitles"]
+	if _motion_title_label != null:
+		_motion_title_label.text = _strings["setting_reduced_motion"]
 	if _font_scale_title_label != null:
 		_font_scale_title_label.text = _strings["setting_font_scale"]
 	if _family_boundary_title_label != null:
 		_family_boundary_title_label.text = _strings["setting_family_boundary"]
-	if _family_boundary_hint_label != null:
-		_family_boundary_hint_label.text = _strings["setting_family_boundary_hint"]
 	if _mic_title_label != null:
 		_mic_title_label.text = _strings["setting_mic"]
 	if _mic_hint_label != null:

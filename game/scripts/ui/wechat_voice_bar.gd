@@ -132,6 +132,20 @@ func render_dict(state_dict: Dictionary, reduced_motion: bool = false) -> void:
 		_reveal_bar(reduced_motion)
 
 
+func present_story_note(voice_note: Dictionary, player: VoiceNotePlayer, reduced_motion: bool) -> void:
+	var cue_id := StringName(voice_note.get("cue_id", voice_note.get("voice_note_id", "")))
+	if cue_id == &"" or player.get_current_stream_path().is_empty():
+		return
+	var state: VoiceNoteViewState = player.state()
+	if state.cue_id == cue_id:
+		render(state, reduced_motion)
+
+
+func sync_story_note(state: VoiceNoteViewState) -> void:
+	if state != null and _cue_id != &"" and state.cue_id == _cue_id:
+		update_playback(state.transport, state.position_sec, state.duration_sec, state.waveform)
+
+
 func update_playback(
 	transport: NarrativeTypes.VoiceTransport,
 	position_sec: float,
@@ -168,6 +182,7 @@ func show_bar(duration_sec: float = 12.0, cue_id: StringName = &"", reduced_moti
 func hide_bar(reduced_motion: bool = false) -> void:
 	ensure_layout()
 	_reduced_motion = reduced_motion
+	_cue_id = &""
 	_pointer_held = false
 	_kill_fade_tween()
 	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED

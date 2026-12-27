@@ -5,7 +5,7 @@ extends Node
 ## Manages per-scene hotspot inspection tiers (0 -> 1 -> 2 -> 3), unlocks optional
 ## micro-memories and dynamic memory callbacks, tracks inspected count vs min_inspected
 ## to gently unlock the "ready to move on" doorway (never rushing the player),
-## coordinates diegetic drawers (phone / radio / 3D workbench / journal), enforces
+## coordinates diegetic drawers, enforces
 ## irreversible family_boundary_locked filtering, and keeps _process(false) when idle.
 
 enum RoamState {
@@ -15,6 +15,8 @@ enum RoamState {
 	RADIO_OPEN = 3,
 	WORKBENCH_3D = 4,
 	JOURNAL_OPEN = 5,
+	MAP_OPEN = 6,
+	EPILOGUE_OPEN = 7,
 }
 
 signal roam_entered(scene_id: StringName, scene_summary: Dictionary)
@@ -47,6 +49,8 @@ const DRAWER_PHONE: StringName = &"phone"
 const DRAWER_RADIO: StringName = &"radio"
 const DRAWER_WORKBENCH_3D: StringName = &"workbench_3d"
 const DRAWER_JOURNAL: StringName = &"journal"
+const DRAWER_MAP: StringName = &"map"
+const DRAWER_EPILOGUE: StringName = &"epilogue"
 
 const TIER_KEYS: PackedStringArray = [
 	"tier_1_first_look",
@@ -220,6 +224,10 @@ func get_state_name() -> StringName:
 			return &"WORKBENCH_3D"
 		RoamState.JOURNAL_OPEN:
 			return &"JOURNAL_OPEN"
+		RoamState.MAP_OPEN:
+			return &"MAP_OPEN"
+		RoamState.EPILOGUE_OPEN:
+			return &"EPILOGUE_OPEN"
 	return &"STORY_BEAT"
 
 
@@ -232,12 +240,7 @@ func is_in_free_roam() -> bool:
 
 
 func is_drawer_open() -> bool:
-	return (
-		_state == RoamState.PHONE_OPEN
-		or _state == RoamState.RADIO_OPEN
-		or _state == RoamState.WORKBENCH_3D
-		or _state == RoamState.JOURNAL_OPEN
-	)
+	return _state != RoamState.STORY_BEAT and _state != RoamState.FREE_ROAM
 
 
 ## Registers a pkson.v10.free_roam_scene.v1 dictionary and initializes per-hotspot tiers.
@@ -346,15 +349,21 @@ func enter_free_roam(scene_id: StringName, scene_data: Dictionary = {}) -> bool:
 	return true
 
 
-## Opens one of the diegetic drawers (phone, radio, workbench_3d, journal) from FREE_ROAM.
+## Opens a drawer in the director and requests its presentation.
 func open_drawer(drawer_id: StringName, context: Dictionary = {}) -> bool:
-	if _shutting_down:
-		return false
 	var normalized: StringName = _normalize_drawer_id(drawer_id)
-	var target_state: RoamState = _drawer_to_state(normalized)
-	if target_state == RoamState.STORY_BEAT:
+	if not enter_drawer(normalized):
 		return false
-	if _state == RoamState.STORY_BEAT:
+	_request_drawer(normalized, context)
+	return true
+
+
+## Sets the exploration mode for an open drawer.
+func enter_drawer(drawer_id: StringName) -> bool:
+	if _shutting_down or _state == RoamState.STORY_BEAT:
+		return false
+	var target_state: RoamState = _drawer_to_state(drawer_id)
+	if target_state == RoamState.STORY_BEAT:
 		return false
 
 	if is_ritual_active():
@@ -362,16 +371,18 @@ func open_drawer(drawer_id: StringName, context: Dictionary = {}) -> bool:
 	_whisper_remaining_sec = 0.0
 	_transition_state(target_state)
 	_update_process_gate()
+	return true
 
+
+func _request_drawer(drawer_id: StringName, context: Dictionary) -> void:
 	var enriched_context: Dictionary = context.duplicate(true)
 	enriched_context["scene_id"] = String(_current_scene_id)
-	enriched_context["drawer_id"] = String(normalized)
+	enriched_context["drawer_id"] = String(drawer_id)
 	enriched_context["family_boundary_locked"] = _family_boundary_locked
 	enriched_context["reduced_motion"] = _reduced_motion
 	enriched_context["tap_replace_drag"] = _tap_replace_drag
 	enriched_context["font_scale"] = _font_scale
-	drawer_requested.emit(normalized, enriched_context)
-	return true
+	drawer_requested.emit(drawer_id, enriched_context)
 
 
 ## Closes an open drawer and returns cleanly to FREE_ROAM.
@@ -451,7 +462,7 @@ func inspect_hotspot(hotspot_id: StringName, open_associated_drawer: bool = true
 			"glb_model_id": _dict_str(resolved_hotspot, "glb_model_id", ""),
 			"tier": next_tier,
 		}
-		open_drawer(opens_drawer_id, drawer_ctx)
+		_request_drawer(opens_drawer_id, drawer_ctx)
 
 	return payload
 
@@ -1623,6 +1634,10 @@ func _normalize_drawer_id(raw_id: StringName) -> StringName:
 			return DRAWER_WORKBENCH_3D
 		"journal", "warm_journal":
 			return DRAWER_JOURNAL
+		"map", "scene_map":
+			return DRAWER_MAP
+		"epilogue", "epilogue_composer", "letter":
+			return DRAWER_EPILOGUE
 		_:
 			return &""
 
@@ -1637,6 +1652,10 @@ func _drawer_to_state(drawer_id: StringName) -> RoamState:
 			return RoamState.WORKBENCH_3D
 		DRAWER_JOURNAL:
 			return RoamState.JOURNAL_OPEN
+		DRAWER_MAP:
+			return RoamState.MAP_OPEN
+		DRAWER_EPILOGUE:
+			return RoamState.EPILOGUE_OPEN
 		_:
 			return RoamState.STORY_BEAT
 

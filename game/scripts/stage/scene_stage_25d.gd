@@ -51,6 +51,12 @@ const STAGE_ALLEY_PARCEL: StringName = SceneAtmospherePresets.STAGE_ALLEY_PARCEL
 const STAGE_MIDNIGHT_KITCHEN: StringName = SceneAtmospherePresets.STAGE_MIDNIGHT_KITCHEN
 const STAGE_KEEPSAKE_WORKBENCH: StringName = SceneAtmospherePresets.STAGE_KEEPSAKE_WORKBENCH
 
+const DESK_LIGHT_CUES: Dictionary[String, LightingDirector.DeskLight] = {
+	"lights_die": LightingDirector.DeskLight.OUTAGE,
+	"emerg_amber": LightingDirector.DeskLight.EMERGENCY,
+	"power_back": LightingDirector.DeskLight.MAINS,
+}
+
 const CANONICAL_STAGE_IDS: Array[StringName] = [
 	STAGE_TITLE,
 	STAGE_COMMUTE_STORE,
@@ -146,6 +152,8 @@ var _prop_rim_materials: Dictionary[StringName, ShaderMaterial] = {}
 var _transition_tween: Tween = null
 var _is_transitioning: bool = false
 
+@onready var _story_runtime: Node = get_node_or_null("/root/StoryRuntime")
+
 
 func _ready() -> void:
 	_ensure_procedural_textures()
@@ -154,6 +162,8 @@ func _ready() -> void:
 	_bind_parallax_layers()
 	if _current_stage_id == &"":
 		load_stage(STAGE_TITLE, {})
+	if _story_runtime != null:
+		_story_runtime.connect(&"ledger_updated", _on_story_ledger_updated)
 
 
 func _process(delta: float) -> void:
@@ -180,7 +190,8 @@ func step_atmosphere(delta: float) -> void:
 func load_stage(
 	stage_id: StringName,
 	saved_states: Dictionary[StringName, StringName] = {},
-	mood_override: int = -1
+	mood_override: int = -1,
+	desk_light: LightingDirector.DeskLight = LightingDirector.DeskLight.MAINS
 ) -> void:
 	_ensure_procedural_textures()
 	_ensure_stage_tree()
@@ -193,6 +204,8 @@ func load_stage(
 	var manifest_override: Dictionary = _load_optional_layer_manifest(canonical_id)
 
 	_load_stage_plates(canonical_id, spec, manifest_override)
+	var desk_plate: Sprite2D = _mid_plate if canonical_id == STAGE_NIGHT_DESK and not _is_four_layer_mode else null
+	_lighting_director.bind_desk_plate(desk_plate, desk_light)
 	_rebuild_stage_props(canonical_id, spec, manifest_override, saved_states)
 	apply_scene_preset(canonical_id, mood_override, 0.0 if _is_transitioning else 0.65)
 	_camera_rig.set_camera_cue(&"cam_wide", true)
@@ -365,7 +378,10 @@ func load_event_stage(
 ) -> void:
 	if event == null:
 		return
-	load_stage(event.stage_id, saved_states, int(event.lighting_mood))
+	load_stage(
+		event.stage_id, saved_states, int(event.lighting_mood),
+		_entry_desk_light(event.event_id, saved_states)
+	)
 	if event.entry_camera_cue_id != &"":
 		set_camera_cue(event.entry_camera_cue_id, true)
 
@@ -375,7 +391,8 @@ func transition_to(
 	next_stage_id: StringName,
 	next_states: Dictionary[StringName, StringName] = {},
 	reduced_motion: bool = false,
-	next_mood: int = -1
+	next_mood: int = -1,
+	desk_light: LightingDirector.DeskLight = LightingDirector.DeskLight.MAINS
 ) -> void:
 	_ensure_procedural_textures()
 	_ensure_stage_tree()
@@ -394,7 +411,7 @@ func transition_to(
 		_transition_snapshot_rect.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		_transition_snapshot_rect.visible = true
 
-	load_stage(next_stage_id, next_states, next_mood)
+	load_stage(next_stage_id, next_states, next_mood, desk_light)
 
 	var fade_sec: float = reduced_motion_transition_sec if use_reduced else default_transition_sec
 	if snapshot_tex == null or not is_inside_tree() or fade_sec <= 0.01:
@@ -418,7 +435,10 @@ func transition_to_event(
 ) -> void:
 	if event == null:
 		return
-	transition_to(event.stage_id, next_states, reduced_motion, int(event.lighting_mood))
+	transition_to(
+		event.stage_id, next_states, reduced_motion, int(event.lighting_mood),
+		_entry_desk_light(event.event_id, next_states)
+	)
 	if event.entry_camera_cue_id != &"":
 		set_camera_cue(event.entry_camera_cue_id, false)
 
@@ -438,7 +458,17 @@ func set_camera_cue(cue_id: StringName, immediate: bool = false) -> void:
 func apply_stage_cue(cue_id: StringName) -> void:
 	_ensure_stage_tree()
 	var key: String = String(cue_id).to_lower().strip_edges()
+	if _current_stage_id == STAGE_NIGHT_DESK and DESK_LIGHT_CUES.has(key):
+		_lighting_director.set_desk_light(DESK_LIGHT_CUES[key])
+		return
 	match key:
+		"choose_light":
+			if _current_stage_id == STAGE_NIGHT_DESK:
+				var source: StringName = &""
+				if _story_runtime != null:
+					var state: WarmthLedgerState = _story_runtime.call("snapshot")
+					source = state.get_prop_state(STAGE_NIGHT_DESK, &"blackout_light")
+				_lighting_director.set_desk_light(_outage_light_for(source))
 		"cue_lamp_low", "lamp_low":
 			_lighting_director.set_lamp_warmth_step(0)
 		"cue_lamp_mid", "lamp_mid":
@@ -480,6 +510,39 @@ func apply_stage_cue(cue_id: StringName) -> void:
 		_:
 			if key.begins_with("cam_"):
 				set_camera_cue(cue_id, false)
+
+
+func _on_story_ledger_updated(state: WarmthLedgerState) -> void:
+	if _current_stage_id != STAGE_NIGHT_DESK or state.current_event_id != &"A2_BLACKOUT":
+		return
+	var beat: DialogueBeat = _story_runtime.call("current_beat") as DialogueBeat
+	if beat != null and beat.stage_cue_id == &"choose_light":
+		var source: StringName = state.get_prop_state(STAGE_NIGHT_DESK, &"blackout_light")
+		_lighting_director.set_desk_light(_outage_light_for(source))
+
+
+static func _entry_desk_light(
+	event_id: StringName,
+	prop_states: Dictionary[StringName, StringName]
+) -> LightingDirector.DeskLight:
+	if event_id != &"A2_RETURN":
+		return LightingDirector.DeskLight.MAINS
+	# Power has yet to return during the opening window shot, including after loading a save.
+	var full_key: StringName = WarmthLedgerState.make_prop_key(STAGE_NIGHT_DESK, &"blackout_light")
+	var source: StringName = prop_states.get(full_key, prop_states.get(&"blackout_light", &""))
+	return _outage_light_for(source)
+
+
+static func _outage_light_for(source: StringName) -> LightingDirector.DeskLight:
+	match source:
+		&"flashlight":
+			return LightingDirector.DeskLight.FLASHLIGHT
+		&"candle":
+			return LightingDirector.DeskLight.CANDLE
+		&"phone":
+			return LightingDirector.DeskLight.PHONE
+		_:
+			return LightingDirector.DeskLight.EMERGENCY
 
 
 func set_prop_state(prop_id: StringName, state_name: StringName) -> void:

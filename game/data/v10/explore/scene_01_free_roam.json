@@ -3,7 +3,7 @@
   "scene_id": "scene_01_rain_commute_store",
   "display_title": "雨夜末班车与便利店",
   "ambient_mood": "RAIN_NIGHT",
-  "entry_whisper": "周五九点半，雨还没停，车窗外有灯。",
+  "entry_whisper": "便利店借了你一小块干地方。",
   "guidance_breadcrumb": "车厢与便利店里，有些东西还热着。",
   "advance_doorway": {
     "label": "推门进巷口",

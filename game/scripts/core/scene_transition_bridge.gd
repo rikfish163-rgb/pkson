@@ -127,7 +127,6 @@ func set_services(
 	_app_settings_ref = app_settings
 	_foley_director_ref = foley_director
 	if was_bound:
-		_wire_voice_note_binding()
 		_connect_all_signals()
 
 
@@ -257,6 +256,8 @@ func present_beat(
 ) -> void:
 	if beat == null or _shutting_down:
 		return
+	if _voice_bar != null:
+		_voice_bar.hide_bar(true)
 	var dialect: NarrativeTypes.DialectAffinity = NarrativeTypes.DialectAffinity.MANDARIN
 	var cast_seed: int = 104729
 	if ledger_state != null and ledger_state.profile != null:
@@ -285,7 +286,6 @@ func present_beat(
 		else:
 			_call_if_present(audio, &"stop_mic")
 
-	# Strict 85% Pure Picture mutual exclusion: choices hide voice bar if inactive; empty line clears scrim.
 	if _subtitle_bar != null:
 		var line: String = beat.line_text.strip_edges()
 		if line.is_empty():
@@ -294,16 +294,11 @@ func present_beat(
 			_subtitle_bar.show_line(line, beat.speaker_display, reduced_motion)
 
 	if _choice_pills != null:
-		if beat.choices.is_empty():
-			_choice_pills.dismiss(reduced_motion)
-		else:
-			if _voice_bar != null and _voice_bar.get_transport() != NarrativeTypes.VoiceTransport.PLAYING:
-				_voice_bar.hide_bar(reduced_motion)
-			_choice_pills.present(beat.choices, [], reduced_motion)
+		_choice_pills.present_story_beat(beat, reduced_motion)
 
 
 func enter_silence_hold(phase: StringName, duration_sec: float, reduced_motion: bool = false) -> void:
-	if _subtitle_bar != null:
+	if _subtitle_bar != null and phase != &"post_hold":
 		_subtitle_bar.clear(reduced_motion)
 	if _choice_pills != null:
 		_choice_pills.dismiss(reduced_motion)
@@ -313,11 +308,13 @@ func enter_silence_hold(phase: StringName, duration_sec: float, reduced_motion: 
 
 
 func present_voice_note(voice_note: Dictionary, reduced_motion: bool = false) -> void:
-	if _voice_bar == null or voice_note.is_empty():
+	if _in_title or _voice_bar == null or voice_note.is_empty():
 		return
-	var duration_sec: float = maxf(1.0, float(voice_note.get("duration_sec", 12.0)))
-	var cue_id: StringName = StringName(str(voice_note.get("voice_note_id", voice_note.get("cue_id", ""))))
-	_voice_bar.show_bar(duration_sec, cue_id, reduced_motion)
+	if _choice_pills != null and _choice_pills.get_active_pill_count() > 0:
+		return
+	var audio: Node = _audio_stage()
+	if audio != null and audio.has_method("get_voice_note_player"):
+		_voice_bar.present_story_note(voice_note, audio.call("get_voice_note_player"), reduced_motion)
 
 
 func apply_tactile_resolution(action: TactilePropAction) -> void:
@@ -349,7 +346,10 @@ func enter_finale(
 
 	if _stage != null:
 		var prop_states: Dictionary[StringName, StringName] = extract_stage_prop_states(ledger_state, FINALE_STAGE_ID)
-		_stage.transition_to(FINALE_STAGE_ID, prop_states, reduced_motion, int(NarrativeTypes.LightingMood.MORNING_SUN))
+		# The montage starts on the same frame as the stage change and supplies its own
+		# visual transition. Bound the underlying stage crossfade to the reduced-motion
+		# duration so the outgoing stage cannot remain visible over the opening montage.
+		_stage.transition_to(FINALE_STAGE_ID, prop_states, true, int(NarrativeTypes.LightingMood.MORNING_SUN))
 		_apply_stage_preset_if_available(FINALE_STAGE_ID, int(NarrativeTypes.LightingMood.MORNING_SUN))
 	_active_stage_id = FINALE_STAGE_ID
 
@@ -472,15 +472,6 @@ func _wire_internal_bindings() -> void:
 			_condensation_painter.ensure_initialized()
 			for prop_id: StringName in CONDENSATION_PROP_IDS:
 				_prop_controller.register_condensation_painter(prop_id, _condensation_painter)
-	_wire_voice_note_binding()
-
-
-func _wire_voice_note_binding() -> void:
-	var audio: Node = _audio_stage()
-	if _voice_bar != null and audio != null and audio.has_method("get_voice_note_player"):
-		var vnp: Variant = audio.call("get_voice_note_player")
-		if vnp is Node:
-			_voice_bar.bind_voice_note_player(vnp as Node, false)
 
 
 func _connect_all_signals() -> void:
@@ -738,11 +729,13 @@ func _on_story_voice_note_requested(voice_note: Dictionary) -> void:
 
 
 func _on_audio_voice_state_changed(view_state: VoiceNoteViewState) -> void:
-	if _voice_bar != null and view_state != null:
-		_voice_bar.render(view_state, _is_reduced_motion())
+	if _voice_bar != null:
+		_voice_bar.sync_story_note(view_state)
 
 
 func _on_audio_voice_finished(cue_id: StringName) -> void:
+	if _in_title:
+		return
 	var sr: Node = _story_runtime()
 	if sr == null:
 		return
@@ -810,7 +803,10 @@ func _on_choice_requested(choice_id: StringName) -> void:
 		_call_if_present(audio, &"play_ui", [&"sfx_paper_rustle"])
 	var sr: Node = _story_runtime()
 	if sr != null:
-		_call_if_present(sr, &"submit_choice", [choice_id])
+		if choice_id == ChoicePills.STORY_ADVANCE_ID:
+			_call_if_present(sr, &"advance_beat")
+		else:
+			_call_if_present(sr, &"submit_choice", [choice_id])
 
 
 func _on_voice_play_requested() -> void:

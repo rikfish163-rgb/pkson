@@ -99,7 +99,7 @@
       "is_family_reconcile_prompt": false,
       "required_flags": [],
       "blocked_by_boundaries": [],
-      "establish_hold_sec": 4.0,
+      "establish_hold_sec": 2.0,
       "aftertaste_hold_sec": 3.0,
       "beats": [
         {
@@ -107,11 +107,11 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A2_1_01",
+          "line_text": "楼道里一声响，像是钥匙掉了。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 4.0,
+          "post_hold_sec": 1.8,
           "camera_cue_id": "cam_desk_window",
           "stage_cue_id": "establish_rain_room",
           "route_filter": {
@@ -129,10 +129,10 @@
             "AMB_RAIN"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 4.0,
+          "silence_hold_sec": 1.8,
           "optional": false,
           "is_family_reconcile_prompt": false,
-          "notes": "入镜呼吸，无字"
+          "notes": "先听到楼道动静，灯灭留给 A2_1_03"
         },
         {
           "beat_id": "A2_1_02",
@@ -599,8 +599,8 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A2_1_07",
+          "line_text": "门外在借电筒。我摸了摸桌沿。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -681,8 +681,8 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A2_1_08",
+          "line_text": "门外的人还没走。要过去看看吗？",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 3.0,
@@ -777,7 +777,10 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_desk_lamp"
+          "canonical_prop_id": "prop_desk_lamp",
+          "sets_state": {
+            "blackout_light": "flashlight"
+          }
         },
         {
           "action_id": "act_light_candle",
@@ -802,7 +805,10 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_desk_lamp"
+          "canonical_prop_id": "prop_desk_lamp",
+          "sets_state": {
+            "blackout_light": "candle"
+          }
         },
         {
           "action_id": "act_use_phone",
@@ -827,7 +833,10 @@
           "memory_key": "",
           "ledger_memory_text": "",
           "ledger_voice_echo_cue_id": "",
-          "canonical_prop_id": "prop_phone"
+          "canonical_prop_id": "prop_phone",
+          "sets_state": {
+            "blackout_light": "phone"
+          }
         }
       ],
       "required_action_ids": [],
@@ -873,8 +882,8 @@
       "is_family_reconcile_prompt": false,
       "required_flags": [],
       "blocked_by_boundaries": [],
-      "establish_hold_sec": 3.5,
-      "aftertaste_hold_sec": 3.5,
+      "establish_hold_sec": 1.4,
+      "aftertaste_hold_sec": 1.4,
       "beats": [
         {
           "beat_id": "A2_2_01",
@@ -885,7 +894,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 3.5,
+          "post_hold_sec": 1.6,
           "camera_cue_id": "cam_radio",
           "stage_cue_id": "radio_establish",
           "route_filter": {
@@ -903,7 +912,7 @@
             "AMB_RAIN"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 3.5,
+          "silence_hold_sec": 1.6,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": ""
@@ -1123,7 +1132,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 3.0,
+          "post_hold_sec": 1.35,
           "camera_cue_id": "cam_fog_glass",
           "stage_cue_id": "balcony_fog",
           "route_filter": {
@@ -1141,7 +1150,7 @@
             "AMB_AWNING"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 3.0,
+          "silence_hold_sec": 1.35,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": ""
@@ -1155,7 +1164,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
-          "post_hold_sec": 4.0,
+          "post_hold_sec": 0.45,
           "camera_cue_id": "cam_fog_glass",
           "stage_cue_id": "wipe_glass",
           "route_filter": {
@@ -1225,7 +1234,7 @@
           ],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 4.0,
+          "silence_hold_sec": 0.45,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": ""
@@ -1235,11 +1244,11 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A2_2_06",
+          "line_text": "邻居从窗台递来一只热红薯。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
-          "post_hold_sec": 3.0,
+          "post_hold_sec": 0.15,
           "camera_cue_id": "cam_sweet_potato",
           "stage_cue_id": "sweet_potato",
           "route_filter": {
@@ -1263,7 +1272,7 @@
               "sets_evidence": {
                 "sweet_potato": "shared"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "A2_2_06_SHARED",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "UNDERSTAND_LOVE": 0.04
@@ -1280,7 +1289,7 @@
               "sets_evidence": {
                 "sweet_potato": "held"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "A2_2_06_HELD",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "UNDERSTAND_LOVE": 0.04
@@ -1297,7 +1306,7 @@
               "sets_evidence": {
                 "sweet_potato": "untouched"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "A2_2_06_WAITED",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "UNDERSTAND_LOVE": 0.02
@@ -1313,12 +1322,39 @@
           "notes": ""
         },
         {
+          "beat_id": "A2_2_06_SHARED",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "我递了半块，邻居拿纸接住。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "A2_2_07",
+          "line_key": "BEAT_A2_2_06_SHARED"
+        },
+        {
+          "beat_id": "A2_2_06_HELD",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "红薯烫手，邻居递来一张纸。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "A2_2_06_MIC",
+          "line_key": "BEAT_A2_2_06_HELD"
+        },
+        {
+          "beat_id": "A2_2_06_WAITED",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "邻居把红薯搁下，纸角掖好。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "A2_2_07",
+          "line_key": "BEAT_A2_2_06_WAITED"
+        },
+        {
           "beat_id": "A2_2_06_MIC",
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A2_2_06_MIC",
+          "line_text": "手里热乎乎的，想说句话也行。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 2.5,
@@ -1353,7 +1389,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 3.5,
+          "post_hold_sec": 1.25,
           "camera_cue_id": "cam_route_focus",
           "stage_cue_id": "route_split",
           "route_filter": {
@@ -1369,7 +1405,7 @@
           "sfx_ids": [],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 3.5,
+          "silence_hold_sec": 1.25,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "按主轨交焦点；T6 先交楼梯口。不出现轨名"
@@ -5081,8 +5117,8 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A2_9_01",
+          "line_text": "灯亮了。还记得那句「慢点」。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
           "post_hold_sec": 3.5,
@@ -5281,6 +5317,7 @@
           "speaker_display": "",
           "line_key": "",
           "line_text": "",
+          "thought_text": "接受一盏灯，也不欠谁。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
           "post_hold_sec": 3.5,

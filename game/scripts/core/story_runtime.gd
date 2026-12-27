@@ -308,27 +308,27 @@ func submit_voice_response(beat_id: StringName) -> void:
 
 
 func submit_voice_note_completed(cue_id: StringName, listen_state: StringName = &"finished") -> void:
-	if _current_event == null or _phase == HoldPhase.FREE_ROAM:
+	if _current_beat == null or _current_beat.voice_cue == null or _phase != HoldPhase.ACTIVE_BEAT:
 		return
-	match listen_state:
-		&"finished":
-			_state.profile.set_flag(&"voice_listened")
-		&"paused_at_3s", &"partial":
-			_state.profile.set_flag(&"voice_paused_at_3s")
-		&"replayed":
-			_state.profile.set_flag(&"voice_listened")
-			_state.profile.set_flag(&"voice_replayed")
+	if cue_id != &"" and _current_beat.voice_cue.cue_id != cue_id:
+		return
+	if _current_beat.has_meta(&"voice_note"):
+		match listen_state:
+			&"finished":
+				_state.profile.set_flag(&"voice_listened")
+			&"paused_at_3s", &"partial":
+				_state.profile.set_flag(&"voice_paused_at_3s")
+			&"replayed":
+				_state.profile.set_flag(&"voice_listened")
+				_state.profile.set_flag(&"voice_replayed")
 	if cue_id != &"":
 		_state.profile.set_flag(StringName("heard_" + String(cue_id)))
 	_state.state_epoch += 1
 	_commit_and_publish()
 
 	# Per §5.3: voice_finished advances ONLY a linear voice-backed beat; never skips choices or silence.
-	if _phase == HoldPhase.ACTIVE_BEAT and _current_beat != null:
-		if _current_beat.choices.is_empty() and _current_beat.voice_cue != null:
-			if cue_id == &"" or _current_beat.voice_cue.cue_id == cue_id:
-				if listen_state == &"finished":
-					_enter_post_hold()
+	if _current_beat.choices.is_empty() and listen_state == &"finished":
+		_enter_post_hold()
 
 
 func advance_beat() -> void:
@@ -914,7 +914,8 @@ func _enter_event(event_id: StringName) -> void:
 	_state.state_epoch += 1
 	_commit_and_publish()
 
-	_playable_beats = _router.filter_playable_beats(ev.beats, _state.profile)
+	# Choices and tactile actions can unlock later beats in this same event.
+	_playable_beats.assign(ev.beats)
 	if _state.run_mode == NarrativeTypes.RunMode.SHOWCASE_SLICE:
 		_playable_beats = _filter_showcase_beats(_playable_beats)
 
@@ -1147,6 +1148,8 @@ func _apply_prop_action_consequences(action: TactilePropAction) -> void:
 
 	if _current_event != null and action.prop_node_id != &"" and action.stage_state_after != &"":
 		_state.set_prop_state(_current_event.stage_id, action.prop_node_id, action.stage_state_after)
+	if action.has_meta(&"sets_state"):
+		_apply_qualitative_state_map(action.get_meta(&"sets_state"))
 
 	if action.ledger_pillar >= 0 and _current_event != null:
 		var moment: LedgerMoment = LedgerMoment.new()
@@ -1208,7 +1211,8 @@ func _find_action(event: SceneEventDef, action_id: StringName) -> TactilePropAct
 
 func _find_beat_index(beat_id: StringName) -> int:
 	for i: int in range(_playable_beats.size()):
-		if _playable_beats[i].beat_id == beat_id:
+		var beat: DialogueBeat = _playable_beats[i]
+		if beat.beat_id == beat_id and _router.is_beat_allowed(beat, _state.profile):
 			return i
 	return -1
 
@@ -1486,10 +1490,18 @@ func _build_beat_from_dict(d: Dictionary) -> DialogueBeat:
 		for item: Variant in (choices_raw as Array):
 			if item is Dictionary:
 				b.choices.append(_build_choice_from_dict(item as Dictionary))
+	if d.has("phrase_turn"):
+		var turn: Dictionary = d["phrase_turn"]
+		var choice_id := StringName(turn["choice_id"])
+		var phrase := String(turn["phrase"]).strip_edges()
+		if _find_choice(b, choice_id) == null or phrase.is_empty():
+			push_error("Invalid phrase_turn on story beat %s" % b.beat_id)
+		else:
+			b.set_meta(&"phrase_turn", {"choice_id": String(choice_id), "phrase": phrase})
 
 	# Preserve rich safety, routing, voice-note, and silence metadata for BranchRouter & runtime.
 	b.set_meta(&"is_family_reconcile_prompt", bool(d.get("is_family_reconcile_prompt", false)))
-	b.set_meta(&"silence_beat", bool(d.get("silence_beat", false)))
+	b.set_meta(&"silence_beat", bool(d.get("silence_beat", d.get("silence", false))))
 	b.set_meta(&"included_in_showcase", bool(d.get("included_in_showcase", true)))
 	if d.has("require_family_boundary_locked") and d["require_family_boundary_locked"] != null:
 		b.set_meta(&"require_family_boundary_locked", bool(d["require_family_boundary_locked"]))
@@ -1512,6 +1524,8 @@ func _build_beat_from_dict(d: Dictionary) -> DialogueBeat:
 		b.set_meta(&"sfx_ids", d["sfx_ids"])
 	if d.has("ambience_ids") and d["ambience_ids"] is Array:
 		b.set_meta(&"ambience_ids", d["ambience_ids"])
+	if d.has("thought_text") and not String(d["thought_text"]).strip_edges().is_empty():
+		b.set_meta(&"thought_text", String(d["thought_text"]))
 
 	return b
 
@@ -1678,6 +1692,8 @@ func _build_action_from_dict(d: Dictionary) -> TactilePropAction:
 	a.ledger_memory_key = StringName(String(d.get("ledger_memory_key", "")))
 	a.ledger_memory_text = resolve_text(a.ledger_memory_key, String(d.get("ledger_memory_text", "")))
 	a.ledger_voice_echo_cue_id = StringName(String(d.get("ledger_voice_echo_cue_id", "")))
+	if d.get("sets_state") is Dictionary:
+		a.set_meta(&"sets_state", d["sets_state"])
 
 	_append_string_names(a.sets_flags, d.get("sets_flags", []))
 	var pd_raw: Variant = d.get("pillar_deltas", {})

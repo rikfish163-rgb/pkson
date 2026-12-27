@@ -425,6 +425,15 @@
           "items": { "$ref": "#/$defs/BeatChoice" },
           "default": []
         },
+        "phrase_turn": {
+          "description": "A short phrase the player can cross out to submit one of this beat's choices.",
+          "type": "object",
+          "required": ["choice_id", "phrase"],
+          "properties": {
+            "choice_id": { "type": "string", "minLength": 1 },
+            "phrase": { "type": "string", "minLength": 1, "maxLength": 12 }
+          }
+        },
         "next_beat_id": { "type": "string" }
       },
       "additionalProperties": true
@@ -454,6 +463,7 @@
         "pillar_deltas": { "type": "object", "additionalProperties": { "type": "number" } },
         "sets_flags": { "type": "array", "items": { "type": "string" }, "default": [] },
         "ledger_pillar": { "type": "integer", "minimum": -1, "maximum": 3, "default": -1 },
+        "sets_state": { "type": "object", "description": "Story state updates shared with an equivalent dialogue choice." },
         "ledger_memory_key": { "type": "string", "default": "" },
         "ledger_memory_text": { "type": "string", "maxLength": 24, "default": "" },
         "ledger_voice_echo_cue_id": { "type": "string", "default": "" }

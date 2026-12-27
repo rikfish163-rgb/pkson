@@ -14,7 +14,7 @@
   "music_stem_level": 0,
   "included_in_showcase": true,
   "is_family_reconcile_prompt": false,
-  "establish_hold_sec": 4.0,
+  "establish_hold_sec": 2.0,
   "aftertaste_hold_sec": 4.0,
   "start_beat_id": "a3_1_01",
   "time_card_line_key": "A3_S00",
@@ -222,7 +222,7 @@
     "A3_C_LEAVE_STILL": "先不动",
     "A3_C_GO_LOCKER": "下楼去取",
     "A3_C_LEAVE_LOCKER": "先留柜里",
-    "A3_C_HOLD_LISTEN": "按住听听",
+    "A3_C_HOLD_LISTEN": "点开听听",
     "A3_C_PHONE_DOWN": "先扣下",
     "A3_C_LEAVE_PHONE": "先放着",
     "A3_C_REPLAY": "再听一遍",
@@ -643,12 +643,12 @@
       "act_scene": "A3_DOORSTEP",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "BEAT_a3_1_01",
+      "line_text": "昨晚来电了，楼道灯却一直黑着。",
       "voice_cue": null,
       "voice_note": null,
-      "pre_hold_sec": 4.0,
-      "post_hold_sec": 0.0,
+      "pre_hold_sec": 0.65,
+      "post_hold_sec": 1.6,
       "camera_cue_id": "cam_door_wide",
       "stage_cue_id": "dusk_establish",
       "required_flags": [],
@@ -863,14 +863,18 @@
       "beat_id": "a3_1_03_item",
       "scene_id": "scene_04_dusk_doorway_kitchen",
       "act_scene": "A3_DOORSTEP",
-      "delivery_mode": "QUIET_THOUGHT",
+      "delivery_mode": "PROP_NOTE",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "BEAT_a3_1_03_item",
+      "line_text": "怕你摸黑下楼，给你搁门边了。",
+      "phrase_turn": {
+        "choice_id": "a3_take_in",
+        "phrase": "得赶紧还"
+      },
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.2,
-      "post_hold_sec": 3.5,
+      "post_hold_sec": 0.15,
       "camera_cue_id": "cam_door_handle",
       "stage_cue_id": "",
       "required_flags": [],
@@ -893,7 +897,7 @@
           "sets_flags": [
             "door_item_taken_in"
           ],
-          "jump_to_beat_id": "a3_1_04",
+          "jump_to_beat_id": "a3_1_03_item_TAKE",
           "sets_state": {
             "door_item": "taken_in"
           }
@@ -906,7 +910,7 @@
           "sets_flags": [
             "door_item_left_at_door"
           ],
-          "jump_to_beat_id": "a3_1_04",
+          "jump_to_beat_id": "a3_1_03_item_LEAVE",
           "sets_state": {
             "door_item": "left_at_door"
           }
@@ -919,7 +923,7 @@
           "sets_flags": [
             "door_item_left_at_door"
           ],
-          "jump_to_beat_id": "a3_1_04",
+          "jump_to_beat_id": "a3_1_03_item_WAIT",
           "sets_state": {
             "door_item": "left_at_door"
           }
@@ -931,17 +935,53 @@
       "silence": true
     },
     {
+      "beat_id": "a3_1_03_item_TAKE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "line_text": "我腾出桌角，把它放稳。",
+      "post_hold_sec": 1.9,
+      "silence_beat": true,
+      "next_beat_id": "a3_1_04",
+      "forbidden_routes": [
+        "gu"
+      ],
+      "line_key": "BEAT_a3_1_03_item_TAKE"
+    },
+    {
+      "beat_id": "a3_1_03_item_LEAVE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "line_text": "我把门带上。门外没人催。",
+      "post_hold_sec": 1.9,
+      "silence_beat": true,
+      "next_beat_id": "a3_1_04",
+      "forbidden_routes": [
+        "gu"
+      ],
+      "line_key": "BEAT_a3_1_03_item_LEAVE"
+    },
+    {
+      "beat_id": "a3_1_03_item_WAIT",
+      "delivery_mode": "QUIET_THOUGHT",
+      "line_text": "我没动，听楼道慢慢静下来。",
+      "post_hold_sec": 1.9,
+      "silence_beat": true,
+      "next_beat_id": "a3_1_04",
+      "forbidden_routes": [
+        "gu"
+      ],
+      "line_key": "BEAT_a3_1_03_item_WAIT"
+    },
+    {
       "beat_id": "a3_1_03_gu",
       "scene_id": "scene_04_dusk_doorway_kitchen",
       "act_scene": "A3_DOORSTEP",
       "delivery_mode": "PROP_NOTE",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "BEAT_a3_1_03_gu",
+      "line_text": "取件条上有柜号，旁边写着不急。",
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.2,
-      "post_hold_sec": 3.5,
+      "post_hold_sec": 0.15,
       "camera_cue_id": "cam_door_handle",
       "stage_cue_id": "",
       "required_flags": [],
@@ -955,6 +995,10 @@
       "required_caption_locale": null,
       "allow_mic_voice_response": false,
       "mic_fallback_label": "",
+      "phrase_turn": {
+        "choice_id": "a3_go_locker",
+        "phrase": "得赶紧还"
+      },
       "choices": [
         {
           "choice_id": "a3_go_locker",
@@ -964,7 +1008,7 @@
           "sets_flags": [
             "door_item_taken_in"
           ],
-          "jump_to_beat_id": "a3_1_04",
+          "jump_to_beat_id": "a3_1_03_gu_TAKE",
           "sets_state": {
             "door_item": "taken_in"
           }
@@ -977,7 +1021,7 @@
           "sets_flags": [
             "door_item_locker_untaken"
           ],
-          "jump_to_beat_id": "a3_1_04",
+          "jump_to_beat_id": "a3_1_03_gu_LEAVE",
           "sets_state": {
             "door_item": "locker_untaken"
           }
@@ -990,7 +1034,7 @@
           "sets_flags": [
             "door_item_locker_untaken"
           ],
-          "jump_to_beat_id": "a3_1_04",
+          "jump_to_beat_id": "a3_1_03_gu_WAIT",
           "sets_state": {
             "door_item": "locker_untaken"
           }
@@ -1002,6 +1046,42 @@
       "silence": false
     },
     {
+      "beat_id": "a3_1_03_gu_TAKE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "line_text": "开了柜门，果然有我的一份。",
+      "post_hold_sec": 1.9,
+      "silence_beat": true,
+      "next_beat_id": "a3_1_04",
+      "required_routes": [
+        "gu"
+      ],
+      "line_key": "BEAT_a3_1_03_gu_TAKE"
+    },
+    {
+      "beat_id": "a3_1_03_gu_LEAVE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "line_text": "我记下柜号，晚点想去再去。",
+      "post_hold_sec": 1.9,
+      "silence_beat": true,
+      "next_beat_id": "a3_1_04",
+      "required_routes": [
+        "gu"
+      ],
+      "line_key": "BEAT_a3_1_03_gu_LEAVE"
+    },
+    {
+      "beat_id": "a3_1_03_gu_WAIT",
+      "delivery_mode": "QUIET_THOUGHT",
+      "line_text": "纸条夹在门边，明早再看。",
+      "post_hold_sec": 1.9,
+      "silence_beat": true,
+      "next_beat_id": "a3_1_04",
+      "required_routes": [
+        "gu"
+      ],
+      "line_key": "BEAT_a3_1_03_gu_WAIT"
+    },
+    {
       "beat_id": "a3_1_04",
       "scene_id": "scene_04_dusk_doorway_kitchen",
       "act_scene": "A3_DOORSTEP",
@@ -1011,7 +1091,7 @@
       "line_text": "",
       "voice_cue": null,
       "voice_note": null,
-      "pre_hold_sec": 3.5,
+      "pre_hold_sec": 0.35,
       "post_hold_sec": 0.0,
       "camera_cue_id": "cam_door_aftertaste",
       "stage_cue_id": "",
@@ -1159,7 +1239,7 @@
       "line_text": "",
       "voice_cue": null,
       "voice_note": null,
-      "pre_hold_sec": 3.5,
+      "pre_hold_sec": 0.35,
       "post_hold_sec": 0.0,
       "camera_cue_id": "cam_phone_close",
       "stage_cue_id": "",
@@ -1184,8 +1264,8 @@
       "act_scene": "A3_VOICE_NOTE",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "BEAT_a3_2_02",
+      "line_text": "留东西的人还发了条语音。",
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.2,
@@ -1205,7 +1285,7 @@
         {
           "choice_id": "a3_hold_listen",
           "choice_key": "A3_C_HOLD_LISTEN",
-          "label_text": "按住听听",
+          "label_text": "点开听听",
           "is_quiet_option": false,
           "sets_flags": [
             "voice_listen_started"
@@ -1314,6 +1394,385 @@
         "gu": "a3_2_04_gu_lock_a",
         "self": "a3_2_04_self_a"
       }
+    },
+    {
+      "beat_id": "a3_replay_dispatch",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "act_scene": "A3_VOICE_NOTE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "speaker_display": "",
+      "line_key": "",
+      "line_text": "",
+      "voice_cue": null,
+      "voice_note": null,
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "",
+      "stage_cue_id": "",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "",
+      "next_by_route": {
+        "chen": "a3_replay_chen",
+        "zhen": "a3_replay_zhen",
+        "zhou": "a3_replay_zhou",
+        "qiao": "a3_replay_qiao",
+        "gu": "a3_replay_gu",
+        "self": "a3_replay_self"
+      },
+      "included_in_showcase": false,
+      "silence": true,
+      "notes": "重听只回到当前路线的语音开头，不改变后续回应"
+    },
+    {
+      "beat_id": "a3_replay_chen",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "act_scene": "A3_VOICE_NOTE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "陈阿婆",
+      "line_key": "A3_VO_CHEN_A",
+      "line_text": "保温桶先放你那儿。",
+      "voice_cue": {
+        "cue_id": "A3_VO_CHEN",
+        "role_pool": "chen_apo",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_chen.ogg",
+        "character_voice_key": "chen_apo",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": {
+        "speaker_display": "陈阿婆",
+        "speaker_branch_id": "chen_apo",
+        "duration_sec": 11.2,
+        "pause_cue_sec": 3.0,
+        "cantonese_optional": true,
+        "subtitle": "保温桶先放你那儿。",
+        "allow_mic_voice_response": false,
+        "bus_name": "Voice_Close",
+        "cue_id": "A3_VO_CHEN",
+        "hold_to_listen": true,
+        "release_to_pause": true,
+        "replay_allowed": true,
+        "zero_mic_parity": true
+      },
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_phone_close",
+      "stage_cue_id": "voice_pause_cue",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "chen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": "zh-CN",
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a3_2_06",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "notes": "重听当前路线语音，从头播放后继续回应"
+    },
+    {
+      "beat_id": "a3_replay_zhen",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "act_scene": "A3_VOICE_NOTE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "阿珍",
+      "line_key": "A3_VO_ZHEN_A",
+      "line_text": "门口那个馒头是甜的。",
+      "voice_cue": {
+        "cue_id": "A3_VO_ZHEN",
+        "role_pool": "azhen",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_zhen.ogg",
+        "character_voice_key": "azhen",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": {
+        "speaker_display": "阿珍",
+        "speaker_branch_id": "azhen",
+        "duration_sec": 10.6,
+        "pause_cue_sec": 3.0,
+        "cantonese_optional": true,
+        "subtitle": "门口那个馒头是甜的。",
+        "allow_mic_voice_response": false,
+        "bus_name": "Voice_Close",
+        "cue_id": "A3_VO_ZHEN",
+        "hold_to_listen": true,
+        "release_to_pause": true,
+        "replay_allowed": true,
+        "zero_mic_parity": true
+      },
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_phone_close",
+      "stage_cue_id": "voice_pause_cue",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "zhen"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": "zh-CN",
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a3_2_06",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "notes": "重听当前路线语音，从头播放后继续回应"
+    },
+    {
+      "beat_id": "a3_replay_zhou",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "act_scene": "A3_VOICE_NOTE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "周叔",
+      "line_key": "A3_VO_ZHOU_A",
+      "line_text": "伞我擦干了，放你门边。",
+      "voice_cue": {
+        "cue_id": "A3_VO_ZHOU",
+        "role_pool": "zhoushu",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_zhou.ogg",
+        "character_voice_key": "zhoushu",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": {
+        "speaker_display": "周叔",
+        "speaker_branch_id": "zhoushu",
+        "duration_sec": 9.8,
+        "pause_cue_sec": 3.0,
+        "cantonese_optional": false,
+        "subtitle": "伞我擦干了，放你门边。",
+        "allow_mic_voice_response": false,
+        "bus_name": "Voice_Close",
+        "cue_id": "A3_VO_ZHOU",
+        "hold_to_listen": true,
+        "release_to_pause": true,
+        "replay_allowed": true,
+        "zero_mic_parity": true
+      },
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_phone_close",
+      "stage_cue_id": "voice_pause_cue",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "zhou"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a3_2_06",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "notes": "重听当前路线语音，从头播放后继续回应"
+    },
+    {
+      "beat_id": "a3_replay_qiao",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "act_scene": "A3_VOICE_NOTE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "乔乔",
+      "line_key": "A3_VO_QIAO_A",
+      "line_text": "碗还热着，你先喝。",
+      "voice_cue": {
+        "cue_id": "A3_VO_QIAO",
+        "role_pool": "qiaoqiao",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_qiao.ogg",
+        "character_voice_key": "qiaoqiao",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": {
+        "speaker_display": "乔乔",
+        "speaker_branch_id": "qiaoqiao",
+        "duration_sec": 12.0,
+        "pause_cue_sec": 3.0,
+        "cantonese_optional": false,
+        "subtitle": "碗还热着，你先喝。",
+        "allow_mic_voice_response": false,
+        "bus_name": "Voice_Close",
+        "cue_id": "A3_VO_QIAO",
+        "hold_to_listen": true,
+        "release_to_pause": true,
+        "replay_allowed": true,
+        "zero_mic_parity": true
+      },
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_phone_close",
+      "stage_cue_id": "voice_pause_cue",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "qiao"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a3_2_06",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "notes": "重听当前路线语音，从头播放后继续回应"
+    },
+    {
+      "beat_id": "a3_replay_gu",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "act_scene": "A3_VOICE_NOTE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "小顾",
+      "line_key": "A3_VO_GU_A",
+      "line_text": "路过那家店，买多了一份。",
+      "voice_cue": {
+        "cue_id": "A3_VO_GU",
+        "role_pool": "xiaogu",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_gu.ogg",
+        "character_voice_key": "xiaogu",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": {
+        "speaker_display": "小顾",
+        "speaker_branch_id": "xiaogu",
+        "duration_sec": 12.4,
+        "pause_cue_sec": 3.0,
+        "cantonese_optional": false,
+        "subtitle": "路过那家店，买多了一份。",
+        "allow_mic_voice_response": false,
+        "bus_name": "Voice_Close",
+        "cue_id": "A3_VO_GU",
+        "hold_to_listen": true,
+        "release_to_pause": true,
+        "replay_allowed": true,
+        "zero_mic_parity": true
+      },
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_phone_close",
+      "stage_cue_id": "voice_pause_cue",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "gu"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a3_2_06",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "notes": "重听当前路线语音，从头播放后继续回应"
+    },
+    {
+      "beat_id": "a3_replay_self",
+      "scene_id": "scene_04_dusk_doorway_kitchen",
+      "act_scene": "A3_VOICE_NOTE",
+      "delivery_mode": "SPOKEN_VOICE",
+      "speaker_display": "彭哥",
+      "line_key": "A3_VO_SELF_A",
+      "line_text": "碗在门边，还温着。",
+      "voice_cue": {
+        "cue_id": "A3_VO_SELF",
+        "role_pool": "pengge",
+        "stream_path": "res://assets/audio/voices/lines/a3_vo_self.ogg",
+        "character_voice_key": "pengge",
+        "bus_name": "Voice_Close",
+        "volume_db": -1.5,
+        "pitch_scale": 1.0,
+        "duck_music_db": -7.0,
+        "duck_ambience_db": -4.5,
+        "accessibility_caption": ""
+      },
+      "voice_note": {
+        "speaker_display": "彭哥",
+        "speaker_branch_id": "pengge",
+        "duration_sec": 10.4,
+        "pause_cue_sec": 3.0,
+        "cantonese_optional": false,
+        "subtitle": "碗在门边，还温着。",
+        "allow_mic_voice_response": false,
+        "bus_name": "Voice_Close",
+        "cue_id": "A3_VO_SELF",
+        "hold_to_listen": true,
+        "release_to_pause": true,
+        "replay_allowed": true,
+        "zero_mic_parity": true
+      },
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.0,
+      "camera_cue_id": "cam_phone_close",
+      "stage_cue_id": "voice_pause_cue",
+      "required_flags": [],
+      "blocked_by_boundaries": [],
+      "required_routes": [
+        "self"
+      ],
+      "forbidden_routes": [],
+      "require_family_boundary_locked": null,
+      "required_voice_locale": null,
+      "required_caption_locale": null,
+      "allow_mic_voice_response": false,
+      "mic_fallback_label": "",
+      "choices": [],
+      "next_beat_id": "a3_2_06",
+      "next_by_route": {},
+      "included_in_showcase": false,
+      "silence": false,
+      "notes": "重听当前路线语音，从头播放后继续回应"
     },
     {
       "beat_id": "a3_2_04_chen_a",
@@ -2742,7 +3201,7 @@
           "sets_flags": [
             "voice_listen_replayed"
           ],
-          "jump_to_beat_id": "",
+          "jump_to_beat_id": "a3_replay_dispatch",
           "sets_state": {
             "voice_listen": "replayed"
           },
@@ -2974,8 +3433,8 @@
       "act_scene": "A3_STILL_MOMENT",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "BEAT_a3_3_05",
+      "line_text": "想回一句吗？",
       "voice_cue": null,
       "voice_note": {
         "speaker_display": "",
@@ -3094,12 +3553,12 @@
       "act_scene": "A3_STILL_MOMENT",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "BEAT_a3_3_07",
+      "line_text": "我回屋坐下，手松开了。",
       "voice_cue": null,
       "voice_note": null,
-      "pre_hold_sec": 2.5,
-      "post_hold_sec": 0.0,
+      "pre_hold_sec": 0.5,
+      "post_hold_sec": 2.15,
       "camera_cue_id": "cam_night_handoff",
       "stage_cue_id": "",
       "required_flags": [],

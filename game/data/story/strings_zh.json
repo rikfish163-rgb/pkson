@@ -21,8 +21,8 @@
   "strings": {
     "title.game_name": "给明天留一份",
     "title.subtitle_en": "Save Some for Tomorrow",
-    "title.btn.enter": "进入",
-    "title.btn.continue": "继续",
+    "title.btn.enter": "开始故事",
+    "title.btn.continue": "继续故事",
     "title.toggle.audio": "声音",
     "title.toggle.subtitles": "字幕",
     "chapter.prologue.title": "回到灯下",
@@ -30,7 +30,7 @@
     "chapter.act2.title": "停电二十分钟",
     "chapter.act3.title": "门把上的余温",
     "chapter.act4.title": "给明天留一份",
-    "hud.corner.tooltip": "暂停与手账",
+    "hud.corner.tooltip": "暂停与设置",
     "hud.mic.listening": "正在轻听",
     "hud.mic.hold_fallback": "长按也可以",
     "hud.subtitle.off_notice": "字幕已关",
@@ -52,11 +52,11 @@
     "pm6.act2.parcel": "寄来的，先放着。",
     "pm6.act2.greens": "两把，半价。",
     "pm6.act4.qiao_boundary": "我送到这儿。",
-    "pause.title": "先停一会儿",
-    "pause.btn.resume": "回到屋里",
+    "pause.title": "暂停与设置",
+    "pause.btn.resume": "继续故事",
     "pause.btn.keepsake": "翻开手账",
-    "pause.btn.return_title": "回到窗前",
-    "pause.btn.quit": "合上这页",
+    "pause.btn.return_title": "返回标题",
+    "pause.btn.quit": "退出游戏",
     "settings.section.audio": "声音",
     "settings.audio.master": "总音量",
     "settings.audio.voice": "人声",
@@ -74,7 +74,8 @@
     "settings.mic.note": "仅本地感应，不录音不上传。",
     "settings.mic.unavailable": "当前无麦，长按同等有效。",
     "settings.boundary.label": "家庭关系边界保护",
-    "settings.boundary.locked_note": "已开启，本局不出现家庭线。",
+    "settings.boundary.available_note": "开启后，本局会避开家庭来电和劝和情节。",
+    "settings.boundary.locked_note": "保护已开启，本局持续生效。",
     "settings.state.on": "开",
     "settings.state.off": "关",
     "keepsake.title": "这个周末留下的事",
@@ -167,10 +168,10 @@
     "a11y.prop.radio": "旧收音机",
     "a11y.prop.rain_window": "老式推拉窗",
     "a11y.prop.fold_seal": "折纸与印章",
-    "P0_S01": "下一站，巷口。",
-    "P0_C01": "垫纸坐下",
+    "P0_S01": "车快到站了，腿有点酸。",
+    "P0_C01": "垫纸坐一会儿",
     "P0_C02": "站到门边",
-    "P0_C03": "挪开菜袋",
+    "P0_C03": "帮她扶住菜袋",
     "P0_S02": "饭团要加热吗",
     "P0_C04": "加热再吃",
     "P0_C05": "拿冷的走",
@@ -199,7 +200,7 @@
     "A1_S04": "第六版，又退回来了。",
     "A1_C01": "扣下手机",
     "A1_C02": "开台灯",
-    "A1_C03": "开两格",
+    "A1_C03": "开小声电视",
     "A1_C05": "推开纸",
     "A1_C06": "摘下手表",
     "A1_C07": "先不动",
@@ -341,7 +342,7 @@
     "A3_C_LEAVE_LOCKER": "先留柜里",
     "A3_S07": "有一条语音。",
     "A3_S08": "要帮手就出声。",
-    "A3_C_HOLD_LISTEN": "按住听听",
+    "A3_C_HOLD_LISTEN": "点开听听",
     "A3_C_PHONE_DOWN": "先扣下",
     "A3_C_LEAVE_PHONE": "先放着",
     "A3_VO_CHEN_A": "保温桶先放你那儿。",
@@ -444,7 +445,7 @@
     "A4_S70": "22:31。",
     "A4_C_VOICE_MIC": "轻说一句",
     "A4_C_VOICE_CLICK": "点一句",
-    "A4_C_VOICE_FOLD": "不说话",
+    "A4_C_VOICE_FOLD": "折纸盖印",
     "A4_S71": "……嗯。",
     "A4_C_PHRASE_STILL": "我还在",
     "A4_C_PHRASE_THANKS": "谢谢你",
@@ -455,7 +456,63 @@
     "A4_S80": "这个周末留下的事。",
     "A4_S81": "给明天留一份。",
     "A4_C_EXIT_STAY": "留在这里",
-    "A4_C_EXIT_TAKE": "带走一句"
+    "A4_C_EXIT_TAKE": "带走一句",
+    "title.play_hint": "雨夜里，点选你会做的事。故事会接着回应。",
+    "BEAT_A1_1_01": "我这几天总想着，做完再吃。",
+    "BEAT_A1_1_05": "工作群又亮了。肚子也叫了。",
+    "BEAT_A1_1_05_PHONE": "先吃饭。我去接壶水。",
+    "BEAT_A1_1_05_LAMP": "桌角亮了，碗就摆这儿。",
+    "BEAT_A1_1_05_TV": "电视里有人拌嘴，正好听个响。",
+    "BEAT_A1_1_07": "稿纸挤着杯子，桌角还有点空。",
+    "BEAT_A1_2_05": "忙到现在，终于能给自己弄点热的。",
+    "BEAT_A1_2_07_WATER": "先捧住杯子。等手暖一点再做别的。",
+    "BEAT_A2_1_01": "楼道里一声响，像是钥匙掉了。",
+    "BEAT_A2_1_07": "门外在借电筒。我摸了摸桌沿。",
+    "BEAT_A2_1_08": "门外的人还没走。要过去看看吗？",
+    "BEAT_A2_2_06": "邻居从窗台递来一只热红薯。",
+    "BEAT_A2_2_06_SHARED": "我递了半块，邻居拿纸接住。",
+    "BEAT_A2_2_06_HELD": "红薯烫手，邻居递来一张纸。",
+    "BEAT_A2_2_06_WAITED": "邻居把红薯搁下，纸角掖好。",
+    "BEAT_A2_2_06_MIC": "手里热乎乎的，想说句话也行。",
+    "BEAT_A2_9_01": "灯亮了。还记得那句「慢点」。",
+    "BEAT_a3_1_01": "昨晚来电了，楼道灯却一直黑着。",
+    "BEAT_a3_1_03_item": "怕你摸黑下楼，给你搁门边了。",
+    "BEAT_a3_1_03_item_TAKE": "我腾出桌角，把它放稳。",
+    "BEAT_a3_1_03_item_LEAVE": "我把门带上。门外没人催。",
+    "BEAT_a3_1_03_item_WAIT": "我没动，听楼道慢慢静下来。",
+    "BEAT_a3_1_03_gu": "取件条上有柜号，旁边写着不急。",
+    "BEAT_a3_1_03_gu_TAKE": "开了柜门，果然有我的一份。",
+    "BEAT_a3_1_03_gu_LEAVE": "我记下柜号，晚点想去再去。",
+    "BEAT_a3_1_03_gu_WAIT": "纸条夹在门边，明早再看。",
+    "BEAT_a3_2_02": "留东西的人还发了条语音。",
+    "BEAT_a3_3_05": "想回一句吗？",
+    "BEAT_a3_3_07": "我回屋坐下，手松开了。",
+    "BEAT_a4_1_01": "想起那盏在台阶上等我的灯。",
+    "BEAT_a4_2_qiao_leave_meal": "我把饭盒放好，发一句到了再热。",
+    "BEAT_a4_2_quiet": "我轻轻合门，今晚先歇会儿。",
+    "BEAT_a4_3_01": "有句话想留下吗？",
+    "BEAT_a4_3_02_fold": "压了个印，明早一眼就认得。",
+    "BEAT_a4_4_06_end": "我没催谁回话。明天见，这回不急。",
+    "BEAT_P0_1_01": "我总回一句「没事」。今晚也一样。",
+    "BEAT_P0_1_04_SAT": "垫了张纸坐下，才发现腿一直绷着。",
+    "BEAT_P0_1_04_STOOD": "我挪到门边。空座还在晃。",
+    "BEAT_P0_1_04_HELPED": "她腾了座，我还是说不用。",
+    "BEAT_P0_3_02": "手机震了，有条语音。",
+    "BEAT_P0_3_04_ZHOU": "到了回我一声。不急。",
+    "BEAT_P0_3_04_ZHOU_CAPTION": "伞我放门边了。",
+    "BEAT_P0_3_04_HOME": "到了回我一声。不急。",
+    "BEAT_P0_3_04_HOME_CAPTION": "锅里还温着。",
+    "BEAT_P0_3_03_A": "到了回我一声。不急。",
+    "BEAT_P0_3_03_A_CAPTION": "我先去热个饭。",
+    "BEAT_P0_3_05_PREVIEW": "预览里写着「不急着回」。",
+    "BEAT_P0_3_06_FLIP": "屏幕扣下去，雨声又听得清了。",
+    "BEAT_P0_3_06_AFTER": "巷子尽头，楼道灯还亮着。",
+    "BEAT_P0_4_02": "门把上挂着保温袋，还塞了张纸。",
+    "BEAT_P0_4_07": "最后一行写着「桶不用急着还」。",
+    "BEAT_P0_4_07_TOOK": "提进袋子，我想该怎么还。",
+    "BEAT_P0_4_07_WAITED": "我在门口站了会儿。对面没有催。",
+    "BEAT_P0_4_07_LEFT": "我没解袋子，让门留了条缝。",
+    "A4_S_MEAL_ECHO": "那晚我扣了手机，先去接壶水。"
   },
   "entries": {
     "title.game_name": {
@@ -475,15 +532,15 @@
       }
     },
     "title.btn.enter": {
-      "text": "进入",
+      "text": "开始故事",
       "context": {
         "screen": "TitleScreen",
         "max_chars": 4,
-        "notes": "Starts a fresh playthrough. Quiet borderless text button."
+        "notes": "Starts a fresh playthrough."
       }
     },
     "title.btn.continue": {
-      "text": "继续",
+      "text": "继续故事",
       "context": {
         "screen": "TitleScreen",
         "max_chars": 4,
@@ -547,7 +604,7 @@
       }
     },
     "hud.corner.tooltip": {
-      "text": "暂停与手账",
+      "text": "暂停与设置",
       "context": {
         "screen": "CinemaHUD",
         "max_chars": 8,
@@ -729,7 +786,7 @@
       }
     },
     "pause.title": {
-      "text": "先停一会儿",
+      "text": "暂停与设置",
       "context": {
         "screen": "QuietPauseSettings",
         "max_chars": 8,
@@ -737,7 +794,7 @@
       }
     },
     "pause.btn.resume": {
-      "text": "回到屋里",
+      "text": "继续故事",
       "context": {
         "screen": "QuietPauseSettings",
         "max_chars": 8,
@@ -753,7 +810,7 @@
       }
     },
     "pause.btn.return_title": {
-      "text": "回到窗前",
+      "text": "返回标题",
       "context": {
         "screen": "QuietPauseSettings",
         "max_chars": 8,
@@ -761,7 +818,7 @@
       }
     },
     "pause.btn.quit": {
-      "text": "合上这页",
+      "text": "退出游戏",
       "context": {
         "screen": "QuietPauseSettings",
         "max_chars": 8,
@@ -904,8 +961,16 @@
         "notes": "Manual opt-in switch for irreversible family_boundary_locked."
       }
     },
+    "settings.boundary.available_note": {
+      "text": "开启后，本局会避开家庭来电和劝和情节。",
+      "context": {
+        "screen": "QuietPauseSettings",
+        "max_chars": 24,
+        "notes": "Explains the option before the player turns it on."
+      }
+    },
     "settings.boundary.locked_note": {
-      "text": "已开启，本局不出现家庭线。",
+      "text": "保护已开启，本局持续生效。",
       "context": {
         "screen": "QuietPauseSettings",
         "max_chars": 16,
@@ -1681,7 +1746,7 @@
       }
     },
     "P0_S01": {
-      "text": "下一站，巷口。",
+      "text": "车快到站了，腿有点酸。",
       "context": {
         "screen": "Dialogue:P0_BUS",
         "max_chars": 22,
@@ -1689,7 +1754,7 @@
       }
     },
     "P0_C01": {
-      "text": "垫纸坐下",
+      "text": "垫纸坐一会儿",
       "context": {
         "screen": "Choice:P0_BUS",
         "max_chars": 8,
@@ -1705,7 +1770,7 @@
       }
     },
     "P0_C03": {
-      "text": "挪开菜袋",
+      "text": "帮她扶住菜袋",
       "context": {
         "screen": "Choice:P0_BUS",
         "max_chars": 8,
@@ -1937,7 +2002,7 @@
       }
     },
     "A1_C03": {
-      "text": "开两格",
+      "text": "开小声电视",
       "context": {
         "screen": "Choice:A1_LIGHT_PHONE",
         "max_chars": 8,
@@ -3073,7 +3138,7 @@
       }
     },
     "A3_C_HOLD_LISTEN": {
-      "text": "按住听听",
+      "text": "点开听听",
       "context": {
         "screen": "Choice:act3_being_loved",
         "max_chars": 8,
@@ -3897,7 +3962,7 @@
       }
     },
     "A4_C_VOICE_FOLD": {
-      "text": "不说话",
+      "text": "折纸盖印",
       "context": {
         "screen": "Choice:act4_love_others",
         "max_chars": 8,
@@ -3990,6 +4055,453 @@
         "screen": "Choice:act4_love_others",
         "max_chars": 8,
         "notes": "Synced from beats_act4.json:a4_4_05_exits:a4_exit_take."
+      }
+    },
+    "title.play_hint": {
+      "text": "雨夜里，点选你会做的事。故事会接着回应。",
+      "context": {
+        "screen": "TitleScreen",
+        "max_chars": 28
+      }
+    },
+    "BEAT_A1_1_01": {
+      "text": "我这几天总想着，做完再吃。",
+      "context": {
+        "screen": "Dialogue:A1_1_01",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act1.json."
+      }
+    },
+    "BEAT_A1_1_05": {
+      "text": "工作群又亮了。肚子也叫了。",
+      "context": {
+        "screen": "Dialogue:A1_1_05",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act1.json."
+      }
+    },
+    "BEAT_A1_1_05_PHONE": {
+      "text": "先吃饭。我去接壶水。",
+      "context": {
+        "screen": "Dialogue:A1_1_05_PHONE",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act1.json."
+      }
+    },
+    "BEAT_A1_1_05_LAMP": {
+      "text": "桌角亮了，碗就摆这儿。",
+      "context": {
+        "screen": "Dialogue:A1_1_05_LAMP",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act1.json."
+      }
+    },
+    "BEAT_A1_1_05_TV": {
+      "text": "电视里有人拌嘴，正好听个响。",
+      "context": {
+        "screen": "Dialogue:A1_1_05_TV",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act1.json."
+      }
+    },
+    "BEAT_A1_1_07": {
+      "text": "稿纸挤着杯子，桌角还有点空。",
+      "context": {
+        "screen": "Dialogue:A1_1_07",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act1.json."
+      }
+    },
+    "BEAT_A1_2_05": {
+      "text": "忙到现在，终于能给自己弄点热的。",
+      "context": {
+        "screen": "Dialogue:A1_2_05",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act1.json."
+      }
+    },
+    "BEAT_A1_2_07_WATER": {
+      "text": "先捧住杯子。等手暖一点再做别的。",
+      "context": {
+        "screen": "Dialogue:A1_2_07_WATER",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act1.json."
+      }
+    },
+    "BEAT_A2_1_01": {
+      "text": "楼道里一声响，像是钥匙掉了。",
+      "context": {
+        "screen": "Dialogue:A2_1_01",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act2.json."
+      }
+    },
+    "BEAT_A2_1_07": {
+      "text": "门外在借电筒。我摸了摸桌沿。",
+      "context": {
+        "screen": "Dialogue:A2_1_07",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act2.json."
+      }
+    },
+    "BEAT_A2_1_08": {
+      "text": "门外的人还没走。要过去看看吗？",
+      "context": {
+        "screen": "Dialogue:A2_1_08",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act2.json."
+      }
+    },
+    "BEAT_A2_2_06": {
+      "text": "邻居从窗台递来一只热红薯。",
+      "context": {
+        "screen": "Dialogue:A2_2_06",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act2.json."
+      }
+    },
+    "BEAT_A2_2_06_SHARED": {
+      "text": "我递了半块，邻居拿纸接住。",
+      "context": {
+        "screen": "Dialogue:A2_2_06_SHARED",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act2.json."
+      }
+    },
+    "BEAT_A2_2_06_HELD": {
+      "text": "红薯烫手，邻居递来一张纸。",
+      "context": {
+        "screen": "Dialogue:A2_2_06_HELD",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act2.json."
+      }
+    },
+    "BEAT_A2_2_06_WAITED": {
+      "text": "邻居把红薯搁下，纸角掖好。",
+      "context": {
+        "screen": "Dialogue:A2_2_06_WAITED",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act2.json."
+      }
+    },
+    "BEAT_A2_2_06_MIC": {
+      "text": "手里热乎乎的，想说句话也行。",
+      "context": {
+        "screen": "Dialogue:A2_2_06_MIC",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act2.json."
+      }
+    },
+    "BEAT_A2_9_01": {
+      "text": "灯亮了。还记得那句「慢点」。",
+      "context": {
+        "screen": "Dialogue:A2_9_01",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act2.json."
+      }
+    },
+    "BEAT_a3_1_01": {
+      "text": "昨晚来电了，楼道灯却一直黑着。",
+      "context": {
+        "screen": "Dialogue:a3_1_01",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_1_03_item": {
+      "text": "怕你摸黑下楼，给你搁门边了。",
+      "context": {
+        "screen": "Dialogue:a3_1_03_item",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_1_03_item_TAKE": {
+      "text": "我腾出桌角，把它放稳。",
+      "context": {
+        "screen": "Dialogue:a3_1_03_item_TAKE",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_1_03_item_LEAVE": {
+      "text": "我把门带上。门外没人催。",
+      "context": {
+        "screen": "Dialogue:a3_1_03_item_LEAVE",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_1_03_item_WAIT": {
+      "text": "我没动，听楼道慢慢静下来。",
+      "context": {
+        "screen": "Dialogue:a3_1_03_item_WAIT",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_1_03_gu": {
+      "text": "取件条上有柜号，旁边写着不急。",
+      "context": {
+        "screen": "Dialogue:a3_1_03_gu",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_1_03_gu_TAKE": {
+      "text": "开了柜门，果然有我的一份。",
+      "context": {
+        "screen": "Dialogue:a3_1_03_gu_TAKE",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_1_03_gu_LEAVE": {
+      "text": "我记下柜号，晚点想去再去。",
+      "context": {
+        "screen": "Dialogue:a3_1_03_gu_LEAVE",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_1_03_gu_WAIT": {
+      "text": "纸条夹在门边，明早再看。",
+      "context": {
+        "screen": "Dialogue:a3_1_03_gu_WAIT",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_2_02": {
+      "text": "留东西的人还发了条语音。",
+      "context": {
+        "screen": "Dialogue:a3_2_02",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_3_05": {
+      "text": "想回一句吗？",
+      "context": {
+        "screen": "Dialogue:a3_3_05",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a3_3_07": {
+      "text": "我回屋坐下，手松开了。",
+      "context": {
+        "screen": "Dialogue:a3_3_07",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act3.json."
+      }
+    },
+    "BEAT_a4_1_01": {
+      "text": "想起那盏在台阶上等我的灯。",
+      "context": {
+        "screen": "Dialogue:a4_1_01",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act4.json."
+      }
+    },
+    "BEAT_a4_2_qiao_leave_meal": {
+      "text": "我把饭盒放好，发一句到了再热。",
+      "context": {
+        "screen": "Dialogue:a4_2_qiao_leave_meal",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act4.json."
+      }
+    },
+    "BEAT_a4_2_quiet": {
+      "text": "我轻轻合门，今晚先歇会儿。",
+      "context": {
+        "screen": "Dialogue:a4_2_quiet",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act4.json."
+      }
+    },
+    "BEAT_a4_3_01": {
+      "text": "有句话想留下吗？",
+      "context": {
+        "screen": "Dialogue:a4_3_01",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act4.json."
+      }
+    },
+    "BEAT_a4_3_02_fold": {
+      "text": "压了个印，明早一眼就认得。",
+      "context": {
+        "screen": "Dialogue:a4_3_02_fold",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act4.json."
+      }
+    },
+    "BEAT_a4_4_06_end": {
+      "text": "我没催谁回话。明天见，这回不急。",
+      "context": {
+        "screen": "Dialogue:a4_4_06_end",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_act4.json."
+      }
+    },
+    "BEAT_P0_1_01": {
+      "text": "我总回一句「没事」。今晚也一样。",
+      "context": {
+        "screen": "Dialogue:P0_1_01",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_1_04_SAT": {
+      "text": "垫了张纸坐下，才发现腿一直绷着。",
+      "context": {
+        "screen": "Dialogue:P0_1_04_SAT",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_1_04_STOOD": {
+      "text": "我挪到门边。空座还在晃。",
+      "context": {
+        "screen": "Dialogue:P0_1_04_STOOD",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_1_04_HELPED": {
+      "text": "她腾了座，我还是说不用。",
+      "context": {
+        "screen": "Dialogue:P0_1_04_HELPED",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_02": {
+      "text": "手机震了，有条语音。",
+      "context": {
+        "screen": "Dialogue:P0_3_02",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_04_ZHOU": {
+      "text": "到了回我一声。不急。",
+      "context": {
+        "screen": "Dialogue:P0_3_04_ZHOU",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_04_ZHOU_CAPTION": {
+      "text": "伞我放门边了。",
+      "context": {
+        "screen": "Dialogue:P0_3_04_ZHOU_CAPTION",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_04_HOME": {
+      "text": "到了回我一声。不急。",
+      "context": {
+        "screen": "Dialogue:P0_3_04_HOME",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_04_HOME_CAPTION": {
+      "text": "锅里还温着。",
+      "context": {
+        "screen": "Dialogue:P0_3_04_HOME_CAPTION",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_03_A": {
+      "text": "到了回我一声。不急。",
+      "context": {
+        "screen": "Dialogue:P0_3_03_A",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_03_A_CAPTION": {
+      "text": "我先去热个饭。",
+      "context": {
+        "screen": "Dialogue:P0_3_03_A_CAPTION",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_05_PREVIEW": {
+      "text": "预览里写着「不急着回」。",
+      "context": {
+        "screen": "Dialogue:P0_3_05_PREVIEW",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_06_FLIP": {
+      "text": "屏幕扣下去，雨声又听得清了。",
+      "context": {
+        "screen": "Dialogue:P0_3_06_FLIP",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_3_06_AFTER": {
+      "text": "巷子尽头，楼道灯还亮着。",
+      "context": {
+        "screen": "Dialogue:P0_3_06_AFTER",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_4_02": {
+      "text": "门把上挂着保温袋，还塞了张纸。",
+      "context": {
+        "screen": "Dialogue:P0_4_02",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_4_07": {
+      "text": "最后一行写着「桶不用急着还」。",
+      "context": {
+        "screen": "Dialogue:P0_4_07",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_4_07_TOOK": {
+      "text": "提进袋子，我想该怎么还。",
+      "context": {
+        "screen": "Dialogue:P0_4_07_TOOK",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_4_07_WAITED": {
+      "text": "我在门口站了会儿。对面没有催。",
+      "context": {
+        "screen": "Dialogue:P0_4_07_WAITED",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "BEAT_P0_4_07_LEFT": {
+      "text": "我没解袋子，让门留了条缝。",
+      "context": {
+        "screen": "Dialogue:P0_4_07_LEFT",
+        "max_chars": 22,
+        "notes": "Authored beat line from beats_prologue.json."
+      }
+    },
+    "A4_S_MEAL_ECHO": {
+      "text": "那晚我扣了手机，先去接壶水。",
+      "context": {
+        "screen": "Dialogue:A4_LOVE_OTHERS",
+        "max_chars": 22,
+        "notes": "Echoes the player's Act I meal decision."
       }
     }
   }

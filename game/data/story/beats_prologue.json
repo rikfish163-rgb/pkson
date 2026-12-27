@@ -78,19 +78,19 @@
       "is_family_reconcile_prompt": false,
       "required_flags": [],
       "blocked_by_boundaries": [],
-      "establish_hold_sec": 2.8,
-      "aftertaste_hold_sec": 2.0,
+      "establish_hold_sec": 0.35,
+      "aftertaste_hold_sec": 0.45,
       "beats": [
         {
           "beat_id": "P0_1_01",
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_P0_1_01",
+          "line_text": "我总回一句「没事」。今晚也一样。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.8,
+          "post_hold_sec": 1.65,
           "camera_cue_id": "cam_bus_window_rear",
           "stage_cue_id": "bus_fade_in_rain",
           "route_filter": {
@@ -108,10 +108,10 @@
             "amb_rain_night"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 2.8,
+          "silence_hold_sec": 1.65,
           "optional": false,
           "is_family_reconcile_prompt": false,
-          "notes": "黑场淡入车厢，雨打窗，湿座位反光"
+          "notes": "车窗雨声里，第一次听见自己的习惯。"
         },
         {
           "beat_id": "P0_1_02",
@@ -122,7 +122,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.2,
+          "post_hold_sec": 0.1,
           "camera_cue_id": "cam_bus_seat_veg",
           "stage_cue_id": "veg_bag_sway",
           "route_filter": {
@@ -140,18 +140,18 @@
           ],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 2.2,
+          "silence_hold_sec": 0.1,
           "optional": false,
           "is_family_reconcile_prompt": false,
-          "notes": "镜头落到湿座与青菜袋，观察 2.2s"
+          "notes": "镜头带过湿座和邻座青菜袋。"
         },
         {
-          "beat_id": "P0_1_03",
+          "beat_id": "P0_1_04",
           "scene_id": "scene_01_rain_commute_store",
-          "delivery_mode": "AMBIENT_OVERHEARD",
+          "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
           "line_key": "P0_S01",
-          "line_text": "下一站，巷口。",
+          "line_text": "车快到站了，腿有点酸。",
           "voice_cue": {
             "cue_id": "VO_P0_BUS_NEXT",
             "role_pool": "night_radio_host",
@@ -166,38 +166,8 @@
             "accessibility_caption": "",
             "ref_id": "adult_male_016"
           },
-          "pre_hold_sec": 0.2,
-          "post_hold_sec": 0.85,
-          "camera_cue_id": "cam_bus_handrail",
-          "stage_cue_id": "bus_soft_brake",
-          "route_filter": {
-            "match_routes": [],
-            "required_flags": [],
-            "forbidden_flags": []
-          },
-          "required_flags": [],
-          "blocked_by_boundaries": [],
-          "allow_mic_voice_response": false,
-          "mic_fallback_label": "",
-          "choices": [],
-          "sfx_ids": [],
-          "ambience_ids": [],
-          "silence_beat": false,
-          "silence_hold_sec": 0.0,
-          "optional": false,
-          "is_family_reconcile_prompt": false,
-          "notes": "车载报站，走 AUD-4 Voice_Diegetic 总线"
-        },
-        {
-          "beat_id": "P0_1_04",
-          "scene_id": "scene_01_rain_commute_store",
-          "delivery_mode": "QUIET_THOUGHT",
-          "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
-          "voice_cue": null,
-          "pre_hold_sec": 0.2,
-          "post_hold_sec": 2.0,
+          "pre_hold_sec": 0.0,
+          "post_hold_sec": 0.15,
           "camera_cue_id": "cam_bus_seat_veg",
           "stage_cue_id": "bus_props_ready",
           "route_filter": {
@@ -213,7 +183,7 @@
             {
               "choice_id": "P0_1_04_SIT",
               "choice_key": "P0_C01",
-              "label_text": "垫纸坐下",
+              "label_text": "垫纸坐一会儿",
               "is_quiet_option": false,
               "sets_flags": [
                 "bus_sat_self"
@@ -221,7 +191,7 @@
               "sets_evidence": {
                 "bus_action": "sat_self"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "P0_1_04_SAT",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "SELF_LOVE": 0.08
@@ -239,7 +209,7 @@
               "sets_evidence": {
                 "bus_action": "stood_door"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "P0_1_04_STOOD",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "UNDERSTAND_LOVE": 0.04
@@ -248,7 +218,7 @@
             {
               "choice_id": "P0_1_04_BAG",
               "choice_key": "P0_C03",
-              "label_text": "挪开菜袋",
+              "label_text": "帮她扶住菜袋",
               "is_quiet_option": false,
               "sets_flags": [
                 "bus_moved_greens"
@@ -256,7 +226,7 @@
               "sets_evidence": {
                 "bus_action": "moved_greens"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "P0_1_04_HELPED",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "LOVE_OTHERS": 0.08
@@ -272,6 +242,33 @@
           "notes": "三件可触物件同时可及，闲置 4.0s 后出胶囊"
         },
         {
+          "beat_id": "P0_1_04_SAT",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "垫了张纸坐下，才发现腿一直绷着。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "P0_1_05",
+          "line_key": "BEAT_P0_1_04_SAT"
+        },
+        {
+          "beat_id": "P0_1_04_STOOD",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "我挪到门边。空座还在晃。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "P0_1_05",
+          "line_key": "BEAT_P0_1_04_STOOD"
+        },
+        {
+          "beat_id": "P0_1_04_HELPED",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "她腾了座，我还是说不用。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "P0_1_05",
+          "line_key": "BEAT_P0_1_04_HELPED"
+        },
+        {
           "beat_id": "P0_1_05",
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "QUIET_THOUGHT",
@@ -280,7 +277,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.0,
+          "post_hold_sec": 0.45,
           "camera_cue_id": "cam_bus_door_open",
           "stage_cue_id": "bus_arrive_stop",
           "route_filter": {
@@ -296,7 +293,7 @@
           "sfx_ids": [],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 2.0,
+          "silence_hold_sec": 0.45,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "动作余韵 >= 2.0s，车门将开"
@@ -423,8 +420,8 @@
       "is_family_reconcile_prompt": false,
       "required_flags": [],
       "blocked_by_boundaries": [],
-      "establish_hold_sec": 2.4,
-      "aftertaste_hold_sec": 2.0,
+      "establish_hold_sec": 1.0,
+      "aftertaste_hold_sec": 0.8,
       "beats": [
         {
           "beat_id": "P0_2_01",
@@ -435,7 +432,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.4,
+          "post_hold_sec": 0.9,
           "camera_cue_id": "cam_store_front_left",
           "stage_cue_id": "store_warm_spill",
           "route_filter": {
@@ -453,7 +450,7 @@
             "amb_rain_night"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 2.4,
+          "silence_hold_sec": 0.9,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "下车，伞沿滴水，便利店暖光从巷口溢出"
@@ -467,7 +464,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.6,
+          "post_hold_sec": 0.6,
           "camera_cue_id": "cam_store_fog_glass",
           "stage_cue_id": "store_wipe_window",
           "route_filter": {
@@ -483,7 +480,7 @@
           "sfx_ids": [],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 2.6,
+          "silence_hold_sec": 0.6,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "推近雾玻璃，热柜两只饭团，可先擦雾"
@@ -510,7 +507,7 @@
             "ref_id": "young_male_008"
           },
           "pre_hold_sec": 0.2,
-          "post_hold_sec": 0.85,
+          "post_hold_sec": 0.2,
           "camera_cue_id": "cam_store_counter",
           "stage_cue_id": "clerk_asks_heat",
           "route_filter": {
@@ -590,6 +587,7 @@
           "speaker_display": "店员",
           "line_key": "P0_S03",
           "line_text": "好了，小心烫。",
+          "thought_text": "我在柜台前吃了第一口，没急着走。",
           "voice_cue": {
             "cue_id": "VO_P0_CLERK_HOT",
             "role_pool": "convenience_clerk",
@@ -639,6 +637,7 @@
           "speaker_display": "店员",
           "line_key": "P0_S04",
           "line_text": "袋子给你。",
+          "thought_text": "饭团还是凉的。我把它放到包的最上面。",
           "voice_cue": {
             "cue_id": "VO_P0_CLERK_BAG",
             "role_pool": "convenience_clerk",
@@ -688,6 +687,7 @@
           "speaker_display": "店员",
           "line_key": "P0_S05",
           "line_text": "这杯烫，慢点拿。",
+          "thought_text": "纸杯暖着手。我想起还有人没下班。",
           "voice_cue": {
             "cue_id": "VO_P0_CLERK_CUP",
             "role_pool": "convenience_clerk",
@@ -739,7 +739,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.0,
+          "post_hold_sec": 0.7,
           "camera_cue_id": "cam_store_awning",
           "stage_cue_id": "step_under_awning",
           "route_filter": {
@@ -755,7 +755,7 @@
           "sfx_ids": [],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 2.0,
+          "silence_hold_sec": 0.7,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "退回雨棚，动作余韵 >= 2.0s"
@@ -907,7 +907,7 @@
       "required_flags": [],
       "blocked_by_boundaries": [],
       "establish_hold_sec": 1.2,
-      "aftertaste_hold_sec": 2.5,
+      "aftertaste_hold_sec": 0.85,
       "beats": [
         {
           "beat_id": "P0_3_01",
@@ -946,11 +946,11 @@
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "PROP_NOTE",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_P0_3_02",
+          "line_text": "手机震了，有条语音。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
-          "post_hold_sec": 1.5,
+          "post_hold_sec": 0.2,
           "camera_cue_id": "cam_phone_bar",
           "stage_cue_id": "voice_bar_preview_visible",
           "route_filter": {
@@ -969,12 +969,12 @@
               "label_text": "点开听听",
               "is_quiet_option": false,
               "sets_flags": [
-                "voice_listened"
+                "voice_opened"
               ],
               "sets_evidence": {
-                "voice_state": "listened"
+                "voice_state": "opened"
               },
-              "jump_to_beat_id": "P0_3_03_A",
+              "jump_to_beat_id": "",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "UNDERSTAND_LOVE": 0.08
@@ -991,7 +991,7 @@
               "sets_evidence": {
                 "voice_state": "preview_only"
               },
-              "jump_to_beat_id": "P0_3_06_AFTER",
+              "jump_to_beat_id": "P0_3_05_PREVIEW",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "UNDERSTAND_LOVE": 0.04
@@ -1026,156 +1026,12 @@
           "notes": "屏幕静态预览文字仅显示在手机 UI 物件上，不重复进字幕层（SUP-8/IR-03）"
         },
         {
-          "beat_id": "P0_3_03_A",
-          "scene_id": "scene_01_rain_commute_store",
-          "delivery_mode": "SPOKEN_VOICE",
-          "speaker_display": "",
-          "line_key": "P0_S06",
-          "line_text": "到了回我一声。",
-          "voice_cue": {
-            "cue_id": "VO_P0_VOICE_P1",
-            "role_pool": "xiaogu",
-            "character_voice_key": "xiaogu",
-            "bus_name": "Voice_Close",
-            "dialect_affinity": "MANDARIN",
-            "stream_path": "res://assets/audio/voices/lines/p0_voice_guning.ogg",
-            "volume_db": -1.5,
-            "pitch_scale": 1.0,
-            "duck_music_db": -7.0,
-            "duck_ambience_db": -4.5,
-            "accessibility_caption": "",
-            "ref_id": "adult_male_027"
-          },
-          "pre_hold_sec": 0.6,
-          "post_hold_sec": 1.2,
-          "camera_cue_id": "cam_phone_bar",
-          "stage_cue_id": "voice_playing_pause_3s",
-          "route_filter": {
-            "match_routes": [],
-            "required_flags": [
-              "voice_listened"
-            ],
-            "forbidden_flags": []
-          },
-          "required_flags": [
-            "voice_listened"
-          ],
-          "blocked_by_boundaries": [],
-          "allow_mic_voice_response": false,
-          "mic_fallback_label": "",
-          "choices": [],
-          "sfx_ids": [],
-          "ambience_ids": [],
-          "silence_beat": false,
-          "silence_hold_sec": 0.0,
-          "optional": false,
-          "is_family_reconcile_prompt": false,
-          "notes": "12秒声轨 0:03 自然停顿后首句（默认联系人顾宁 -> xiaogu）"
-        },
-        {
-          "beat_id": "P0_3_03_B",
-          "scene_id": "scene_01_rain_commute_store",
-          "delivery_mode": "SPOKEN_VOICE",
-          "speaker_display": "",
-          "line_key": "P0_S07",
-          "line_text": "不急。",
-          "voice_cue": {
-            "cue_id": "VO_P0_VOICE_P2",
-            "role_pool": "xiaogu",
-            "character_voice_key": "xiaogu",
-            "bus_name": "Voice_Close",
-            "dialect_affinity": "MANDARIN",
-            "stream_path": "res://assets/audio/voices/lines/p0_voice_guning.ogg",
-            "volume_db": -1.5,
-            "pitch_scale": 1.0,
-            "duck_music_db": -7.0,
-            "duck_ambience_db": -4.5,
-            "accessibility_caption": "",
-            "ref_id": "adult_male_027"
-          },
-          "pre_hold_sec": 0.15,
-          "post_hold_sec": 0.85,
-          "camera_cue_id": "cam_phone_bar",
-          "stage_cue_id": "voice_playing_mid",
-          "route_filter": {
-            "match_routes": [],
-            "required_flags": [
-              "voice_listened"
-            ],
-            "forbidden_flags": []
-          },
-          "required_flags": [
-            "voice_listened"
-          ],
-          "blocked_by_boundaries": [],
-          "allow_mic_voice_response": false,
-          "mic_fallback_label": "",
-          "choices": [],
-          "sfx_ids": [],
-          "ambience_ids": [],
-          "silence_beat": false,
-          "silence_hold_sec": 0.0,
-          "optional": false,
-          "is_family_reconcile_prompt": false,
-          "notes": "12秒声轨 0:05.2 第二句"
-        },
-        {
-          "beat_id": "P0_3_04_PEER",
-          "scene_id": "scene_01_rain_commute_store",
-          "delivery_mode": "SPOKEN_VOICE",
-          "speaker_display": "顾宁",
-          "line_key": "P0_S08",
-          "line_text": "我先去热个饭。",
-          "voice_cue": {
-            "cue_id": "VO_P0_VOICE_PEER",
-            "role_pool": "xiaogu",
-            "character_voice_key": "xiaogu",
-            "bus_name": "Voice_Close",
-            "dialect_affinity": "MANDARIN",
-            "stream_path": "res://assets/audio/voices/lines/p0_voice_guning.ogg",
-            "volume_db": -1.5,
-            "pitch_scale": 1.0,
-            "duck_music_db": -7.0,
-            "duck_ambience_db": -4.5,
-            "accessibility_caption": "",
-            "ref_id": "adult_male_027"
-          },
-          "pre_hold_sec": 0.25,
-          "post_hold_sec": 0.85,
-          "camera_cue_id": "cam_phone_bar",
-          "stage_cue_id": "voice_tail_peer",
-          "route_filter": {
-            "match_routes": [],
-            "required_flags": [
-              "voice_listened"
-            ],
-            "forbidden_flags": [
-              "contact_is_zhou",
-              "contact_is_home"
-            ]
-          },
-          "required_flags": [
-            "voice_listened"
-          ],
-          "blocked_by_boundaries": [],
-          "allow_mic_voice_response": false,
-          "mic_fallback_label": "",
-          "choices": [],
-          "sfx_ids": [],
-          "ambience_ids": [],
-          "silence_beat": false,
-          "silence_hold_sec": 0.0,
-          "optional": false,
-          "is_family_reconcile_prompt": false,
-          "notes": "顾宁条件尾句，映射锁定分支 xiaogu"
-        },
-        {
           "beat_id": "P0_3_04_ZHOU",
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "SPOKEN_VOICE",
           "speaker_display": "老周",
-          "line_key": "P0_S09",
-          "line_text": "伞我放门边了。",
+          "line_key": "BEAT_P0_3_04_ZHOU",
+          "line_text": "到了回我一声。不急。",
           "voice_cue": {
             "cue_id": "VO_P0_VOICE_ZHOU",
             "role_pool": "zhoushu",
@@ -1190,20 +1046,23 @@
             "accessibility_caption": "",
             "ref_id": "middle_male_038"
           },
-          "pre_hold_sec": 0.25,
-          "post_hold_sec": 0.85,
+          "voice_note": {
+            "cue_id": "VO_P0_VOICE_ZHOU"
+          },
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 0.2,
           "camera_cue_id": "cam_phone_bar",
           "stage_cue_id": "voice_tail_zhou",
           "route_filter": {
             "match_routes": [],
             "required_flags": [
-              "voice_listened",
+              "voice_opened",
               "contact_is_zhou"
             ],
             "forbidden_flags": []
           },
           "required_flags": [
-            "voice_listened",
+            "voice_opened",
             "contact_is_zhou"
           ],
           "blocked_by_boundaries": [],
@@ -1216,15 +1075,30 @@
           "silence_hold_sec": 0.0,
           "optional": false,
           "is_family_reconcile_prompt": false,
-          "notes": "老周条件尾句，映射锁定分支 zhoushu"
+          "notes": "按联系人播放一次完整的原声语音。",
+          "next_beat_id": "P0_3_04_ZHOU_CAPTION"
+        },
+        {
+          "beat_id": "P0_3_04_ZHOU_CAPTION",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "伞我放门边了。",
+          "post_hold_sec": 1.55,
+          "silence_beat": true,
+          "required_flags": [
+            "voice_opened",
+            "contact_is_zhou"
+          ],
+          "blocked_by_boundaries": [],
+          "next_beat_id": "P0_3_06_AFTER",
+          "line_key": "BEAT_P0_3_04_ZHOU_CAPTION"
         },
         {
           "beat_id": "P0_3_04_HOME",
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "SPOKEN_VOICE",
           "speaker_display": "家里",
-          "line_key": "P0_S10",
-          "line_text": "锅里还温着。",
+          "line_key": "BEAT_P0_3_04_HOME",
+          "line_text": "到了回我一声。不急。",
           "voice_cue": {
             "cue_id": "VO_P0_VOICE_HOME",
             "role_pool": "home_voice_f",
@@ -1239,20 +1113,23 @@
             "accessibility_caption": "",
             "ref_id": "middle_female_013"
           },
-          "pre_hold_sec": 0.25,
-          "post_hold_sec": 0.85,
+          "voice_note": {
+            "cue_id": "VO_P0_VOICE_HOME"
+          },
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 0.2,
           "camera_cue_id": "cam_phone_bar",
           "stage_cue_id": "voice_tail_home",
           "route_filter": {
             "match_routes": [],
             "required_flags": [
-              "voice_listened",
+              "voice_opened",
               "contact_is_home"
             ],
             "forbidden_flags": []
           },
           "required_flags": [
-            "voice_listened",
+            "voice_opened",
             "contact_is_home"
           ],
           "blocked_by_boundaries": [
@@ -1265,20 +1142,114 @@
           "ambience_ids": [],
           "silence_beat": false,
           "silence_hold_sec": 0.0,
+          "optional": true,
+          "is_family_reconcile_prompt": false,
+          "notes": "按联系人播放一次完整的原声语音。",
+          "next_beat_id": "P0_3_04_HOME_CAPTION"
+        },
+        {
+          "beat_id": "P0_3_04_HOME_CAPTION",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "锅里还温着。",
+          "post_hold_sec": 1.55,
+          "silence_beat": true,
+          "required_flags": [
+            "voice_opened",
+            "contact_is_home"
+          ],
+          "blocked_by_boundaries": [
+            "family_boundary_locked"
+          ],
+          "next_beat_id": "P0_3_06_AFTER",
+          "require_family_boundary_locked": false,
+          "line_key": "BEAT_P0_3_04_HOME_CAPTION"
+        },
+        {
+          "beat_id": "P0_3_03_A",
+          "scene_id": "scene_01_rain_commute_store",
+          "delivery_mode": "SPOKEN_VOICE",
+          "speaker_display": "",
+          "line_key": "BEAT_P0_3_03_A",
+          "line_text": "到了回我一声。不急。",
+          "voice_cue": {
+            "cue_id": "VO_P0_VOICE_P1",
+            "role_pool": "xiaogu",
+            "character_voice_key": "xiaogu",
+            "bus_name": "Voice_Close",
+            "dialect_affinity": "MANDARIN",
+            "stream_path": "res://assets/audio/voices/lines/p0_voice_guning.ogg",
+            "volume_db": -1.5,
+            "pitch_scale": 1.0,
+            "duck_music_db": -7.0,
+            "duck_ambience_db": -4.5,
+            "accessibility_caption": "",
+            "ref_id": "adult_male_027"
+          },
+          "voice_note": {
+            "cue_id": "VO_P0_VOICE_P1"
+          },
+          "pre_hold_sec": 0.15,
+          "post_hold_sec": 0.2,
+          "camera_cue_id": "cam_phone_bar",
+          "stage_cue_id": "voice_playing_pause_3s",
+          "route_filter": {
+            "match_routes": [],
+            "required_flags": [
+              "voice_opened"
+            ],
+            "forbidden_flags": []
+          },
+          "required_flags": [
+            "voice_opened"
+          ],
+          "blocked_by_boundaries": [],
+          "allow_mic_voice_response": false,
+          "mic_fallback_label": "",
+          "choices": [],
+          "sfx_ids": [],
+          "ambience_ids": [],
+          "silence_beat": false,
+          "silence_hold_sec": 0.0,
           "optional": false,
           "is_family_reconcile_prompt": false,
-          "notes": "家里条件尾句，映射锁定分支 home_voice_f（家庭边界锁时硬屏蔽）"
+          "notes": "按联系人播放一次完整的原声语音。",
+          "next_beat_id": "P0_3_03_A_CAPTION"
+        },
+        {
+          "beat_id": "P0_3_03_A_CAPTION",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "我先去热个饭。",
+          "post_hold_sec": 1.55,
+          "silence_beat": true,
+          "required_flags": [
+            "voice_opened"
+          ],
+          "blocked_by_boundaries": [],
+          "next_beat_id": "P0_3_06_AFTER",
+          "line_key": "BEAT_P0_3_03_A_CAPTION"
+        },
+        {
+          "beat_id": "P0_3_05_PREVIEW",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "预览里写着「不急着回」。",
+          "post_hold_sec": 2.2,
+          "silence_beat": true,
+          "next_beat_id": "P0_3_06_AFTER",
+          "required_flags": [
+            "voice_preview_only"
+          ],
+          "line_key": "BEAT_P0_3_05_PREVIEW"
         },
         {
           "beat_id": "P0_3_06_FLIP",
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_P0_3_06_FLIP",
+          "line_text": "屏幕扣下去，雨声又听得清了。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 3.0,
+          "post_hold_sec": 1.7,
           "camera_cue_id": "cam_awning_phone",
           "stage_cue_id": "phone_flipped_rain",
           "route_filter": {
@@ -1300,7 +1271,7 @@
             "amb_rain_night"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 3.0,
+          "silence_hold_sec": 1.7,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "反扣后 >= 3.0s 只留雨声"
@@ -1310,11 +1281,11 @@
           "scene_id": "scene_01_rain_commute_store",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_P0_3_06_AFTER",
+          "line_text": "巷子尽头，楼道灯还亮着。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.5,
+          "post_hold_sec": 1.4,
           "camera_cue_id": "cam_alley_old_building",
           "stage_cue_id": "walk_toward_building",
           "route_filter": {
@@ -1332,7 +1303,7 @@
             "amb_rain_night"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 2.5,
+          "silence_hold_sec": 1.4,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "收起手机走向老楼，余韵 >= 2.5s"
@@ -1483,8 +1454,8 @@
       "is_family_reconcile_prompt": false,
       "required_flags": [],
       "blocked_by_boundaries": [],
-      "establish_hold_sec": 3.0,
-      "aftertaste_hold_sec": 5.0,
+      "establish_hold_sec": 1.0,
+      "aftertaste_hold_sec": 1.1,
       "beats": [
         {
           "beat_id": "P0_4_01",
@@ -1495,7 +1466,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 3.0,
+          "post_hold_sec": 0.6,
           "camera_cue_id": "cam_stair_landing_4f",
           "stage_cue_id": "voice_lamp_half_flicker",
           "route_filter": {
@@ -1515,7 +1486,7 @@
             "amb_rain_night"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 3.0,
+          "silence_hold_sec": 0.6,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "声控灯慢半拍亮，80-120ms 微颤后稳定"
@@ -1525,11 +1496,11 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_P0_4_02",
+          "line_text": "门把上挂着保温袋，还塞了张纸。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 3.0,
+          "post_hold_sec": 1.5,
           "camera_cue_id": "cam_door_handle_bag",
           "stage_cue_id": "warm_bag_steam_visible",
           "route_filter": {
@@ -1545,7 +1516,7 @@
           "sfx_ids": [],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 3.0,
+          "silence_hold_sec": 1.5,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "门把保温袋入画，细白气"
@@ -1559,7 +1530,7 @@
           "line_text": "阿珍多盛了一盒。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
-          "post_hold_sec": 1.5,
+          "post_hold_sec": 0.25,
           "camera_cue_id": "cam_calendar_note",
           "stage_cue_id": "note_flip_1",
           "route_filter": {
@@ -1591,7 +1562,7 @@
           "line_text": "我一个人吃不完。",
           "voice_cue": null,
           "pre_hold_sec": 0.15,
-          "post_hold_sec": 1.5,
+          "post_hold_sec": 0.25,
           "camera_cue_id": "cam_calendar_note",
           "stage_cue_id": "note_flip_2",
           "route_filter": {
@@ -1621,7 +1592,7 @@
           "line_text": "不饿就明早再喝。",
           "voice_cue": null,
           "pre_hold_sec": 0.15,
-          "post_hold_sec": 1.5,
+          "post_hold_sec": 0.25,
           "camera_cue_id": "cam_calendar_note",
           "stage_cue_id": "note_flip_3",
           "route_filter": {
@@ -1651,7 +1622,7 @@
           "line_text": "桶不用急着还。",
           "voice_cue": null,
           "pre_hold_sec": 0.15,
-          "post_hold_sec": 1.5,
+          "post_hold_sec": 0.25,
           "camera_cue_id": "cam_calendar_note",
           "stage_cue_id": "note_flip_4",
           "route_filter": {
@@ -1677,11 +1648,11 @@
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_P0_4_07",
+          "line_text": "最后一行写着「桶不用急着还」。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
-          "post_hold_sec": 0.85,
+          "post_hold_sec": 0.15,
           "camera_cue_id": "cam_door_handle_bag",
           "stage_cue_id": "door_bag_choice",
           "route_filter": {
@@ -1705,7 +1676,7 @@
               "sets_evidence": {
                 "door_bag_state": "taken_in"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "P0_4_07_TOOK",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "BEING_LOVED": 0.12
@@ -1722,7 +1693,7 @@
               "sets_evidence": {
                 "door_bag_state": "hanging_waited"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "P0_4_07_WAITED",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "UNDERSTAND_LOVE": 0.08
@@ -1739,7 +1710,7 @@
               "sets_evidence": {
                 "door_bag_state": "left_outside"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "P0_4_07_LEFT",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "BEING_LOVED": 0.04
@@ -1755,6 +1726,33 @@
           "notes": "三选一动作，门口站会儿与先放门外均为完整合法结束"
         },
         {
+          "beat_id": "P0_4_07_TOOK",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "提进袋子，我想该怎么还。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "P0_4_08",
+          "line_key": "BEAT_P0_4_07_TOOK"
+        },
+        {
+          "beat_id": "P0_4_07_WAITED",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "我在门口站了会儿。对面没有催。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "P0_4_08",
+          "line_key": "BEAT_P0_4_07_WAITED"
+        },
+        {
+          "beat_id": "P0_4_07_LEFT",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "我没解袋子，让门留了条缝。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "P0_4_08",
+          "line_key": "BEAT_P0_4_07_LEFT"
+        },
+        {
           "beat_id": "P0_4_08",
           "scene_id": "scene_03_hallway_outage_awning",
           "delivery_mode": "QUIET_THOUGHT",
@@ -1763,7 +1761,7 @@
           "line_text": "",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 5.0,
+          "post_hold_sec": 1.1,
           "camera_cue_id": "cam_door_steam_hold",
           "stage_cue_id": "mandatory_steam_5s",
           "route_filter": {
@@ -1781,10 +1779,10 @@
             "amb_rain_night"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 5.0,
+          "silence_hold_sec": 1.1,
           "optional": false,
           "is_family_reconcile_prompt": false,
-          "notes": "强制 5.0s 纯沉默蒸汽持留，字幕/胶囊全隐，不得提前结束"
+          "notes": "让门边的余温过一拍，再进下一幕。"
         }
       ],
       "tactile_actions": [
@@ -1915,10 +1913,10 @@
     }
   ],
   "strings": {
-    "P0_S01": "下一站，巷口。",
-    "P0_C01": "垫纸坐下",
+    "P0_S01": "车快到站了，腿有点酸。",
+    "P0_C01": "垫纸坐一会儿",
     "P0_C02": "站到门边",
-    "P0_C03": "挪开菜袋",
+    "P0_C03": "帮她扶住菜袋",
     "P0_S02": "饭团要加热吗",
     "P0_C04": "加热再吃",
     "P0_C05": "拿冷的走",

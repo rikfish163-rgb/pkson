@@ -6,7 +6,7 @@ extends Control
 ## strictly <= 4% viewport area across 1.0x / 1.2x / 1.35x elder font scales.
 ## Displays compact warm pill buttons ONLY during FREE_ROAM:
 ##   手机 [1] (with subtle warm amber unread dot, no cluttered numbers),
-##   收音机 [2], 桌面3D [3], 手账 [4], 地图 [5], 继续 (gently highlighted once ready).
+##   收音机 [2], 桌面3D [3], 手账 [4], 地图 [5], 继续剧情.
 ## Binds the 5 real transparent icons under res://assets/ui/v10/icon_{phone,radio,3d_desk,journal,map}.png
 ## and handles keyboard hotkeys 1-5 exclusively while visible in FREE_ROAM.
 ## Auto-hides cleanly during cinema story beats, silence holds, and modal views.
@@ -49,7 +49,7 @@ const DEFAULT_LABELS: Dictionary[StringName, String] = {
 	ACTION_WORKBENCH_3D: "桌面3D",
 	ACTION_JOURNAL: "手账",
 	ACTION_MAP: "地图",
-	ACTION_CONTINUE: "继续",
+	ACTION_CONTINUE: "继续剧情",
 }
 
 const ICON_PATHS: Dictionary[StringName, String] = {

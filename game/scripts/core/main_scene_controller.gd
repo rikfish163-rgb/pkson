@@ -45,6 +45,17 @@ const V10_EXTRA_STAGE_PREFIXES: PackedStringArray = [
 	"scene_08",
 	"scene_09",
 ]
+const V10_STORY_FOCUS_HOTSPOTS: Dictionary[StringName, PackedStringArray] = {
+	&"scene_01_rain_commute_store": [&"red_stool", &"hot_paper_cup"],
+	&"scene_02_apt_night_desk": [&"hs_noodle_bowl", &"hs_phone"],
+	&"scene_03_hallway_outage_awning": [&"chen_apo_door", &"terrazzo_steps"],
+	&"scene_04_dusk_doorway_kitchen": [&"hs_wooden_doorframe", &"hs_shelf_phone"],
+	&"scene_05_morning_open_window": [&"hs_05_window_latch", &"hs_05_photo_frame"],
+	&"scene_06_rainy_balcony_pothos": [&"hs_dripping_pothos_vine", &"hs_bamboo_clothes_pole"],
+	&"scene_07_alley_parcel_bench": [&"parcel_slip", &"wooden_alley_bench"],
+	&"scene_08_midnight_kitchen_corner": [&"hs_ginger_mug", &"hs_frozen_wonton"],
+	&"scene_09_keepsake_desk_workbench": [&"hs_linen_journal", &"hs_wax_seal"],
+}
 
 var _stage_host: Node2D = null
 var _stage: SceneStage25D = null
@@ -147,8 +158,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _is_in_title():
 		return
 	if _pause_menu != null and _pause_menu.is_menu_open():
-		return
-	if _journal != null and _journal.is_journal_open():
 		return
 	if is_any_v10_drawer_open():
 		return
@@ -463,7 +472,7 @@ func is_any_v10_drawer_open() -> bool:
 		return true
 	if _v10_epilogue_composer != null and _v10_epilogue_composer.has_method("is_composer_open") and bool(_v10_epilogue_composer.call("is_composer_open")):
 		return true
-	return false
+	return _journal != null and _journal.is_journal_open()
 
 
 func enter_v10_free_roam(scene_id: StringName = &"") -> bool:
@@ -490,6 +499,9 @@ func enter_v10_free_roam(scene_id: StringName = &"") -> bool:
 
 	if _v10_free_roam_director != null and _v10_free_roam_director.has_method("enter_free_roam"):
 		_v10_free_roam_director.call("enter_free_roam", target_stage, scene_data)
+	var advance_ready: bool = false
+	if _v10_free_roam_director != null and _v10_free_roam_director.has_method("is_advance_ready"):
+		advance_ready = bool(_v10_free_roam_director.call("is_advance_ready", target_stage))
 	if _v10_guidance_overlay != null:
 		if not scene_data.is_empty() and _v10_guidance_overlay.has_method("load_free_roam_scene"):
 			_v10_guidance_overlay.call("load_free_roam_scene", scene_data, reduced)
@@ -498,8 +510,11 @@ func enter_v10_free_roam(scene_id: StringName = &"") -> bool:
 		if _v10_guidance_overlay.has_method("set_free_roam_active"):
 			_v10_guidance_overlay.call("set_free_roam_active", true, reduced)
 		_v10_guidance_overlay.visible = true
+		if _v10_guidance_overlay.has_method("set_advance_ready"):
+			_v10_guidance_overlay.call("set_advance_ready", advance_ready)
 		_v10_guidance_overlay.call("show_guidance_whisper_for_state", "entry", "", reduced)
 	if _v10_corner_tray != null:
+		_v10_corner_tray.call("set_advance_ready", advance_ready)
 		if _v10_corner_tray.has_method("set_story_beat_active"):
 			_v10_corner_tray.call("set_story_beat_active", false, reduced)
 		if _v10_corner_tray.has_method("set_silence_hold_active"):
@@ -533,7 +548,7 @@ func enter_v10_free_roam(scene_id: StringName = &"") -> bool:
 	if _stage != null:
 		_stage.set_interaction_enabled(true)
 	if _prop_controller != null:
-		_prop_controller.set_enabled(true)
+		_prop_controller.set_enabled(false)
 
 	v10_free_roam_changed.emit(true, target_stage)
 	return true
@@ -581,10 +596,6 @@ func open_v10_drawer(drawer_id: StringName, context: Dictionary = {}) -> bool:
 	if _shutting_down or _is_in_title():
 		return false
 	var canonical_drawer: StringName = StringName(String(drawer_id).to_lower().strip_edges())
-	if canonical_drawer == &"journal":
-		close_all_v10_drawers(true)
-		_on_open_journal_requested()
-		return _journal != null
 	if canonical_drawer == &"continue" or canonical_drawer == &"advance":
 		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("request_advance"):
 			_v10_free_roam_director.call("request_advance", true)
@@ -627,6 +638,11 @@ func open_v10_drawer(drawer_id: StringName, context: Dictionary = {}) -> bool:
 				_v10_scene_map_drawer.call("open_drawer", cur_stage, _v10_unlocked_scenes, reduced)
 				opened = true
 				canonical_drawer = &"map"
+		&"journal", &"warm_journal":
+			if _journal != null:
+				_journal.open_journal(_get_ledger_snapshot())
+				opened = true
+				canonical_drawer = &"journal"
 		&"epilogue", &"epilogue_composer", &"letter":
 			if _v10_epilogue_composer != null and _v10_epilogue_composer.has_method("open_composer"):
 				var ledger: WarmthLedgerState = _get_ledger_snapshot()
@@ -647,15 +663,14 @@ func open_v10_drawer(drawer_id: StringName, context: Dictionary = {}) -> bool:
 	if opened:
 		_v10_active_drawer = canonical_drawer
 		_v10_sync_modal_suppression(true, canonical_drawer)
-		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("open_drawer"):
-			_v10_free_roam_director.call("open_drawer", canonical_drawer, context)
+		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("enter_drawer"):
+			_v10_free_roam_director.call("enter_drawer", canonical_drawer)
 		v10_drawer_state_changed.emit(canonical_drawer, true)
 	return opened
 
 
 func close_all_v10_drawers(immediate: bool = false) -> void:
-	var prev: StringName = _v10_active_drawer
-	_v10_active_drawer = &""
+	var previous_drawer: StringName = _v10_active_drawer
 	var reduced: bool = immediate or _is_reduced_motion()
 	if _v10_wechat_phone != null and _v10_wechat_phone.has_method("is_phone_open") and bool(_v10_wechat_phone.call("is_phone_open")):
 		_v10_wechat_phone.call("close_phone", &"host_close")
@@ -667,11 +682,9 @@ func close_all_v10_drawers(immediate: bool = false) -> void:
 		_v10_scene_map_drawer.call("close_drawer", reduced)
 	if _v10_epilogue_composer != null and _v10_epilogue_composer.has_method("is_composer_open") and bool(_v10_epilogue_composer.call("is_composer_open")):
 		_v10_epilogue_composer.call("close_composer")
-	_v10_sync_modal_suppression(false, prev)
-	if prev != &"":
-		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("close_drawer"):
-			_v10_free_roam_director.call("close_drawer")
-		v10_drawer_state_changed.emit(prev, false)
+	if _journal != null and _journal.is_journal_open():
+		_journal.close_journal()
+	_v10_handle_drawer_closed(previous_drawer)
 
 
 func open_v10_epilogue_ritual() -> void:
@@ -832,10 +845,6 @@ func _wire_direct_stage2_bindings() -> void:
 			_prop_controller.register_condensation_painter(&"prop_rain_window", _condensation_painter)
 
 	var audio: Node = _audio_stage()
-	if _voice_bar != null and audio != null and audio.has_method("get_voice_note_player"):
-		var vnp_var: Variant = audio.call("get_voice_note_player")
-		if vnp_var is Node:
-			_voice_bar.bind_voice_note_player(vnp_var as Node, false)
 
 	var settings: Node = _app_settings()
 	if settings != null:
@@ -883,7 +892,6 @@ func _wire_direct_stage2_bindings() -> void:
 	if _journal != null:
 		_connect_if_present(_journal, &"delete_requested", _on_journal_delete_requested)
 		_connect_if_present(_journal, &"echo_requested", _on_journal_echo_requested)
-		_connect_if_present(_journal, &"close_requested", _on_journal_close_requested)
 
 	if _finale_view != null:
 		_connect_if_present(_finale_view, &"stay_here_requested", _on_finale_stay_here_requested)
@@ -935,10 +943,10 @@ func _enter_title_screen() -> void:
 
 	if _title_screen != null:
 		var title_zh: String = _resolve_story_text(&"title.game_name", "给明天留一份")
-		var title_en: String = _resolve_story_text(&"title.subtitle_en", "Save Some for Tomorrow")
-		var enter_zh: String = _resolve_story_text(&"title.btn.enter", "进入")
-		var cont_zh: String = _resolve_story_text(&"title.btn.continue", "继续")
-		_title_screen.render(can_cont, title_zh, enter_zh, cont_zh, title_en)
+		var play_hint: String = _resolve_story_text(&"title.play_hint", TitleScreen.DEFAULT_SUBTITLE)
+		var enter_zh: String = _resolve_story_text(&"title.btn.enter", TitleScreen.DEFAULT_ENTER)
+		var cont_zh: String = _resolve_story_text(&"title.btn.continue", TitleScreen.DEFAULT_CONTINUE)
+		_title_screen.render(can_cont, title_zh, enter_zh, cont_zh, play_hint)
 
 	if _transition_bridge != null and _transition_bridge.has_method("enter_title"):
 		_transition_bridge.call("enter_title", can_cont, reduced)
@@ -1074,9 +1082,11 @@ func _on_stage3_beat_started(beat: DialogueBeat) -> void:
 	_v10_on_beat_started(beat)
 
 
-func _on_stage3_silence_started(_beat_id: StringName, _phase: StringName, duration_sec: float) -> void:
+func _on_stage3_silence_started(_beat_id: StringName, phase: StringName, duration_sec: float) -> void:
 	if _voice_whisper_prompt != null and _voice_whisper_prompt.has_method("dismiss"):
 		_voice_whisper_prompt.call("dismiss", _is_reduced_motion())
+	if phase == &"post_hold":
+		return
 	if _cinema_hud != null and _cinema_hud.has_method("begin_silence_hold") and duration_sec >= 2.5:
 		_cinema_hud.call("begin_silence_hold", clampf(duration_sec, 2.5, 5.0))
 	_v10_on_silence_started(duration_sec)
@@ -1246,6 +1256,8 @@ func _on_stage_prop_ready(prop_id: StringName, hit_area: Area2D, visual: CanvasI
 func _on_story_beat_started(beat: DialogueBeat) -> void:
 	if beat == null:
 		return
+	if _voice_bar != null:
+		_voice_bar.hide_bar(true)
 	var reduced: bool = _is_reduced_motion()
 	var state: WarmthLedgerState = _get_ledger_snapshot()
 	var dialect: NarrativeTypes.DialectAffinity = state.profile.dialect_affinity if state != null and state.profile != null else NarrativeTypes.DialectAffinity.MANDARIN
@@ -1283,15 +1295,12 @@ func _on_story_beat_started(beat: DialogueBeat) -> void:
 			_subtitle_bar.show_line(line, beat.speaker_display, reduced)
 
 	if _choice_pills != null:
-		if beat.choices.is_empty():
-			_choice_pills.dismiss(reduced)
-		else:
-			_choice_pills.present(beat.choices, [], reduced)
+		_choice_pills.present_story_beat(beat, reduced)
 
 
 func _on_story_silence_started(beat_id: StringName, phase: StringName, duration_sec: float) -> void:
 	var reduced: bool = _is_reduced_motion()
-	if _subtitle_bar != null:
+	if _subtitle_bar != null and phase != &"post_hold":
 		_subtitle_bar.clear(reduced)
 	if _choice_pills != null:
 		_choice_pills.dismiss(reduced)
@@ -1302,11 +1311,13 @@ func _on_story_silence_started(beat_id: StringName, phase: StringName, duration_
 
 
 func _on_story_voice_note_requested(voice_note: Dictionary) -> void:
-	if _voice_bar == null or voice_note.is_empty():
+	if _in_title or _voice_bar == null or voice_note.is_empty():
 		return
-	var duration_sec: float = maxf(1.0, float(voice_note.get("duration_sec", 12.0)))
-	var cue_id: StringName = StringName(String(voice_note.get("voice_note_id", voice_note.get("cue_id", ""))))
-	_voice_bar.show_bar(duration_sec, cue_id, _is_reduced_motion())
+	if _choice_pills != null and _choice_pills.get_active_pill_count() > 0:
+		return
+	var audio: Node = _audio_stage()
+	if audio != null and audio.has_method("get_voice_note_player"):
+		_voice_bar.present_story_note(voice_note, audio.call("get_voice_note_player"), _is_reduced_motion())
 
 
 func _on_story_tactile_resolved(action: TactilePropAction) -> void:
@@ -1384,11 +1395,13 @@ func _on_story_journey_ended(state: WarmthLedgerState) -> void:
 
 
 func _on_audio_voice_state_changed(view_state: VoiceNoteViewState) -> void:
-	if _voice_bar != null and view_state != null:
-		_voice_bar.render(view_state, _is_reduced_motion())
+	if _voice_bar != null:
+		_voice_bar.sync_story_note(view_state)
 
 
 func _on_audio_voice_finished(cue_id: StringName) -> void:
+	if _in_title:
+		return
 	var sr: Node = _story_runtime()
 	if sr == null:
 		return
@@ -1433,7 +1446,10 @@ func _on_choice_requested(choice_id: StringName) -> void:
 	_play_ui_sfx(&"sfx_paper_rustle")
 	var sr: Node = _story_runtime()
 	if sr != null:
-		sr.call("submit_choice", choice_id)
+		if choice_id == ChoicePills.STORY_ADVANCE_ID:
+			sr.call("advance_beat")
+		else:
+			sr.call("submit_choice", choice_id)
 
 
 func _on_voice_play_requested() -> void:
@@ -1471,11 +1487,7 @@ func _on_voice_hold_requested(position_sec: float) -> void:
 
 
 func _on_open_journal_requested() -> void:
-	if _journal == null:
-		return
-	_journal.open_journal(_get_ledger_snapshot())
-	if _prop_controller != null:
-		_prop_controller.set_enabled(false)
+	open_v10_drawer(&"journal")
 
 
 func _on_journal_delete_requested(moment_id: StringName) -> void:
@@ -1495,9 +1507,7 @@ func _on_journal_echo_requested(cue_id: StringName) -> void:
 
 
 func _on_journal_close_requested() -> void:
-	var paused: bool = _pause_menu != null and _pause_menu.is_menu_open()
-	if _prop_controller != null and not _is_in_title() and not _is_in_finale() and not paused:
-		_prop_controller.set_enabled(true)
+	_v10_handle_drawer_closed(&"journal")
 
 
 func _on_finale_stay_here_requested() -> void:
@@ -1791,7 +1801,9 @@ func _wire_v10_signals() -> void:
 
 	if _v10_corner_tray != null:
 		_connect_if_present(_v10_corner_tray, &"action_requested", _on_v10_tray_action_requested)
-		_connect_if_present(_v10_corner_tray, &"map_requested", _on_v10_tray_map_requested)
+
+	if _journal != null:
+		_connect_if_present(_journal, &"close_requested", _on_journal_close_requested)
 
 	if _v10_wechat_phone != null:
 		_connect_if_present(_v10_wechat_phone, &"phone_closed", _on_v10_phone_closed)
@@ -1965,7 +1977,7 @@ func _v10_on_beat_started(beat: DialogueBeat) -> void:
 	if beat.has_meta(&"thought_text"):
 		var thought: String = String(beat.get_meta(&"thought_text")).strip_edges()
 		if not thought.is_empty() and _v10_rich_dialogue.has_method("show_thought"):
-			_v10_rich_dialogue.call("show_thought", thought, 0.0, reduced, not _v10_family_boundary_locked)
+			_v10_rich_dialogue.call("show_thought", thought, 0.0, reduced, true)
 	elif _v10_rich_dialogue.has_method("clear_thought"):
 		_v10_rich_dialogue.call("clear_thought", reduced)
 	var speaker: String = beat.speaker_display.strip_edges()
@@ -2016,7 +2028,7 @@ func _on_v10_journey_ended(state: WarmthLedgerState) -> void:
 					_v10_gesture_ribbon.call("load_epilogue_ribbon_lines", eid)
 		_v10_gesture_ribbon.visible = true
 		if _v10_gesture_ribbon.has_method("start_morning_replay"):
-			_v10_gesture_ribbon.call("start_morning_replay", true, true)
+			_v10_gesture_ribbon.call("start_morning_replay", true)
 
 
 func _on_v10_story_free_roam_requested(scene_id: StringName) -> void:
@@ -2096,14 +2108,15 @@ func _on_v10_roam_whisper_requested(text: String, inner_thought: String, _source
 
 
 func _on_v10_drawer_requested(drawer_id: StringName, context: Dictionary) -> void:
-	open_v10_drawer(drawer_id, context)
+	if not open_v10_drawer(drawer_id, context):
+		_v10_free_roam_director.call("close_drawer")
 
 
 func _on_v10_advance_ready_changed(_scene_id: StringName, is_ready: bool, _inspected_count: int, _min_inspected: int) -> void:
-	if _v10_guidance_overlay != null and _v10_guidance_overlay.has_method("set_advance_ready"):
-		_v10_guidance_overlay.call("set_advance_ready", is_ready)
 	if _v10_corner_tray != null and _v10_corner_tray.has_method("set_advance_ready"):
 		_v10_corner_tray.call("set_advance_ready", is_ready)
+	if _v10_guidance_overlay != null and _v10_guidance_overlay.has_method("set_advance_ready"):
+		_v10_guidance_overlay.call("set_advance_ready", is_ready)
 
 
 func _on_v10_director_advance_requested(_scene_id: StringName, _summary: Dictionary) -> void:
@@ -2111,18 +2124,11 @@ func _on_v10_director_advance_requested(_scene_id: StringName, _summary: Diction
 
 
 func _on_v10_doorway_advance_requested() -> void:
-	if _v10_free_roam_director != null and _v10_free_roam_director.has_method("request_advance"):
-		_v10_free_roam_director.call("request_advance", true)
-	else:
-		exit_v10_free_roam(true)
+	open_v10_drawer(&"continue")
 
 
 func _on_v10_tray_action_requested(action_id: StringName) -> void:
 	open_v10_drawer(action_id, {})
-
-
-func _on_v10_tray_map_requested() -> void:
-	open_v10_drawer(&"map", {})
 
 
 func _on_v10_phone_closed(_reason: StringName) -> void:
@@ -2217,13 +2223,15 @@ func _on_v10_ambient_wechat_pinged(_thread_id: StringName, _whisper_text: String
 
 
 func _v10_handle_drawer_closed(drawer_id: StringName) -> void:
-	if _v10_active_drawer == drawer_id:
-		_v10_active_drawer = &""
-	if not is_any_v10_drawer_open():
-		_v10_sync_modal_suppression(false, drawer_id)
+	# A drawer can finish its close animation after the host has replaced it.
+	if _v10_active_drawer != drawer_id:
+		return
+	_v10_active_drawer = &""
+	_v10_sync_modal_suppression(false, drawer_id)
+	if drawer_id != &"":
 		if _v10_free_roam_director != null and _v10_free_roam_director.has_method("close_drawer"):
 			_v10_free_roam_director.call("close_drawer")
-	v10_drawer_state_changed.emit(drawer_id, false)
+		v10_drawer_state_changed.emit(drawer_id, false)
 
 
 func _v10_sync_modal_suppression(modal_open: bool, modal_id: StringName) -> void:
@@ -2245,17 +2253,22 @@ func _v10_sync_modal_suppression(modal_open: bool, modal_id: StringName) -> void
 	if _stage != null:
 		_stage.set_interaction_enabled(allow_stage)
 	if _prop_controller != null:
-		_prop_controller.set_enabled(allow_stage)
+		_prop_controller.set_enabled(allow_stage and not _v10_in_free_roam)
 
 
 func _v10_fetch_free_roam_scene(stage_id: StringName) -> Dictionary:
-	if _v10_content_registry is Object:
-		var reg_obj: Object = _v10_content_registry as Object
-		if reg_obj.has_method("get_free_roam_scene"):
-			var raw: Variant = reg_obj.call("get_free_roam_scene", String(stage_id))
-			if raw is Dictionary:
-				return raw as Dictionary
-	return {}
+	if not (_v10_content_registry is Object) or not _v10_content_registry.has_method("get_free_roam_scene"):
+		return {}
+	var scene_data: Dictionary = _v10_content_registry.call("get_free_roam_scene", String(stage_id))
+	if not V10_STORY_FOCUS_HOTSPOTS.has(stage_id) or scene_data.is_empty():
+		return scene_data
+	var focus_ids: PackedStringArray = V10_STORY_FOCUS_HOTSPOTS[stage_id]
+	var hotspots: Array = scene_data["hotspots"]
+	scene_data["hotspots"] = hotspots.filter(func(hotspot: Dictionary) -> bool:
+		return focus_ids.has(String(hotspot["hotspot_id"]))
+	)
+	scene_data["advance_doorway"] = {"label": "继续剧情", "min_inspected": 0}
+	return scene_data
 
 
 func _v10_sync_route_context_and_callbacks() -> void:

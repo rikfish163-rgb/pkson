@@ -79,7 +79,7 @@
       "is_family_reconcile_prompt": false,
       "required_flags": [],
       "blocked_by_boundaries": [],
-      "establish_hold_sec": 4.0,
+      "establish_hold_sec": 1.8,
       "aftertaste_hold_sec": 2.5,
       "beats": [
         {
@@ -87,11 +87,11 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A1_1_01",
+          "line_text": "我这几天总想着，做完再吃。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 4.0,
+          "post_hold_sec": 1.85,
           "camera_cue_id": "cam_desk_three_quarter",
           "stage_cue_id": "door_lock_rain_room",
           "route_filter": {
@@ -109,10 +109,10 @@
             "amb_rain_night"
           ],
           "silence_beat": true,
-          "silence_hold_sec": 4.0,
+          "silence_hold_sec": 1.85,
           "optional": false,
           "is_family_reconcile_prompt": false,
-          "notes": "入镜呼吸 4.0s，门锁轻合，雨与冰箱低频，无字"
+          "notes": "门锁轻合，雨与冰箱低频，铺垫晚饭总往后拖"
         },
         {
           "beat_id": "A1_1_02",
@@ -425,11 +425,15 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A1_1_05",
+          "line_text": "工作群又亮了。肚子也叫了。",
+          "phrase_turn": {
+            "choice_id": "A1_1_05_PHONE",
+            "phrase": "做完再吃"
+          },
           "voice_cue": null,
           "pre_hold_sec": 0.2,
-          "post_hold_sec": 3.5,
+          "post_hold_sec": 0.15,
           "camera_cue_id": "cam_desk_three_quarter",
           "stage_cue_id": "three_props_ready",
           "route_filter": {
@@ -448,12 +452,13 @@
               "label_text": "扣下手机",
               "is_quiet_option": true,
               "sets_flags": [
-                "phone_face_down"
+                "phone_face_down",
+                "made_time_for_meal"
               ],
               "sets_evidence": {
                 "phone_face": "down"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "A1_1_05_PHONE",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "SELF_LOVE": 0.06
@@ -470,7 +475,7 @@
               "sets_evidence": {
                 "lamp_on": true
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "A1_1_05_LAMP",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "SELF_LOVE": 0.06
@@ -479,7 +484,7 @@
             {
               "choice_id": "A1_1_05_TV",
               "choice_key": "A1_C03",
-              "label_text": "开两格",
+              "label_text": "开小声电视",
               "is_quiet_option": false,
               "sets_flags": [
                 "tv_bed_vol2"
@@ -487,7 +492,7 @@
               "sets_evidence": {
                 "tv_bed": "vol2"
               },
-              "jump_to_beat_id": "",
+              "jump_to_beat_id": "A1_1_05_TV",
               "locks_family_boundary": false,
               "pillar_deltas": {
                 "SELF_LOVE": 0.04
@@ -500,7 +505,34 @@
           "silence_hold_sec": 0.0,
           "optional": false,
           "is_family_reconcile_prompt": false,
-          "notes": "三件平等物件：扣下手机 / 开台灯 / 开两格；T6 查看预览后可再点先扣下"
+          "notes": "划掉旧话与扣下手机走同一选项；T6 查看预览后仍可扣下"
+        },
+        {
+          "beat_id": "A1_1_05_PHONE",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "先吃饭。我去接壶水。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "A1_1_06",
+          "line_key": "BEAT_A1_1_05_PHONE"
+        },
+        {
+          "beat_id": "A1_1_05_LAMP",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "桌角亮了，碗就摆这儿。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "A1_1_06",
+          "line_key": "BEAT_A1_1_05_LAMP"
+        },
+        {
+          "beat_id": "A1_1_05_TV",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "电视里有人拌嘴，正好听个响。",
+          "post_hold_sec": 1.9,
+          "silence_beat": true,
+          "next_beat_id": "A1_1_06",
+          "line_key": "BEAT_A1_1_05_TV"
         },
         {
           "beat_id": "A1_1_06",
@@ -539,11 +571,11 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A1_1_07",
+          "line_text": "稿纸挤着杯子，桌角还有点空。",
           "voice_cue": null,
           "pre_hold_sec": 0.0,
-          "post_hold_sec": 2.5,
+          "post_hold_sec": 1.85,
           "camera_cue_id": "cam_papers_cold_cup",
           "stage_cue_id": "handoff_hot_meal",
           "route_filter": {
@@ -559,7 +591,7 @@
           "sfx_ids": [],
           "ambience_ids": [],
           "silence_beat": true,
-          "silence_hold_sec": 2.5,
+          "silence_hold_sec": 1.85,
           "optional": false,
           "is_family_reconcile_prompt": false,
           "notes": "镜头落到未推开的纸堆与冷水杯，入 A1_HOT_MEAL"
@@ -913,8 +945,8 @@
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
           "speaker_display": "",
-          "line_key": "",
-          "line_text": "",
+          "line_key": "BEAT_A1_2_05",
+          "line_text": "忙到现在，终于能给自己弄点热的。",
           "voice_cue": null,
           "pre_hold_sec": 0.2,
           "post_hold_sec": 1.5,
@@ -1022,6 +1054,18 @@
           "notes": "捧杯纯触感 5.0s 无字，可选轻呼一口气，无麦长按 1.2s 等效"
         },
         {
+          "beat_id": "A1_2_07_WATER",
+          "delivery_mode": "QUIET_THOUGHT",
+          "line_text": "先捧住杯子。等手暖一点再做别的。",
+          "post_hold_sec": 1.8,
+          "silence_beat": true,
+          "next_beat_id": "A1_2_08",
+          "required_flags": [
+            "meal_water"
+          ],
+          "line_key": "BEAT_A1_2_07_WATER"
+        },
+        {
           "beat_id": "A1_2_07_NOODLE",
           "scene_id": "scene_02_apt_night_desk",
           "delivery_mode": "QUIET_THOUGHT",
@@ -1055,7 +1099,8 @@
           "silence_hold_sec": 0.0,
           "optional": true,
           "is_family_reconcile_prompt": false,
-          "notes": "仅当选面且靠近/吃一口时出现"
+          "notes": "仅当选面且靠近/吃一口时出现",
+          "thought_text": "吃到一半才看手机。消息还在。"
         },
         {
           "beat_id": "A1_2_07_PORRIDGE",
@@ -1091,7 +1136,8 @@
           "silence_hold_sec": 0.0,
           "optional": true,
           "is_family_reconcile_prompt": false,
-          "notes": "仅当喝粥后出现"
+          "notes": "仅当喝粥后出现",
+          "thought_text": "第二口没那么烫，尝着有姜。"
         },
         {
           "beat_id": "A1_2_08",
@@ -2389,7 +2435,7 @@
     "A1_S04": "第六版，又退回来了。",
     "A1_C01": "扣下手机",
     "A1_C02": "开台灯",
-    "A1_C03": "开两格",
+    "A1_C03": "开小声电视",
     "A1_C05": "推开纸",
     "A1_C06": "摘下手表",
     "A1_C07": "先不动",

@@ -1105,10 +1105,11 @@ func _hide_copied_label() -> void:
 
 
 func _on_stay_here_pressed() -> void:
+	# Saving emits journey_ended synchronously, while the bridge still has the finale open.
+	exit_chosen.emit(EXIT_STAY_HERE, "")
 	_phrase_panel.visible = false
 	dismiss_montage()
 	stay_here_requested.emit()
-	exit_chosen.emit(EXIT_STAY_HERE, "")
 
 
 func _on_take_phrase_pressed() -> void:

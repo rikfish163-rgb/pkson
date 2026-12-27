@@ -14,7 +14,7 @@
   "music_stem_level": 1,
   "included_in_showcase": true,
   "is_family_reconcile_prompt": false,
-  "establish_hold_sec": 3.5,
+  "establish_hold_sec": 2.0,
   "aftertaste_hold_sec": 4.0,
   "start_beat_id": "a4_1_01",
   "time_card_line_key": "A4_S00",
@@ -400,6 +400,7 @@
     "A4_S04": "电梯口有人等。",
     "A4_S05": "云还没散。",
     "A4_S06": "水快凉了。",
+    "A4_S_MEAL_ECHO": "那晚我扣了手机，先去接壶水。",
     "A4_S10": "谁啊？",
     "A4_S11": "蒜还没坏。",
     "A4_S12": "我来借两瓣蒜。",
@@ -467,7 +468,7 @@
     "A4_C_SELF_OFF": "关灯吧",
     "A4_C_VOICE_MIC": "轻说一句",
     "A4_C_VOICE_CLICK": "点一句",
-    "A4_C_VOICE_FOLD": "不说话",
+    "A4_C_VOICE_FOLD": "折纸盖印",
     "A4_C_PHRASE_STILL": "我还在",
     "A4_C_PHRASE_THANKS": "谢谢你",
     "A4_C_PHRASE_TMW": "明天见",
@@ -595,12 +596,12 @@
       "act_scene": "A4_REMEMBER_SOMEONE",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "A4_S00",
-      "line_text": "22:14。",
+      "line_key": "BEAT_a4_1_01",
+      "line_text": "想起那盏在台阶上等我的灯。",
       "voice_cue": null,
       "voice_note": null,
-      "pre_hold_sec": 3.5,
-      "post_hold_sec": 1.0,
+      "pre_hold_sec": 0.5,
+      "post_hold_sec": 2.1,
       "camera_cue_id": "cam_desk_wide",
       "stage_cue_id": "sunday_late_night_establish",
       "required_flags": [],
@@ -613,11 +614,24 @@
       "allow_mic_voice_response": false,
       "mic_fallback_label": "",
       "choices": [],
-      "next_beat_id": "a4_1_02_item_a",
+      "next_beat_id": "a4_1_meal_echo",
       "next_by_route": {},
       "included_in_showcase": true,
       "silence": true,
       "lighting_mood_override": "WARM_LAMP"
+    },
+    {
+      "beat_id": "a4_1_meal_echo",
+      "act_scene": "A4_REMEMBER_SOMEONE",
+      "delivery_mode": "QUIET_THOUGHT",
+      "line_key": "A4_S_MEAL_ECHO",
+      "line_text": "那晚我扣了手机，先去接壶水。",
+      "post_hold_sec": 1.8,
+      "required_flags": [
+        "made_time_for_meal"
+      ],
+      "next_beat_id": "a4_1_02_item_a",
+      "silence_beat": true
     },
     {
       "beat_id": "a4_1_02_item_a",
@@ -629,8 +643,8 @@
       "line_text": "",
       "voice_cue": null,
       "voice_note": null,
-      "pre_hold_sec": 0.4,
-      "post_hold_sec": 2.5,
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.65,
       "camera_cue_id": "cam_keepsake_a",
       "stage_cue_id": "keepsake_echo_slot_0",
       "required_flags": [],
@@ -663,8 +677,8 @@
       "line_text": "",
       "voice_cue": null,
       "voice_note": null,
-      "pre_hold_sec": 0.3,
-      "post_hold_sec": 2.2,
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.65,
       "camera_cue_id": "cam_keepsake_b",
       "stage_cue_id": "keepsake_echo_slot_1",
       "required_flags": [],
@@ -697,8 +711,8 @@
       "line_text": "",
       "voice_cue": null,
       "voice_note": null,
-      "pre_hold_sec": 0.3,
-      "post_hold_sec": 2.0,
+      "pre_hold_sec": 0.0,
+      "post_hold_sec": 0.65,
       "camera_cue_id": "cam_keepsake_c",
       "stage_cue_id": "keepsake_echo_slot_2",
       "required_flags": [],
@@ -768,7 +782,7 @@
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.4,
-      "post_hold_sec": 2.5,
+      "post_hold_sec": 0.2,
       "camera_cue_id": "cam_door_crack",
       "stage_cue_id": "hall_light_steady",
       "required_flags": [],
@@ -805,7 +819,7 @@
             "a4_target_chen",
             "a4_remember_quiet"
           ],
-          "jump_to_beat_id": "a4_2_chen_01",
+          "jump_to_beat_id": "a4_2_quiet",
           "sets_state": {
             "gesture_target": "chen"
           }
@@ -819,7 +833,7 @@
             "a4_target_chen",
             "a4_remember_quiet"
           ],
-          "jump_to_beat_id": "a4_2_chen_01",
+          "jump_to_beat_id": "a4_2_quiet",
           "sets_state": {
             "gesture_target": "chen"
           }
@@ -841,7 +855,7 @@
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.4,
-      "post_hold_sec": 2.5,
+      "post_hold_sec": 0.2,
       "camera_cue_id": "cam_window_down",
       "stage_cue_id": "awning_light_visible",
       "required_flags": [],
@@ -878,7 +892,7 @@
             "a4_target_zhen",
             "a4_remember_quiet"
           ],
-          "jump_to_beat_id": "a4_2_zhen_01",
+          "jump_to_beat_id": "a4_2_quiet",
           "sets_state": {
             "gesture_target": "zhen"
           }
@@ -892,7 +906,7 @@
             "a4_target_zhen",
             "a4_remember_quiet"
           ],
-          "jump_to_beat_id": "a4_2_zhen_01",
+          "jump_to_beat_id": "a4_2_quiet",
           "sets_state": {
             "gesture_target": "zhen"
           }
@@ -914,7 +928,7 @@
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.4,
-      "post_hold_sec": 2.5,
+      "post_hold_sec": 0.2,
       "camera_cue_id": "cam_balcony_edge",
       "stage_cue_id": "balcony_pot_shadow",
       "required_flags": [],
@@ -951,7 +965,7 @@
             "a4_target_zhou",
             "a4_remember_quiet"
           ],
-          "jump_to_beat_id": "a4_2_zhou_01",
+          "jump_to_beat_id": "a4_2_quiet",
           "sets_state": {
             "gesture_target": "zhou"
           }
@@ -986,7 +1000,7 @@
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.4,
-      "post_hold_sec": 2.5,
+      "post_hold_sec": 0.2,
       "camera_cue_id": "cam_elevator_glow",
       "stage_cue_id": "elevator_light_on",
       "required_flags": [],
@@ -1020,9 +1034,10 @@
           "label_text": "留份热饭",
           "is_quiet_option": false,
           "sets_flags": [
-            "a4_target_qiao"
+            "a4_target_qiao",
+            "a4_qiao_left_meal"
           ],
-          "jump_to_beat_id": "a4_2_qiao_01",
+          "jump_to_beat_id": "a4_2_qiao_leave_meal",
           "sets_state": {
             "gesture_target": "qiao"
           }
@@ -1036,7 +1051,7 @@
             "a4_target_qiao",
             "a4_remember_quiet"
           ],
-          "jump_to_beat_id": "a4_2_qiao_01",
+          "jump_to_beat_id": "a4_2_quiet",
           "sets_state": {
             "gesture_target": "qiao"
           }
@@ -1058,7 +1073,7 @@
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.4,
-      "post_hold_sec": 2.5,
+      "post_hold_sec": 0.2,
       "camera_cue_id": "cam_window_sky",
       "stage_cue_id": "sunset_photo_glint",
       "required_flags": [],
@@ -1095,7 +1110,7 @@
             "a4_target_gu",
             "a4_remember_quiet"
           ],
-          "jump_to_beat_id": "a4_2_gu_01",
+          "jump_to_beat_id": "a4_2_quiet",
           "sets_state": {
             "gesture_target": "gu"
           }
@@ -1109,7 +1124,7 @@
             "a4_target_gu",
             "a4_remember_quiet"
           ],
-          "jump_to_beat_id": "a4_2_gu_01",
+          "jump_to_beat_id": "a4_2_quiet",
           "sets_state": {
             "gesture_target": "gu"
           }
@@ -1131,7 +1146,7 @@
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.4,
-      "post_hold_sec": 2.5,
+      "post_hold_sec": 0.2,
       "camera_cue_id": "cam_desk_kettle",
       "stage_cue_id": "empty_cup_spot",
       "required_flags": [],
@@ -1168,7 +1183,7 @@
             "a4_target_self",
             "a4_remember_quiet"
           ],
-          "jump_to_beat_id": "a4_2_self_01",
+          "jump_to_beat_id": "a4_2_quiet",
           "sets_state": {
             "gesture_target": "self"
           }
@@ -1795,6 +1810,22 @@
       "keepsake_item_added": "阳台纸条"
     },
     {
+      "beat_id": "a4_2_qiao_leave_meal",
+      "delivery_mode": "QUIET_THOUGHT",
+      "line_text": "我把饭盒放好，发一句到了再热。",
+      "post_hold_sec": 1.9,
+      "silence_beat": true,
+      "next_beat_id": "a4_2_qiao_04",
+      "act_scene": "A4_SMALL_GESTURE",
+      "required_routes": [
+        "qiao"
+      ],
+      "required_flags": [
+        "a4_qiao_left_meal"
+      ],
+      "line_key": "BEAT_a4_2_qiao_leave_meal"
+    },
+    {
       "beat_id": "a4_2_qiao_01",
       "scene_id": "scene_05_morning_open_window",
       "act_scene": "A4_SMALL_GESTURE",
@@ -2201,13 +2232,27 @@
       ]
     },
     {
+      "beat_id": "a4_2_quiet",
+      "delivery_mode": "QUIET_THOUGHT",
+      "line_text": "我轻轻合门，今晚先歇会儿。",
+      "post_hold_sec": 2.15,
+      "silence_beat": true,
+      "next_beat_id": "a4_3_01",
+      "act_scene": "A4_SMALL_GESTURE",
+      "camera_cue_id": "cam_desk_paper_stamp",
+      "required_flags": [
+        "a4_remember_quiet"
+      ],
+      "line_key": "BEAT_a4_2_quiet"
+    },
+    {
       "beat_id": "a4_3_01",
       "scene_id": "scene_05_morning_open_window",
       "act_scene": "A4_VOICE_OR_FOLD",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "A4_S70",
-      "line_text": "22:31。",
+      "line_key": "BEAT_a4_3_01",
+      "line_text": "有句话想留下吗？",
       "voice_cue": null,
       "voice_note": {
         "speaker_display": "",
@@ -2271,7 +2316,7 @@
         {
           "choice_id": "a4_v_fold",
           "choice_key": "A4_C_VOICE_FOLD",
-          "label_text": "不说话",
+          "label_text": "折纸盖印",
           "is_quiet_option": true,
           "sets_flags": [
             "voice_mode_fold"
@@ -2448,8 +2493,8 @@
       "act_scene": "A4_VOICE_OR_FOLD",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "BEAT_a4_3_02_fold",
+      "line_text": "压了个印，明早一眼就认得。",
       "voice_cue": null,
       "voice_note": null,
       "pre_hold_sec": 0.8,
@@ -2669,12 +2714,12 @@
       "act_scene": "A4_FINALE_KEEPSAKE",
       "delivery_mode": "QUIET_THOUGHT",
       "speaker_display": "",
-      "line_key": "",
-      "line_text": "",
+      "line_key": "BEAT_a4_4_06_end",
+      "line_text": "我没催谁回话。明天见，这回不急。",
       "voice_cue": null,
       "voice_note": null,
-      "pre_hold_sec": 4.0,
-      "post_hold_sec": 0.0,
+      "pre_hold_sec": 0.35,
+      "post_hold_sec": 2.2,
       "camera_cue_id": "cam_morning_window_open",
       "stage_cue_id": "finale_free_stay_ready",
       "required_flags": [],
@@ -2874,5 +2919,5 @@
     "a4_4_04_journal",
     "a4_4_05_exits"
   ],
-  "skeleton_beat_count": 41
+  "skeleton_beat_count": 44
 }

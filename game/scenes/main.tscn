@@ -117,7 +117,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("18_nvyfr")
 
-[node name="VoiceWhisperPrompt" type="Control" parent="CinemaHUD" unique_id=1665327853]
+[node name="VoiceWhisperPrompt" type="Control" parent="CinemaHUD" node_paths=PackedStringArray("story_choices") unique_id=1665327853]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -127,6 +127,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("19_ty1g6")
+story_choices = NodePath("../ChoicePills")
 
 [node name="WarmKeepsakeJournal" type="Control" parent="CinemaHUD" unique_id=2043750803]
 visible = false

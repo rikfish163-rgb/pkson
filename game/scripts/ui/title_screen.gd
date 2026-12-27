@@ -3,8 +3,8 @@ extends Control
 
 ## Minimal Cinema Title Screen for 《给明天留一份》 ("85% Pure Picture" rule).
 ## Displays full-bleed warm Chinese window key art, clean title lockup,
-## ONLY two quiet buttons ("进入", plus "继续" when a save exists),
-## and tiny translucent corner audio/subtitle toggles. Zero mode-catalog clutter.
+## ONLY two clear actions ("开始故事", plus "继续故事" when a save exists),
+## and compact, labeled corner audio/subtitle toggles. Zero mode-catalog clutter.
 
 signal start_requested()
 signal continue_requested()
@@ -19,21 +19,23 @@ const KEY_ART_CANDIDATES: Array[String] = [
 ]
 
 const DEFAULT_TITLE: String = "给明天留一份"
-const DEFAULT_SUBTITLE: String = "Save Some for Tomorrow"
-const DEFAULT_ENTER: String = "进入"
-const DEFAULT_CONTINUE: String = "继续"
+const DEFAULT_SUBTITLE: String = "雨夜里，点选你会做的事。故事会接着回应。"
+const DEFAULT_ENTER: String = "开始故事"
+const DEFAULT_CONTINUE: String = "继续故事"
 
 const COLOR_WARM_COTTON: Color = Color(0.973, 0.953, 0.910, 1.0)
 const COLOR_WARM_PLASTER: Color = Color(0.902, 0.875, 0.824, 0.90)
 const COLOR_PRACTICAL_AMBER: Color = Color(0.949, 0.714, 0.427, 1.0)
 const COLOR_SLATE_SCRIM: Color = Color(0.086, 0.114, 0.153, 1.0)
-const COLOR_IDLE_INK: Color = Color(0.965, 0.945, 0.906, 0.88)
-const COLOR_CORNER_REST_ALPHA: float = 0.30
-const COLOR_CORNER_ACTIVE_ALPHA: float = 0.90
+const COLOR_ACTION_INK: Color = Color(0.196, 0.146, 0.104, 1.0)
+const COLOR_CORNER_REST_ALPHA: float = 0.82
+const COLOR_CORNER_ACTIVE_ALPHA: float = 1.0
 
 const BASE_TITLE_SIZE: int = 54
-const BASE_SUBTITLE_SIZE: int = 16
-const BASE_BUTTON_SIZE: int = 23
+const BASE_SUBTITLE_SIZE: int = 18
+const BASE_BUTTON_SIZE: int = 22
+const BASE_CORNER_BUTTON_SIZE: int = 15
+const TITLE_FADE_DURATION_SEC: float = 0.18
 
 var _built: bool = false
 var _font: Font = null
@@ -105,6 +107,7 @@ func render(
 	_enter_button.text = enter_text if not enter_text.is_empty() else DEFAULT_ENTER
 	_continue_button.text = continue_text if not continue_text.is_empty() else DEFAULT_CONTINUE
 	_continue_button.visible = _can_continue
+	_continue_button.disabled = not _can_continue
 	_continue_underline.visible = _can_continue
 	_continue_focus_dot.visible = _can_continue
 	_update_button_visual_states()
@@ -117,6 +120,7 @@ func set_can_continue(can_continue: bool) -> void:
 	ensure_layout()
 	_can_continue = can_continue
 	_continue_button.visible = _can_continue
+	_continue_button.disabled = not _can_continue
 	_continue_underline.visible = _can_continue
 	_continue_focus_dot.visible = _can_continue
 	_update_button_visual_states()
@@ -155,6 +159,7 @@ func set_audio_enabled(enabled: bool) -> void:
 	_audio_enabled = enabled
 	_audio_button.set_pressed_no_signal(not enabled)
 	_audio_icon.set_enabled(enabled)
+	_audio_button.text = "声音 开" if enabled else "声音 关"
 	_audio_button.tooltip_text = "声音：开" if enabled else "声音：关"
 
 
@@ -163,6 +168,7 @@ func set_subtitles_enabled(enabled: bool) -> void:
 	_subtitles_enabled = enabled
 	_subtitle_button.set_pressed_no_signal(not enabled)
 	_subtitle_icon.set_enabled(enabled)
+	_subtitle_button.text = "字幕 开" if enabled else "字幕 关"
 	_subtitle_button.tooltip_text = "字幕：开" if enabled else "字幕：关"
 
 
@@ -202,7 +208,7 @@ func show_screen(can_continue: bool, reduced_motion: bool = false) -> void:
 		modulate.a = 0.0
 		_fade_tween = create_tween()
 		_fade_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
-		_fade_tween.tween_property(self, "modulate:a", 1.0, 0.30)
+		_fade_tween.tween_property(self, "modulate:a", 1.0, TITLE_FADE_DURATION_SEC)
 	focus_primary_action()
 
 
@@ -345,6 +351,8 @@ func _build_tree() -> void:
 	_subtitle_label.name = "SubtitleLabel"
 	_subtitle_label.text = DEFAULT_SUBTITLE
 	_subtitle_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_subtitle_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_subtitle_label.custom_minimum_size = Vector2(0.0, 24.0)
 	_subtitle_label.add_theme_color_override("font_color", COLOR_WARM_PLASTER)
 	_subtitle_label.add_theme_color_override("font_shadow_color", Color(0.045, 0.065, 0.095, 0.68))
 	_subtitle_label.add_theme_constant_override("shadow_offset_x", 0)
@@ -379,7 +387,7 @@ func _build_tree() -> void:
 	)
 	actions_box.add_child(continue_row)
 
-	# Tiny translucent corner toggles (audio + subtitles)
+	# Compact, labeled corner toggles (audio + subtitles)
 	_corner_box = HBoxContainer.new()
 	_corner_box.name = "CornerToggles"
 	_corner_box.anchor_left = 1.0
@@ -387,7 +395,7 @@ func _build_tree() -> void:
 	_corner_box.anchor_right = 1.0
 	_corner_box.anchor_bottom = 0.0
 	_corner_box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_corner_box.offset_left = -92.0
+	_corner_box.offset_left = -236.0
 	_corner_box.offset_top = 0.0
 	_corner_box.offset_right = 0.0
 	_corner_box.offset_bottom = 36.0
@@ -437,19 +445,25 @@ func _create_quiet_action_row(row_name: String, label_text: String, is_continue:
 	var btn: Button = Button.new()
 	btn.name = "ContinueButton" if is_continue else "EnterButton"
 	btn.text = label_text
-	btn.flat = true
-	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	btn.flat = false
+	btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	btn.focus_mode = Control.FOCUS_ALL
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	btn.custom_minimum_size = Vector2(96.0, 36.0)
-	btn.add_theme_stylebox_override("normal", _create_transparent_style())
-	btn.add_theme_stylebox_override("hover", _create_quiet_hover_style())
-	btn.add_theme_stylebox_override("pressed", _create_quiet_hover_style())
-	btn.add_theme_stylebox_override("focus", _create_quiet_hover_style())
-	btn.add_theme_color_override("font_color", COLOR_IDLE_INK)
-	btn.add_theme_color_override("font_hover_color", COLOR_WARM_COTTON)
-	btn.add_theme_color_override("font_focus_color", COLOR_WARM_COTTON)
-	btn.add_theme_color_override("font_pressed_color", COLOR_PRACTICAL_AMBER)
+	btn.custom_minimum_size = Vector2(112.0, 44.0)
+	btn.add_theme_stylebox_override("normal", _create_action_style(is_continue, false, false))
+	btn.add_theme_stylebox_override("hover", _create_action_style(is_continue, true, false))
+	btn.add_theme_stylebox_override("pressed", _create_action_style(is_continue, true, true, true))
+	btn.add_theme_stylebox_override("focus", _create_action_style(is_continue, true, true))
+	if is_continue:
+		btn.add_theme_color_override("font_color", COLOR_WARM_COTTON)
+		btn.add_theme_color_override("font_hover_color", COLOR_WARM_COTTON)
+		btn.add_theme_color_override("font_focus_color", COLOR_WARM_COTTON)
+		btn.add_theme_color_override("font_pressed_color", COLOR_ACTION_INK)
+	else:
+		btn.add_theme_color_override("font_color", COLOR_ACTION_INK)
+		btn.add_theme_color_override("font_hover_color", COLOR_ACTION_INK)
+		btn.add_theme_color_override("font_focus_color", COLOR_ACTION_INK)
+		btn.add_theme_color_override("font_pressed_color", COLOR_ACTION_INK)
 	btn.focus_entered.connect(_update_button_visual_states)
 	btn.focus_exited.connect(_update_button_visual_states)
 	btn.mouse_entered.connect(_update_button_visual_states)
@@ -483,22 +497,35 @@ func _create_quiet_action_row(row_name: String, label_text: String, is_continue:
 func _create_corner_toggle_button(btn_name: String, tooltip: String, icon_node: _CornerGlyphIcon) -> Button:
 	var btn: Button = Button.new()
 	btn.name = btn_name
+	btn.text = "声音 开" if btn_name == "AudioToggle" else "字幕 开"
 	btn.toggle_mode = true
 	btn.flat = false
 	btn.tooltip_text = tooltip
 	btn.focus_mode = Control.FOCUS_ALL
-	btn.custom_minimum_size = Vector2(36.0, 36.0)
+	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	btn.custom_minimum_size = Vector2(108.0, 40.0)
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	btn.add_theme_stylebox_override("normal", _create_corner_style(false))
 	btn.add_theme_stylebox_override("pressed", _create_corner_style(false))
 	btn.add_theme_stylebox_override("hover", _create_corner_style(true))
 	btn.add_theme_stylebox_override("focus", _create_corner_style(true))
+	btn.add_theme_color_override("font_color", COLOR_WARM_COTTON)
+	btn.add_theme_color_override("font_hover_color", COLOR_WARM_COTTON)
+	btn.add_theme_color_override("font_focus_color", COLOR_WARM_COTTON)
+	btn.add_theme_color_override("font_pressed_color", COLOR_WARM_COTTON)
 	btn.mouse_entered.connect(_on_corner_attention_changed)
 	btn.mouse_exited.connect(_on_corner_attention_changed)
 	btn.focus_entered.connect(_on_corner_attention_changed)
 	btn.focus_exited.connect(_on_corner_attention_changed)
 
-	icon_node.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	icon_node.anchor_left = 1.0
+	icon_node.anchor_top = 0.5
+	icon_node.anchor_right = 1.0
+	icon_node.anchor_bottom = 0.5
+	icon_node.offset_left = -28.0
+	icon_node.offset_top = -10.0
+	icon_node.offset_right = -8.0
+	icon_node.offset_bottom = 10.0
 	icon_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn.add_child(icon_node)
 	return btn
@@ -525,36 +552,38 @@ func _create_right_window_scrim_texture() -> GradientTexture2D:
 	return tex
 
 
-func _create_transparent_style() -> StyleBoxFlat:
+func _create_action_style(is_continue: bool, active: bool, focused: bool, pressed: bool = false) -> StyleBoxFlat:
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = Color(0.0, 0.0, 0.0, 0.0)
-	sb.content_margin_left = 2.0
-	sb.content_margin_right = 14.0
-	sb.content_margin_top = 4.0
-	sb.content_margin_bottom = 4.0
+	if is_continue:
+		sb.bg_color = Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.68 if active else 0.46)
+		sb.border_color = COLOR_PRACTICAL_AMBER if focused else Color(COLOR_WARM_COTTON.r, COLOR_WARM_COTTON.g, COLOR_WARM_COTTON.b, 0.62)
+	else:
+		sb.bg_color = Color(0.973, 0.902, 0.765, 1.0) if not active else Color(1.0, 0.965, 0.88, 1.0)
+		sb.border_color = COLOR_PRACTICAL_AMBER
+	if pressed:
+		sb.bg_color = COLOR_PRACTICAL_AMBER
+		sb.border_color = COLOR_WARM_COTTON
+	sb.set_border_width_all(2 if active or focused else 1)
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 12.0
+	sb.content_margin_right = 12.0
+	sb.content_margin_top = 7.0
+	sb.content_margin_bottom = 7.0
+	sb.shadow_color = Color(0.035, 0.045, 0.060, 0.30 if active else 0.20)
+	sb.shadow_size = 7 if active else 4
+	sb.shadow_offset = Vector2(0.0, 2.0)
 	return sb
-
-
-func _create_quiet_hover_style() -> StyleBoxFlat:
-	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.22)
-	sb.corner_radius_top_left = 6
-	sb.corner_radius_top_right = 6
-	sb.corner_radius_bottom_right = 6
-	sb.corner_radius_bottom_left = 6
-	sb.content_margin_left = 6.0
-	sb.content_margin_right = 16.0
-	sb.content_margin_top = 4.0
-	sb.content_margin_bottom = 4.0
-	return sb
-
 
 func _create_corner_style(highlighted: bool) -> StyleBoxFlat:
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.62 if highlighted else 0.36)
-	sb.border_color = COLOR_PRACTICAL_AMBER if highlighted else Color(0.85, 0.80, 0.72, 0.26)
+	sb.bg_color = Color(COLOR_SLATE_SCRIM.r, COLOR_SLATE_SCRIM.g, COLOR_SLATE_SCRIM.b, 0.76 if highlighted else 0.54)
+	sb.border_color = COLOR_PRACTICAL_AMBER if highlighted else Color(0.85, 0.80, 0.72, 0.58)
 	sb.set_border_width_all(1 if not highlighted else 2)
 	sb.set_corner_radius_all(18)
+	sb.content_margin_left = 8.0
+	sb.content_margin_right = 26.0
+	sb.content_margin_top = 6.0
+	sb.content_margin_bottom = 6.0
 	return sb
 
 
@@ -571,10 +600,14 @@ func _update_typography() -> void:
 		_subtitle_label.add_theme_font_override("font", _font)
 		_enter_button.add_theme_font_override("font", _font)
 		_continue_button.add_theme_font_override("font", _font)
+		_audio_button.add_theme_font_override("font", _font)
+		_subtitle_button.add_theme_font_override("font", _font)
 	_title_label.add_theme_font_size_override("font_size", title_size)
 	_subtitle_label.add_theme_font_size_override("font_size", subtitle_size)
 	_enter_button.add_theme_font_size_override("font_size", btn_size)
 	_continue_button.add_theme_font_size_override("font_size", btn_size)
+	_audio_button.add_theme_font_size_override("font_size", roundi(float(BASE_CORNER_BUTTON_SIZE) * _font_scale))
+	_subtitle_button.add_theme_font_size_override("font_size", roundi(float(BASE_CORNER_BUTTON_SIZE) * _font_scale))
 
 
 func _update_button_visual_states() -> void:

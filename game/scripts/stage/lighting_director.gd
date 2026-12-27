@@ -10,20 +10,48 @@ extends Node2D
 
 signal mood_changed(mood: NarrativeTypes.LightingMood)
 
+enum DeskLight { MAINS, OUTAGE, EMERGENCY, FLASHLIGHT, CANDLE, PHONE }
+
 const MIN_MODULATE_CHANNEL: float = 0.80
 const MAX_VIGNETTE_STRENGTH: float = 0.16
 const MAX_GRAIN_AMOUNT: float = 0.012
 const MAX_WARM_LIFT: float = 0.08
 const MAX_BEAM_STRENGTH: float = 0.35
 
+# The apartment plate already contains the bright shade, wall spill and desk reflection.
+# Work in plate UVs so the light stays on the painting through camera moves.
+const DESK_OUTAGE_SHADER: String = """
+shader_type canvas_item;
+
+uniform vec2 local_light_origin = vec2(0.0);
+uniform vec2 local_light_extent = vec2(1.0);
+uniform vec3 local_light_gain = vec3(0.0);
+
+void fragment() {
+	vec2 lamp_offset = (UV - vec2(0.635, 0.38)) / vec2(0.33, 0.66);
+	float spill = 1.0 - smoothstep(0.02, 1.0, dot(lamp_offset, lamp_offset));
+	spill *= smoothstep(0.425, 0.54, UV.x);
+	float luminance = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
+	vec3 unlit = mix(COLOR.rgb, luminance * vec3(0.85, 0.91, 1.0), 0.45);
+	float dimming = min(0.90, 0.32 + 0.26 / max(luminance, 0.01));
+	vec2 light_offset = (UV - local_light_origin) / local_light_extent;
+	float local_light = 1.0 - smoothstep(0.0, 1.0, dot(light_offset, light_offset));
+	COLOR.rgb = mix(COLOR.rgb, unlit * dimming, spill);
+	COLOR.rgb += local_light_gain * local_light * (0.35 + luminance * 0.65);
+}
+"""
+
 var _current_mood: NarrativeTypes.LightingMood = NarrativeTypes.LightingMood.RAIN_NIGHT
 var _reduced_motion: bool = false
 var _grade_enabled: bool = true
 var _lamp_warmth_step: int = 1 # 0=low, 1=mid, 2=high (never blacks out)
+var _desk_light: DeskLight = DeskLight.MAINS
 
 var _ambient_modulate: CanvasModulate = null
 var _lamp_glow_sprite: Sprite2D = null
 var _sunbeam_node: CanvasItem = null
+var _desk_plate: Sprite2D = null
+var _desk_outage_material: ShaderMaterial = null
 
 var _grade_material: ShaderMaterial = null
 var _sunbeam_material: ShaderMaterial = null
@@ -83,6 +111,27 @@ func configure_lamp_glow(screen_pos: Vector2, radius_px: float = 340.0) -> void:
 	var tex_size: float = 256.0
 	var scale_factor: float = clampf((radius_px * 2.0) / tex_size, 0.5, 4.5)
 	_lamp_glow_sprite.scale = Vector2(scale_factor, scale_factor)
+
+
+func bind_desk_plate(plate: Sprite2D, light: DeskLight) -> void:
+	if _desk_plate != null:
+		_desk_plate.material = null
+	_desk_plate = plate
+	set_desk_light(light)
+
+
+func set_desk_light(light: DeskLight) -> void:
+	_desk_light = light
+	if _desk_plate != null:
+		if is_desk_powered():
+			_desk_plate.material = null
+		else:
+			_apply_desk_outage_material()
+	_push_light_sources()
+
+
+func is_desk_powered() -> bool:
+	return _desk_light == DeskLight.MAINS
 
 
 func apply_look(
@@ -234,14 +283,7 @@ func set_reduced_motion(enabled: bool) -> void:
 func set_live_atmosphere_pulse(lamp_mult: float, beam_mult: float = 1.0) -> void:
 	_live_lamp_pulse_mult = 1.0 if _reduced_motion else clampf(lamp_mult, 0.85, 1.15)
 	_live_beam_pulse_mult = 1.0 if _reduced_motion else clampf(beam_mult, 0.88, 1.12)
-	if _lamp_glow_sprite != null and is_instance_valid(_lamp_glow_sprite):
-		var pulsed_lamp: Color = _cur_lamp_color
-		pulsed_lamp.a = clampf(_cur_lamp_color.a * _live_lamp_pulse_mult, 0.0, 0.40)
-		_lamp_glow_sprite.modulate = pulsed_lamp
-		_lamp_glow_sprite.visible = pulsed_lamp.a > 0.005
-	if _sunbeam_material != null:
-		var pulsed_beam: float = clampf(_cur_beam_strength * _live_beam_pulse_mult, 0.0, MAX_BEAM_STRENGTH)
-		_sunbeam_material.set_shader_parameter(&"beam_strength", pulsed_beam)
+	_push_light_sources()
 
 
 func set_grade_enabled(enabled: bool) -> void:
@@ -408,15 +450,57 @@ func _ensure_rig_nodes() -> void:
 			add_child(_lamp_glow_sprite)
 
 
-func _push_all_uniforms() -> void:
-	if _ambient_modulate != null and is_instance_valid(_ambient_modulate):
-		_ambient_modulate.color = _clamp_safe_modulate(_cur_modulate)
+func _apply_desk_outage_material() -> void:
+	if _desk_outage_material == null:
+		var shader := Shader.new()
+		shader.code = DESK_OUTAGE_SHADER
+		_desk_outage_material = ShaderMaterial.new()
+		_desk_outage_material.shader = shader
 
+	var origin: Vector2 = Vector2.ZERO
+	var extent: Vector2 = Vector2.ONE
+	var gain: Vector3 = Vector3.ZERO
+	match _desk_light:
+		DeskLight.EMERGENCY:
+			origin = Vector2(0.99, 0.73)
+			extent = Vector2(0.15, 0.18)
+			gain = Vector3(0.10, 0.065, 0.028)
+		DeskLight.FLASHLIGHT:
+			origin = Vector2(0.61, 0.72)
+			extent = Vector2(0.26, 0.10)
+			gain = Vector3(0.27, 0.25, 0.20)
+		DeskLight.CANDLE:
+			origin = Vector2(0.77, 0.69)
+			extent = Vector2(0.12, 0.18)
+			gain = Vector3(0.28, 0.15, 0.048)
+		DeskLight.PHONE:
+			origin = Vector2(0.52, 0.71)
+			extent = Vector2(0.085, 0.11)
+			gain = Vector3(0.11, 0.20, 0.28)
+	_desk_outage_material.set_shader_parameter(&"local_light_origin", origin)
+	_desk_outage_material.set_shader_parameter(&"local_light_extent", extent)
+	_desk_outage_material.set_shader_parameter(&"local_light_gain", gain)
+	_desk_plate.material = _desk_outage_material
+
+
+func _push_light_sources() -> void:
+	var powered: bool = is_desk_powered()
 	if _lamp_glow_sprite != null and is_instance_valid(_lamp_glow_sprite):
 		var pulsed_lamp: Color = _cur_lamp_color
 		pulsed_lamp.a = clampf(_cur_lamp_color.a * _live_lamp_pulse_mult, 0.0, 0.40)
 		_lamp_glow_sprite.modulate = pulsed_lamp
-		_lamp_glow_sprite.visible = pulsed_lamp.a > 0.005
+		_lamp_glow_sprite.visible = powered and pulsed_lamp.a > 0.005
+	if _sunbeam_material != null:
+		var pulsed_beam: float = clampf(_cur_beam_strength * _live_beam_pulse_mult, 0.0, MAX_BEAM_STRENGTH)
+		_sunbeam_material.set_shader_parameter(&"beam_strength", pulsed_beam)
+	if _sunbeam_node != null and is_instance_valid(_sunbeam_node):
+		_sunbeam_node.visible = powered and _cur_beam_strength > 0.005
+
+
+func _push_all_uniforms() -> void:
+	if _ambient_modulate != null and is_instance_valid(_ambient_modulate):
+		_ambient_modulate.color = _clamp_safe_modulate(_cur_modulate)
+	_push_light_sources()
 
 	if _grade_material != null:
 		_grade_material.set_shader_parameter(&"vignette_strength", _cur_vignette)
@@ -428,14 +512,10 @@ func _push_all_uniforms() -> void:
 		_grade_material.set_shader_parameter(&"grade_enabled", _grade_enabled)
 
 	if _sunbeam_material != null:
-		var pulsed_beam: float = clampf(_cur_beam_strength * _live_beam_pulse_mult, 0.0, MAX_BEAM_STRENGTH)
-		_sunbeam_material.set_shader_parameter(&"beam_strength", pulsed_beam)
 		_sunbeam_material.set_shader_parameter(&"beam_tint", _cur_beam_tint)
 		_sunbeam_material.set_shader_parameter(&"dust_amount", _cur_dust_amount)
 		_sunbeam_material.set_shader_parameter(&"light_phase", _cur_light_phase)
 		_sunbeam_material.set_shader_parameter(&"reduced_motion", _reduced_motion)
-	if _sunbeam_node != null and is_instance_valid(_sunbeam_node):
-		_sunbeam_node.visible = _cur_beam_strength > 0.005
 
 	_push_weather_uniforms()
 

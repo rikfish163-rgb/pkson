@@ -19,6 +19,9 @@ const MAX_FALLBACK_CHARS: int = 8
 
 const BASE_FONT_SIZE: int = 22
 const RING_CANVAS_SIZE: Vector2 = Vector2(92.0, 92.0)
+const PROMPT_BAND_HEIGHT: float = 112.0
+const DEFAULT_BOTTOM_CLEARANCE: float = 112.0
+const CHOICE_GAP: float = 12.0
 const FADE_IN_SEC: float = 0.22
 const FADE_OUT_SEC: float = 0.18
 const BLOOM_SETTLE_SEC: float = 0.28
@@ -45,6 +48,8 @@ const COLOR_AMBER_ACCENT: Color = Color(0.898, 0.604, 0.294, 1.0)
 		_sync_visual_mode()
 	get:
 		return _force_mic_unavailable
+
+@export var story_choices: ChoicePills
 
 @export var hold_duration_sec: float = MicPresenceSensor.DEFAULT_HOLD_FALLBACK_SEC:
 	set(value):
@@ -237,7 +242,10 @@ func present(reduced_motion: bool = false, fallback_label: String = "") -> void:
 		_fade_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 		_fade_tween.tween_property(self, "modulate:a", 1.0, FADE_IN_SEC)
 
-	focus_prompt()
+	_place_above_choices()
+	_place_above_choices.call_deferred()
+	if story_choices == null or story_choices.get_active_pill_count() == 0:
+		focus_prompt()
 
 
 func dismiss(reduced_motion: bool = false) -> void:
@@ -283,6 +291,8 @@ func set_font_scale(scale: float) -> void:
 	_font_scale = clampf(scale, 1.0, 1.35)
 	if _built:
 		_update_typography()
+		if visible:
+			_place_above_choices.call_deferred()
 
 
 func set_reduced_motion(enabled: bool) -> void:
@@ -440,9 +450,9 @@ func _build_tree() -> void:
 	_anchor_margin.anchor_bottom = 1.0
 	_anchor_margin.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_anchor_margin.offset_left = 0.0
-	_anchor_margin.offset_top = -224.0
+	_anchor_margin.offset_top = -(DEFAULT_BOTTOM_CLEARANCE + PROMPT_BAND_HEIGHT)
 	_anchor_margin.offset_right = 0.0
-	_anchor_margin.offset_bottom = -112.0
+	_anchor_margin.offset_bottom = -DEFAULT_BOTTOM_CLEARANCE
 	_anchor_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_anchor_margin.add_theme_constant_override("margin_left", 40)
 	_anchor_margin.add_theme_constant_override("margin_right", 40)
@@ -744,6 +754,18 @@ func _kill_tweens() -> void:
 
 func _on_viewport_resized() -> void:
 	_apply_safe_area()
+	if visible:
+		_place_above_choices.call_deferred()
+
+
+func _place_above_choices() -> void:
+	var bottom_clearance: float = DEFAULT_BOTTOM_CLEARANCE
+	if story_choices != null:
+		var choices: Rect2 = story_choices.get_cluster_rect()
+		if choices.has_area():
+			bottom_clearance = maxf(bottom_clearance, get_global_rect().end.y - choices.position.y + CHOICE_GAP)
+	_anchor_margin.offset_top = -(bottom_clearance + PROMPT_BAND_HEIGHT)
+	_anchor_margin.offset_bottom = -bottom_clearance
 
 
 func _apply_safe_area() -> void:

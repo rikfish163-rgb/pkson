@@ -117,6 +117,15 @@ func _record_fail(message: String) -> void:
 	printerr("FAIL: ", message)
 
 
+func _push_left_button(at: Vector2, pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.position = at
+	event.global_position = at
+	event.pressed = pressed
+	root.push_input(event, true)
+
+
 # ==============================================================================
 # 1. Clean boot of res://scenes/main.tscn + graceful v10 integration probe
 # ==============================================================================
@@ -125,18 +134,58 @@ func test_title_to_optional_story_exploration() -> bool:
 	var main: MainSceneController = scene.instantiate()
 	root.add_child(main)
 	await process_frame
+	var title: TitleScreen = main.get_title_screen()
+	var enter_button: Button = title.find_child("EnterButton", true, false) as Button
+	var audio_toggle: Button = title.find_child("AudioToggle", true, false) as Button
+	var subtitle_toggle: Button = title.find_child("SubtitleToggle", true, false) as Button
+	_assert_eq(enter_button.text, "开始故事", "The title explains the entry action in Chinese")
+	_assert_eq(audio_toggle.text, "声音 开", "The title labels the audio setting")
+	_assert_eq(subtitle_toggle.text, "字幕 开", "The title labels the subtitle setting")
+	_assert_true(not main.get_voice_bar().is_visible_in_tree(), "The title has no empty playback controls")
 	var runtime: Node = root.get_node("StoryRuntime")
+	var audio: Node = root.get_node("AudioStage")
+	var player: VoiceNotePlayer = audio.call("get_voice_note_player")
 	runtime.call("set_instant_holds_for_tests", true)
-	main.get_title_screen().start_requested.emit()
+	enter_button.pressed.emit()
 	var tray: Node = main.get_node("CinemaHUD/FreeRoamCornerTray")
 	var continue_button: Button = tray.call("get_action_button", &"continue")
 	var observed_windows: Array[String] = []
+	var reached_clerk := false
+	var reached_voice_note := false
+	var used_meal_choice := false
 	for step: int in range(400):
 		if main.is_in_v10_free_roam():
 			var room: String = runtime.call("get_free_roam_scene_id")
 			observed_windows.append(room)
-			_assert_true(continue_button.is_visible_in_tree() and not continue_button.disabled, "Continue is available before touching a hotspot in %s" % room)
+			_assert_true(continue_button.is_visible_in_tree(), "Continue is visible as the exploration exit in %s" % room)
+			var hotspot_list: Array = main.get_free_roam_director().call("get_scene_hotspots", StringName(room))
+			_assert_eq(hotspot_list.size(), 2, "The optional stop presents two story-focused actions in %s" % room)
+			var director: Node = main.get_free_roam_director()
+			if continue_button.disabled:
+				_assert_true(true, "The exploration exit waits for the scene's two story-focused actions in %s" % room)
+				for hotspot: Variant in hotspot_list:
+					if hotspot is Dictionary and String(hotspot.get("hotspot_id", "")).strip_edges() != "":
+						director.call("inspect_hotspot", StringName(String(hotspot["hotspot_id"])), true)
+				await process_frame
+			_assert_true(not continue_button.disabled, "Two story-focused actions unlock the exploration exit in %s" % room)
+			if observed_windows.size() == 1:
+				var guide: Control = main.get_diegetic_guidance_overlay()
+				_assert_eq(continue_button.text, "继续剧情", "The visible exploration exit explains how to continue the story")
+				_assert_true(String(guide.call("get_ambient_whisper_text")).contains("继续剧情"), "The first exploration hint names the visible exit")
 			if room == "scene_02_apt_night_desk":
+				var phone: Control = main.get_wechat_phone_panel()
+				phone.call("set_reduced_motion", true)
+				var phone_visibility: Array[bool] = []
+				var capture_phone_change := func(drawer_id: StringName, is_open: bool) -> void:
+					if drawer_id == &"phone":
+						phone_visibility.append(is_open)
+				main.v10_drawer_state_changed.connect(capture_phone_change)
+				director.call("inspect_hotspot", &"hs_phone", true)
+				_assert_true(phone.call("is_phone_open"), "Inspecting the desk phone opens its drawer")
+				phone.call("close_phone")
+				_assert_eq(phone_visibility, [true, false], "The phone hotspot opens and closes the drawer once")
+				_assert_eq(director.call("get_state_name"), &"FREE_ROAM", "Closing the phone returns to exploration")
+				main.v10_drawer_state_changed.disconnect(capture_phone_change)
 				var map_button: Button = tray.call("get_action_button", &"map")
 				map_button.pressed.emit()
 				var drawer: Control = main.get_v10_scene_map_drawer()
@@ -145,8 +194,15 @@ func test_title_to_optional_story_exploration() -> bool:
 				if balcony != null and not balcony.disabled:
 					balcony.pressed.emit()
 					_assert_eq(runtime.call("get_free_roam_scene_id"), "scene_06_rainy_balcony_pothos", "Selecting the balcony changes the exploration location")
+					room = String(runtime.call("get_free_roam_scene_id"))
+					hotspot_list = director.call("get_scene_hotspots", StringName(room))
+					if continue_button.disabled:
+						for hotspot: Variant in hotspot_list:
+							if hotspot is Dictionary and String(hotspot.get("hotspot_id", "")).strip_edges() != "":
+								director.call("inspect_hotspot", StringName(String(hotspot["hotspot_id"])), true)
+						await process_frame
 			continue_button.pressed.emit()
-			_assert_true(not main.is_in_v10_free_roam(), "Continue exits exploration without requiring inspection in %s" % room)
+			_assert_true(not main.is_in_v10_free_roam(), "Continue exits exploration after the story-focused inspection in %s" % room)
 			if observed_windows.size() == 1:
 				var next_event: SceneEventDef = runtime.call("current_event")
 				_assert_true(next_event != null and next_event.event_id == &"P0_VOICE", "Continue resumes the original voice-note event")
@@ -158,6 +214,80 @@ func test_title_to_optional_story_exploration() -> bool:
 		var beat: DialogueBeat = runtime.call("current_beat")
 		if event == null or beat == null:
 			break
+		if beat.beat_id == &"P0_2_03":
+			reached_clerk = true
+			_assert_eq(main.get_choice_pills().get_active_pill_count(), 3, "The clerk presents three choices")
+			_assert_true(not main.get_voice_bar().is_visible_in_tree(), "Spoken clerk dialogue does not cover the choices with playback controls")
+			_assert_true(player.get_current_stream_path().ends_with("p0_clerk_heat.ogg"), "The clerk still plays the correct audio asset")
+			runtime.call("submit_voice_note_completed", beat.voice_cue.cue_id)
+			_assert_true(not runtime.call("snapshot").profile.has_flag(&"voice_listened"), "The clerk's line does not count as the player listening to a message")
+		if beat.beat_id == &"P0_1_04":
+			var buttons := main.get_choice_pills().get_choice_buttons()
+			_assert_eq(buttons[0].text, "垫纸坐一会儿", "The first choice is written as a clear human action")
+			_assert_true(player.get_current_stream_path().ends_with("a1_night_radio_host.ogg"), "Background radio plays while the first choice is available")
+			runtime.call("set_instant_holds_for_tests", false)
+			buttons[0].pressed.emit()
+			runtime.call("step_holds", 0.2)
+			_assert_eq(runtime.call("current_beat").beat_id, &"P0_1_04_SAT", "Sitting down reaches its authored response")
+			_assert_true(main.get_subtitle_bar().has_active_subtitle(), "The response stays visible during its reading hold")
+			runtime.call("set_instant_holds_for_tests", true)
+			runtime.call("step_holds", 2.0)
+			continue
+		if beat.beat_id == &"p0_door_note_1":
+			var buttons := main.get_choice_pills().get_choice_buttons()
+			_assert_eq(buttons[0].text, "继续剧情", "Unvoiced lines expose a visible advance button")
+			buttons[0].pressed.emit()
+			_assert_eq(runtime.call("current_beat").beat_id, &"p0_door_note_2", "The advance button opens the next line")
+			continue
+		if beat.beat_id == &"P0_3_03_A":
+			reached_voice_note = true
+			_assert_true(main.get_voice_bar().is_visible_in_tree(), "Choosing to listen opens the real voice note")
+			_assert_true(player.get_current_stream_path().ends_with("p0_voice_guning.ogg"), "The real voice note has a loaded audio stream")
+			runtime.call("submit_voice_note_completed", beat.voice_cue.cue_id)
+			_assert_eq(runtime.call("current_event").event_id, &"P0_DOOR", "The opening message plays once before the story moves on")
+			_assert_true(runtime.call("snapshot").profile.has_flag(&"voice_listened"), "Completing a message records the player's listening choice")
+			continue
+		if beat.beat_id == &"A1_1_05":
+			used_meal_choice = true
+			var turn: Dictionary = beat.get_meta(&"phrase_turn", {})
+			_assert_eq(turn.get("choice_id"), "A1_1_05_PHONE", "The old thought maps to an authored choice")
+			await process_frame
+			var stroke := main.get_choice_pills().find_child("PhraseStroke", true, false) as Control
+			_assert_true(stroke != null and stroke.is_visible_in_tree(), "Act I shows a single drawable old thought")
+			if stroke != null:
+				var area: Rect2 = stroke.get_global_rect()
+				var start := Vector2(area.position.x + 4.0, area.get_center().y)
+				var finish := Vector2(area.end.x - 4.0, area.get_center().y)
+				_push_left_button(start, true)
+				var motion := InputEventMouseMotion.new()
+				motion.position = finish
+				motion.global_position = finish
+				motion.relative = finish - start
+				motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+				root.push_input(motion, true)
+				_push_left_button(finish, false)
+				_assert_true(runtime.call("snapshot").profile.has_flag(&"made_time_for_meal"), "A real pointer swipe commits the meal decision")
+				if runtime.call("current_beat") != beat:
+					continue
+		if beat.beat_id == &"A2_1_07":
+			runtime.call("submit_prop_action", &"act_light_candle")
+			var lighting_state: WarmthLedgerState = runtime.call("snapshot")
+			_assert_eq(lighting_state.get_prop_state(event.stage_id, &"blackout_light"), &"candle", "Using the candle prop records the same light as its choice")
+			main.get_choice_pills().get_choice_buttons()[1].pressed.emit()
+			if runtime.call("current_beat") != beat:
+				continue
+		if beat.beat_id == &"a4_3_01":
+			await process_frame
+			await process_frame
+			var prompt := main.get_voice_whisper_prompt() as VoiceWhisperPrompt
+			var click_phrase: Button = main.get_choice_pills().get_choice_buttons()[1]
+			_assert_true(not prompt.get_ring_button().get_global_rect().intersects(click_phrase.get_global_rect()), "The voice prompt clears the finale choices")
+			var center: Vector2 = click_phrase.get_global_rect().get_center()
+			_push_left_button(center, true)
+			_push_left_button(center, false)
+			_assert_eq(runtime.call("current_beat").beat_id, &"a4_3_02_click", "A mouse click opens the finale phrase chooser")
+			if runtime.call("current_beat") != beat:
+				continue
 		for action_id: StringName in event.required_action_ids:
 			runtime.call("submit_prop_action", action_id)
 		if runtime.call("current_beat") != beat:
@@ -167,8 +297,25 @@ func test_title_to_optional_story_exploration() -> bool:
 		else:
 			runtime.call("submit_choice", beat.choices[0].choice_id)
 	_assert_eq(observed_windows, ["scene_01_rain_commute_store", "scene_02_apt_night_desk", "scene_03_hallway_outage_awning", "scene_04_dusk_doorway_kitchen", "scene_05_morning_open_window"], "Normal play reaches exploration windows from the prologue through Act IV")
+	_assert_true(reached_clerk and reached_voice_note, "The playthrough exercises both screenshots' opening flow and a real voice note")
+	_assert_true(used_meal_choice, "The playthrough reaches the Act I phrase interaction")
 	var final_state: WarmthLedgerState = runtime.call("snapshot")
 	_assert_true(final_state.journey_completed, "The story reaches the finale after skipping optional exploration")
+	var finale := main.get_finale_view()
+	finale.advance_time(30.0)
+	var stay_button: Button = finale.find_child("StayHereButton", true, false)
+	_assert_true(stay_button.is_visible_in_tree(), "The completed montage offers a stay exit")
+	stay_button.pressed.emit()
+	_assert_true(not finale.visible and not finale.is_playing(), "Staying leaves the montage closed")
+	_assert_true(main.is_in_v10_free_roam(), "Staying opens the morning room for exploration")
+	var pause_menu := main.get_pause_menu()
+	pause_menu.open_menu()
+	var protect_button: Button = pause_menu.find_child("FamilyBoundaryToggle", true, false)
+	var protect_hint: Label = pause_menu.find_child("FamilyBoundaryHint", true, false)
+	_assert_true(not protect_button.disabled and protect_hint.text.begins_with("开启后"), "The unselected protection describes what enabling it does")
+	protect_button.pressed.emit()
+	_assert_true(protect_button.disabled and protect_hint.text.begins_with("保护已开启"), "Enabling protection changes the action and its description together")
+	_assert_true(runtime.call("snapshot").profile.family_boundary_locked, "The visible lock reflects the story's recorded protection")
 	runtime.call("set_instant_holds_for_tests", false)
 	main.queue_free()
 	await process_frame

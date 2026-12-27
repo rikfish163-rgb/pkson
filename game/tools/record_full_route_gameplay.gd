@@ -71,6 +71,18 @@ func _play() -> void:
 	var stay: Button = finale.find_child("StayHereButton", true, false) as Button
 	stay.pressed.emit()
 	await _hold(3.0)
+	_main.open_v10_drawer(&"epilogue", {})
+	await _hold(3.0)
+	_main.close_all_v10_drawers(true)
+	await _hold(0.5)
+	_main.open_v10_drawer(&"wax_seal", {
+		"model_id": "heart_wax_seal_3d",
+		"wax_seal_mode": true,
+		"inscription": "给明天留一份。",
+	})
+	await _hold(3.0)
+	_main.close_all_v10_drawers(true)
+	await _hold(1.0)
 	assert(_main.is_in_v10_free_roam())
 	_main.prepare_shutdown()
 	quit()
